@@ -40392,6 +40392,36 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "gongsi-2027-source",
+   "added": "2026-11-28",
+   "what": "공시가격 체계 개편 2027 원문 미확보 — molit 보도자료 목록 페이지파라미터 미작동, 2025-11 발표문 URL 못 찾음",
+   "due": "2026-12-01",
+   "cmd": "PYTHONIOENCODING=utf-8 python tools/aside_read.py <보도자료 상세 URL> --wait 8 --max 8000",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석"
+  },
+  {
+   "id": "bowook-2027-source",
+   "added": "2026-11-28",
+   "what": "보육 무상 3세 2027: 공식 원문 미확보(보도자료·정책브리핑 검색 실패, 2024 유보통합 계획 기사만 확인)",
+   "due": "2026-12-01",
+   "cmd": "ls docs/source_보육무상_2027_20261128.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석"
+  },
+  {
+   "id": "isds-portal-url-check-1128",
+   "added": "2026-11-28",
+   "what": "정보보호 공시 원문: 포털 주소 isds.or.kr(보도자료 hwpx) vs isds.kisa.or.kr(카드뉴스) 불일치, 2026-10-20 보도자료 미발견",
+   "due": "2026-12-04",
+   "cmd": "curl -sL -A Mozilla/5.0 -o /dev/null -w %{http_code} https://isds.or.kr",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석"
   }
  ]
 }
