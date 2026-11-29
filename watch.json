@@ -40717,8 +40717,10 @@
    "due": "2026-11-29",
    "cmd": "curl -s -o /dev/null -w %{http_code} https://magsori-wq.github.io/lifeinfo-console/aromapv_affins_1129.html",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-11-29",
+   "result": "09:36 deploy.bat 성공 · curl 200 확인(577_edu_benefit.png·aromapv_affins_1129.html) · 카톡 보고"
   },
   {
    "id": "verify-aroma-retro13-1129",
@@ -40771,8 +40773,10 @@
    "due": "2026-11-29",
    "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
    "owner": "claude",
-   "state": "todo",
-   "by": "미상"
+   "state": "done",
+   "by": "미상",
+   "done_at": "2026-11-29",
+   "result": "09:36 deploy.bat 성공 · curl 200 확인(577_edu_benefit.png·aromapv_affins_1129.html) · 카톡 보고"
   },
   {
    "id": "fix-a241-v0-1129",
@@ -40783,6 +40787,46 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "verify-A2-41-1129",
+   "added": "2026-11-29",
+   "what": "A2-41 fixer 수정 후 V0 게이트 통과 — 게이트는 원고 수정시각(09:39:36)을 안 봄, V0 판정(09:38) 이후 문구 변경 재검사 필요",
+   "due": "2026-11-29",
+   "cmd": "python -m studio.v0check gate --code A2-41",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "v0gate-mtime-1129",
+   "added": "2026-11-29",
+   "what": "v0check gate 가 원고 mtime > V0 판정 at 을 비교하지 않는다(A2-41 수정 뒤에도 통과) — 정비 지시서로 게이트 보강 필요",
+   "due": "2026-11-30",
+   "cmd": "python -m studio.v0check gate --code A2-41",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "b4-04-ltcg-2028-update",
+   "added": "2026-11-29",
+   "what": "B4-04 1주택 장기보유특별공제에 2026 세제개편(2028.1.1 양도분부터 거주 중심 전환·한도 10억) 절 보강 검토 — 원문 docs/source_B장기거주공제_20261129.md · 국회 의결 확인 뒤",
+   "due": "2026-12-06",
+   "cmd": "grep -c 2028 docs/source_B장기거주공제_20261129.md",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "sangsaeng-law-status-1129",
+   "added": "2026-11-29",
+   "what": "상생임대 시행령 제155조의3: law.go.kr 화면 시행 2026.10.1·대통령령 제36737호(2026.9.30)이나 머리에 입법예고안 표기 — 공포본 대조 필요",
+   "due": "2026-12-01",
+   "cmd": "python tools/aside_read.py \"https://www.law.go.kr/법령/소득세법시행령/제155조의3\" --frames --wait 8 --max 400000",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석"
   }
  ]
 }
