@@ -41098,9 +41098,11 @@
    "cmd": "승인: aroma-nocoop-fix-1129",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이대리",
-   "preview": "aromapv_nocoop_1129.html"
+   "preview": "aromapv_nocoop_1129.html",
+   "done_at": "2026-11-29",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
   },
   {
    "id": "verify-DG-014-PE-015-1129",
@@ -41122,8 +41124,10 @@
    "cmd": "python -m studio.tosslink link 140203415",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-11-29",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
   },
   {
    "id": "pubready-after-publish-fp-1129",
@@ -41141,6 +41145,26 @@
    "what": "cadaily 17:30 1회 재시도 — creator-advisor 네이버 ERROR 외부 장애. 그래도 오류면 내일 회차로 넘기고 now 한 줄",
    "due": "2026-11-29",
    "cmd": "python tools/aside_read.py \"https://creator-advisor.naver.com/naver_blog/main\" --wait 8 --max 4000",
+   "owner": "claude",
+   "state": "wait",
+   "by": "3.분석"
+  },
+  {
+   "id": "fuel-rec-2000-1129",
+   "added": "2026-11-29",
+   "what": "3. 추천(rec) 1건 topicprop add 확인 — 재고 1편, 내일 발행분",
+   "due": "2026-11-29",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "fuel1030-2000-check",
+   "added": "2026-11-29",
+   "what": "fuel1030 20:00 마감 — 추천 1건(rec) topicprop add 또는 막힌 경로 now 보고",
+   "due": "2026-11-29",
+   "cmd": "python -m studio.batchboard order --id fuel1030 && python -m studio.topicprop table",
    "owner": "claude",
    "state": "wait",
    "by": "3.분석"
