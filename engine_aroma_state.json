@@ -1,5 +1,5 @@
 {
- "at": "2026-11-30 04:07:00",
+ "at": "2026-11-30 04:09:49",
  "errors": [],
  "rows": [
   {
@@ -272,7 +272,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-11-30 04:05:19",
+   "last_at": "2026-11-30 04:07:19",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -311,7 +311,7 @@
    "last_at": "",
    "src": "tick owed(aroma 건)",
    "today_n": null,
-   "note": "aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 1분째 (15분 넘으면 경보) · 오늘 1회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
+   "note": "aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 4분째 (15분 넘으면 경보) · 오늘 1회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
    "at_node": ""
   },
   {
@@ -319,7 +319,7 @@
    "node": "이대리 🙋·⏸·👤 → 이부장 즉시",
    "last_at": "2026-11-30 04:05:45",
    "src": "now_log(bid=aroma)",
-   "today_n": 1,
+   "today_n": 2,
    "note": "횟수는 전체 세션",
    "at_node": ""
   },
@@ -346,7 +346,7 @@
   "who": "이대리",
   "state": "⏸ 대기(남의 차례)",
   "jobs": 0,
-  "last_min": 0,
+  "last_min": 3,
   "cur": "⏸ aroma-sp028-upd-1129: watch.json",
   "lvl": "ok"
  },
@@ -356,25 +356,25 @@
    {
     "code": "AM-BO-018",
     "title": "디즈니플러스12월공개일",
-    "min": 116,
+    "min": 118,
     "lvl": "ok"
    },
    {
     "code": "AM-DG-024",
     "title": "엑스박스게임패스플랜비교",
-    "min": 126,
+    "min": 128,
     "lvl": "ok"
    },
    {
     "code": "AM-PE-025",
     "title": "오페라의유령40주년회차",
-    "min": 123,
+    "min": 125,
     "lvl": "ok"
    },
    {
     "code": "AM-SP-029",
     "title": "프로농구순위6강컷",
-    "min": 118,
+    "min": 120,
     "lvl": "ok"
    }
   ],
@@ -900,7 +900,7 @@
   "today": "2026-11-30",
   "done_today": 0,
   "published_today": 0,
-  "boss_wait": 1,
+  "boss_wait": 0,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -916,7 +916,7 @@
   "state": "미확인(aroma 발행챗 상태는 이 방이 읽는 길이 없다)"
  },
  "tower": {
-  "age_min": 2,
+  "age_min": 1,
   "lvl": "ok"
  },
  "units": [
@@ -924,7 +924,7 @@
    "who": "이대리",
    "state": "⏸ 대기(남의 차례)",
    "jobs": 0,
-   "last_min": 0,
+   "last_min": 3,
    "cur": "⏸ aroma-sp028-upd-1129: watch.json",
    "lvl": "ok"
   },
@@ -939,7 +939,7 @@
    "who": "이대리",
    "state": "⏸ 대기(남의 차례)",
    "jobs": 0,
-   "last_min": 0,
+   "last_min": 3,
    "cur": "⏸ aroma-sp028-upd-1129: watch.json",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -960,7 +960,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 1건"
+   "state": "대기"
   }
  ],
  "suppliers": [
@@ -995,15 +995,7 @@
    ]
   }
  ],
- "approvals": [
-  {
-   "kind": "aroma",
-   "id": "aroma-bo018-new-1130",
-   "what": "【권고】새 글 AM-BO-018(방송·OTT·검색형) 게시 승인 — 제목 「디즈니플러스 12월 신작 공개일 — 공식 날짜는 8일·23일 2편, ",
-   "by": "이대리",
-   "waited": ""
-  }
- ],
+ "approvals": [],
  "edits": [],
  "today_events": [
   {
@@ -1051,14 +1043,20 @@
   {
    "code": "aroma-pe025-new-1130",
    "stage": "boss",
-   "at": "",
-   "src": "watch done_at(날짜뿐)"
+   "at": "2026-11-30 04:08:00",
+   "src": "결재 커밋 시각"
   },
   {
    "code": "aroma-sp029-new-1130",
    "stage": "boss",
-   "at": "",
-   "src": "watch done_at(날짜뿐)"
+   "at": "2026-11-30 04:07:17",
+   "src": "결재 커밋 시각"
+  },
+  {
+   "code": "aroma-bo018-new-1130",
+   "stage": "boss",
+   "at": "2026-11-30 04:08:32",
+   "src": "결재 커밋 시각"
   }
  ],
  "incidents": [],
@@ -1094,7 +1092,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-11-30 04:05:19",
+     "chip": "2026-11-30 04:07:19",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1119,13 +1117,13 @@
      "head": "TOWER_OWED",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 1분째 (15분 넘으면 경보) · 오늘 1회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
+     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 4분째 (15분 넘으면 경보) · 오늘 1회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
     },
     {
      "head": "ASIDE_ALERT",
      "lvl": "ok",
      "chip": "2026-11-30 04:05:45",
-     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 1회 · 횟수는 전체 세션"
+     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 2회 · 횟수는 전체 세션"
     },
     {
      "head": "ROUTINE_DONE",
