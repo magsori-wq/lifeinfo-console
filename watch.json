@@ -41053,6 +41053,28 @@
    "state": "todo",
    "kind": "approve",
    "by": "이부장"
+  },
+  {
+   "id": "verify-A2-42-1129",
+   "added": "2026-11-29",
+   "what": "A2-42 검수 ③ og:image 가 Blogger 프록시(lh3.googleusercontent)이고 github.io 썸네일은 image_src 로만 연결됨 — 기준 재확정 필요",
+   "due": "2026-11-29",
+   "cmd": "curl -s -A \"Mozilla/5.0\" https://lifeinfo8975.blogspot.com/2026/11/50-2027-48.html | grep -o \"property='og:image'\"",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-11-29",
+   "result": "A2-42 라이브 ✅ — 200·og:title 일치·image_src=github.io 578_housing_threshold.png(200). og:image 의 Blogger 프록시(lh3 blogger_img_proxy)는 Blogger 정상 동작: 같은 날 C2-33 도 og:image 프록시·image_src github.io 로 같다(이부장 14:58 curl 대조). 검수 기준을 image_src 로 읽어야 함"
+  },
+  {
+   "id": "xlink-a242",
+   "added": "2026-11-29",
+   "what": "🔗 A2-42 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code A2-42",
+   "due": "2026-11-29",
+   "cmd": "python studio/blogger.py crosslink --code A2-42",
+   "owner": "claude",
+   "state": "todo",
+   "by": "naver-link"
   }
  ]
 }
