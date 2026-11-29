@@ -41182,12 +41182,44 @@
   {
    "id": "xlink-b443",
    "added": "2026-11-29",
-   "what": "🔗 B4-43 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code B4-43",
+   "what": "🔗 B4-43 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code B4-43",
    "due": "2026-11-29",
    "cmd": "python studio/blogger.py crosslink --code B4-43",
    "owner": "claude",
    "state": "todo",
    "by": "naver-link"
+  },
+  {
+   "id": "bosstrack-b443-fp-1129",
+   "added": "2026-11-29",
+   "what": "bosstrack 이 B4-43 「아직 라이브에 안 나갔다」로 띄움 — 정비 실측 라이브 200(16:16 run). 17:10 까지 오판 원인 확인 후 정비 지시 여부 결정",
+   "due": "2026-11-29",
+   "cmd": "python -m studio.bosstrack",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-B4-43-1129",
+   "added": "2026-11-29",
+   "what": "B4-43 검수 ❌: 검색설명(seodesc state shared·partial) · 색인요청 기록 없음(reindex.json requested_at 공란, gsc_req_dates 미기록)",
+   "due": "2026-11-29",
+   "cmd": "python -m studio.seodesc scan --only B4-43 ; python -m studio.gsc_log dates | grep 01515717388",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-11-29",
+   "result": "16:52 재검수 ✅ — 검색설명 123자 라이브·색인요청 기록"
+  },
+  {
+   "id": "naverdraft-tag-parse-1129",
+   "added": "2026-11-29",
+   "what": "naver-draft 가 태그 줄을 「🏷️ #…」로 바꾸면 naverwrite.parse_draft_tags 가 못 읽음(이과장 16:51 B4-43 손수정) — 정비 지시",
+   "due": "2026-11-30",
+   "cmd": "python -m studio.batchboard order --id maint1129naver",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
