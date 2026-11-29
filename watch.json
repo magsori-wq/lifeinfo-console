@@ -40839,6 +40839,26 @@
    "by": "이부장",
    "done_at": "2026-11-29",
    "result": "정비 지시서 maint1129rlog 발급(10:52)·깨움 전송 — 확인은 그 배치 mark 로"
+  },
+  {
+   "id": "cadaily-retry-1129",
+   "added": "2026-11-29",
+   "what": "CA-DAILY 크리에이터 어드바이저 유입 갱신 재시도(12:0x Aside 'ERROR' 막힘)",
+   "due": "2026-11-29",
+   "cmd": "python tools/aside_read.py \"https://creator-advisor.naver.com/naver_blog/main\" --wait 8 --max 4000",
+   "owner": "claude",
+   "state": "wait",
+   "by": "3.분석"
+  },
+  {
+   "id": "cadaily-ca-retry-1129",
+   "added": "2026-11-29",
+   "what": "3. 크리에이터 어드바이저 유입 갱신 재시도(11-29 오전 네이버 서비스 오류)",
+   "due": "2026-11-29",
+   "cmd": "python -m studio.batchboard order --id cadaily",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
   }
  ]
 }
