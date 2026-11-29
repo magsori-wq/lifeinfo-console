@@ -1,5 +1,5 @@
 {
- "at": "2026-11-30 04:43:04",
+ "at": "2026-11-30 04:46:55",
  "nodes": {
   "draft": [],
   "v0": [],
@@ -324,8 +324,8 @@
   "lvl": "ok"
  },
  "index": {
-  "requested": 168,
-  "todo": 84,
+  "requested": 169,
+  "todo": 83,
   "indexed": 0
  },
  "limit": {
@@ -483,10 +483,10 @@
  "drivers": [
   {
    "who": "이과장",
-   "state": "현장(진행)",
-   "jobs": 1,
-   "last_min": 2,
-   "cur": "🚀 D5-16 발행 — 2027년 1월 위험성평가 안 하면 과",
+   "state": "대기",
+   "jobs": 0,
+   "last_min": 6,
+   "cur": "",
    "lvl": "ok",
    "role": "②처리·④발행 운전"
   },
@@ -494,7 +494,7 @@
    "who": "4.세션",
    "state": "대기",
    "jobs": 0,
-   "last_min": 557,
+   "last_min": 561,
    "cur": "",
    "lvl": "ok",
    "role": "애드센스 정비"
@@ -530,17 +530,17 @@
  "units": [
   {
    "who": "이과장",
-   "state": "현장(진행)",
-   "jobs": 1,
-   "last_min": 2,
-   "cur": "🚀 D5-16 발행 — 2027년 1월 위험성평가 안 하면 과",
+   "state": "대기",
+   "jobs": 0,
+   "last_min": 6,
+   "cur": "",
    "lvl": "ok"
   },
   {
    "who": "3.세션",
    "state": "현장(진행)",
    "jobs": 2,
-   "last_min": 12,
+   "last_min": 16,
    "cur": "⛽ 3. 글감 연료 공급 상시(재고 하한 미만 시)",
    "lvl": "ok"
   },
@@ -548,7 +548,7 @@
    "who": "4.세션",
    "state": "대기",
    "jobs": 0,
-   "last_min": 557,
+   "last_min": 561,
    "cur": "",
    "lvl": "ok"
   },
@@ -556,8 +556,8 @@
    "who": "이대리",
    "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 16,
-   "cur": "이부장 ack r89b027 — 04:0x 결재 커밋 0df9",
+   "last_min": -1,
+   "cur": "[이부장 접수 04:46] 이대리 11-30 새 글 4편 게시",
    "lvl": "ok"
   },
   {
@@ -1216,12 +1216,12 @@
  },
  "exec_error": "",
  "reflect": {
-  "state": "ok",
-  "ok": 7,
-  "stale": 0,
+  "state": "stale",
+  "ok": 6,
+  "stale": 1,
   "bad": 0,
   "na": 0,
-  "at": "2026-11-30 04:43:06",
+  "at": "2026-11-30 04:47:20",
   "age_min": 0
  },
  "design_signals": [
@@ -1324,7 +1324,7 @@
  "fired": [
   {
    "day": "2026-11-30",
-   "total": 36,
+   "total": 40,
    "kinds": [
     [
      "BOSS_APPROVAL",
@@ -1332,6 +1332,10 @@
     ],
     [
      "NEW_BOSS_ITEM",
+     4
+    ],
+    [
+     "REPORT_UNACKED",
      4
     ],
     [
@@ -1343,10 +1347,6 @@
      3
     ],
     [
-     "REPORT_UNACKED",
-     3
-    ],
-    [
      "RLOG_BLOCKED_STALE",
      3
     ],
@@ -1355,7 +1355,7 @@
      3
     ],
     [
-     "CONFIRM_BACKLOG",
+     "AUTO_CONFIRM",
      1
     ]
    ]
