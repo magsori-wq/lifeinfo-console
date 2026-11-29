@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29 13:59:59",
+ "at": "2026-11-29 14:20:30",
  "errors": [],
  "rows": [],
  "old_inflight": [],
@@ -235,7 +235,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-11-29 13:59:31",
+   "last_at": "2026-11-29 14:20:03",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -271,18 +271,18 @@
   {
    "name": "TOWER_OWED",
    "node": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림)",
-   "last_at": "",
+   "last_at": "2026-11-29 14:15:29",
    "src": "tick owed(aroma 건)",
    "today_n": null,
-   "note": "aroma 건은 울린 적 없음 — 미처리 2건 · 가장 오래된 8분째 (15분 넘으면 경보) · 오늘 7회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
+   "note": "aroma 건 마지막 경보 2026-11-29 14:15:29 · 장부에 남은 aroma 건 3 · 오늘 10회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
    "at_node": ""
   },
   {
    "name": "ASIDE_ALERT",
    "node": "이대리 🙋·⏸·👤 → 이부장 즉시",
-   "last_at": "2026-11-29 13:51:52",
+   "last_at": "2026-11-29 14:20:16",
    "src": "now_log(bid=aroma)",
-   "today_n": 13,
+   "today_n": 16,
    "note": "횟수는 전체 세션",
    "at_node": ""
   },
@@ -309,8 +309,8 @@
   "who": "이대리",
   "state": "⏸ 대기(남의 차례)",
   "jobs": 0,
-  "last_min": 7,
-  "cur": "⏸ 대기 — aroma-disc-fix-1129 watch d",
+  "last_min": -1,
+  "cur": "⏸ 대기 — aroma-disc-fix-1129 승인 완료·미",
   "lvl": "ok"
  },
  "open_requests": [],
@@ -854,7 +854,7 @@
   "state": "미확인(aroma 발행챗 상태는 이 방이 읽는 길이 없다)"
  },
  "tower": {
-  "age_min": 0,
+  "age_min": 1,
   "lvl": "ok"
  },
  "units": [
@@ -862,8 +862,8 @@
    "who": "이대리",
    "state": "⏸ 대기(남의 차례)",
    "jobs": 0,
-   "last_min": 7,
-   "cur": "⏸ 대기 — aroma-disc-fix-1129 watch d",
+   "last_min": -1,
+   "cur": "⏸ 대기 — aroma-disc-fix-1129 승인 완료·미",
    "lvl": "ok"
   },
   {
@@ -877,8 +877,8 @@
    "who": "이대리",
    "state": "⏸ 대기(남의 차례)",
    "jobs": 0,
-   "last_min": 7,
-   "cur": "⏸ 대기 — aroma-disc-fix-1129 watch d",
+   "last_min": -1,
+   "cur": "⏸ 대기 — aroma-disc-fix-1129 승인 완료·미",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
   },
@@ -937,6 +937,12 @@
  "edits": [],
  "today_events": [
   {
+   "code": "AM-SP-028",
+   "stage": "proc",
+   "at": "2026-11-29 05:16:56",
+   "src": "파일 수정 시각"
+  },
+  {
    "code": "AM-DG-023",
    "stage": "proc",
    "at": "2026-11-29 05:41:16",
@@ -952,12 +958,6 @@
    "code": "AM-PE-024",
    "stage": "proc",
    "at": "2026-11-29 05:41:08",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-SP-028",
-   "stage": "proc",
-   "at": "2026-11-29 05:16:56",
    "src": "파일 수정 시각"
   },
   {
@@ -1054,7 +1054,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-11-29 13:59:31",
+     "chip": "2026-11-29 14:20:03",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1078,14 +1078,14 @@
     {
      "head": "TOWER_OWED",
      "lvl": "ok",
-     "chip": "시각 기록 없음",
-     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 미처리 2건 · 가장 오래된 8분째 (15분 넘으면 경보) · 오늘 7회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
+     "chip": "2026-11-29 14:15:29",
+     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건 마지막 경보 2026-11-29 14:15:29 · 장부에 남은 aroma 건 3 · 오늘 10회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
     },
     {
      "head": "ASIDE_ALERT",
      "lvl": "ok",
-     "chip": "2026-11-29 13:51:52",
-     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 13회 · 횟수는 전체 세션"
+     "chip": "2026-11-29 14:20:16",
+     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 16회 · 횟수는 전체 세션"
     },
     {
      "head": "ROUTINE_DONE",

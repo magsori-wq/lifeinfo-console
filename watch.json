@@ -40793,12 +40793,14 @@
   {
    "id": "verify-A2-41-1129",
    "added": "2026-11-29",
-   "what": "A2-41 fixer 수정 후 V0 게이트 통과 — 게이트는 원고 수정시각(09:39:36)을 안 봄, V0 판정(09:38) 이후 문구 변경 재검사 필요",
+   "what": "A2-41 4채널 검수: 색인요청 기록 누락(_gsc_requested.txt·gsc_req_dates.json 모두 A2-41 없음)",
    "due": "2026-11-29",
-   "cmd": "python -m studio.v0check gate --code A2-41",
+   "cmd": "grep -c 2027-945 /c/lifeinfo/_gsc_requested.txt; python -c \"import json;print(json.load(open('C:/lifeinfo/webapp/gsc_req_dates.json',encoding='utf-8'))['dates'].get('A2-41'))\"",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-11-29",
+   "result": "색인재검수 4/4 ✅: _gsc_requested.txt 1건(712행) · gsc_requested.json urls 포함 · gsc_req_dates A2-41=2026-11-29 · 0151a16a3 ∈ origin/main"
   },
   {
    "id": "v0gate-mtime-1129",
@@ -40968,6 +40970,26 @@
    "id": "reperm-aroma-11291400",
    "added": "2026-11-29",
    "what": "🔐 권한 재승인 — 【무엇이 막혔나】이대리 aroma 14:00 보고: 「⏸ 막힘 — aroma-disc-fix-1129 승인(watch done+커밋 278e8d4f0) 확인, 드라이런 6/8 CHECK true(BC-001·002 위치 수정 중)였으나 라이브 반영 실행이 Claude Code 권한 분류기에서 거부됨 → 사장님 허용 필요, 라이브 8편 무변경」 · 【재승인하면 무엇이 실행되나】보고 원문에 적힌 실행 한 번(명령 미기재 — 이부장이 보고 세션에 확인) · 【위험】자동 권한 분류기가 막은 실행이다(사유 미기재) — 게시·발행·병합처럼 되돌리기 어려운 일일 수 있다, 승인 뒤 이부장이 그 세션에 다시 실행을 지시하고 다시 막히면 보고한다 · 【권고】원문이 이미 결재하신 일의 실행이면 승인, 결재 밖의 새 일이면 반려 · 【근거】batch.json now_log aroma 2026-11-29 14:00:03 (towertick 자동 등록)",
+   "due": "2026-11-29",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "by": "towertick 자동(권한 거부 보고)"
+  },
+  {
+   "id": "postcomplete-index-gap-1129",
+   "added": "2026-11-29",
+   "what": "C2-33·A2-41 둘 다 4채널 '완료'(AUTO_CONFIRM·POST_COMPLETE)인데 색인요청 기록 0 — 완료 판정에 gsc_req_dates 확인을 넣을지 정비 지시서(설계도 먼저)",
+   "due": "2026-11-30",
+   "cmd": "python -m studio.autoflow | grep -E 'C2-33|A2-41'",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "reperm-aroma-11291420",
+   "added": "2026-11-29",
+   "what": "🔐 권한 재승인 — 【무엇이 막혔나】이대리 aroma 14:20 보고: 「⏸ 대기 — aroma-disc-fix-1129 승인 완료·미반영: 실행 명령이 세션 권한 분류기에 막혀 사장님 허용(reperm-aroma-11291400) 대기, 라이브 8편 무변경」 · 【재승인하면 무엇이 실행되나】보고 원문에 적힌 실행 한 번(명령 미기재 — 이부장이 보고 세션에 확인) · 【위험】자동 권한 분류기가 막은 실행이다(사유 미기재) — 게시·발행·병합처럼 되돌리기 어려운 일일 수 있다, 승인 뒤 이부장이 그 세션에 다시 실행을 지시하고 다시 막히면 보고한다 · 【권고】원문이 이미 결재하신 일의 실행이면 승인, 결재 밖의 새 일이면 반려 · 【근거】batch.json now_log aroma 2026-11-29 14:20:16 (towertick 자동 등록)",
    "due": "2026-11-29",
    "owner": "user",
    "state": "todo",
