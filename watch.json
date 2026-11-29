@@ -41052,21 +41052,23 @@
    "due": "2026-11-29",
    "cmd": "python -m studio.v0check gate --code B4-43",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
-   "by": "이부장"
+   "by": "이부장",
+   "done_at": "2026-11-29",
+   "result": "V0 통과로 해소 — 검사자 v0 · 재검사 PASS(diff 3f687f953): ①함정⑤를 문답자료 「'21.12.20.~'26.12.31. 중 체결·임대 개시 필요」 인용으로 고치고 ⚠️④ 삭제 — 체결·개시 12-31 모순 해소 ②67줄·94줄에"
   },
   {
    "id": "verify-A2-42-1129",
    "added": "2026-11-29",
-   "what": "A2-42 4채널 검수 ❌: gsc_requested.json·_gsc_requested.txt 에 50-2027-48 색인요청 기록 없음 (gsc_log add 필요)",
+   "what": "A2-42 색인요청 재검수 ❌ — Aside done 근거 없음(asidequeue 비어 있음·aide_orders 11-29 0건·batch 15:16 이과장 주장만). 기록(a344a2372)은 있음",
    "due": "2026-11-29",
-   "cmd": "python -c \"import json;print(any('50-2027-48' in u for u in json.load(open('webapp/gsc_requested.json',encoding='utf-8'))['urls']))\"",
+   "cmd": "python -m studio.asidequeue list ; python -m studio.gsc_log dates ; grep -n 50-2027-48 _gsc_requested.txt",
    "owner": "claude",
    "state": "done",
    "by": "이부장",
    "done_at": "2026-11-29",
-   "result": "A2-42 라이브 ✅ — 200·og:title 일치·image_src=github.io 578_housing_threshold.png(200). og:image 의 Blogger 프록시(lh3 blogger_img_proxy)는 Blogger 정상 동작: 같은 날 C2-33 도 og:image 프록시·image_src github.io 로 같다(이부장 14:58 curl 대조). 검수 기준을 image_src 로 읽어야 함"
+   "result": "A2-42 4채널·교차링크·검색설명 ✅(verify 15:14). 색인요청: gsc 기록 a344a2372 ✅ + 이과장 aside repl 직접 실행 15:11~15:13 「URL이 Google에 등록되어 있지 않음」→「색인 생성 요청됨」(이과장 보고 15:25·batchboard now pub1129a242). 출력 파일은 이과장 scratchpad — 이부장 미열람"
   },
   {
    "id": "xlink-a242",
@@ -41120,6 +41122,16 @@
    "cmd": "python -m studio.tosslink link 140203415",
    "owner": "user",
    "kind": "approve",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "pubready-after-publish-fp-1129",
+   "added": "2026-11-29",
+   "what": "pubready 가 발행 뒤(A2-42 15:12 이과장 지적)에도 「발행 트리거 가능」을 띄운다 — 재트리거 중복발행 위험. 설계도 마디 대입 후 정비 지시서(DB·라이브 존재면 차단)",
+   "due": "2026-11-30",
+   "cmd": "python -m studio.pubready --code A2-42",
+   "owner": "claude",
    "state": "todo",
    "by": "이부장"
   }
