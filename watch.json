@@ -40731,6 +40731,48 @@
    "by": "이부장",
    "done_at": "2026-11-29",
    "result": "재판정 13편 본문 유실 0(문장 포함 검사, 편집기 잔여 1 1 제외). 추가 문장은 바닥 문구 섞여 미측정"
+  },
+  {
+   "id": "fuel-b-1129",
+   "added": "2026-11-29",
+   "what": "루틴2 09:21 B칸(세금·금융) 후보 0 → 3.(fuel1030) 12:00까지 B 후보 1편",
+   "due": "2026-11-29",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "a2-41-edu-activity-2027-confirm",
+   "added": "2026-11-29",
+   "what": "A2-41 2027 교육활동지원비(초513,000·중714,000·고945,000) 교육부 확정 고시·발표 미확인. 복지부 07-28 '27년(안)·11-23 종합계획 같은 수치만 있음. 시도: moe.go.kr 보도자료 목록 1~40쪽(04-21~11-29) 제목 0건 · moe searchText 쿼리 무시됨 · 웹검색 1회 · law.go.kr 행정규칙 curl(admRulScListR) 은 JS 껍데기, Aside 는 공용 잠금으로 2회 거부(11-29 09:27)",
+   "due": "2027-01-15",
+   "cmd": "Aside repl 로 law.go.kr 행정규칙 검색 '교육급여'(화면 검색창 입력) 발령일 확인 + moe.go.kr 보도자료 목록 12월 이후 '교육급여' 제목 확인 → docs/source_A2-41_20261129.md 갱신",
+   "owner": "claude",
+   "state": "done",
+   "by": "이과장",
+   "done_at": "2026-11-29",
+   "result": "같은 날 해결: law.go.kr 교육부고시 제2026-21호(2026.9.18 발령) 초513,000·중714,000·고945,000 확정, 최저보장수준 시행 2027.3.1 — docs/source_A2-41_20261129.md 출처 D"
+  },
+  {
+   "id": "b-longterm-residence-src-1129",
+   "added": "2026-11-29",
+   "what": "B장기거주공제: 입법예고(소득세법 시행령)·국회 의결 원문 미확인, 보도자료 확정·발표 문구만 확인 / 저장 실패 잔여: C:\\scratchpad_probe.html 0바이트(deepread 가 curl -o 로 만듦, 삭제 안전검사 거부 — 사장님 몫)",
+   "due": "2026-12-05",
+   "cmd": "python -m studio.dupcheck 장기거주 소득공제",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석"
+  },
+  {
+   "id": "deploy-thumb-577",
+   "added": "2026-11-29",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(577_edu_benefit.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-11-29",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상"
   }
  ]
 }
