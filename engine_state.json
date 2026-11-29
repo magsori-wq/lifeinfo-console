@@ -1,5 +1,5 @@
 {
- "at": "2026-11-30 07:51:56",
+ "at": "2026-11-30 08:22:56",
  "nodes": {
   "draft": [],
   "v0": [],
@@ -485,7 +485,7 @@
    "who": "이과장",
    "state": "대기",
    "jobs": 0,
-   "last_min": 191,
+   "last_min": 222,
    "cur": "",
    "lvl": "ok",
    "role": "②처리·④발행 운전"
@@ -494,7 +494,7 @@
    "who": "4.세션",
    "state": "대기",
    "jobs": 0,
-   "last_min": 746,
+   "last_min": 777,
    "cur": "",
    "lvl": "ok",
    "role": "애드센스 정비"
@@ -532,15 +532,15 @@
    "who": "이과장",
    "state": "대기",
    "jobs": 0,
-   "last_min": 191,
+   "last_min": 222,
    "cur": "",
    "lvl": "ok"
   },
   {
    "who": "3.세션",
-   "state": "현장(진행)",
+   "state": "대기(상시 업무만)",
    "jobs": 2,
-   "last_min": 13,
+   "last_min": 44,
    "cur": "⛽ 3. 글감 연료 공급 상시(재고 하한 미만 시)",
    "lvl": "ok"
   },
@@ -548,7 +548,7 @@
    "who": "4.세션",
    "state": "대기",
    "jobs": 0,
-   "last_min": 746,
+   "last_min": 777,
    "cur": "",
    "lvl": "ok"
   },
@@ -556,7 +556,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 184,
+   "last_min": 215,
    "cur": "[이부장 접수 04:46] 이대리 11-30 새 글 4편 게시",
    "lvl": "ok"
   },
@@ -1217,12 +1217,12 @@
  "exec_error": "",
  "reflect": {
   "state": "bad",
-  "ok": 6,
-  "stale": 0,
+  "ok": 5,
+  "stale": 1,
   "bad": 1,
   "na": 0,
-  "at": "2026-11-30 07:48:01",
-  "age_min": 3
+  "at": "2026-11-30 08:18:48",
+  "age_min": 4
  },
  "design_signals": [
   "APPROVE_SERVER_DOWN",
@@ -1324,7 +1324,7 @@
  "fired": [
   {
    "day": "2026-11-30",
-   "total": 44,
+   "total": 47,
    "kinds": [
     [
      "BOSS_APPROVAL",
@@ -1332,7 +1332,11 @@
     ],
     [
      "REPORT_UNACKED",
-     5
+     6
+    ],
+    [
+     "CHKMON_REPORT",
+     4
     ],
     [
      "NEW_BOSS_ITEM",
@@ -1343,20 +1347,16 @@
      3
     ],
     [
-     "CHKMON_REPORT",
+     "RLOG_BLOCKED_STALE",
      3
     ],
     [
-     "RLOG_BLOCKED_STALE",
+     "ROUTINE_DONE",
      3
     ],
     [
      "TOWER_OWED",
      3
-    ],
-    [
-     "FUEL_LOW",
-     2
     ]
    ]
   },
