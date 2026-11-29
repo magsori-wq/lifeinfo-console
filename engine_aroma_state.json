@@ -1,7 +1,35 @@
 {
- "at": "2026-11-30 01:59:12",
+ "at": "2026-11-30 02:03:06",
  "errors": [],
- "rows": [],
+ "rows": [
+  {
+   "code": "AM-DG-024",
+   "approvals": [],
+   "title": "엑스박스게임패스플랜비교",
+   "last_file_at": "2026-11-30 02:01",
+   "stage": "draft",
+   "label": "초안",
+   "detail": "1개 파일"
+  },
+  {
+   "code": "AM-PE-025",
+   "approvals": [],
+   "title": "오페라의유령40주년회차",
+   "last_file_at": "2026-11-30 02:01",
+   "stage": "draft",
+   "label": "초안",
+   "detail": "1개 파일"
+  },
+  {
+   "code": "AM-SP-029",
+   "approvals": [],
+   "title": "프로농구순위6강컷",
+   "last_file_at": "2026-11-30 02:02",
+   "stage": "draft",
+   "label": "초안",
+   "detail": "1개 파일"
+  }
+ ],
  "old_inflight": [],
  "discarded": [
   {
@@ -235,7 +263,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-11-30 01:59:13",
+   "last_at": "2026-11-30 02:02:42",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -309,13 +337,32 @@
   "who": "이대리",
   "state": "대기",
   "jobs": 0,
-  "last_min": 82,
+  "last_min": 86,
   "cur": "[이부장 접수 00:35] 루틴10 점검 PASS 4/4(11",
   "lvl": "ok"
  },
  "open_requests": [],
  "nodes": {
-  "draft": [],
+  "draft": [
+   {
+    "code": "AM-DG-024",
+    "title": "엑스박스게임패스플랜비교",
+    "min": 2,
+    "lvl": "ok"
+   },
+   {
+    "code": "AM-PE-025",
+    "title": "오페라의유령40주년회차",
+    "min": 2,
+    "lvl": "ok"
+   },
+   {
+    "code": "AM-SP-029",
+    "title": "프로농구순위6강컷",
+    "min": 1,
+    "lvl": "ok"
+   }
+  ],
   "v0": [],
   "boss": [],
   "deploy": [],
@@ -854,15 +901,15 @@
   "state": "미확인(aroma 발행챗 상태는 이 방이 읽는 길이 없다)"
  },
  "tower": {
-  "age_min": 3,
-  "lvl": "ok"
+  "age_min": 7,
+  "lvl": "amber"
  },
  "units": [
   {
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 82,
+   "last_min": 86,
    "cur": "[이부장 접수 00:35] 루틴10 점검 PASS 4/4(11",
    "lvl": "ok"
   },
@@ -877,7 +924,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 82,
+   "last_min": 86,
    "cur": "[이부장 접수 00:35] 루틴10 점검 PASS 4/4(11",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -905,12 +952,12 @@
   {
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
-   "ran": false,
-   "at": "",
-   "today": 0,
-   "lvl": "idle",
+   "ran": true,
+   "at": "02:02",
+   "today": 3,
+   "lvl": "ok",
    "order": null,
-   "note": "오늘 파일(drafts·previews)이 움직인 글 0편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
+   "note": "오늘 파일(drafts·previews)이 움직인 글 3편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
   },
   {
    "who": "루틴10(aroma 야간 글감)",
@@ -924,8 +971,12 @@
  "producers": [
   {
    "who": "이대리",
-   "made": "오늘 새 글 게시 0편 · 파일이 움직인 글 0편",
-   "codes": []
+   "made": "오늘 새 글 게시 0편 · 파일이 움직인 글 3편",
+   "codes": [
+    "AM-DG-024",
+    "AM-PE-025",
+    "AM-SP-029"
+   ]
   }
  ],
  "approvals": [
@@ -945,7 +996,26 @@
   }
  ],
  "edits": [],
- "today_events": [],
+ "today_events": [
+  {
+   "code": "AM-SP-029",
+   "stage": "proc",
+   "at": "2026-11-30 02:02:29",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-DG-024",
+   "stage": "proc",
+   "at": "2026-11-30 02:01:00",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-PE-025",
+   "stage": "proc",
+   "at": "2026-11-30 02:01:28",
+   "src": "파일 수정 시각"
+  }
+ ],
  "incidents": [],
  "stage_of": {},
  "design_signals": [],
@@ -979,7 +1049,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-11-30 01:59:13",
+     "chip": "2026-11-30 02:02:42",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
