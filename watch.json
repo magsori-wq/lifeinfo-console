@@ -41292,9 +41292,11 @@
    "due": "2026-11-30",
    "cmd": "python -c \"import json;q=json.load(open('webapp/queue.json',encoding='utf-8'));print([i.get('title') for i in (q if isinstance(q,list) else q.get('items',[])) if i.get('code')=='D5-16'])\"",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
    "note": 1,
-   "by": "이부장"
+   "by": "이부장",
+   "done_at": "2026-11-29",
+   "result": "20:26 verify 6/6 ✅ — 큐 제목=초안 1행 동일, V0 gate 통과, 사장님께 승인 가능 알림"
   }
  ]
 }
