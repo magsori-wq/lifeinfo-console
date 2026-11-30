@@ -165,6 +165,8 @@
       <div class="navgroups" id="navgroups">
         <button class="grouptab active" data-g="today">🙋 오늘 할 일</button>
         <button class="grouptab" data-g="approval">📋 전자결재</button>
+        <!-- 11-30 16:44 사장님 「cp 상위탭에 에드센스승인점검탭」 (ac1130maint · 설계도 마디 AC) -->
+        <button class="grouptab" data-g="adcheck">✅ 애드센스 승인점검</button>
         <button class="grouptab" data-g="manage">📊 운영 관리</button>
         <button class="grouptab" data-g="content">✍️ 콘텐츠 제작</button>
         <button class="grouptab" data-g="browse">🔎 탐색</button>
@@ -191,6 +193,9 @@
         <button data-t="reports">📢 보고</button>
         <!-- 🖥️ 2026-11-05 사장님 「한 화면으로 구성하여 화면 분할하여 CP 전자결재 하위탭에 만들어 모니터링」 — 점검 체크리스트·재점검·반영 감사·신호등 4분할 -->
         <button data-t="chkmon">🖥️ 점검 모니터</button>
+      </div>
+      <div class="leafrow hide" data-group="adcheck">
+        <button data-t="adsensecheck">☑️ 수정 후보 작업 순서</button>
       </div>
       <div class="leafrow hide" data-group="manage">
         <button data-t="idxboard">🔍 색인 보드</button>
@@ -488,6 +493,7 @@
     <iframe id="f_gsc" data-src="gsc.html"></iframe>
     <iframe id="f_seo" data-src="seo.html"></iframe>
     <iframe id="f_adsense" data-src="adsense.html"></iframe>
+    <iframe id="f_adsensecheck" data-src="adsensecheck.html"></iframe>
   </div>
 
   <div class="copied" id="copied">복사됨! Claude에 붙여넣기 하세요</div>
@@ -497,7 +503,7 @@
   var nav=document.getElementById('nav');
   /* v2(2026-10-02): batch.json(1.2MB)이 첫 화면에서 2번 내려받아지던 것을 1번으로 — 같은 요청을 공유 */
   (function(){var of=window.fetch,P=null;window.fetch=function(u){if(typeof u==='string'&&u.indexOf('batch_view.json')===0){if(!P)P=of.apply(window,arguments);return P.then(function(r){return r.clone();});}return of.apply(window,arguments);};})();
-  var iframes=['ctrl','search','categories','generator','osmu','jisikin','naverstats','dashboard','progress','batch','approval','temp','pendosmu','naverfix','orders','reports','chkmon','idxboard','gsc','seo','adsense','incidents','opsguide'];
+  var iframes=['ctrl','search','categories','generator','osmu','jisikin','naverstats','dashboard','progress','batch','approval','temp','pendosmu','naverfix','orders','reports','chkmon','idxboard','gsc','seo','adsense','adsensecheck','incidents','opsguide'];
   // data-t → 그 탭이 속한 그룹(data-g). leafrow 의 data-group 과 맞춰 스스로 유도한다.
   var TAB_GROUP={};
   document.querySelectorAll('.leafrow').forEach(function(row){

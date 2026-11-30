@@ -41808,8 +41808,62 @@
    "due": "2026-11-30",
    "cmd": "type docs\\indexlab_블로거설정_읽기_20261130.md",
    "owner": "claude",
+   "state": "done",
+   "by": "세션:28a4df6d",
+   "done_at": "2026-11-30",
+   "result": "adsense1130 배치로 이관(AC-01 설정 읽기 완료·모바일 설정 값 못 읽음)"
+  },
+  {
+   "id": "adsense-check-integrated-1130",
+   "added": "2026-11-30",
+   "what": "애드센스 승인점검 통합보고(사장님 16:44 지시) — 배치 adsense1130 17항목. 에이전트 2(사이트구성·글품질)·정비(탭 ac1130maint)·4.(전반재점검 ac1130s4)·3.(유입 ac1130s3) 결과를 모아 통합 보고 + AC-02 모바일 설정 시험안 상정",
+   "due": "2026-12-01",
+   "cmd": "python -m studio.batchboard show",
+   "owner": "claude",
    "state": "wait",
    "by": "세션:28a4df6d"
+  },
+  {
+   "id": "edu-law-1203-reread",
+   "added": "2026-11-30",
+   "what": "유아교육법 12-03 원문 재독 실패: Aside CDP timeout 3회·curl 셸. 재사용 발췌는 source_12월3일법령_c 10:55 본문",
+   "due": "2026-12-01",
+   "cmd": "PYTHONIOENCODING=utf-8 python tools/aside_read.py \"https://www.law.go.kr/법령/유아교육법\" --frames --wait 8 --max 200000",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석"
+  },
+  {
+   "id": "aside-read-timeout-1130",
+   "added": "2026-11-30",
+   "what": "Aside 읽기 tools/aside_read.py 2회 CDP command timeout(DOM.enable, 생명안전기본법 law.go.kr) — curl POST lsInfoR.do 로 우회 성공",
+   "due": "2026-12-01",
+   "cmd": "PYTHONIOENCODING=utf-8 python tools/aside_read.py https://www.law.go.kr/법령/생명안전기본법 --frames --wait 8 --max 2000",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석"
+  },
+  {
+   "id": "site-aff-blogspot-gap-1130",
+   "added": "2026-11-30",
+   "what": "블로그스팟 제휴 실측 2026-11-30: 11-13 이후 발행 73편 중 결정 없음(none) 22편, 링크 등록 50편 중 라이브 표본 5편 블록(aff-disclosure) 0/5 · 쿠팡 문자열 0/5 (docs/measure_사이트구성_20261130.md)",
+   "due": "2026-12-01",
+   "cmd": "PYTHONIOENCODING=utf-8 python -m studio.affiliate show",
+   "owner": "claude",
+   "state": "todo",
+   "by": "세션:28a4df6d"
+  },
+  {
+   "id": "verify-ac1130maint-1130",
+   "added": "2026-11-30",
+   "what": "ac1130maint 검수: 커밋 태그 기준 [정비] 불일치(실측 [에이전트], 허용 태그 목록에 [정비] 없음) — 검수 기준 자체 확인 필요",
+   "due": "2026-11-30",
+   "cmd": "git log --format=%s -n 1 9e11a5634 && python -m studio.commitguard --help",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-11-30",
+   "result": "❌ 는 이부장 검수 기준 오류 — [정비] 는 허용 태그가 아니고 [에이전트] 가 맞다(commitguard 59행). 실질 5/5 합격(9e11a5634·항목17=17·done9=9·상위탭·200)"
   }
  ]
 }
