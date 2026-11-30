@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>애드센스 승인점검</title>
+<!-- 11-30 16:44 사장님 「cp에 수정후보들을 작업 진행순서대로 열거하고 체크박스, 완료 항목은 줄을 그어 정리, cp 상위탭에 에드센스승인점검탭」
+     ac1130maint · 설계도 마디 AC. 데이터 = adsensecheck.json(batchview.bake_adsensecheck 가 batch.json 배치 adsense1130 에서 굽는 파생).
+     🔴 체크박스는 표시 전용이다 — github.io 에 서버가 없다. 상태 변경은 세션이 batchboard mark 로 한다. 화면 안에서 판정하지 않는다. -->
+<style>
+:root{--bg:#fff;--fg:#1f2328;--mut:#656d76;--line:#e5e7eb;--ok:#1a7f37;--fill:#2563eb;--card:#f6f8fa;--doing:#b45309;--blk:#cf222e}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--fg:#e6edf3;--mut:#9198a1;--line:#30363d;--ok:#3fb950;--fill:#58a6ff;--card:#161b22;--doing:#f0b72f;--blk:#ff7b72}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Malgun Gothic",sans-serif;font-size:15px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:18px;margin:0 0 6px}
+.m{color:var(--mut);font-size:13px}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.sum{font-size:15px;font-weight:700}
+.poss{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:12px 0}
+.poss b{display:block;margin-bottom:4px}
+.poss ol{margin:4px 0 4px 4px;padding:0;list-style:none}.poss li{margin:2px 0;font-size:14px}
+ul.ck{list-style:none;margin:10px 0 0;padding:0}
+ul.ck li{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line)}
+ul.ck input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--ok)}
+.body{flex:1;min-width:0;word-break:break-word}
+.t{font-weight:600}
+.code{color:var(--mut);font-weight:700;margin-right:4px;font-size:13px}
+.who{display:inline-block;font-size:12px;padding:0 7px;border-radius:999px;border:1px solid var(--line);color:var(--mut);margin-left:4px;font-weight:400}
+.note{font-size:13px;color:var(--mut);margin-top:2px}
+.ref{font-size:12.5px;margin-top:2px;color:var(--fill)}
+.st{font-size:12px;font-weight:700;margin-left:4px}
+li.done .t,li.done .note{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--mut)}
+li.done .code{color:var(--ok)}
+li.doing{background:rgba(240,183,47,.10)}li.doing .st{color:var(--doing)}
+li.blocked{background:rgba(207,34,46,.10)}li.blocked .st{color:var(--blk)}
+.warn{color:var(--blk);font-weight:700}
+</style></head>
+<body><div class="wrap">
+<h1 id="ttl">✅ 애드센스 승인점검</h1>
+<div class="bar"><i id="barfill" style="width:0"></i></div>
+<div class="sum" id="sum">불러오는 중…</div>
+<div class="m" id="gen"></div>
+<p class="m">☑ = 끝난 항목(줄 그음) · 🔄 진행 중 · ⛔ 막힘 · 빈 칸 = 할 일. 체크박스는 <b>보기 전용</b>입니다 — 상태는 담당 세션이 보고하면 바뀝니다(30초마다 새로고침).</p>
+<div class="poss" id="poss" hidden></div>
+<ul class="ck" id="list"></ul>
+</div>
+<script>
+(function(){
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var ST={done:'',doing:'🔄 진행 중',blocked:'⛔ 막힘',todo:''};
+  function render(x){
+    document.getElementById('ttl').textContent='✅ '+(x.title||'애드센스 승인점검');
+    var pct=x.total?Math.round(100*x.done/x.total):0;
+    document.getElementById('barfill').style.width=pct+'%';
+    document.getElementById('sum').textContent='완료 '+x.done+' / 전체 '+x.total+' ('+pct+'%)';
+    var age=(Date.now()-new Date((x.generated||'').replace(' ','T')).getTime())/60000;
+    document.getElementById('gen').innerHTML='데이터 '+esc(x.generated)+' · 배치 '+esc(x.batch)+(age>60?' <span class="warn">⚠️ '+Math.round(age)+'분 전 데이터</span>':'');
+    var p=document.getElementById('poss');
+    if(x.possibilities&&x.possibilities.length){
+      p.hidden=false;
+      p.innerHTML='<b>📄 검토 요지 — 가능성 '+x.possibilities.length+'가지</b><ol>'+x.possibilities.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ol><div class="m">원문: '+esc(x.doc)+'</div>';
+    } else { p.hidden=true; }
+    if(!x.found){document.getElementById('list').innerHTML='<li class="warn">배치 '+esc(x.batch)+' 를 찾지 못했습니다</li>';return;}
+    document.getElementById('list').innerHTML=(x.items||[]).map(function(i){
+      return '<li class="'+esc(i.state)+'"><input type="checkbox" disabled'+(i.state==='done'?' checked':'')+' aria-label="'+esc(i.code)+'">'
+        +'<div class="body"><div class="t"><span class="code">'+esc(i.code)+'</span>'+esc(i.title)
+        +(i.who?'<span class="who">'+esc(i.who)+'</span>':'')+(ST[i.state]?'<span class="st">'+ST[i.state]+'</span>':'')+'</div>'
+        +(i.note?'<div class="note">'+esc(i.note)+'</div>':'')
+        +((i.refs&&i.refs.length)?'<div class="ref">📎 '+i.refs.map(esc).join(' · ')+'</div>':'')
+        +'</div></li>';
+    }).join('');
+  }
+  function load(){
+    fetch('adsensecheck.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(render).catch(function(e){document.getElementById('sum').innerHTML='<span class="warn">데이터를 못 불러왔습니다 ('+esc(e.message)+')</span>';});
+  }
+  load(); setInterval(load,30000);
+})();
+</script>
+</body></html>
