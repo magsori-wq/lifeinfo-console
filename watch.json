@@ -41464,9 +41464,11 @@
    "cmd": "승인: aroma-sp028-disc-1130",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이대리",
-   "preview": "aromapv_AM-SP-028_disc_1130.html"
+   "preview": "aromapv_AM-SP-028_disc_1130.html",
+   "done_at": "2026-11-30",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
   },
   {
    "id": "chkmon-repeat-fuel-blocked-1130",
@@ -41578,8 +41580,10 @@
    "due": "2026-11-30",
    "cmd": "ls docs/규칙대조표_20261130.md && grep -c '미점검' docs/규칙대조표_20261130.md",
    "owner": "claude",
-   "state": "todo",
-   "by": "세션:971794fb"
+   "state": "done",
+   "by": "세션:971794fb",
+   "done_at": "2026-11-30",
+   "result": "규칙대조표 docs/규칙대조표_20261130.md 작성됨. 근본원인 미확정 — 교차링크 1순위 철회(상수). 남은 확인(수동조치·법적삭제·이미지출처)은 rootcause1130 으로 이부장 인계"
   },
   {
    "id": "dupcheck-single-token-1-0-1130",
@@ -41618,6 +41622,16 @@
    "due": "2026-11-30",
    "cmd": "Aside 앱을 닫았다 다시 열기 → 이부장에게 「Aside 재시작함」",
    "owner": "user",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "rootcause-synth-1430",
+   "added": "2026-11-30",
+   "what": "14:30 종합 에이전트 띄우기 — 원인규명 산출물 전부(docs/원인규명_*·규칙대조표*·대조군_사이트단위비교·사이트변경_시간표_0701_0715·indexlab_사이트단위·gsc_alt_canonical) + rootcause1130 화면읽기 결과 → 15:00 사장님 보고 1장",
+   "due": "2026-11-30",
+   "cmd": "ls docs/*20261130*.md; python -m studio.batchboard order --id rootcause1130",
+   "owner": "claude",
    "state": "todo",
    "by": "이부장"
   }
