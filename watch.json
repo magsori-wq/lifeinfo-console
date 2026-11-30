@@ -41994,6 +41994,36 @@
    "kind": "approve",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "g417-draft-check-2100",
+   "added": "2026-11-30",
+   "what": "G4-17 함양~창녕 고속도로 초안(draft1130g417) — 이과장 수신·초안·pubqueue add 여부 확인, 그 뒤 V0",
+   "due": "2026-11-30",
+   "cmd": "python -m studio.batchboard order --id draft1130g417",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "ac1130-render-check",
+   "added": "2026-11-30",
+   "what": "애드센스 승인점검 화면(4dcfd677e) 실제 렌더 — 1440 2단 한 화면·412 가로스크롤 0 — Aside 스크린샷 미확인",
+   "due": "2026-12-01",
+   "cmd": "curl -s -o /dev/null -w %{http_code} http://127.0.0.1:8000/adsensecheck.html",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "g417-affiliate-decision-1130",
+   "added": "2026-11-30",
+   "what": "G4-17 제휴 결정(3. brandconnect 조사) — 결재·발행 전 필수",
+   "due": "2026-11-30",
+   "cmd": "python -m studio.affiliate",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
   }
  ]
 }
