@@ -41495,8 +41495,30 @@
    "due": "2026-11-30",
    "cmd": "python -m studio.v0check gate --code A5-25",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
+   "by": "이부장",
+   "done_at": "2026-11-30",
+   "result": "V0 통과로 해소 — 검사자 V0검사관 · 재검사(diff): 반려 3곳 수정 확인 — 104줄 18개월 3,270만원에 '일반 기준(한부모 상한·6+6 미적용)' 명시+한부모 900+600+1,920=3,420만원 병기(제95조의3③ 300/200/160 "
+  },
+  {
+   "id": "deploy-thumb-581",
+   "added": "2026-11-30",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(581_parental_leave.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-11-30",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상"
+  },
+  {
+   "id": "fix-a525-v0reject-1130",
+   "added": "2026-11-30",
+   "what": "A5-25 육아휴직급여 계산 원고 V0 반려 3곳 수정(18개월 3,270 일반기준 명시+한부모 3,420 추가 · 1년 한도 앞 '한부모·장애아동 부모가 아니라면' · '세금·공제 전 금액이고' 삭제). heading OK·layout 0·bodydup 0.045·validate FAIL 0. 남은 것: V0 재검사(이부장)·커밋(관제탑)",
+   "due": "2026-12-01",
+   "cmd": "grep -c '3,420만원' 육아휴직급여계산첫3개월250만원_글_HTML.txt && grep -c '세금·공제 전' 육아휴직급여계산첫3개월250만원_글_HTML.txt; python -m studio.bodydup --file 육아휴직급여계산첫3개월250만원_글_HTML.txt --code A5-25 --live",
+   "owner": "claude",
+   "state": "todo",
    "by": "이부장"
   }
  ]
