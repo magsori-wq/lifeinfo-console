@@ -41622,8 +41622,10 @@
    "due": "2026-11-30",
    "cmd": "Aside 앱을 닫았다 다시 열기 → 이부장에게 「Aside 재시작함」",
    "owner": "user",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-11-30",
+   "result": "14:2x 사장님 Aside 재시작 — 14:27 실측 connected·openTab/closeTab 성공"
   },
   {
    "id": "rootcause-synth-1430",
@@ -41664,6 +41666,27 @@
    "owner": "claude",
    "state": "wait",
    "by": "세션:28a4df6d"
+  },
+  {
+   "id": "rootcause-aside-screens-1130",
+   "added": "2026-11-30",
+   "what": "색인 0 원인규명: 이과장 rootcause1130 화면 읽기(크롤링 통계·리디렉션 오류 예시·제출되지 않은 페이지 예시·보안·애드센스 8차) 결과 수신 → ?m=1 조회와 합쳐 사장님께 원인·대책 보고. 사장님 14:07 「체계적으로 확인해줘 — 꼭 풀어야 해」",
+   "due": "2026-11-30",
+   "cmd": "ls -la data/rootcause1130/",
+   "owner": "claude",
+   "state": "wait",
+   "by": "세션:28a4df6d"
+  },
+  {
+   "id": "publish-remote-ahead-recur-1130",
+   "added": "2026-11-30",
+   "what": "발행 run 원격 앞섬 가드 실패 반복 — 11-27(45933863804)·11-28(46120051551)·11-30 13:32(46353847675, A5-25) 모두 '체크아웃≠origin/main'(PC 커밋 직후 트리거), 매번 2분 뒤 재실행 성공. 4일 3회 — 트리거 전 원격 동기 확인 순서 점검 필요(이부장 판단)",
+   "due": "2026-11-30",
+   "cmd": "gh run list -R magsori-wq/lifeinfo-source -w publish.yml -L 10",
+   "owner": "claude",
+   "kind": "action",
+   "state": "todo",
+   "by": "세션:3ca70a2d"
   }
  ]
 }
