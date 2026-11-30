@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "items": [
   {
    "id": "intro-numbers",
@@ -42251,6 +42251,16 @@
    "cmd": "PYTHONIOENCODING=utf-8 python -m studio.bodydup --file 카드포인트지역사랑상품권전환_글_HTML.txt --code D3-19 --live && grep -c '착각하기 쉬운 4가지' 카드포인트지역사랑상품권전환_글_HTML.txt",
    "owner": "claude",
    "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "affiliate-c121-e417-h148-1201",
+   "added": "2026-12-01",
+   "what": "C1-21·E4-17·H1-48 블로그스팟 제휴 결정 없음 → pubready ⛔. 3. brandconnect(fuel1030 덧붙임 2) 결과로 affiliate add/none 후 발행",
+   "due": "2026-12-01",
+   "cmd": "for c in C1-21 E4-17 H1-48; do python -m studio.pubready --code $c | tail -1; done",
+   "owner": "claude",
+   "state": "wait",
    "by": "이부장"
   }
  ]
