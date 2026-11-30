@@ -42576,6 +42576,18 @@
    "state": "wait",
    "kind": "action",
    "by": "이부장"
+  },
+  {
+   "id": "fix-topicprop-h149dup-1201",
+   "added": "2026-12-01",
+   "what": "topicprop.json H1-49 3건 중복 정리: 제야음악회(02:28:43)=H1-49 유지, 유튜브 보험광고(02:29:38)→H1-51, 티빙 대탈출(02:31:06)→H1-52. code 두 줄만 수정·validate_db PASS16 WARN3 FAIL0. 미커밋(이부장 경로 지정 커밋 대기)",
+   "due": "2026-12-02",
+   "cmd": "PYTHONIOENCODING=utf-8 python -c \"import json;d=json.load(open('webapp/topicprop.json',encoding='utf-8'));print({c:sum(1 for i in d['items'] if i.get('code')==c) for c in ('H1-49','H1-51','H1-52')})\"",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-01",
+   "result": "02:47 이부장 실측 H1-49·51·52 각 1건, 커밋 2f18d878c"
   }
  ]
 }
