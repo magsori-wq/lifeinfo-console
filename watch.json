@@ -42588,6 +42588,16 @@
    "by": "이부장",
    "done_at": "2026-12-01",
    "result": "02:47 이부장 실측 H1-49·51·52 각 1건, 커밋 2f18d878c"
+  },
+  {
+   "id": "console-check-aromapv-sp024-1201",
+   "added": "2026-12-01",
+   "what": "콘솔 정합성 검사 연속 실패(11-30 17:00Z=12-01 02시 KST~, 15회+) — 유일한 ⛔ = webapp/aromapv_AM-SP-024u_1201.html 의 미치환 자리표시 [[SP030_URL]](결재 대기 aroma-sp024-upd-1201 ④ 'SP-030 게시 후 주소 교체' 미리보기). Pages 배포는 success — 라이브 CP 영향 없음, 신호등 RED·push 마다 실패 메일만. SP-030 게시 후 주소 치환 또는 미리보기에서 ④ 제외로 해소(이대리 몫·이부장 전달)",
+   "due": "2026-12-01",
+   "cmd": "grep -c 'SP030_URL' webapp/aromapv_AM-SP-024u_1201.html; gh run list -R magsori-wq/lifeinfo-console -w '콘솔 정합성 검사' -L 3",
+   "owner": "claude",
+   "state": "todo",
+   "by": "루틴1"
   }
  ]
 }
