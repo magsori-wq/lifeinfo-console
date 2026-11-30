@@ -41876,6 +41876,39 @@
    "owner": "claude",
    "state": "wait",
    "by": "이부장"
+  },
+  {
+   "id": "adsensecheck-2col-1130",
+   "added": "2026-11-30",
+   "what": "승인점검 화면 좌 전체·우 미결 2단(사장님 18:29) — 정비 ac1130maint 보고 뒤 화면 실측·deploy",
+   "due": "2026-11-30",
+   "cmd": "python -m studio.batchboard order --id ac1130maint",
+   "owner": "claude",
+   "state": "wait",
+   "note": 1,
+   "by": "세션:28a4df6d"
+  },
+  {
+   "id": "fuel1030-start-1905",
+   "added": "2026-11-30",
+   "what": "3. 사장님 직접지시(18:34 fuel1030 덧붙임) 착수 확인 — 19:05 까지 batchboard now 없으면 이부장이 그 턴에 다시 깨우고 사장님께 보고",
+   "due": "2026-11-30",
+   "cmd": "python -m studio.batchboard show --id fuel1030",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-11-30",
+   "result": "18:34~18:35 3. 착수 보고 확인(D3-16 줄: deepread 5건 병렬 기동)"
+  },
+  {
+   "id": "deepread-12311-search-1130",
+   "added": "2026-11-30",
+   "what": "korea.kr 통합검색 12월 31일 신청 후보 — Aside CDP timeout 2회로 미확인, 목록 26쪽 신규 0건",
+   "due": "2026-12-01",
+   "cmd": "PYTHONIOENCODING=utf-8 python tools/aside_read.py \"https://www.korea.kr/totalSearch.do?topSearchKeyword=12월%2031일까지%20신청&dateRange=all\" --wait 7 --max 3000",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석"
   }
  ]
 }
