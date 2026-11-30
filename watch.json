@@ -42340,6 +42340,66 @@
    "preview": "aromapv_AM-DG-025.html",
    "done_at": "2026-12-01",
    "result": "운영콘솔 전자결재함에서 사장님 승인"
+  },
+  {
+   "id": "pub1201-seq",
+   "added": "2026-12-01",
+   "what": "사장님 00:52 지시 승인 6편 연속 발행 — G4-17(pub1130g417 지시) 끝나면 D3-18→C1-21→E4-17→H1-48→D3-19 단건 지시서를 이부장이 차례로",
+   "due": "2026-12-01",
+   "cmd": "gh run list -R magsori-wq/lifeinfo-source -w publish.yml -L 3",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "gate-dropped-fuelrec-1201",
+   "added": "2026-12-01",
+   "what": "topicquota.fuel_rec·fuel_fills 가 state=dropped 제안도 충당으로 셈(C1-22 탈락인데 daily-publish-1130 추천 칸이 찬 것으로 나옴) — 정비 지시서 필요",
+   "due": "2026-12-01",
+   "cmd": "grep -n 'def fuel_rec' -A8 studio/topicquota.py",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "reperm-pub1130g417-12010103",
+   "added": "2026-12-01",
+   "what": "🔐 권한 재승인 — 【무엇이 막혔나】이과장 pub1130g417 01:03 보고: 「⏸ G4-17 함양창녕고속도로 막힘: gh workflow run publish.yml 이 자동 분류기(Destructive)에 거부됨 01:0x · pubready 『발행 트리거 가능』 확인함 · 🙋 이부장: 발행 트리거는 이부장 실행(11-08 예외) 또는 사장님 허용 필요 — 다른 세션으로 돌리지 않음」 · 【재승인하면 무엇이 실행되나】「gh workflow run publish.yml」 — 그 한 번만 · 【위험】자동 권한 분류기가 막은 실행이다(사유 Destructive) — 게시·발행·병합처럼 되돌리기 어려운 일일 수 있다, 승인 뒤 이부장이 그 세션에 다시 실행을 지시하고 다시 막히면 보고한다 · 【권고】원문이 이미 결재하신 일의 실행이면 승인, 결재 밖의 새 일이면 반려 · 【근거】batch.json now_log pub1130g417 2026-12-01 01:03:24 (towertick 자동 등록)",
+   "due": "2026-12-01",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "by": "towertick 자동(권한 거부 보고)"
+  },
+  {
+   "id": "publish-exec-trial-1108-g417",
+   "added": "2026-12-01",
+   "what": "11-08 시험 운영: G4-17 이과장 창 gh workflow run 권한 막힘 → 이부장 실행(run 46457921142)",
+   "due": "2026-12-01",
+   "cmd": "gh run view 46457921142 -R magsori-wq/lifeinfo-source",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "deploy-thumb-588",
+   "added": "2026-12-01",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(588_care_gov24.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-01",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상"
+  },
+  {
+   "id": "deploy-after-g417-1201",
+   "added": "2026-12-01",
+   "what": "G4-17 run 끝난 뒤 deploy.bat 1회(D3-20 썸네일 404 등 묶음) → 썸네일 200 확인 → 카톡 한 줄",
+   "due": "2026-12-01",
+   "cmd": "gh run view 46457921142 -R magsori-wq/lifeinfo-source",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
   }
  ]
 }
