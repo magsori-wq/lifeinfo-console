@@ -41580,6 +41580,46 @@
    "owner": "claude",
    "state": "todo",
    "by": "세션:971794fb"
+  },
+  {
+   "id": "dupcheck-single-token-1-0-1130",
+   "added": "2026-11-30",
+   "what": "dupcheck 1.0 오탐 의심: B4-37 vs A1-03 가 공유 낱말 '근로장려금' 1개로 🔴 1.0. 최근 60편 중 🔴 1 · 🟡 10 · 중앙값 0.285. 판별력 점검 필요",
+   "due": "2026-12-02",
+   "cmd": "PYTHONIOENCODING=utf-8 python -c \"from studio import dupcheck as d; P=d._load_posts(); p=[x for x in P if x['code']=='B4-37'][0]; print(d.check(p['title'],exclude_code='B4-37',posts=P))\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "spam-helpful-lastupdated-1130",
+   "added": "2026-11-30",
+   "what": "스팸정책·helpful content 페이지 최종 갱신일을 11-30 WebFetch 로 못 얻음(응답에 미표시). 09-24 curl 값은 2026-08-28·2025-12-10. 스팸정책에 Expired domain 절이 09-24 curl 문서엔 없었음 — 신설인지 누락인지 미확인",
+   "due": "2026-12-07",
+   "cmd": "curl -sA 'Mozilla/5.0' -L https://developers.google.com/search/docs/essentials/spam-policies | grep -o 'Last updated[^<]*'",
+   "owner": "claude",
+   "state": "todo",
+   "by": "세션:971794fb"
+  },
+  {
+   "id": "aside-cdp-hang-1130",
+   "added": "2026-11-30",
+   "what": "Aside 브라우저 CDP 무응답(13:02 attach·openTab 전부 timeout) — rootcause1130 화면읽기(GSC 수동조치·보안·색인보고서·애드센스 8차) 막힘",
+   "due": "2026-11-30",
+   "cmd": "python -m studio.batchboard order --id rootcause1130",
+   "owner": "claude",
+   "state": "blocked",
+   "by": "이부장"
+  },
+  {
+   "id": "aside-browser-restart-1130",
+   "added": "2026-11-30",
+   "what": "【권고】Aside 브라우저 재시작(또는 열린 탭 정리) 【근거】13:02 이과장 attach·openTab 전부 CDP timeout · aside 세션 전부 idle(붙잡은 작업 없음) · PC 커밋 메모리 31.5/33.3GB(가용 1.8GB) — 세션은 프로세스를 못 건드린다(CLAUDE.md) 【위험】재시작해도 열려 있던 탭만 닫힘·로그인 유지",
+   "due": "2026-11-30",
+   "cmd": "Aside 앱을 닫았다 다시 열기 → 이부장에게 「Aside 재시작함」",
+   "owner": "user",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
