@@ -42506,6 +42506,16 @@
    "state": "todo",
    "by": "이대리",
    "preview": "aromapv_AM-SP-030.html"
+  },
+  {
+   "id": "verify-C1-24-D3-20-1201",
+   "added": "2026-12-01",
+   "what": "deploy 01:54 후 썸네일 404 재확인: 589_regional_surcharge_exempt.png(C1-24), 588_care_gov24.png(D3-20) 200 여부",
+   "due": "2026-12-01",
+   "cmd": "curl -sS -o /dev/null -w '%{http_code} %{content_type}\\n' https://magsori-wq.github.io/lifeinfo-console/thumbs/589_regional_surcharge_exempt.png; curl -sS -o /dev/null -w '%{http_code} %{content_type}\\n' https://magsori-wq.github.io/lifeinfo-console/thumbs/588_care_gov24.png",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }

@@ -1,15 +1,15 @@
 {
- "at": "2026-12-01 01:54:17",
+ "at": "2026-12-01 01:57:58",
  "errors": [],
  "rows": [
   {
    "code": "AM-BO-019",
    "approvals": [],
    "title": "티빙동시시청2월변경계산",
-   "last_file_at": "2026-12-01 01:51",
+   "last_file_at": "2026-12-01 01:55",
    "stage": "v0",
    "label": "V0 단계",
-   "detail": "_v0_AM-BO-019_20261201.md · REVISE"
+   "detail": "_v0_AM-BO-019_20261201_r2.md · REVISE"
   },
   {
    "code": "AM-SP-030",
@@ -212,7 +212,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-01 01:54:04",
+   "last_at": "2026-12-01 01:57:34",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -248,10 +248,10 @@
   {
    "name": "TOWER_OWED",
    "node": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림)",
-   "last_at": "2026-12-01 01:24:54",
+   "last_at": "2026-12-01 01:55:16",
    "src": "tick owed(aroma 건)",
    "today_n": null,
-   "note": "aroma 건 마지막 경보 2026-12-01 01:24:54 · 장부에 남은 aroma 건 1 · 오늘 17회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
+   "note": "aroma 건 마지막 경보 2026-12-01 01:55:16 · 장부에 남은 aroma 건 1 · 오늘 19회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
    "at_node": ""
   },
   {
@@ -275,19 +275,19 @@
   {
    "name": "aromapv 자동 동기",
    "node": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사)",
-   "last_at": "2026-12-01 01:54",
+   "last_at": "2026-12-01 01:56",
    "src": "webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다)",
    "today_n": null,
-   "note": "복사된 미리보기 95개",
+   "note": "복사된 미리보기 96개",
    "at_node": "boss"
   }
  ],
  "unit": {
   "who": "이대리",
-  "state": "대기(보고 완료·다음 지시 기다림)",
+  "state": "현장(진행)",
   "jobs": 0,
-  "last_min": 9,
-  "cur": "✅ DG-025 닌텐도 12월 신작 게시 01:42 https",
+  "last_min": 2,
+  "cur": "📮 SP-030 K리그2 준PO 결재 카드 aroma-sp03",
   "lvl": "ok"
  },
  "open_requests": [],
@@ -297,13 +297,13 @@
    {
     "code": "AM-BO-019",
     "title": "티빙동시시청2월변경계산",
-    "min": 3,
+    "min": 2,
     "lvl": "ok"
    },
    {
     "code": "AM-SP-030",
     "title": "K리그2준플레이오프무승부승격조건",
-    "min": 0,
+    "min": 3,
     "lvl": "ok"
    }
   ],
@@ -858,7 +858,7 @@
   "today": "2026-12-01",
   "done_today": 2,
   "published_today": 2,
-  "boss_wait": 0,
+  "boss_wait": 1,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -874,16 +874,16 @@
   "state": "미확인(aroma 발행챗 상태는 이 방이 읽는 길이 없다)"
  },
  "tower": {
-  "age_min": 2,
+  "age_min": 1,
   "lvl": "ok"
  },
  "units": [
   {
    "who": "이대리",
-   "state": "대기(보고 완료·다음 지시 기다림)",
+   "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 9,
-   "cur": "✅ DG-025 닌텐도 12월 신작 게시 01:42 https",
+   "last_min": 2,
+   "cur": "📮 SP-030 K리그2 준PO 결재 카드 aroma-sp03",
    "lvl": "ok"
   },
   {
@@ -895,10 +895,10 @@
  "drivers": [
   {
    "who": "이대리",
-   "state": "대기(보고 완료·다음 지시 기다림)",
+   "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 9,
-   "cur": "✅ DG-025 닌텐도 12월 신작 게시 01:42 https",
+   "last_min": 2,
+   "cur": "📮 SP-030 K리그2 준PO 결재 카드 aroma-sp03",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
   },
@@ -918,7 +918,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "대기"
+   "state": "결재 대기 1건"
   }
  ],
  "suppliers": [
@@ -926,11 +926,11 @@
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
    "ran": true,
-   "at": "01:54",
-   "today": 4,
+   "at": "01:56",
+   "today": 5,
    "lvl": "ok",
    "order": null,
-   "note": "오늘 파일(drafts·previews)이 움직인 글 4편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
+   "note": "오늘 파일(drafts·previews)이 움직인 글 5편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
   },
   {
    "who": "루틴10(aroma 야간 글감)",
@@ -944,28 +944,31 @@
  "producers": [
   {
    "who": "이대리",
-   "made": "오늘 새 글 게시 2편 · 파일이 움직인 글 4편",
+   "made": "오늘 새 글 게시 2편 · 파일이 움직인 글 5편",
    "codes": [
     "AM-BO-019",
     "AM-DG-025",
     "AM-PE-026",
+    "AM-SP-024",
     "AM-SP-030"
    ]
   }
  ],
- "approvals": [],
+ "approvals": [
+  {
+   "kind": "aroma",
+   "id": "aroma-sp030-1201",
+   "what": "【권고】AM-SP-030 새 글(스포츠·홈판형) 승인: 「K리그2 준플레이오프 무승부면 서울E·대구 진출 — 부산은 2연승해야 바로 승격」(44",
+   "by": "이대리",
+   "waited": ""
+  }
+ ],
  "edits": [],
  "today_events": [
   {
-   "code": "AM-BO-019",
+   "code": "AM-SP-024",
    "stage": "proc",
-   "at": "2026-12-01 01:41:15",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-PE-026",
-   "stage": "proc",
-   "at": "2026-12-01 00:43:18",
+   "at": "2026-12-01 01:56:43",
    "src": "파일 수정 시각"
   },
   {
@@ -975,9 +978,21 @@
    "src": "파일 수정 시각"
   },
   {
+   "code": "AM-PE-026",
+   "stage": "proc",
+   "at": "2026-12-01 00:43:18",
+   "src": "파일 수정 시각"
+  },
+  {
    "code": "AM-DG-025",
    "stage": "proc",
    "at": "2026-12-01 00:48:07",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-BO-019",
+   "stage": "proc",
+   "at": "2026-12-01 01:41:15",
    "src": "파일 수정 시각"
   },
   {
@@ -1038,7 +1053,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-01 01:54:04",
+     "chip": "2026-12-01 01:57:34",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1062,8 +1077,8 @@
     {
      "head": "TOWER_OWED",
      "lvl": "ok",
-     "chip": "2026-12-01 01:24:54",
-     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건 마지막 경보 2026-12-01 01:24:54 · 장부에 남은 aroma 건 1 · 오늘 17회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
+     "chip": "2026-12-01 01:55:16",
+     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건 마지막 경보 2026-12-01 01:55:16 · 장부에 남은 aroma 건 1 · 오늘 19회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
     },
     {
      "head": "ASIDE_ALERT",
@@ -1080,8 +1095,8 @@
     {
      "head": "aromapv 자동 동기",
      "lvl": "ok",
-     "chip": "2026-12-01 01:54",
-     "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 95개"
+     "chip": "2026-12-01 01:56",
+     "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 96개"
     }
    ]
   },
