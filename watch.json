@@ -42167,9 +42167,9 @@
   {
    "id": "fix-h148-v0minor-1130",
    "added": "2026-11-30",
-   "what": "H1-48 이호선 상담소 방청 — V0 PASS(경미 4건) fixer 반영 중 → 끝나면 커밋·v0check pass(초안 sha 수정 뒤)·썸네일 deploy",
+   "what": "H1-48 이호선 상담소 V0 경미수정 4건 반영(썸네일 칩 경제·이슈→방송·연예 재굽기 고유색 21742, 4·5절 소제목 변주, 2절 표 원문 표기 행, 4절 초상권·동반인 동의 li) · heading OK·layout 🔴0·bodydup 0.045 exit0 · git add 만(커밋·v0check 는 이부장)",
    "due": "2026-12-01",
-   "cmd": "python -m studio.v0check gate --code H1-48",
+   "cmd": "python -m studio.thumbcheck --file 586_hoseon_audience.png && python -m studio.heading --file 이호선상담소25차방청신청마감_글_HTML.txt && python -m studio.bodydup --file 이호선상담소25차방청신청마감_글_HTML.txt --code H1-48 --live",
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
@@ -42212,6 +42212,17 @@
    "cmd": "type docs\\수정후보_검토_재요청준비_20261130.md",
    "owner": "user",
    "state": "todo",
+   "by": "세션:28a4df6d"
+  },
+  {
+   "id": "adsense-testblog-approve-1201",
+   "added": "2026-11-30",
+   "what": "【권고】 시험용 새 블로그스팟 1개에 기존 원고와 다른 새 글 3편을 올려 2주간 색인 여부를 본다 — 블로그스팟 전반 문제(마)인지 우리 사이트 판정(다)인지 가르는 유일한 시험. 【근거】 11-30 측정: 7월 색인글 10/10 이 기술 결함 없이 크롤링됨-미색인으로 빠짐(사이트 판정 쪽) · 그러나 대조군 eunzzing 옛 글도 검색 0/3(블로그스팟 전반 가능성 남음). 테마·모바일 설정 경로는 시험으로 닫힘. 【위험】 새 블로그 생성은 계정 위 새 사이트(되돌리기 = 블로그 삭제) · 결과까지 1~2주 · 같은 계정이라 계정 단위 판정이면 시험도 0 으로 나올 수 있음(그것도 결과). 승인하시면 블로그 이름·글감은 이부장이 지시서로.",
+   "due": "2026-12-01",
+   "cmd": "type docs\\수정후보_검토_재요청준비_20261130.md",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
    "by": "세션:28a4df6d"
   }
  ]
