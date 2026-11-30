@@ -41450,7 +41450,7 @@
    "id": "gsc-alt-canonical-1130",
    "added": "2026-11-30",
    "what": "GSC 11-30 07:50 메일 「새로운 이유로 색인 미생성: 적절한 표준 태그가 포함된 대체 페이지」 — ?m=1 등 정상 canonical 변형인지 drilldown(CAMYGCAC) URL 목록으로 확인. 글 본 주소가 섞였으면 결함",
-   "due": "2026-11-30",
+   "due": "2026-12-03",
    "cmd": "python -m studio.searchconsole inspect",
    "owner": "claude",
    "state": "todo",
@@ -41550,6 +41550,36 @@
    "owner": "claude",
    "state": "wait",
    "by": "이부장"
+  },
+  {
+   "id": "cadaily-ca-retry-1130",
+   "added": "2026-11-30",
+   "what": "크리에이터 어드바이저 11-30 갱신 재시도 — 12:24 네이버 서비스 장애(로그인 아님), 16:00 3. 이 Aside 1회 재시도",
+   "due": "2026-11-30",
+   "cmd": "python -m studio.batchboard order --id cadaily",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "rootcause-sitelevel-1130",
+   "added": "2026-11-30",
+   "what": "사장님 12:41 지시 — 색인 0·8차 반려 사이트 단위(규칙·환경) 원인규명: 규칙 대조표(Sonnet)·색인 사이트단위 실측(indexlab)·이과장 GSC 수동조치/애드센스 화면 읽기 3건을 합쳐 보고",
+   "due": "2026-11-30",
+   "cmd": "ls -la docs/규칙대조표_사이트단위_20261130.md docs/indexlab_사이트단위_20261130.md data/rootcause1130",
+   "owner": "claude",
+   "state": "wait",
+   "by": "세션:28a4df6d"
+  },
+  {
+   "id": "adsense-rules-gap-1130",
+   "added": "2026-11-30",
+   "what": "👤 사장님 직접 지시(12:41): 색인 0·8차 반려를 글이 아니라 구글 규칙·환경 전반에서 원인규명 — 규칙×조항 대조표(점검됨/미점검/해당없음) + 시점필터(07-13~15 급락 설명) + 대조군필터(색인·승인 블로그스팟과 차이) → docs/규칙대조표_20261130.md",
+   "due": "2026-11-30",
+   "cmd": "ls docs/규칙대조표_20261130.md && grep -c '미점검' docs/규칙대조표_20261130.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "세션:971794fb"
   }
  ]
 }
