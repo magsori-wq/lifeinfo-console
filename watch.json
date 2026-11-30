@@ -42432,6 +42432,26 @@
    "owner": "claude",
    "state": "todo",
    "by": "에이전트"
+  },
+  {
+   "id": "fix-d320-sisulgijun144-1201",
+   "added": "2026-12-01",
+   "what": "D3-20 초안 144줄 선정 기준->시설 기준 교체(커밋 109d41ad3, push 안 함). 70줄은 이부장 지시로 유지. 선정 기준은 70줄 1건만 남아야 정상",
+   "due": "2026-12-02",
+   "cmd": "grep -n '선정 기준\\|시설 기준' C:/lifeinfo/초등돌봄정부24신청_글_HTML.txt",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-D3-18-1201",
+   "added": "2026-12-01",
+   "what": "D3-18 발행 라이브 확인: 로컬 webapp/lifeinfo_db.txt 에 레코드 없음(origin/main 에는 있음, 로컬 뒤처짐)",
+   "due": "2026-12-01",
+   "cmd": "grep -c '\"D3-18\"' webapp/lifeinfo_db.txt",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
