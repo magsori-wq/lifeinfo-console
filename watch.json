@@ -42282,6 +42282,16 @@
    "owner": "claude",
    "state": "todo",
    "by": "세션:cc66e3a5"
+  },
+  {
+   "id": "routinelog-6red-close-1201",
+   "added": "2026-12-01",
+   "what": "routinelog 막힘 6줄 — 3. --for 후보 15칸 + 정비 maint1201recfill 뒤 추천 2편 충당되면 게이트가 닫는다",
+   "due": "2026-12-01",
+   "cmd": "python -c \"import json,io;from studio import topicquota as tq;b=json.load(io.open('webapp/batch.json',encoding='utf-8'));[print(x['code'],tq.shortfall(x['code'].rsplit('-',1)[0],now=tq.run_time(x.get('at')),note=x.get('note',''),row=x['code'])) for x in b['batches']['routinelog']['items'] if x.get('state')=='blocked']\"",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
   }
  ]
 }
