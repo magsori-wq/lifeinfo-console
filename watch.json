@@ -41884,9 +41884,11 @@
    "due": "2026-11-30",
    "cmd": "python -m studio.batchboard order --id ac1130maint",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
    "note": 1,
-   "by": "세션:28a4df6d"
+   "by": "세션:28a4df6d",
+   "done_at": "2026-11-30",
+   "result": "정비 4dcfd677e 반영·로컬 1024폭 2단 실측(좌 17항목·우 미결 6건)·deploy 19:0x exit0·github.io 반영 확인"
   },
   {
    "id": "fuel1030-start-1905",
@@ -41971,6 +41973,16 @@
    "owner": "claude",
    "state": "wait",
    "by": "이부장"
+  },
+  {
+   "id": "ent1230-lee-cafe-detail",
+   "added": "2026-11-30",
+   "what": "이호선 상담소 25차 방청 신청(tvN, 응모마감 2026.12.09 23:59) — 녹화일·방청 자격·비용 원문 미확인(배너·본문에 없음)",
+   "due": "2026-12-03",
+   "cmd": "curl -s -L -A Mozilla/5.0 https://tvn.cjenm.com/ko/event/ -o /dev/null -w %{http_code}",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석"
   }
  ]
 }
