@@ -42442,6 +42442,48 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "verify-D3-18-1201",
+   "added": "2026-12-01",
+   "what": "D3-18 발행 라이브 확인: 로컬 webapp/lifeinfo_db.txt 에 레코드 없음(origin/main 에는 있음, 로컬 뒤처짐)",
+   "due": "2026-12-01",
+   "cmd": "grep -c '\"D3-18\"' webapp/lifeinfo_db.txt",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "reperm-naver-g417-1201",
+   "added": "2026-12-01",
+   "what": "G4-17 함양창녕고속도로 네이버 게시 재승인 — 이과장 naverwrite 게시가 자동모드 분류기에 거부됨(Destructive). 【권고】 이과장 naverwrite 게시 허용(원고·서식본 3874자 글자보존·썸네일 582n 준비 끝, f501498c5) 【근거】 ⑥ 결재 완료 · 직접게시 모드(~12-31) 실행자=이과장 · Aside 채팅 휴면 【위험】 네이버 외부 공개 게시 — 되돌리기는 글 삭제뿐 · 인스타·쓰레드가 이 게시를 기다린다 · 대안(직접게시 모드 끄고 Aside)은 모드 변경이라 사장님 판단",
+   "due": "2026-12-01",
+   "cmd": "python -m studio.naverwrite --code G4-17 --publish",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "note": 1,
+   "by": "이부장"
+  },
+  {
+   "id": "verify-c2a180d41-1201",
+   "added": "2026-12-01",
+   "what": "정비 c2a180d41 검수 ❌: 커밋 메시지 시험 건수 12건 주장 vs 실측 Ran 11 (기능 for_run 제외 배선은 확인됨)",
+   "due": "2026-12-01",
+   "cmd": "cd /c/lifeinfo && git show c2a180d41:tests/test_fillgate_1130.py > /dev/null && python -m unittest tests.test_fillgate_1130 -v 2>&1 | tail -3",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "deploy-thumb-589",
+   "added": "2026-12-01",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(589_regional_surcharge_exempt.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-01",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상"
   }
  ]
 }
