@@ -42514,8 +42514,31 @@
    "due": "2026-12-01",
    "cmd": "curl -sS -o /dev/null -w '%{http_code} %{content_type}\\n' https://magsori-wq.github.io/lifeinfo-console/thumbs/589_regional_surcharge_exempt.png; curl -sS -o /dev/null -w '%{http_code} %{content_type}\\n' https://magsori-wq.github.io/lifeinfo-console/thumbs/588_care_gov24.png",
    "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-01",
+   "result": "01:58 재측정 — 두 썸네일 github.io 200(Pages 반영 지연이었다)"
+  },
+  {
+   "id": "fix-c124-v0-1201",
+   "added": "2026-12-01",
+   "what": "C1-24 V0 🟡 반영 완료(커밋 048f0a7e7, 미push): 계산표 열 「면제가 없다면」·검산 줄·제목 「2027년 1월(예정)」 초안1행·alt·queue. heading/layout/validate 통과. 남은 것: push(syncorigin, 관제탑) · 초안이 V0 뒤 바뀜 → V0/게이트 재동기 필요 여부 · 썸네일 589 글자에 (예정) 없음 여부",
+   "due": "2026-12-02",
+   "cmd": "PYTHONIOENCODING=utf-8 python -c \"import json,re;q=json.load(open('C:/lifeinfo/webapp/queue.json',encoding='utf-8'));t=[i for i in q['items'] if i['code']=='C1-24'][0]['title'];l=open('C:/lifeinfo/본인부담금지역가산분면제2027_글_HTML.txt',encoding='utf-8').read();print(t==re.match(r'<!-- C1-24 (.*) -->',l.splitlines()[0]).group(1) and '(예정)' in t and '지금 구조' not in l)\"",
+   "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "aroma-sp024-upd-1201",
+   "added": "2026-12-01",
+   "what": "【권고】AM-SP-024(K리그2 준PO 경우의 수, 라이브) 위쪽에 12/1 업데이트 박스 1개 추가 승인. 박스: ① 11/29 최종 순위(서울E 61·대구 60·화성 51·부산 50, K리그 공식 팀 순위 링크) ② 실제 준PO 12/2(수) 19:00·PO 12/5(토) 16:30 확정(연맹 11/30 공지 링크) ③ 본문 「무승부 진출권 없음」은 준PO 한정임을 바로잡음 ④ 새 글 SP-030 링크(SP-030 게시 후 실제 주소로 교체, 미게시면 ④ 빼고 게시). 유형: 검색형 업데이트 박스. 【근거】뉴스에 없는 것: 대회요강 제6조 기간(12/3~12/6)과 실제 공지(12/2) 차이 교차 확인, 무승부 진출권이 준PO·PO에서 달라지는 점. V0 87 REVISE → 필수 1(최종 순위 줄)을 V0 지정 문구대로 반영, 수치는 공식 teamRank JSON 으로 재대조(문구만 추가라 재V0 생략). 백업 rev/AM-SP-024_20261201_before.html. 기존 이미지 2·영상 1·표 유지, 박스만 추가. 제휴·썸네일 변경 없음. 【위험】준PO 12/2 19:00 전에 넣어야 의미가 큼. 결과 나오면 후속 박스 별도.",
+   "due": "2026-12-02",
+   "cmd": "승인: aroma-sp024-upd-1201",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "이대리"
   }
  ]
 }
