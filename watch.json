@@ -42101,6 +42101,36 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "unblock-check-1130",
+   "added": "2026-11-30",
+   "what": "막힘 정리 확인: ①사이렌 반복 멈춤(maint1130alarm towertick 저장 수리) ②3. H1-49 등록 ③maint1130fillgate 뒤 routinelog blocked 5건 닫힘 ④E4-17 V0",
+   "due": "2026-12-01",
+   "cmd": "python -m studio.chkmon show",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "fix-e417-v0minor-1130",
+   "added": "2026-11-30",
+   "what": "E4-17 KT 일시정지 요금 초안 V0 경미수정 1~5 반영(경계절 2절로·5절 「정지 신청 전에 114에 물어야 할 4가지」 질문형·판정표 1·4행·사례 끝 문장·KT FAQ 11-12 부가세/날짜계산 인용·⚠️⑥ 추가). heading OK. 남은 것: v0check 기록·커밋은 이부장",
+   "due": "2026-12-01",
+   "cmd": "PYTHONIOENCODING=utf-8 python -m studio.heading --file KT일시정지요금12월7일변경_글_HTML.txt && grep -c '114에 물어야 할 4가지' KT일시정지요금12월7일변경_글_HTML.txt",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "gostamp-push-fail-c1-21-11302315",
+   "added": "2026-11-30",
+   "what": "C1-21 go 도장 origin 미반영 — push 실패(발행 run 진행 중이면 pre-push 가 막는다): 1579241acac)\nerror: failed to push some refs to 'https://github.com/magsori-wq/lifeinfo-source.git'",
+   "due": "2026-11-30",
+   "cmd": "git push origin main && python -m studio.pubready --code C1-21",
+   "owner": "claude",
+   "state": "todo",
+   "by": "에이전트"
   }
  ]
 }
