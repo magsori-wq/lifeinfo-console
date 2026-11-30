@@ -41530,6 +41530,26 @@
    "owner": "claude",
    "state": "wait",
    "by": "이부장"
+  },
+  {
+   "id": "fuel-check-1130-1230",
+   "added": "2026-11-30",
+   "what": "3. fuel1030 진행 보고(12:04 재촉) 확인",
+   "due": "2026-11-30",
+   "cmd": "python -c \"from studio.sessionstate import read_info;print(read_info('fuel1030'))\"",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "taxreform-rent-limit-1130",
+   "added": "2026-11-30",
+   "what": "2026 세제개편안 월세 세액공제 한도 — 국회 통과 여부 확인 뒤 기존 월세 글 갱신 판단(3. fuel1030 12:04 보고, docs/source_AB칸_korea_국세청_20261130.md)",
+   "due": "2026-12-05",
+   "cmd": "python -m studio.dupcheck \"월세 세액공제\"",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
   }
  ]
 }
