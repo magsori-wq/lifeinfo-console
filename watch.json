@@ -42171,8 +42171,10 @@
    "due": "2026-12-01",
    "cmd": "python -m studio.thumbcheck --file 586_hoseon_audience.png && python -m studio.heading --file 이호선상담소25차방청신청마감_글_HTML.txt && python -m studio.bodydup --file 이호선상담소25차방청신청마감_글_HTML.txt --code H1-48 --live",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-11-30",
+   "result": "fixer 4건 반영·커밋 ecba73d32·v0check pass 23:40·verify 5항목 ✅(sha 일치) — 결재함 상정. 썸네일 586 github.io 배포는 D3-19 수정 뒤 deploy 1회로 묶음"
   },
   {
    "id": "deploy-thumb-586",
@@ -42223,9 +42225,11 @@
    "due": "2026-12-01",
    "cmd": "type docs\\수정후보_검토_재요청준비_20261130.md",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
-   "by": "세션:28a4df6d"
+   "by": "세션:28a4df6d",
+   "done_at": "2026-11-30",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
   },
   {
    "id": "thumbchip-ent-order-1130",
@@ -42233,6 +42237,16 @@
    "what": "H 코드 연예 글 썸네일 칩이 「경제·이슈」로 구워지는 구조 결함 — blogger._is_ent 가 DB·queue.json 제목만 읽는데 SOP 상 썸네일을 pubqueue add 보다 먼저 만든다(H1-48 재발, 10-13 H1-21~28 같은 모양) → 정비 지시서(설계도 먼저): _cat 이 --title 로도 판정 또는 칩 라벨 출력·경고",
    "due": "2026-12-01",
    "cmd": "python -m studio.batchboard show",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "fix-d319-v0minor-1130",
+   "added": "2026-11-30",
+   "what": "D3-19 V0 경미수정 4건 반영(fixer): sec5 h2·목차 변주, 경고박스에 11-13 국조실 공식 방향 한 줄(source_카드포인트지역화폐전환_20261116.md 19·37·38줄 근거), 선할인 안내 한 줄, src 문구 변경. heading OK·layout 0·bodydup 0.043 exit0. 남은 것: 이부장 확인·v0check·커밋",
+   "due": "2026-12-01",
+   "cmd": "PYTHONIOENCODING=utf-8 python -m studio.bodydup --file 카드포인트지역사랑상품권전환_글_HTML.txt --code D3-19 --live && grep -c '착각하기 쉬운 4가지' 카드포인트지역사랑상품권전환_글_HTML.txt",
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
