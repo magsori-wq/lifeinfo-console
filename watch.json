@@ -41676,8 +41676,10 @@
    "due": "2026-11-30",
    "cmd": "ls -la data/rootcause1130/",
    "owner": "claude",
-   "state": "wait",
-   "by": "세션:28a4df6d"
+   "state": "done",
+   "by": "세션:28a4df6d",
+   "done_at": "2026-11-30",
+   "result": "15:16 이과장 화면 읽기 완료 data/rootcause1130/ — 크롤통계 978회·302 51%·200 49%·호스트 문제 없음 · 리디렉션 오류 예시 10건 전부 본 주소(11월 새 글) · 크롤링됨-미색인 예시 전부 ?m=1 · 보안·삭제 없음 · 애드센스 가치없는콘텐츠+정책위반 표기·12-01 재요청 가능"
   },
   {
    "id": "publish-remote-ahead-recur-1130",
@@ -41730,6 +41732,50 @@
    "kind": "approve",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "kimjang1120-dup-check-1130",
+   "added": "2026-11-30",
+   "what": "kimjang1120(승인됨·미게시) 상품 = 20년 장인김치 배추김치 10kg — 10-03 게시완료 20261003-1 과 같은 상품명. 게시 전 기게시 중복인지 확인(affiliate solo 가 뺐는지)",
+   "due": "2026-12-01",
+   "cmd": "python -m studio.affiliate solo",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "rootcause-redirect-measure-1130",
+   "added": "2026-11-30",
+   "what": "원인규명: 리디렉션(원본→302→?m=1)·canonical 실측 결과 합쳐 종합보고 갱신 + 이과장에 다음 지시 여부 15:45 통지",
+   "due": "2026-11-30",
+   "cmd": "ls docs/실측_리디렉션_canonical_20261130.md docs/verify_rootcause1130_20261130.md",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-11-30",
+   "result": "302→?m=1 대조군 4곳 동일(블로거 공통) → 우리만의 원인 제외 · 종합보고 15:3x 갱신 절 · 이과장 정책위반 세부 읽기 지시(16:30)"
+  },
+  {
+   "id": "rootcause-chain-compare-1130",
+   "added": "2026-11-30",
+   "what": "색인 0 원인규명: 리디렉션 사슬 Googlebot UA 대조(우리 vs 색인되는 블로그스팟 2곳) 결과 수신 → 사장님께 원인·대책 보고 — docs/indexlab_리디렉션사슬_대조_20261130.md",
+   "due": "2026-11-30",
+   "cmd": "ls -la docs/indexlab_리디렉션사슬_대조_20261130.md",
+   "owner": "claude",
+   "state": "done",
+   "by": "세션:28a4df6d",
+   "done_at": "2026-11-30",
+   "result": "15:38 수신: 우리 사슬 1홉(302→?m=1 200)·대조군 2곳과 차이 없음, 7월 vs 11월 head 차이 없음 — docs/indexlab_리디렉션사슬_대조_20261130.md (에이전트 보고, 원응답 이부장 미열람)"
+  },
+  {
+   "id": "rootcause-control-indexed-1130",
+   "added": "2026-11-30",
+   "what": "색인 0 원인규명 갈림길: 대조군 블로그스팟이 실제로 색인되는지(시기별) 판정 수신 → 우리 고유 문제인지 블로그스팟 공통인지 사장님께 보고 — docs/indexlab_대조군_색인여부_20261130.md",
+   "due": "2026-11-30",
+   "cmd": "ls -la docs/indexlab_대조군_색인여부_20261130.md",
+   "owner": "claude",
+   "state": "wait",
+   "by": "세션:28a4df6d"
   }
  ]
 }
