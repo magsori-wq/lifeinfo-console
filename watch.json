@@ -42064,12 +42064,33 @@
   {
    "id": "edu-law-buchik-1130",
    "added": "2026-11-30",
-   "what": "유아교육법 2026-06-02 개정 12-03 시행 조문(제19조의4 범죄경력 조회) 부칙·법률번호 미확인, 시행예정 목록 Aside JS_TIMEOUT",
+   "what": "유아교육법 2026-06-02 개정 부칙·시행일 원문 확인 (12-03 시행 판정)",
    "due": "2026-12-02",
-   "cmd": "python tools/aside_read.py \"https://www.law.go.kr/법령/유아교육법\" --frames --wait 8 --max 200000 | grep -n -E \"부칙|2026\\. ?6\\. ?2\"",
+   "cmd": "python -m studio.govlist --src korea_policy --days 3 --pages 1",
    "owner": "claude",
    "state": "todo",
-   "by": "3.분석"
+   "by": "3.분석",
+   "note": 0
+  },
+  {
+   "id": "entcalendar-jehaya-1130",
+   "added": "2026-11-30",
+   "what": "H1-49 제야음악회(예술의전당 12/31 22:00) 잔여석·예매 개시 재확인 — 3. 요청(분류기 거부로 이부장 대리 등록)",
+   "due": "2026-12-01",
+   "cmd": "python tools/aside_read.py https://www.sac.or.kr/site/main/show/show_view?SN=73992 --wait 8 --max 6000",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "autodraft-halforder-1130",
+   "added": "2026-11-30",
+   "what": "글감 카드 승인 자동 초안 지시(_draft_order_bounded 60초)가 배치보드 잠금 대기로 끊겨 set만 되고 order·owner 누락(11-30 E4-17·H1-48) — 정비 지시서로 수리(끊겨도 order·owner 보장 또는 실패를 이부장에게 경보)",
+   "due": "2026-12-01",
+   "cmd": "python -m studio.cpstate --list",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
