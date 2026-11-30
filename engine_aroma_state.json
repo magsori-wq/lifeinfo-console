@@ -1,7 +1,26 @@
 {
- "at": "2026-12-01 00:32:46",
+ "at": "2026-12-01 00:43:41",
  "errors": [],
- "rows": [],
+ "rows": [
+  {
+   "code": "AM-PE-026",
+   "approvals": [],
+   "title": "성시경연말콘서트4매총액",
+   "last_file_at": "2026-12-01 00:43",
+   "stage": "v0",
+   "label": "V0 단계",
+   "detail": "_v0_AM-PE-026_20261201.md · 판정 미확인"
+  },
+  {
+   "code": "AM-DG-025",
+   "approvals": [],
+   "title": "닌텐도12월신작발매표",
+   "last_file_at": "2026-12-01 00:42",
+   "stage": "draft",
+   "label": "초안",
+   "detail": "1개 파일"
+  }
+ ],
  "old_inflight": [],
  "discarded": [
   {
@@ -207,7 +226,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-01 00:32:26",
+   "last_at": "2026-12-01 00:43:29",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -246,7 +265,7 @@
    "last_at": "",
    "src": "tick owed(aroma 건)",
    "today_n": null,
-   "note": "aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 10회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
+   "note": "aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 11회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
    "at_node": ""
   },
   {
@@ -254,7 +273,7 @@
    "node": "이대리 🙋·⏸·👤 → 이부장 즉시",
    "last_at": "2026-11-30 23:38:58",
    "src": "now_log(bid=aroma)",
-   "today_n": 0,
+   "today_n": 1,
    "note": "횟수는 전체 세션",
    "at_node": ""
   },
@@ -270,10 +289,10 @@
   {
    "name": "aromapv 자동 동기",
    "node": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사)",
-   "last_at": "2026-11-30 09:23",
+   "last_at": "2026-12-01 00:43",
    "src": "webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다)",
    "today_n": null,
-   "note": "복사된 미리보기 91개",
+   "note": "복사된 미리보기 93개",
    "at_node": "boss"
   }
  ],
@@ -281,14 +300,28 @@
   "who": "이대리",
   "state": "현장(진행)",
   "jobs": 0,
-  "last_min": 6,
+  "last_min": 17,
   "cur": "이부장 ack r254ccc — 이대리 00:1x 보고로 해소",
   "lvl": "ok"
  },
  "open_requests": [],
  "nodes": {
-  "draft": [],
-  "v0": [],
+  "draft": [
+   {
+    "code": "AM-DG-025",
+    "title": "닌텐도12월신작발매표",
+    "min": 1,
+    "lvl": "ok"
+   }
+  ],
+  "v0": [
+   {
+    "code": "AM-PE-026",
+    "title": "성시경연말콘서트4매총액",
+    "min": 0,
+    "lvl": "ok"
+   }
+  ],
   "boss": [],
   "deploy": [],
   "publish": [],
@@ -830,7 +863,7 @@
   "today": "2026-12-01",
   "done_today": 0,
   "published_today": 0,
-  "boss_wait": 0,
+  "boss_wait": 1,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -854,7 +887,7 @@
    "who": "이대리",
    "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 6,
+   "last_min": 17,
    "cur": "이부장 ack r254ccc — 이대리 00:1x 보고로 해소",
    "lvl": "ok"
   },
@@ -869,7 +902,7 @@
    "who": "이대리",
    "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 6,
+   "last_min": 17,
    "cur": "이부장 ack r254ccc — 이대리 00:1x 보고로 해소",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -890,19 +923,19 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "대기"
+   "state": "결재 대기 1건"
   }
  ],
  "suppliers": [
   {
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
-   "ran": false,
-   "at": "",
-   "today": 0,
-   "lvl": "idle",
+   "ran": true,
+   "at": "00:43",
+   "today": 2,
+   "lvl": "ok",
    "order": null,
-   "note": "오늘 파일(drafts·previews)이 움직인 글 0편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
+   "note": "오늘 파일(drafts·previews)이 움직인 글 2편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
   },
   {
    "who": "루틴10(aroma 야간 글감)",
@@ -916,13 +949,37 @@
  "producers": [
   {
    "who": "이대리",
-   "made": "오늘 새 글 게시 0편 · 파일이 움직인 글 0편",
-   "codes": []
+   "made": "오늘 새 글 게시 0편 · 파일이 움직인 글 2편",
+   "codes": [
+    "AM-DG-025",
+    "AM-PE-026"
+   ]
   }
  ],
- "approvals": [],
+ "approvals": [
+  {
+   "kind": "aroma",
+   "id": "aroma-pe026-1201",
+   "what": "【권고】공연·연예 새 글 AM-PE-026 「성시경 연말콘서트 가격, 4매 48만4천~66만 원 · 무통장 12/15부터」(42자, 검색형) 게",
+   "by": "이대리",
+   "waited": ""
+  }
+ ],
  "edits": [],
- "today_events": [],
+ "today_events": [
+  {
+   "code": "AM-PE-026",
+   "stage": "proc",
+   "at": "2026-12-01 00:43:17",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-DG-025",
+   "stage": "proc",
+   "at": "2026-12-01 00:42:10",
+   "src": "파일 수정 시각"
+  }
+ ],
  "incidents": [],
  "stage_of": {},
  "design_signals": [],
@@ -956,7 +1013,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-01 00:32:26",
+     "chip": "2026-12-01 00:43:29",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -981,13 +1038,13 @@
      "head": "TOWER_OWED",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 10회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
+     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 11회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
     },
     {
      "head": "ASIDE_ALERT",
      "lvl": "ok",
      "chip": "2026-11-30 23:38:58",
-     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 0회 · 횟수는 전체 세션"
+     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 1회 · 횟수는 전체 세션"
     },
     {
      "head": "ROUTINE_DONE",
@@ -998,8 +1055,8 @@
     {
      "head": "aromapv 자동 동기",
      "lvl": "ok",
-     "chip": "2026-11-30 09:23",
-     "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 91개"
+     "chip": "2026-12-01 00:43",
+     "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 93개"
     }
    ]
   },
