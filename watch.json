@@ -42598,6 +42598,26 @@
    "owner": "claude",
    "state": "todo",
    "by": "루틴1"
+  },
+  {
+   "id": "gcp-workspace-api-mcp-review-0115",
+   "added": "2026-12-01",
+   "what": "GCP 공지(11-30): 2027-02-01부터 Workspace API 사용량 한도·AI 에이전트는 REST 직접 호출 대신 MCP 권장, 2027-04-01 전 무조치면 표준 등급 자동 — 영향 프로젝트 lifeinfo-adsense. gmailread 등 Gmail REST 직접 호출 경로가 MCP 전환 대상인지 검토",
+   "due": "2027-01-15",
+   "cmd": "grep -rln 'gmail.googleapis\\|googleapiclient' studio tools | grep -v __pycache__",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "pvsan-console-pass-1201",
+   "added": "2026-12-01",
+   "what": "maint1201pvsan 뒤 콘솔 정합성 검사가 다시 통과하는지(다음 push 뒤 run) — 통과면 console-check-aromapv-sp024-1201 도 닫는다",
+   "due": "2026-12-01",
+   "cmd": "gh run list -R magsori-wq/lifeinfo-console -w '콘솔 정합성 검사' -L 3",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
   }
  ]
 }
