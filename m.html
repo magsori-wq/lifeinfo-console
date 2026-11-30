@@ -105,6 +105,36 @@ a.plain{color:var(--go);text-decoration:none}
   <h1>🙋 결재함 <span id="cnt" style="color:var(--dim);font-size:16px"></span></h1>
   <div class="gen" id="gen">불러오는 중…</div>
 </header>
+<!-- 11-30 maint1130alarm(설계도 마디 SL · 신호 BOSS_ALARM_LOG): 사장님 「무슨 알람이 계속 울리나? 확인할수 있도록해줘!」 — boss_alarm.json(울릴 때마다 굽는 파생)만 읽는다. 화면이 판정하지 않는다. -->
+<details id="sirenbox" hidden style="margin:6px 4px 8px;padding:6px 10px;border:1px solid rgba(255,176,46,.55);border-radius:10px;font-size:13px;line-height:1.5">
+<summary id="sirensum" style="cursor:pointer;font-weight:700"></summary>
+<ol id="sirenlist" style="margin:6px 0 2px;padding-left:18px"></ol>
+<div id="sirenfoot" style="opacity:.7;font-size:12px"></div>
+</details>
+<script>
+(function(){
+  function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function row(x){
+    return '<li>'+e(String(x.at||'').slice(5,16))+' '+(x.rang?'🔔 울림':'🔕 억제(60초)')
+      +' · <b>'+e(x.src)+'</b> · '+e(x.reason)+'</li>';
+  }
+  function L(){
+    fetch('boss_alarm.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+      var b=document.getElementById('sirenbox');
+      if(!d||!d.recent||!d.recent.length){b.hidden=true;return;}
+      var t=d.today||{}, x=d.recent[0], o=b.open;
+      b.hidden=false;
+      document.getElementById('sirensum').innerHTML='🔔 최근 사이렌 '+d.recent.length+'건 — 마지막 '+e(String(x.at||'').slice(11,16))
+        +' '+e(x.reason)+' <span style="font-weight:400;opacity:.75">(오늘 울림 '+(t.rang||0)+' · 억제 '+(t.skipped||0)+')</span>';
+      document.getElementById('sirenlist').innerHTML=d.recent.map(row).join('');
+      var bs=t.by_src||{}, k=Object.keys(bs);
+      document.getElementById('sirenfoot').textContent='오늘 부른 곳: '+(k.length?k.map(function(s){return s+' '+bs[s];}).join(' · '):'없음')+' · 데이터 '+(d.generated||'');
+      b.open=o;
+    }).catch(function(){});
+  }
+  L(); setInterval(L,60000);
+})();
+</script>
 
 <main>
   <div id="list"></div>
