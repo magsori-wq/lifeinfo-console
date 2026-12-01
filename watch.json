@@ -43028,7 +43028,7 @@
    "kind": "approve",
    "by": "이부장",
    "done_at": "2026-12-01",
-   "result": "운영콘솔 전자결재함에서 사장님 승인"
+   "result": "V0 통과로 해소 — 검사자 V0검사관 · 3차(diff 036dfc597): 2차 반려 판정표 모순 해소 — 2행(한쪽 턱 → 그 턱이 새 대상) 삭제, 새 2행 「한쪽이라도 치아 하나도 없고(다른 쪽 턱엔 치아가 있어도)·건강보험 완전틀니 받은 적 없다 "
   },
   {
    "id": "g141-publish-1201",
@@ -43101,6 +43101,26 @@
    "owner": "user",
    "state": "todo",
    "kind": "approve",
+   "by": "이부장"
+  },
+  {
+   "id": "docflow-1201-1450",
+   "added": "2026-12-01",
+   "what": "docflow 12-01: B2-31 drop · C4-13 V0 3차 대기(판정표 diff만) · draft1201c413 배치 보드 소실·C4-13 지시가 G3-40 배치에 섞임 확인 · B칸 후보 카드 0",
+   "due": "2026-12-02",
+   "cmd": "python -m studio.v0check list",
+   "owner": "claude",
+   "state": "todo",
+   "by": "세션:bae68d0e"
+  },
+  {
+   "id": "verify-G1-41-1201",
+   "added": "2026-12-01",
+   "what": "G1-41 발행 검수 ④: og:image 가 github.io thumbs 가 아니라 Blogger lh3 프록시(판정 기준 재정의 필요 — image_src 는 github.io 로 일치)",
+   "due": "2026-12-01",
+   "cmd": "curl -s -A 'Mozilla/5.0' https://lifeinfo8975.blogspot.com/2026/12/2026-12-4-1730-12-13.html | grep -o \"<link[^>]*image_src[^>]*>\"",
+   "owner": "claude",
+   "state": "todo",
    "by": "이부장"
   }
  ]
