@@ -1,17 +1,22 @@
 {
- "generated": "2026-12-02 08:00",
+ "generated": "2026-12-02 08:09",
  "routines": [
   {
    "num": 1,
    "name": "1-Daily email briefing",
    "id": "daily-email-briefing",
    "on": true,
-   "last": "12/01 23:05",
+   "last": "12/02 08:05",
    "next": "12/02 11:00",
    "model": "sonnet-5-5",
-   "report_day": "1201",
-   "report": "12-01 08시 메일 브리핑: 🟢 사장님 할 일 없음. 애드센스 계정 READY·사이트 NEEDS_ATTENTION(8차 반려 11-25, 기보고). 새 중요 메일 2건 — ① 🟡 GitHub lifeinfo-console 「콘솔 정합성 검사」 11-30 17:00Z(12-01 02시)부터 연속 실패(이후 15회+, 마지막 23:07Z run 46533585325). 사유 직접 확인: ⛔ 1건뿐 「깨진 로컬 참조: aromapv_AM-SP-024u_1201.html -> [[SP030_URL]]」 = 결재 대기 aroma-sp024-upd-1201 ④ SP-030 주소 자리표시 미치환. Pages 배포는 매번 success(라이브 CP 영향 없음). 이부장 몫 watch console-check-aromapv-sp024-1201 등록(SP-030 게시 후 치환 또는 ④ 제외 → 이대리 전달). ② 🟡 GCP 11-30 20:19Z 「2027년 2월부터 Google Workspace API 사용량 한도 변경·새 AI 정책」 — 영향 프로젝트 lifeinfo-adsense. 원문: 표준 등급 무료·「2027년 4월 1일 전에 아무런 조치를 취하지 않으면 … 표준 등급 비율 제한으로 자동 변경」, 「AI 에이전트 … Workspace REST API를 직접 호출하는 대신 MCP를 사용」 기술 시행 2027-02-01. 뜻(추정): 우리 사용량은 소량이라 표준 등급(무료)로 충분·당장 할 일 없음 — 다만 gmailread 등 에이전트의 Gmail REST 직접 호출은 2027-02 이후 MCP 전환 대상일 수 있어 1월 중 이부장 검토 권고. 이어받은 것(기보고): GSC 11-29 「적절한 표준 태그가 포함된 대체 페이지」 새 사유·발행 run 46353847675(11-30 04:32Z) 실패 사유=원격 앞섬 가드(체크아웃≠origin/main) → 이후 발행 성공(12-01 오늘 6편)·구글 커뮤니티 추천답변 11-28. 기타: Claude 상태페이지(M365 add-in, 무관)·구글뉴스·광고. 점검: gmailread 리더 개인정보 플러그인 차단(우회 안 함)→커넥터(magsori) 조회 · 8975 전달 3건(GSC 1·구글뉴스 2) · aroma8975 0건(평소) · console 실패 메일 17통은 ①로 묶음.\n▸ 11:12 12-01 11시 메일 브리핑(추가 회차): 🟢 사장님 할 일 없음. 애드센스 계정 READY·사이트 NEEDS_ATTENTION(8차 반려 11-25, 기보고). 08시 뒤 새 중요 메일 1건 — 🟡 Claude 팀 11-30 23:41Z(12-01 08:41) 「We're retiring Dispatch, starting December 7」 원문: 'Scheduled tasks you created in Dispatch that are still on your computer will stop running. Tasks that have already moved to the cloud keep running' · 'Remote control for Claude Code isn't affected'. 뜻(추정): 우리 루틴은 Desktop Code 예약작업이라 Dispatch 와 별개일 가능성이 높으나 미확인 → 이부장 몫 watch claude-dispatch-retire-1207(12-05) 등록. 해소: 콘솔 정합성 검사 02:11Z(11:11) run 46559213183 success — maint1201pvsan 뒤 연속 실패 종료(watch pvsan-console-pass-1201·console-check-aromapv-sp024-1201 닫을 근거). 이어받은 것(기보고): GCP Workspace API 한도 변경·GSC 11-29 새 사유·구글 커뮤니티 추천답변 11-28. 점검: gmailread 개인정보 플러그인 차단→커넥터(magsori) · 8975 전달 3건(GSC 1·구글뉴스 2, 신규 없음) · aroma8975 0건(평소) · 콘솔 실패 메일 23통은 위 해소로 묶음.\n▸ 14:11 12-01 14시 메일 브리핑: 🟢 사장님 할 일 없음. 애드센스 사이트 NEEDS_ATTENTION(조치 필요·7차 반려 뒤 상태 그대로). 새 중요: 🟡 lifeinfo-console 「콘솔 정합성 검사」 오늘 실패 51/60(마지막 성공 11:17) — 사유가 batch.html 깨진 로컬 참조로 바뀜(pvsan 수리 뒤에도 미통과) → watch console-check-batchhtml-1201(이부장·정비 몫, Pages 배포는 성공). 기보고: Claude Dispatch 종료 12-07(watch claude-dispatch-retire-1207) · GSC 11-29 「적절한 표준 태그가 포함된 대체 페이지」 새 사유(URL 단위·대개 ?m=1 변형). 점검: 리더 gmailread 는 개인정보 플러그인이 차단해 커넥터로만 조회 · 8975 전달분 4건(GSC 1·Play 1·뉴스 2) · aroma8975 0건\n▸ 17:11 12-01 17시 메일 브리핑: 🟢 사장님 할 일 없음. 애드센스 계정 READY·사이트 NEEDS_ATTENTION(8차 반려 11-25, 기보고). 14시 뒤 새 중요 메일 없음. 🟡 이어받은 것: lifeinfo-console 「콘솔 정합성 검사」 실패 계속 — 14:47(05:47Z) 1회 success 뒤 다시 실패, 마지막 run 46602854380(16:58) 사유 직접 확인 = 같은 「깨진 로컬 참조 1건: batch.html」(watch console-check-batchhtml-1201 기등록·이부장/정비 몫, Pages 배포는 success). 참고: Google Play 포인트 정정 공지(2027-01-05부터 일부 크레딧 교환율 변경, 조치 불요). 기보고: Claude Dispatch 12-07 종료 · GCP Workspace API 한도 2027-02 · GSC 11-29 새 사유(URL 총계). 점검: gmailread 리더는 개인정보 플러그인 차단(우회 안 함)→커넥터(magsori) 조회 · 8975 전달 4건(GSC 1 기보고·Play 1·뉴스 2) · aroma8975 0건(평소) · GSC 7일 4통 전부 기보고 · 콘솔 실패 메일 약 40통 묶음\n▸ 20:09 20시 메일 브리핑: 🟢 사장님 할 일 없음. 애드센스 계정 READY·사이트 NEEDS_ATTENTION(8차 반려 11-25, 기보고). 17시 뒤 새 중요 메일 없음. 🟡 이어받은 것(변화 1): lifeinfo-console 「콘솔 정합성 검사」 실패 계속 — 마지막 run 46632059041(19:59) 사유 직접 확인 = 깨진 로컬 참조가 2건으로 늘어남 「batch.html -> …, reports.html -> …」(17시엔 batch.html 1건). watch console-check-batchhtml-1201 기등록(이부장·정비 몫), 사유 확대분 참고. Pages 배포 success·DB 609편 등 나머지 통과. 기보고: Claude Dispatch 12-07 · GCP Workspace API 2027-02 · GSC 새 사유(URL 총계)·Play 포인트 정정. 점검: gmailread 개인정보 플러그인 차단(우회 안 함)→커넥터(magsori) · 8975 전달 4건(전부 기보고) · aroma8975 0건(평소) · 콘솔 실패 메일 1일 약 40통 묶음\n▸ 23:09 23시 메일 브리핑(추가 회차): 🟢 사장님 할 일 없음. 애드센스 계정 READY·사이트 NEEDS_ATTENTION(8차 반려 11-25, 기보고). 20시 뒤 새 중요 메일 없음(12-01 수신 비GitHub 8통 = 광고 5·T멤버십 개인정보 안내·Play 포인트 정정 기보고·GitBook 안내). 🟡 이어받은 것: lifeinfo-console 「콘솔 정합성 검사」 실패 계속 — 마지막 run 46660109288(22:47) 사유 직접 확인 = 같은 「깨진 로컬 참조 2건: batch.html, reports.html」(20시와 동일, watch console-check-batchhtml-1201 기등록·이부장/정비 몫), Pages 배포 success. 기보고: Claude Dispatch 12-07 · GCP Workspace API 2027-02 · GSC 11-29 새 사유(URL 총계). 점검: gmailread 개인정보 플러그인 차단(우회 안 함)→커넥터(magsori) · 8975 전달 4건(전부 기보고) · aroma8975 0건(평소) · GSC 7일 4통 전부 기보고",
+   "report_day": "1202",
+   "report": "12-02 08시 메일 브리핑: 🟢 사장님 할 일 없음. 애드센스 계정 READY·사이트 NEEDS_ATTENTION(adsense.py status 실측, 11-15 재요청 후 변화 없음·새 통지 메일 0). 새 메일: GSC 11-29 「적절한 표준 태그가 포함된 대체 페이지」 새 사유(기보고성·URL 총계 아님·사장님 조치 없음). 구글 커뮤니티 답변 0건. GitHub: 정합성 검사 연속 실패 = 기등록 watch console-check-aromapv-sp024-1201(SP030_URL 자리표시, 이대리 몫)·글 발행 12-01 20:10Z 실패 1건 = D5-18 초안 파일이 러너(origin)에 없어 실패(「본문 파일이 없다」) 후 20:36Z 재시도 성공 — 푸시 전 실행 반복 주의. 점검: gmailread.py 스캔은 cc-plugin-privacy 훅이 거부해 못 돌림(커넥터 조회로 대체: magsori8975 전달 3건·aroma8975 0건)\n▸ 08:07 12-02 08시 메일 브리핑: 🟢 사장님 할 일 없음. 애드센스 계정 READY·사이트 NEEDS_ATTENTION(adsense.py status 실측, 새 통지 메일 0). 새 메일: GSC 11-29 새 사유 「적절한 표준 태그가 포함된 대체 페이지」(사장님 조치 없음). 구글 커뮤니티 답변 0건. GitHub: 정합성 검사 연속 실패 = 기등록 watch console-check-aromapv-sp024-1201(이대리 몫); 글 발행 12-01 20:10Z 실패 1건 = D5-18 초안이 origin에 없어 실패 후 20:36Z 재시도 성공. 점검: gmailread.py 는 cc-plugin-privacy 훅 거부로 못 돌려 커넥터로 대체(magsori8975 전달 3건·aroma8975 0건)\n▸ 08:08 12-02 08시 메일 브리핑: 사장님 할 일 없음. 애드센스 READY/사이트 NEEDS_ATTENTION, 새 통지 0. GSC 11-29 새 사유(표준 태그 대체 페이지) 조치 없음. 정합성 검사 실패=기등록 watch(이대리 몫). D5-18 발행 12-01 20:10Z 실패는 origin 미푸시 초안 때문, 20:36Z 재시도 성공. gmailread.py 는 privacy 훅 거부로 커넥터 대체",
    "runs": [
+    {
+     "at": "12/02 08:09",
+     "link": "claude://claude.ai/epitaxy/local_94c9044b-48ba-49fc-85fc-db37affbcb60",
+     "archived": false
+    },
     {
      "at": "12/01 23:11",
      "link": "claude://claude.ai/epitaxy/local_1baa17c0-5592-4743-8d8c-777889605f71",
@@ -30,11 +35,6 @@
     {
      "at": "12/01 14:13",
      "link": "claude://claude.ai/epitaxy/local_515f26d7-9f03-4a0a-a348-a92232e3a972",
-     "archived": true
-    },
-    {
-     "at": "12/01 11:14",
-     "link": "claude://claude.ai/epitaxy/local_555b9c17-02b4-4894-80ef-8df847908f8d",
      "archived": true
     }
    ]
