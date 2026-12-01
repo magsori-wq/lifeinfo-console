@@ -1623,13 +1623,13 @@
      "code": "daily-email-briefing-1201",
      "title": "daily-email-briefing (A)",
      "state": "done",
-     "note": "12-01 08시 메일 브리핑: 🟢 사장님 할 일 없음. 애드센스 계정 READY·사이트 NEEDS_ATTENTION(8차 반려 11-25, 기보고). 새 중요 메일 2건 — ① 🟡 GitHub lifeinfo-console 「콘솔 정합성 검사」 11-30 17:00Z(12-01 02시)부터 연속 실패(이후 15회+, 마지막 23:07Z run 46533585325). 사유 직접 확인: ⛔ 1건뿐 「깨진 로컬 참조: aromapv_AM-SP-024u_1201.html -> [[SP030_URL]]」 = 결재 대기 aroma-sp024-upd-1201 ④ SP-030 주소 자리표시 미치환. Pages 배포는 매번 success(라이브 CP 영향 없음). 이부장 몫 watch console-check-aromapv-sp024-1201 등록(SP-030 게시 후 치환 또는 ④ 제외 → 이대리 전달). ② 🟡 GCP 11-30 20:19Z 「2027년 2월부터 Google Workspace API 사용량 한도 변경·새 AI 정책」 — 영향 프로젝트 lifeinfo-adsense. 원문: 표준 등급 무료·「2027년 4월 1일 전에 아무런 조치를 취하지 않으면 … 표준 등급 비율 제한으로 자동 변경」, 「AI 에이전트 … Workspace REST API를 직접 호출하는 대신 MCP를 사용」 기술 시행 2027-02-01. 뜻(추정): 우리 사용량은 소량이라 표준 등급(무료)로 충분·당장 할 일 없음 — 다만 gmailread 등 에이전트의 Gmail REST 직접 호출은 2027-02 이후 MCP 전환 대상일 수 있어 1월 중 이부장 검토 권고. 이어받은 것(기보고): GSC 11-29 「적절한 표준 태그가 포함된 대체 페이지」 새 사유·발행 run 46353847675(11-30 04:32Z) 실패 사유=원격 앞섬 가드(체크아웃≠origin/main) → 이후 발행 성공(12-01 오늘 6편)·구글 커뮤니티 추천답변 11-28. 기타: Claude 상태페이지(M365 add-in, 무관)·구글뉴스·광고. 점검: gmailread 리더 개인정보 플러그인 차단(우회 안 함)→커넥터(magsori) 조회 · 8975 전달 3건(GSC 1·구글뉴스 2) · aroma8975 0건(평소) · console 실패 메일 17통은 ①로 묶음.\n▸ 11:12 12-01 11시 메일 브리핑(추가 회차): 🟢 사장님 할 일 없음. 애드센스 계정 READY·사이트 NEEDS_ATTENTION(8차 반려 11-25, 기보고). 08시 뒤 새 중요 메일 1건 — 🟡 Claude 팀 11-30 23:41Z(12-01 08:41) 「We're retiring Dispatch, starting December 7」 원문: 'Scheduled tasks you created in Dispatch that are still on your computer will stop running. Tasks that have already moved to the cloud keep running' · 'Remote control for Claude Code isn't affected'. 뜻(추정): 우리 루틴은 Desktop Code 예약작업이라 Dispatch 와 별개일 가능성이 높으나 미확인 → 이부장 몫 watch claude-dispatch-retire-1207(12-05) 등록. 해소: 콘솔 정합성 검사 02:11Z(11:11) run 46559213183 success — maint1201pvsan 뒤 연속 실패 종료(watch pvsan-console-pass-1201·console-check-aromapv-sp024-1201 닫을 근거). 이어받은 것(기보고): GCP Workspace API 한도 변경·GSC 11-29 새 사유·구글 커뮤니티 추천답변 11-28. 점검: gmailread 개인정보 플러그인 차단→커넥터(magsori) · 8975 전달 3건(GSC 1·구글뉴스 2, 신규 없음) · aroma8975 0건(평소) · 콘솔 실패 메일 23통은 위 해소로 묶음.\n▸ 14:11 12-01 14시 메일 브리핑: 🟢 사장님 할 일 없음. 애드센스 사이트 NEEDS_ATTENTION(조치 필요·7차 반려 뒤 상태 그대로). 새 중요: 🟡 lifeinfo-console 「콘솔 정합성 검사」 오늘 실패 51/60(마지막 성공 11:17) — 사유가 batch.html 깨진 로컬 참조로 바뀜(pvsan 수리 뒤에도 미통과) → watch console-check-batchhtml-1201(이부장·정비 몫, Pages 배포는 성공). 기보고: Claude Dispatch 종료 12-07(watch claude-dispatch-retire-1207) · GSC 11-29 「적절한 표준 태그가 포함된 대체 페이지」 새 사유(URL 단위·대개 ?m=1 변형). 점검: 리더 gmailread 는 개인정보 플러그인이 차단해 커넥터로만 조회 · 8975 전달분 4건(GSC 1·Play 1·뉴스 2) · aroma8975 0건\n▸ 17:11 12-01 17시 메일 브리핑: 🟢 사장님 할 일 없음. 애드센스 계정 READY·사이트 NEEDS_ATTENTION(8차 반려 11-25, 기보고). 14시 뒤 새 중요 메일 없음. 🟡 이어받은 것: lifeinfo-console 「콘솔 정합성 검사」 실패 계속 — 14:47(05:47Z) 1회 success 뒤 다시 실패, 마지막 run 46602854380(16:58) 사유 직접 확인 = 같은 「깨진 로컬 참조 1건: batch.html」(watch console-check-batchhtml-1201 기등록·이부장/정비 몫, Pages 배포는 success). 참고: Google Play 포인트 정정 공지(2027-01-05부터 일부 크레딧 교환율 변경, 조치 불요). 기보고: Claude Dispatch 12-07 종료 · GCP Workspace API 한도 2027-02 · GSC 11-29 새 사유(URL 총계). 점검: gmailread 리더는 개인정보 플러그인 차단(우회 안 함)→커넥터(magsori) 조회 · 8975 전달 4건(GSC 1 기보고·Play 1·뉴스 2) · aroma8975 0건(평소) · GSC 7일 4통 전부 기보고 · 콘솔 실패 메일 약 40통 묶음\n▸ 20:09 20시 메일 브리핑: 🟢 사장님 할 일 없음. 애드센스 계정 READY·사이트 NEEDS_ATTENTION(8차 반려 11-25, 기보고). 17시 뒤 새 중요 메일 없음. 🟡 이어받은 것(변화 1): lifeinfo-console 「콘솔 정합성 검사」 실패 계속 — 마지막 run 46632059041(19:59) 사유 직접 확인 = 깨진 로컬 참조가 2건으로 늘어남 「batch.html -> …, reports.html -> …」(17시엔 batch.html 1건). watch console-check-batchhtml-1201 기등록(이부장·정비 몫), 사유 확대분 참고. Pages 배포 success·DB 609편 등 나머지 통과. 기보고: Claude Dispatch 12-07 · GCP Workspace API 2027-02 · GSC 새 사유(URL 총계)·Play 포인트 정정. 점검: gmailread 개인정보 플러그인 차단(우회 안 함)→커넥터(magsori) · 8975 전달 4건(전부 기보고) · aroma8975 0건(평소) · 콘솔 실패 메일 1일 약 40통 묶음",
+     "note": "12-01 08시 메일 브리핑: 🟢 사장님 할 일 없음. 애드센스 계정 READY·사이트 NEEDS_ATTENTION(8차 반려 11-25, 기보고). 새 중요 메일 2건 — ① 🟡 GitHub lifeinfo-console 「콘솔 정합성 검사」 11-30 17:00Z(12-01 02시)부터 연속 실패(이후 15회+, 마지막 23:07Z run 46533585325). 사유 직접 확인: ⛔ 1건뿐 「깨진 로컬 참조: aromapv_AM-SP-024u_1201.html -> [[SP030_URL]]」 = 결재 대기 aroma-sp024-upd-1201 ④ SP-030 주소 자리표시 미치환. Pages 배포는 매번 success(라이브 CP 영향 없음). 이부장 몫 watch console-check-aromapv-sp024-1201 등록(SP-030 게시 후 치환 또는 ④ 제외 → 이대리 전달). ② 🟡 GCP 11-30 20:19Z 「2027년 2월부터 Google Workspace API 사용량 한도 변경·새 AI 정책」 — 영향 프로젝트 lifeinfo-adsense. 원문: 표준 등급 무료·「2027년 4월 1일 전에 아무런 조치를 취하지 않으면 … 표준 등급 비율 제한으로 자동 변경」, 「AI 에이전트 … Workspace REST API를 직접 호출하는 대신 MCP를 사용」 기술 시행 2027-02-01. 뜻(추정): 우리 사용량은 소량이라 표준 등급(무료)로 충분·당장 할 일 없음 — 다만 gmailread 등 에이전트의 Gmail REST 직접 호출은 2027-02 이후 MCP 전환 대상일 수 있어 1월 중 이부장 검토 권고. 이어받은 것(기보고): GSC 11-29 「적절한 표준 태그가 포함된 대체 페이지」 새 사유·발행 run 46353847675(11-30 04:32Z) 실패 사유=원격 앞섬 가드(체크아웃≠origin/main) → 이후 발행 성공(12-01 오늘 6편)·구글 커뮤니티 추천답변 11-28. 기타: Claude 상태페이지(M365 add-in, 무관)·구글뉴스·광고. 점검: gmailread 리더 개인정보 플러그인 차단(우회 안 함)→커넥터(magsori) 조회 · 8975 전달 3건(GSC 1·구글뉴스 2) · aroma8975 0건(평소) · console 실패 메일 17통은 ①로 묶음.\n▸ 11:12 12-01 11시 메일 브리핑(추가 회차): 🟢 사장님 할 일 없음. 애드센스 계정 READY·사이트 NEEDS_ATTENTION(8차 반려 11-25, 기보고). 08시 뒤 새 중요 메일 1건 — 🟡 Claude 팀 11-30 23:41Z(12-01 08:41) 「We're retiring Dispatch, starting December 7」 원문: 'Scheduled tasks you created in Dispatch that are still on your computer will stop running. Tasks that have already moved to the cloud keep running' · 'Remote control for Claude Code isn't affected'. 뜻(추정): 우리 루틴은 Desktop Code 예약작업이라 Dispatch 와 별개일 가능성이 높으나 미확인 → 이부장 몫 watch claude-dispatch-retire-1207(12-05) 등록. 해소: 콘솔 정합성 검사 02:11Z(11:11) run 46559213183 success — maint1201pvsan 뒤 연속 실패 종료(watch pvsan-console-pass-1201·console-check-aromapv-sp024-1201 닫을 근거). 이어받은 것(기보고): GCP Workspace API 한도 변경·GSC 11-29 새 사유·구글 커뮤니티 추천답변 11-28. 점검: gmailread 개인정보 플러그인 차단→커넥터(magsori) · 8975 전달 3건(GSC 1·구글뉴스 2, 신규 없음) · aroma8975 0건(평소) · 콘솔 실패 메일 23통은 위 해소로 묶음.\n▸ 14:11 12-01 14시 메일 브리핑: 🟢 사장님 할 일 없음. 애드센스 사이트 NEEDS_ATTENTION(조치 필요·7차 반려 뒤 상태 그대로). 새 중요: 🟡 lifeinfo-console 「콘솔 정합성 검사」 오늘 실패 51/60(마지막 성공 11:17) — 사유가 batch.html 깨진 로컬 참조로 바뀜(pvsan 수리 뒤에도 미통과) → watch console-check-batchhtml-1201(이부장·정비 몫, Pages 배포는 성공). 기보고: Claude Dispatch 종료 12-07(watch claude-dispatch-retire-1207) · GSC 11-29 「적절한 표준 태그가 포함된 대체 페이지」 새 사유(URL 단위·대개 ?m=1 변형). 점검: 리더 gmailread 는 개인정보 플러그인이 차단해 커넥터로만 조회 · 8975 전달분 4건(GSC 1·Play 1·뉴스 2) · aroma8975 0건\n▸ 17:11 12-01 17시 메일 브리핑: 🟢 사장님 할 일 없음. 애드센스 계정 READY·사이트 NEEDS_ATTENTION(8차 반려 11-25, 기보고). 14시 뒤 새 중요 메일 없음. 🟡 이어받은 것: lifeinfo-console 「콘솔 정합성 검사」 실패 계속 — 14:47(05:47Z) 1회 success 뒤 다시 실패, 마지막 run 46602854380(16:58) 사유 직접 확인 = 같은 「깨진 로컬 참조 1건: batch.html」(watch console-check-batchhtml-1201 기등록·이부장/정비 몫, Pages 배포는 success). 참고: Google Play 포인트 정정 공지(2027-01-05부터 일부 크레딧 교환율 변경, 조치 불요). 기보고: Claude Dispatch 12-07 종료 · GCP Workspace API 한도 2027-02 · GSC 11-29 새 사유(URL 총계). 점검: gmailread 리더는 개인정보 플러그인 차단(우회 안 함)→커넥터(magsori) 조회 · 8975 전달 4건(GSC 1 기보고·Play 1·뉴스 2) · aroma8975 0건(평소) · GSC 7일 4통 전부 기보고 · 콘솔 실패 메일 약 40통 묶음\n▸ 20:09 20시 메일 브리핑: 🟢 사장님 할 일 없음. 애드센스 계정 READY·사이트 NEEDS_ATTENTION(8차 반려 11-25, 기보고). 17시 뒤 새 중요 메일 없음. 🟡 이어받은 것(변화 1): lifeinfo-console 「콘솔 정합성 검사」 실패 계속 — 마지막 run 46632059041(19:59) 사유 직접 확인 = 깨진 로컬 참조가 2건으로 늘어남 「batch.html -> …, reports.html -> …」(17시엔 batch.html 1건). watch console-check-batchhtml-1201 기등록(이부장·정비 몫), 사유 확대분 참고. Pages 배포 success·DB 609편 등 나머지 통과. 기보고: Claude Dispatch 12-07 · GCP Workspace API 2027-02 · GSC 새 사유(URL 총계)·Play 포인트 정정. 점검: gmailread 개인정보 플러그인 차단(우회 안 함)→커넥터(magsori) · 8975 전달 4건(전부 기보고) · aroma8975 0건(평소) · 콘솔 실패 메일 1일 약 40통 묶음\n▸ 23:09 23시 메일 브리핑(추가 회차): 🟢 사장님 할 일 없음. 애드센스 계정 READY·사이트 NEEDS_ATTENTION(8차 반려 11-25, 기보고). 20시 뒤 새 중요 메일 없음(12-01 수신 비GitHub 8통 = 광고 5·T멤버십 개인정보 안내·Play 포인트 정정 기보고·GitBook 안내). 🟡 이어받은 것: lifeinfo-console 「콘솔 정합성 검사」 실패 계속 — 마지막 run 46660109288(22:47) 사유 직접 확인 = 같은 「깨진 로컬 참조 2건: batch.html, reports.html」(20시와 동일, watch console-check-batchhtml-1201 기등록·이부장/정비 몫), Pages 배포 success. 기보고: Claude Dispatch 12-07 · GCP Workspace API 2027-02 · GSC 11-29 새 사유(URL 총계). 점검: gmailread 개인정보 플러그인 차단(우회 안 함)→커넥터(magsori) · 8975 전달 4건(전부 기보고) · aroma8975 0건(평소) · GSC 7일 4통 전부 기보고",
      "auto_daily": true,
      "base_code": "daily-email-briefing",
      "date": "2026-12-01",
      "run_at": "2026-12-01 08:10",
-     "at": "2026-12-01 20:09",
-     "actor": "미상:d4157938"
+     "at": "2026-12-01 23:09",
+     "actor": "미상:f69bca09"
     },
     {
      "code": "lifeinfo-publish-1201",
@@ -1678,6 +1678,18 @@
      "run_at": "2026-12-01 21:18",
      "at": "2026-12-01 21:18",
      "actor": "미상:9e25ef29"
+    },
+    {
+     "code": "lifeinfo-nightly-verify-1201",
+     "title": "lifeinfo-nightly-verify (E)",
+     "state": "done",
+     "note": "야간검증: 공식 확인 2편 시도 — 실패(A3-20 공단 500 · E4 KT 공지 JS전용), 수치 미수정·미검증으로 남김. 조치필요: 도장찍힌 미발행 4편 지시 재발급·검색설명 낡음 17편·화면 회귀 8건·G1-07 제휴 404",
+     "auto_daily": true,
+     "base_code": "lifeinfo-nightly-verify",
+     "date": "2026-12-01",
+     "run_at": "2026-12-01 22:47",
+     "at": "2026-12-01 22:47",
+     "actor": "미상:be24a9a0"
     }
    ],
    "order": "🔴 21:27 이부장 — [이부장 21:2x] 막힌 경로 해소 — korea.kr 정책뉴스·보도자료 JS 목록·nhis·kdca·mfds·mohw 목록은 이제 python -m studio.govlist --src korea_press|korea_policy|mohw|mfds|nhis|kdca --days 3 로 읽힌다(이부장 21:2x 6개 출처 전부 실측 목록 반환). 글감 루틴 2·4·6 은 다음 회차부터 목록 단계에서 govlist 를 먼저 쓰고, 원문이 안 열릴 때만 Aside→deepread. 11-28~30 미달분(F·엔터·G·H·C·D·E 칸)은 3.(fuel1030)이 오늘 24:00 전 메우는 중 — D3-16·H1-49·D3-19 등록됨. =====\n🔴 05:30 이부장 — [이부장 05:35 · 👤 사장님 직접 지시 「루틴2 재조사 시켜! 분명 빈손보고 없다고 했을 텐데!」] 루틴2(lifeinfo-daily-topics) 지금 재실행. 11-27 회차는 추천 1(A2-36)·후보 0(탈락 4)으로 끝났는데, 재고가 하한(3) 밑이라 후보를 비워 두면 안 된다(CLAUDE.md 「재고 하한 밑이면 빈손 금지」). 이번 회차: A·B 레인에서 추천+후보 최소 2편 topicprop add(근거 3중 2·1차 출처·dupcheck). 새 공지가 없으면 넓힌다: 12월 시행·마감 확정(연말정산 간소화·12-1 시행 제도·난방비·근로장려금 등)·기존 인기 글 후속. 3.(fuel1030)도 같은 시각에 조사 중이니 topicprop table 로 겹치는지 먼저 본다. 못 채우면 버린 이유를 표로 보고. =====\n📮 routinelog — 예약 루틴 1~9 공통 지시서 (이부장 10-18 갱신)\n\n━━━ 무엇을 ━━━\n  각 루틴은 자기 SKILL.md 대로 실행하고, 끝나면 이 배치에 보고한다(batchboard mark --id routinelog ...). 빈손도 한 줄 보고.\n\n━━━ 어떻게 (10-18 루틴 재점검 반영 — docs/루틴재점검_20261018.md) ━━━\n  ① 시작 전 「🧠 직전 회차 읽기」: 자기 루틴 최근 3회 note · python -m studio.watch list --all 의 done(사장님이 이미 결정한 것) · dupcheck/DB 제목 grep 을 대조한다. 같은 후보·같은 알림을 다시 올리지 않는다.\n  ② 글감·상품 루틴(2·4·6·8·9)은 「🔎 발굴 출발점」부터: korea.kr 정책뉴스·보도자료 목록(curl) · 담당 기관 공지 · python -m studio.kwgap.\n  ③ 1차 출처 '시도' = 웹검색 1번이 아니다. 공식 도메인을 직접 조회(메인→메뉴 따라가기)하고, 그래도 안 되면 source 에이전트에 맡긴다. 「1회 실패면 멈춤」은 본문 수치 규칙이지 글감 발굴을 접는 규칙이 아니다.\n  ④ 추천은 관심 근거(실검색어·유입검색어·지금 찾을 이유) 셋 중 둘 이상일 때만. 할당은 없다 — 다 재고도 없으면 무엇을 재서 왜 버렸는지 적고 빈손.\n\n━━━ 보고 경로 ━━━\n  끝냄: python -m studio.batchboard mark --id routinelog --code <루틴폴더명-MMDD> --state done --note \"<실측 한 줄>\"\n  문제: python -m studio.batchboard now --batch routinelog --step 1 --what \"<무엇이 왜 막혔나>\"\n\n━━━ 막히면 ━━━\n  사장님 손이 필요하면 python -m studio.watch add --id <id> --owner user --due <날짜> --what \"<무엇>\" --cmd \"<명령>\" 로 결재함에 올리고 끝낸다. 라이브 본문은 손대지 않는다(보고까지).",
@@ -19628,17 +19640,32 @@
    "order_at": "2026-12-01 18:19:02"
   }
  },
- "updated": "2026-12-01 22:10:09",
+ "updated": "2026-12-01 23:14:56",
  "current": {
-  "batch": "chkmon",
+  "batch": "aroma",
   "code": "",
   "title": "",
   "step": 1,
-  "what": "🙋 이부장 요청: [점검모니터] 🔴1 🔵2 🟡2 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 사장님 결재 대기 H1-49 2026 예술의전당 제야음악회 12월 31일 22시 —; 사장님 결재 대기 F4-41 겨울 국립공원 야영장 문 닫는다 — 12월 1일부터 3 · 묶음: 사건×2 (상세 python -m studio.chkmon show)",
-  "since": "14:39",
-  "since_at": "2026-12-01 14:39:13"
+  "what": "⚠ 루틴10 야간 12-01 0/4 — 빈칸 4칸(결재 0). 방송·OTT: 후보 3개 모두 장부 중복(BO-015·016·018) · 공연·연예: 가요대전 2026 라인업 = lifeinfo H1-33 강한중복 1.00 탈락, 에스파 팬미팅 예매 = F4-30 보류 · 스포츠: V리그 여자 순위 = SP-017 겹침 0.67 보류, KBL 올스타 = 공식 일정 미확인 · 디지털: 롤 이적시장 = 신규, 공식 이적 기간 미확인(월드 챔피언십 10/15~11/14 종료는 lolesports 확인). 연 주소: NOL 200·멜론 셸·예스24 봇차단·KFA 200·K리그 200·KOVO(Aside c0ae104a, 여자부 표 일부만). 🙋 이부장: 방송·OTT 연속 빈칸 2회(11-30·12-01) — 장부 중복이 원인, 3주 기준 구조 재검토 요청은 아직 안 올림. 후보기록 analysis/후보기록_20261201.md, routine10_check PASS.",
+  "since": "14:53",
+  "since_at": "2026-10-29 14:53:41"
  },
  "log": [
+  {
+   "t": "23:14:56",
+   "text": "▶   — 1/7단계 · ⚠ 루틴10 야간 12-01 0/4 — 빈칸 4칸(결재 0). 방송·OTT: 후보 3개 모두 장부 중복(BO-015·016·018) · 공연·연예: 가요대전 2026 라인업 = lifeinfo H1-33 강한중복 1.00 탈락, 에스파 팬미팅 예매 = F4-30 보류 · 스포츠: V리그 여자 순위 = SP-017 겹침 0.67 보류, KBL 올스타 = 공식 일정 미확인 · 디지털: 롤 이적시장 = 신규, 공식 이적 기간 미확인(월드 챔피언십 10/15~11/14 종료는 lolesports 확인). 연 주소: NOL 200·멜론 셸·예스24 봇차단·KFA 200·K리그 200·KOVO(Aside c0ae104a, 여자부 표 일부만). 🙋 이부장: 방송·OTT 연속 빈칸 2회(11-30·12-01) — 장부 중복이 원인, 3주 기준 구조 재검토 요청은 아직 안 올림. 후보기록 analysis/후보기록_20261201.md, routine10_check PASS.",
+   "actor": "이대리"
+  },
+  {
+   "t": "23:09:48",
+   "text": "✅ daily-email-briefing-1201 완료 — daily-email-briefing (A)",
+   "actor": "미상:f69bca09"
+  },
+  {
+   "t": "22:47:51",
+   "text": "✅ lifeinfo-nightly-verify-1201 완료 — lifeinfo-nightly-verify (E)",
+   "actor": "미상:be24a9a0"
+  },
   {
    "t": "22:10:09",
    "text": "✔ 이부장 ack rf27c6a",
@@ -19823,21 +19850,6 @@
    "t": "19:58:26",
    "text": "✔ 이부장 접수 pub1201d223",
    "actor": "이부장"
-  },
-  {
-   "t": "19:54:04",
-   "text": "▶ A1-29  — 1/7단계 · ⏸ 대기 — pubready 일일 시계 ⛔(17:00 이후 새 트리거 금지). 이부장 18:34 확정: 12-02 오전 승인순 D2-23→H1-50→E4-18→A1-29, 트리거 직전 pubready 재측정 후 실행",
-   "actor": "이과장"
-  },
-  {
-   "t": "19:53:34",
-   "text": "▶ E4-18  — 1/7단계 · ⏸ 대기 — pubready 일일 시계 ⛔(17:00 이후 새 트리거 금지). 이부장 18:34 확정: 12-02 오전 승인순 D2-23→H1-50→E4-18→A1-29, 트리거 직전 pubready 재측정 후 실행",
-   "actor": "이과장"
-  },
-  {
-   "t": "19:53:13",
-   "text": "▶ H1-50  — 1/7단계 · ⏸ 대기 — pubready 일일 시계 ⛔(17:00 이후 새 트리거 금지). 이부장 18:34 확정: 12-02 오전 승인순 D2-23→H1-50→E4-18→A1-29, 트리거 직전 pubready 재측정 후 실행",
-   "actor": "이과장"
   }
  ],
  "currents": {
@@ -20125,7 +20137,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "⏸ 21:0x 대기 — 막힘 없음. 12-01 게시 4편(PE-026·DG-025·SP-030·BO-019) 완료, 사장님 결재 대기 0건, 30분 자가점검 정상(할 일 0건). 다음 일은 23:00 야간 글감(루틴10).",
+   "what": "⚠ 루틴10 야간 12-01 0/4 — 빈칸 4칸(결재 0). 방송·OTT: 후보 3개 모두 장부 중복(BO-015·016·018) · 공연·연예: 가요대전 2026 라인업 = lifeinfo H1-33 강한중복 1.00 탈락, 에스파 팬미팅 예매 = F4-30 보류 · 스포츠: V리그 여자 순위 = SP-017 겹침 0.67 보류, KBL 올스타 = 공식 일정 미확인 · 디지털: 롤 이적시장 = 신규, 공식 이적 기간 미확인(월드 챔피언십 10/15~11/14 종료는 lolesports 확인). 연 주소: NOL 200·멜론 셸·예스24 봇차단·KFA 200·K리그 200·KOVO(Aside c0ae104a, 여자부 표 일부만). 🙋 이부장: 방송·OTT 연속 빈칸 2회(11-30·12-01) — 장부 중복이 원인, 3주 기준 구조 재검토 요청은 아직 안 올림. 후보기록 analysis/후보기록_20261201.md, routine10_check PASS.",
    "since": "14:53",
    "since_at": "2026-10-29 14:53:41"
   },
@@ -63041,6 +63053,16 @@
    "actor": "이부장",
    "sid": "a7dca46f",
    "ack": "rf27c6a"
+  },
+  {
+   "ts": "2026-12-01 23:14:56",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "이대리",
+   "what": "⚠ 루틴10 야간 12-01 0/4 — 빈칸 4칸(결재 0). 방송·OTT: 후보 3개 모두 장부 중복(BO-015·016·018) · 공연·연예: 가요대전 2026 라인업 = lifeinfo H1-33 강한중복 1.00 탈락, 에스파 팬미팅 예매 = F4-30 보류 · 스포츠: V리그 여자 순위 = SP-017 겹침 0.67 보류, KBL 올스타 = 공식 일정 미확인 · 디지털: 롤 이적시장 = 신규, 공식 이적 기간 미확인(월드 챔피언십 10/15~11/14 종료는 lolesports 확인). 연 주소: NOL 200·멜론 셸·예스24 봇차단·KFA 200·K리그 200·KOVO(Aside c0ae104a, 여자부 표 일부만). 🙋 이부장: 방송·OTT 연속 빈칸 2회(11-30·12-01) — 장부 중복이 원인, 3주 기준 구조 재검토 요청은 아직 안 올림. 후보기록 analysis/후보기록_20261201.md, routine10_check PASS.",
+   "actor": "이대리",
+   "sid": "6c809f21"
   }
  ]
 }
