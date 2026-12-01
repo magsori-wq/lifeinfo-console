@@ -42683,7 +42683,7 @@
   {
    "id": "xlink-d318",
    "added": "2026-12-01",
-   "what": "🔗 D3-18 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code D3-18",
+   "what": "🔗 D3-18 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code D3-18",
    "due": "2026-12-01",
    "cmd": "python studio/blogger.py crosslink --code D3-18",
    "owner": "claude",
@@ -42693,7 +42693,7 @@
   {
    "id": "xlink-c121",
    "added": "2026-12-01",
-   "what": "🔗 C1-21 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C1-21",
+   "what": "🔗 C1-21 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C1-21",
    "due": "2026-12-01",
    "cmd": "python studio/blogger.py crosslink --code C1-21",
    "owner": "claude",
@@ -42786,6 +42786,18 @@
    "state": "todo",
    "note": 1201,
    "by": "3.분석"
+  },
+  {
+   "id": "instadel-verify-1201",
+   "added": "2026-12-01",
+   "what": "G4-17 인스타 중복본 DgY9H32EXWh 삭제 실측 확인(이과장 instadel1201)",
+   "due": "2026-12-01",
+   "cmd": "curl -s -o /dev/null -w '%{http_code}' https://www.instagram.com/magsori8975/p/DgY8-y7kSZs/ ; python -m studio.batchboard order --id instadel1201",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-01",
+   "result": "12-01 12:27 이부장 실측: 원본 DgY8-y7kSZs 200 · 중복본 DgY9H32EXWh 302(없음) — 이과장 삭제 확인"
   }
  ]
 }
