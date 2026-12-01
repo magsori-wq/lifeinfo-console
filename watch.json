@@ -43721,6 +43721,26 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "deploy-after-d223-recover-1202",
+   "added": "2026-12-02",
+   "what": "D2-23 기록 복구 push 뒤 deploy.bat 1회 — 썸네일 601(D5-18) 404 해소 + D2-23 반영, 실행 뒤 카톡 한 줄",
+   "due": "2026-12-02",
+   "cmd": "curl -s -o /dev/null -w %{http_code} https://magsori-wq.github.io/lifeinfo-console/thumbs/601_life_safety_act.png",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "fix-d223-runner-record-1202",
+   "added": "2026-12-02",
+   "what": "D2-23 긴급차량 양보 벌점 — run 46701170804 push 거부로 유실된 러너 기록을 로컬 복구(DB 레코드 610편·osmu_files slug·assets_manifest·seo_desc 계획문구·bake). validate FAIL 0. git add 까지, 커밋·push 는 이부장. progress.json 은 D5-18 진행보드 보존 위해 안 건드림. seo_desc_status 의 D2-23 postId 는 seodesc scan 이 채운다",
+   "due": "2026-12-03",
+   "cmd": "python -c \"import json;d=json.load(open('webapp/lifeinfo_db.txt',encoding='utf-8'));r=[p for p in d['posts'] if p['code']=='D2-23'];print(r[0]['url'] if r else 'MISSING')\" && git log origin/main --oneline -1 -- webapp/lifeinfo_db.txt && python validate_db.py",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
