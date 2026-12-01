@@ -43608,7 +43608,49 @@
    "due": "2026-12-02",
    "cmd": "python -m unittest tests.test_fillgate_1130",
    "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-02",
+   "result": "✅ a9c2fdc3e 검증 통과"
+  },
+  {
+   "id": "fillgate-residue-1202",
+   "added": "2026-12-02",
+   "what": "a9c2fdc3e 검증에서 나온 잔여(비차단): run_time 이 at 파싱 실패 시 조용히 now 로 떨어짐(경고 없음) · run_at 없는 옛 줄(daily-topics-1129·1130·daily-publish-1201)은 at 기준 · done 인데 shortfall 남는 줄(travel-prep-1129 alt:H 1, daily-topics-1201 rec 1) — 정비에 지시서로",
+   "due": "2026-12-03",
+   "cmd": "python -m studio.batchboard order --id maint1124direct",
+   "owner": "claude",
    "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "r6-shortfall-fuel-1202",
+   "added": "2026-12-02",
+   "what": "루틴6 12-02 00:10 회차 부족분(추천1+C·D·E 후보)을 3.이 fuel1030 --for 로 채웠나 — E(통신 최적요금제 12-03 시행) 우선",
+   "due": "2026-12-02",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "aroma-r10-refill-1202",
+   "added": "2026-12-02",
+   "what": "이대리 루틴10 12-01 야간 0/4 → 12-02 09:07 크론 최대 2칸 보충 결과 확인(5회 연속 0/4 — 장부 중복 소재 편중)",
+   "due": "2026-12-02",
+   "cmd": "python -m studio.batchboard show --id aroma",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "e106-recode-1202",
+   "added": "2026-12-02",
+   "what": "E3-08 통신 최적요금제 고지 → E1-06 재등록 확인 후 pick·verify (시행 12-03)",
+   "due": "2026-12-02",
+   "cmd": "python -m studio.topicprop list | grep E1-06",
+   "owner": "claude",
+   "state": "wait",
    "by": "이부장"
   }
  ]
