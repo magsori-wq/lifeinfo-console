@@ -43719,10 +43719,8 @@
    "due": "2026-12-02",
    "cmd": "python -m studio.pubready --code H1-50",
    "owner": "claude",
-   "state": "done",
-   "by": "이부장",
-   "done_at": "2026-12-02",
-   "result": "verify ✅ 5/5 — DB D2-23 1건·제목 라이브 일치·다른 레코드 무변경·validate FAIL0·origin 2a9c27c88 반영 · H1-50 02:43 재개"
+   "state": "todo",
+   "by": "이부장"
   },
   {
    "id": "deploy-after-d223-recover-1202",
@@ -43731,10 +43729,8 @@
    "due": "2026-12-02",
    "cmd": "curl -s -o /dev/null -w %{http_code} https://magsori-wq.github.io/lifeinfo-console/thumbs/601_life_safety_act.png",
    "owner": "claude",
-   "state": "done",
-   "by": "이부장",
-   "done_at": "2026-12-02",
-   "result": "03:03 deploy.bat 실행 — 카테고리 613편·썸네일 613개 github.io 200·초안 위생 0"
+   "state": "todo",
+   "by": "이부장"
   },
   {
    "id": "fix-d223-runner-record-1202",
@@ -43745,109 +43741,6 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
-  },
-  {
-   "id": "flow-reflect-after-a129-1202",
-   "added": "2026-12-02",
-   "what": "A1-29 run 끝나면 bake 후 webapp 반영 push(흐름도·github.io 뒤처짐 해소) + 썸네일 601 확인 → 404면 deploy.bat",
-   "due": "2026-12-02",
-   "cmd": "python -m studio.enginemap",
-   "owner": "claude",
-   "state": "done",
-   "by": "이부장",
-   "done_at": "2026-12-02",
-   "result": "enginemap 0건 · 콘솔 저장소 최신 push 12-02 03:24(A1-29 run 02:55 뒤) · 썸네일 601 github.io 200 — 03:32 이부장 실측"
-  },
-  {
-   "id": "console-check-batchhtml-ref-1202",
-   "added": "2026-12-02",
-   "what": "콘솔 정합성 검사 RED — batch.html 깨진 로컬 참조 1건(03:05 deploy 회차, Pages 빌드는 별개) — 정비에 원인 확인 지시 여부 판단",
-   "due": "2026-12-02",
-   "cmd": "python C:/lifeinfo-deploy/tools/console_check.py",
-   "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
-  },
-  {
-   "id": "xlink-d223",
-   "added": "2026-12-02",
-   "what": "🔗 D2-23 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code D2-23",
-   "due": "2026-12-02",
-   "cmd": "python studio/blogger.py crosslink --code D2-23",
-   "owner": "claude",
-   "state": "todo",
-   "by": "naver-link"
-  },
-  {
-   "id": "xlink-h150",
-   "added": "2026-12-02",
-   "what": "🔗 H1-50 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code H1-50",
-   "due": "2026-12-02",
-   "cmd": "python studio/blogger.py crosslink --code H1-50",
-   "owner": "claude",
-   "state": "todo",
-   "by": "naver-link"
-  },
-  {
-   "id": "xlink-e418",
-   "added": "2026-12-02",
-   "what": "🔗 E4-18 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code E4-18",
-   "due": "2026-12-02",
-   "cmd": "python studio/blogger.py crosslink --code E4-18",
-   "owner": "claude",
-   "state": "todo",
-   "by": "naver-link"
-  },
-  {
-   "id": "xlink-a129",
-   "added": "2026-12-02",
-   "what": "🔗 A1-29 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code A1-29",
-   "due": "2026-12-02",
-   "cmd": "python studio/blogger.py crosslink --code A1-29",
-   "owner": "claude",
-   "state": "todo",
-   "by": "naver-link"
-  },
-  {
-   "id": "gscretry-e418-a129-1202",
-   "added": "2026-12-02",
-   "what": "E4-18·A1-29 색인 생성 요청 — 12-02 일일 할당량 초과로 보류(D2-23·H1-50 은 접수), 시간 두고 재시도",
-   "due": "2026-12-02",
-   "cmd": "python data/_gsc_req2.py https://lifeinfo8975.blogspot.com/2026/12/12-31-2032.html --request",
-   "owner": "claude",
-   "state": "wait",
-   "by": "이과장"
-  },
-  {
-   "id": "publish-reapprove-d518-1202",
-   "added": "2026-12-02",
-   "what": "🔐 D5-18 생명안전기본법 12월 3일 시행 발행 트리거가 자동 분류기에 막힘 — 사장님 결재 도장(04:47)은 찍힘·pubready 가능. 【권고】 허용 후 D5-18 → H1-49 → F4-41 순서로 이부장이 발행 【근거】 D5-18 은 시행 내일(12-03), H1-49 환불 마감 12-21, 17:00 마감 전 【위험】 라이브 발행은 되돌리기 어렵다 — 3편 모두 V0 통과·도장·원격 일치 확인됨",
-   "due": "2026-12-02",
-   "cmd": "gh workflow run publish.yml -R magsori-wq/lifeinfo-source -f code=D5-18 -f mode=live -f confirm=PUBLISH -f file='생명안전기본법시행2026_글_HTML.txt' -f title='생명안전기본법 12월 3일 시행 — 사고정보 요청 가능, 일부는 2027년' -f post_title='생명안전기본법 12월 3일 시행 — 사고정보 요청 가능, 일부는 2027년'",
-   "owner": "user",
-   "state": "blocked",
-   "kind": "approve",
-   "by": "이부장"
-  },
-  {
-   "id": "reperm-chkmon-12020451",
-   "added": "2026-12-02",
-   "what": "🔐 권한 재승인 — 【무엇이 막혔나】사람 chkmon 04:51 보고: 「🙋 이부장 요청: [점검모니터] 🔴2 🔵4 🟡2 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 막힌 항목 routinelog/lifeinfo-daily-publish-1202 · lifeinfo-daily-publish (F) — 사유: 1차 출처」 · 【재승인하면 무엇이 실행되나】보고 원문에 적힌 실행 한 번(명령 미기재 — 이부장이 보고 세션에 확인) · 【위험】자동 권한 분류기가 막은 실행이다(사유 미기재) — 게시·발행·병합처럼 되돌리기 어려운 일일 수 있다, 승인 뒤 이부장이 그 세션에 다시 실행을 지시하고 다시 막히면 보고한다 · 【권고】원문이 이미 결재하신 일의 실행이면 승인, 결재 밖의 새 일이면 반려 · 【근거】batch.json now_log chkmon 2026-12-02 04:51:44 (towertick 자동 등록)",
-   "due": "2026-12-02",
-   "owner": "user",
-   "state": "todo",
-   "kind": "approve",
-   "by": "towertick 자동(권한 거부 보고)"
-  },
-  {
-   "id": "reperm-chkmon-12020452",
-   "added": "2026-12-02",
-   "what": "🔐 권한 재승인 — 【무엇이 막혔나】사람 chkmon 04:52 보고: 「🙋 이부장 요청: [점검모니터] 🔴2 🔵4 🟡2 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 막힌 항목 routinelog/lifeinfo-daily-publish-1202 · lifeinfo-daily-publish (F) — 사유: 1차 출처」 · 【재승인하면 무엇이 실행되나】보고 원문에 적힌 실행 한 번(명령 미기재 — 이부장이 보고 세션에 확인) · 【위험】자동 권한 분류기가 막은 실행이다(사유 미기재) — 게시·발행·병합처럼 되돌리기 어려운 일일 수 있다, 승인 뒤 이부장이 그 세션에 다시 실행을 지시하고 다시 막히면 보고한다 · 【권고】원문이 이미 결재하신 일의 실행이면 승인, 결재 밖의 새 일이면 반려 · 【근거】batch.json now_log chkmon 2026-12-02 04:52:20 (towertick 자동 등록)",
-   "due": "2026-12-02",
-   "owner": "user",
-   "state": "todo",
-   "kind": "approve",
-   "by": "towertick 자동(권한 거부 보고)"
   }
  ]
 }
