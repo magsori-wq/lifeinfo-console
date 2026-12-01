@@ -43436,7 +43436,7 @@
    "kind": "approve",
    "by": "이부장",
    "done_at": "2026-12-01",
-   "result": "V0 통과로 해소 — 검사자 v0에이전트 · 재검사(diff만): 1차 반려 5건 전부 해소 — ①바이라인 Commons·CC BY-SA 4.0·편집표시 ②캡션 「(원본을 잘라 글자를 얹었습니다)」 ③B석 근거없는 서술 삭제·배치도 확인으로 낮춤 ④「14가지」"
+   "result": "V0 통과로 해소 — 검사자 v0에이전트 · 재검사(5501bee56 diff만): 대시 띄어쓰기 정상 · 실물티켓 서비스플라자 반납 12/20(일 09~20시) 마감 문장 — 원문 p.txt 287-288(관람일 10일 전 전액환불)·339-341(티켓소지 "
   },
   {
    "id": "fix-h149-v0-1201",
@@ -43466,6 +43466,36 @@
    "cmd": "PYTHONIOENCODING=utf-8 python -m studio.bodydup --file 예술의전당제야음악회2026_글_HTML.txt --code H1-49 --live",
    "owner": "claude",
    "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-h149-label-fix-1201",
+   "added": "2026-12-01",
+   "what": "A ✅ 라벨 H1-49=방송·연예, 커밋 a51701447 origin/main 포함, LABEL_OVERRIDE 한 줄 추가뿐 · B ✅ 5501bee56 두 곳(71행 띄어쓰기·65행 반납 문장) 일치, bodydup --live exit 0, 12/20=일요일 (반납 12/20 시한은 원문 직접 인용 아닌 10일전 12/21 월요일 휴무 추론)",
+   "due": "2026-12-02",
+   "cmd": "python -c \"from studio.blogger import std_label;print(std_label('H1-49'))\"",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장"
+  },
+  {
+   "id": "h149-thumb-regen-1201",
+   "added": "2026-12-01",
+   "what": "H1-49 제야음악회 썸네일 595 방송·연예 칩 재생성(이과장) → 이부장 deploy 5장 묶음",
+   "due": "2026-12-02",
+   "cmd": "python -m studio.batchboard order --id draft1201h149",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-h149-thumb595-1201",
+   "added": "2026-12-01",
+   "what": "❌ 1건: 재생성 커밋 238e4d238 이 origin/main 에 없음(로컬만, origin 은 7c0160078 의 옛 595). 칩·H1-49·실사진 OK. 596-599 4장 명칭 OK, 5장 전부 github.io 404",
+   "due": "2026-12-02",
+   "cmd": "git -C C:/lifeinfo log -1 -- thumbs/595_sac_new_year_concert.png",
+   "owner": "claude",
+   "state": "done",
    "by": "이부장"
   }
  ]
