@@ -43531,8 +43531,50 @@
    "due": "2026-12-01",
    "cmd": "python -m studio.v0check gate --code F4-41",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
+   "by": "이부장",
+   "done_at": "2026-12-01",
+   "result": "V0 통과로 해소 — 검사자 V0검사관 · 재검사 통과: 반려 5건 원문 대조 해소 — ①환불정책 판단표(refund.html tab3 원문 일치)+「가상 사례」 예약금 100 기준 90/110·80/120·3일전 전액 계산+110·120% 단정 금지 경고 "
+  },
+  {
+   "id": "r4-shortfall-fuel-1201",
+   "added": "2026-12-01",
+   "what": "루틴4 12-01 21:18 회차 부족분(추천1+엔터·G·H 후보)을 3.이 fuel1030 으로 채웠나",
+   "due": "2026-12-02",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "deploy-600-after-f441-fix",
+   "added": "2026-12-01",
+   "what": "F4-41 썸네일 600 github.io 404 — V0 재검사 통과·썸네일 확정 뒤 deploy.bat 1회(사진 교체 가능성 있어 지금 배포 보류)",
+   "due": "2026-12-02",
+   "cmd": "curl -s -o /dev/null -w %{http_code} https://magsori-wq.github.io/lifeinfo-console/thumbs/600_winter_camp.png",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "sedae-yeoye-2027-1201",
+   "added": "2026-12-01",
+   "what": "소방청 11-30 보도자료: 세대점검 과태료 유예 2027-11-30까지 연장 — 기발행 D3-11·D3-15 본문 「11월 30일까지」 개정 필요(docs/source_부산소방세대점검_20261201.md)",
+   "due": "2026-12-02",
+   "cmd": "python -m studio.dupcheck 세대점검 과태료 유예 연장",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석"
+  },
+  {
+   "id": "fix-f441-v0reject-1201",
+   "added": "2026-12-01",
+   "what": "F4-41 겨울 국립공원 야영장 초안 V0 반려 5항목 반영(환불 판단표+가상사례 %·설악동 행·지리산 3월31일+연도함정·뱀사골 화장실·샤워장만·특화야영장 연중) + 발췌문서 설악 기간 「없음」 정정. heading OK·layout 🔴0·bodydup 신규 0.037·validate FAIL 0. 스테이징만(커밋 안 함). 남은 것: V0 재검사",
+   "due": "2026-12-02",
+   "cmd": "PYTHONIOENCODING=utf-8 python -m studio.layout --file 겨울야영장폐쇄_글_HTML.txt && grep -c '설악동야영장</td><td>겨울철' 겨울야영장폐쇄_글_HTML.txt",
+   "owner": "claude",
+   "state": "todo",
    "by": "이부장"
   }
  ]
