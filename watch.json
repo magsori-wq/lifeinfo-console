@@ -43432,8 +43432,30 @@
    "due": "2026-12-01",
    "cmd": "python -m studio.v0check gate --code H1-49",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
+   "by": "이부장",
+   "done_at": "2026-12-01",
+   "result": "V0 통과로 해소 — 검사자 v0에이전트 · 재검사(diff만): 1차 반려 5건 전부 해소 — ①바이라인 Commons·CC BY-SA 4.0·편집표시 ②캡션 「(원본을 잘라 글자를 얹었습니다)」 ③B석 근거없는 서술 삭제·배치도 확인으로 낮춤 ④「14가지」"
+  },
+  {
+   "id": "fix-h149-v0-1201",
+   "added": "2026-12-01",
+   "what": "H1-49 제야음악회 원고 V0 반려 5건(바이라인 출처·캡션 편집표시·B석 근거없는 서술·할인 14가지 삭제·가상사례 2020년생 분리)+6번(12/21 월요일 콜센터·방문 휴무→인터넷 취소) 반영·stage. bodydup --live 신규 0.067 통과, validate_db FAIL 0. 남은 것: 이부장 V0 재검사",
+   "due": "2026-12-02",
+   "cmd": "python -m studio.v0check gate --code H1-49",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "h149-label-ent-1201",
+   "added": "2026-12-01",
+   "what": "H1-49 제야음악회 라벨 방송·연예 — 정비 LABEL_OVERRIDE(maint1124direct 18:45 덧붙임) → 이과장 썸네일 595 칩 재생성 → deploy 묶음",
+   "due": "2026-12-02",
+   "cmd": "python -c \"from studio.blogger import std_label;print(std_label('H1-49'))\"",
+   "owner": "claude",
+   "state": "wait",
    "by": "이부장"
   }
  ]
