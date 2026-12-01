@@ -43719,8 +43719,10 @@
    "due": "2026-12-02",
    "cmd": "python -m studio.pubready --code H1-50",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-02",
+   "result": "verify ✅ 5/5 — DB D2-23 1건·제목 라이브 일치·다른 레코드 무변경·validate FAIL0·origin 2a9c27c88 반영 · H1-50 02:43 재개"
   },
   {
    "id": "deploy-after-d223-recover-1202",
@@ -43738,6 +43740,16 @@
    "what": "D2-23 긴급차량 양보 벌점 — run 46701170804 push 거부로 유실된 러너 기록을 로컬 복구(DB 610편·osmu_files slug·assets_manifest·seo_desc 계획문구·bake). validate FAIL 0. 4파일 git add 까지, 커밋·push 는 이부장. progress.json 은 D5-18 보드 보존 위해 안 건드림. 확인 = origin DB 에 D2-23 이 있으면 끝",
    "due": "2026-12-03",
    "cmd": "git fetch -q && git show origin/main:webapp/lifeinfo_db.txt | grep -c '\"code\": \"D2-23\"' && python validate_db.py",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "flow-reflect-after-a129-1202",
+   "added": "2026-12-02",
+   "what": "A1-29 run 끝나면 bake 후 webapp 반영 push(흐름도·github.io 뒤처짐 해소) + 썸네일 601 확인 → 404면 deploy.bat",
+   "due": "2026-12-02",
+   "cmd": "python -m studio.enginemap",
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
