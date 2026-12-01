@@ -43266,9 +43266,41 @@
    "due": "2026-12-01",
    "cmd": "python -m studio.v0check gate --code H1-50",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
+   "by": "이부장",
+   "done_at": "2026-12-01",
+   "result": "V0 통과로 해소 — 검사자 V0검사관 · 2차(diff 1c3c64019) — 1차 반려 4건 모두 반영: ①sec2 계약체결비용 한도를 '27.1 분급 개편안('26.1 감독규정 개정·26.1.14 보도자료) 기준으로 정정, 행정지도가 표준해약공제액을 두"
+  },
+  {
+   "id": "fix-h150-v0-1201",
+   "added": "2026-12-01",
+   "what": "H1-50 보험 판매수수료 한도 초안 V0 반려 4조건 반영(sec2 분급개편안 기준 정정·sec3 열 분급 개편안 기준 vs 행정지도 추가 후·sec1 분급제도 1월 시행 예정 한 줄·sec4 8개 연도) · heading/layout/bodydup 0.058 통과·git add · 남은 것 V0 재검사, docs/source_H_보험판매수수료_20261201.md 에 분급·26.1·26.1.14 원문 발췌 추가 필요",
+   "due": "2026-12-02",
+   "cmd": "PYTHONIOENCODING=utf-8 python -m studio.v0check gate --code H1-50",
+   "owner": "claude",
+   "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "h150-source-quotes-1201",
+   "added": "2026-12-01",
+   "what": "H1-50 근거 원문 (가)(나)(다)(분급제도 '27.1·2026.1.14 보도자료 각주·실효성 확보 문구)가 scratchpad h.txt 에만 있음 — docs/source_H_보험판매수수료_20261201.md 에 발췌 덧붙이기(fixer)",
+   "due": "2026-12-02",
+   "cmd": "grep -c '분급' docs/source_H_보험판매수수료_20261201.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "deploy-thumb-598",
+   "added": "2026-12-01",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(598_walkie_talkie_2032.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-01",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상"
   }
  ]
 }
