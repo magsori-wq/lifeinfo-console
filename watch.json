@@ -43946,8 +43946,10 @@
    "due": "2026-12-02",
    "cmd": "python -m studio.approvalcount",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-02",
+   "result": "deploy.bat 06:42 실행 — 썸네일 616 전부 200, D3-21 602 썸네일·검토페이지 반영"
   },
   {
    "id": "deploy-thumb-603",
@@ -43958,6 +43960,26 @@
    "owner": "claude",
    "state": "todo",
    "by": "미상"
+  },
+  {
+   "id": "fix-E106-newsub-rule-1202",
+   "added": "2026-12-02",
+   "what": "E1-06 초안 V0 정확성 지적 반영: 1장 가입한 해 상관없다 문장을 기존가입자 한정으로 수정, 함정 6번째(2026년 6~11월 가입자는 표 대신 신규규칙) 추가. heading OK·layout OK·bodydup 0.044. 남은 것: 함정4 '12월 가입자는 2027년 1월' 한정어 검토, 이부장 커밋",
+   "due": "2026-12-03",
+   "cmd": "python -m studio.heading --file 통신최적요금제고지_글_HTML.txt",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-E1-06-1202",
+   "added": "2026-12-02",
+   "what": "E1-06 4차 검수 ❌: 61행 인용부호 「지금보다 싼 요금제」 는 출처에 없고 '예상' 누락으로 출처(예상 요금 낮은 요금제·높은 요금제 추가고지 가능)와 어긋남 — 원고 수정 후 재검수",
+   "due": "2026-12-02",
+   "cmd": "python -m studio.heading --file C:/lifeinfo/통신최적요금제고지_글_HTML.txt && grep -n \"지금보다 싼\" C:/lifeinfo/통신최적요금제고지_글_HTML.txt",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
