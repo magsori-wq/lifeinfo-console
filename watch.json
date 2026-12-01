@@ -42954,9 +42954,42 @@
    "due": "2026-12-01",
    "cmd": "python -m studio.v0check gate --code G1-41",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
-   "by": "이부장"
+   "by": "이부장",
+   "done_at": "2026-12-01",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
+  },
+  {
+   "id": "gatesync-push-fail-12011409",
+   "added": "2026-12-01",
+   "what": "게이트 도장 원격 반영 실패 — 러너가 옛 판정을 본다(발행이 V0 미검사로 막힐 수 있음): syncorigin 원본 충돌(exit 3) — 사람이 봐야 함: e the remote changes,\nhint: use 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.\n",
+   "due": "2026-12-01",
+   "cmd": "git status -sb && python -m studio.gatesync",
+   "owner": "claude",
+   "state": "todo",
+   "by": "에이전트"
+  },
+  {
+   "id": "console-check-batchhtml-1201",
+   "added": "2026-12-01",
+   "what": "콘솔 정합성 검사 12-01 오후 연속 실패(마지막 성공 11:17 KST, 05:09Z 까지 계속) — ⛔ 사유가 aromapv SP030_URL 에서 '[HTML 참조] 깨진 로컬 참조 1건: batch.html -> …' 로 바뀜. maint1201pvsan 뒤에도 통과 못 함. Pages 배포는 success(라이브 영향 없음), push 마다 실패 메일",
+   "due": "2026-12-01",
+   "cmd": "gh run list -R magsori-wq/lifeinfo-console -w '콘솔 정합성 검사' -L 3; gh run view <최신id> -R magsori-wq/lifeinfo-console --log-failed | grep '⛔'",
+   "owner": "claude",
+   "kind": "action",
+   "state": "todo",
+   "by": "세션:4c884a30"
+  },
+  {
+   "id": "gostamp-push-fail-a3-20-12011412",
+   "added": "2026-12-01",
+   "what": "A3-20 go 도장 origin 미반영 — push 실패(발행 run 진행 중이면 pre-push 가 막는다): l' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.",
+   "due": "2026-12-01",
+   "cmd": "git push origin main && python -m studio.pubready --code A3-20",
+   "owner": "claude",
+   "state": "todo",
+   "by": "에이전트"
   }
  ]
 }
