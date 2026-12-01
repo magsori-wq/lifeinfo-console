@@ -43384,6 +43384,57 @@
    "owner": "claude",
    "state": "todo",
    "by": "에이전트"
+  },
+  {
+   "id": "pub-order-1202",
+   "added": "2026-12-01",
+   "what": "12-02 오전 승인 4편 발행 순서 D2-23 긴급차량 벌점 → H1-50 보험 판매수수료 → E4-18 생활무전기 → A1-29 도약ON 인강 (앞 run 끝나면 다음, 4채널 후속은 글 순서대로, 17:00 완료선)",
+   "due": "2026-12-02",
+   "cmd": "python -m studio.pubready --code D2-23",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "h149-thumb-photo-1201",
+   "added": "2026-12-01",
+   "what": "H1-49 제야음악회 썸네일 — 사장님 18:25 사진 1장 허락·이부장 받음(insta/_src/h149_orchestra.jpg) → 이과장 썸네일·pubqueue add 확인",
+   "due": "2026-12-02",
+   "cmd": "python -m studio.pubqueue list",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "deploy-thumb-595",
+   "added": "2026-12-01",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(595_sac_new_year_concert.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-01",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상"
+  },
+  {
+   "id": "deploy-bundle-1201-night",
+   "added": "2026-12-01",
+   "what": "deploy.bat 1회 묶음 — 썸네일 595 H1-49 제야음악회·596 D2-23·597 H1-50·598 E4-18·599 A1-29 + 폰 원고(rv_*). H1-49 V0 결과 받은 뒤·02:00 결재함 상정 전 실행 → 썸네일 200 확인 → 카톡 한 줄",
+   "due": "2026-12-02",
+   "cmd": "curl -s -o /dev/null -w %{http_code} https://magsori-wq.github.io/lifeinfo-console/thumbs/595_sac_new_year_concert.png",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "v0reject-h1-49",
+   "added": "2026-12-01",
+   "what": "🔴 V0 반려 확인 요청 — H1-49 「2026 예술의전당 제야음악회 12월 31일 22시 — R석 12만원, 」. 검사자 v0에이전트 · 2026-12-01T18:41. 반려 사유(전문): 가치 4요소는 충족(환불 달력·날짜별 환불액·할인 계산·가상사례·함정5·탈락사유 · SN=73992 원문 12-01 대조 일치). 반려=자기모순·출처 오류. 고치면 통과: ①156행 바이라인 「썸네일 사진: 공연장 무대 조명 참고 사진(Pexels)」→「썸네일 사진: Koreanpops / Wikimedia Commons, CC BY-SA 4.0(원본에 글자를 얹어 편집) — 참고 사진이며 이번 제야음악회 사진이 아닙니다」 ②6행 캡션 크레딧 뒤에 「(원본을 잘라 글자를 얹었습니다)」 추가(BY-SA 변경표시) ③96행 「B석은 무대를 앞에서 보는 자리」·「정면에서 보는 쪽을 원하면 B석」은 원문에 근거 없음 → 「B석 위치(층·구역)는 좌석 배치도에서 확인, 합창석은 무대 뒤편 객석」 식으로 낮추거나 배치도로 확인 후 출처 표기 ④70행 할인 「14가지」→원문 목록 16줄이므로 「16가지」 또는 개수 삭제 ⑤110행 가상 사례 전제 「초등학생 자녀 둘」과 「막내가 2020년생이라면」이 충돌 → 변형을 별도 문장(「만약 막내가 2020년생이면」)으로 분리. 권고(비차단): 12/21은 월요일=콜센터 휴무·방문 화~일 → 전액환불 마지막 날은 인터넷(23:59)만 가능하다는 함정 추가. 재검사=위 5행 diff만. (같은 내용: `python -m studio.v0check gate --code H1-49`) 고치면 이 항목은 재검사 통과 시 자동으로 닫힌다. 이 항목이 열려 있는 동안 그 글은 발행되지 않는다. 반려가 과하다고 보이면 관제탑에 말할 것 — 판정을 다시 본다. 【권고】고쳐서 재검사 — 승인하시면 관제탑이 수정 지시서를 냅니다. 【근거】반려 사유 위. 【위험】접으면 그 글 재고가 빠진다.",
+   "due": "2026-12-01",
+   "cmd": "python -m studio.v0check gate --code H1-49",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "by": "이부장"
   }
  ]
 }
