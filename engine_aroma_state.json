@@ -1,24 +1,15 @@
 {
- "at": "2026-12-01 11:04:45",
+ "at": "2026-12-01 11:36:47",
  "errors": [],
  "rows": [
   {
    "code": "AM-BO-019",
    "approvals": [],
-   "title": "티빙동시시청2월변경계산",
-   "last_file_at": "2026-12-01 02:02",
+   "title": "seg1",
+   "last_file_at": "2026-12-01 11:29",
    "stage": "v0",
    "label": "V0 단계",
    "detail": "_v0_AM-BO-019_20261201_r3.md · PASS"
-  },
-  {
-   "code": "AM-SP-030",
-   "approvals": [],
-   "title": "K리그2준플레이오프무승부승격조건",
-   "last_file_at": "2026-12-01 08:50",
-   "stage": "v0",
-   "label": "V0 단계",
-   "detail": "_v0_AM-SP-030_20261201_r2.md · PASS"
   }
  ],
  "old_inflight": [],
@@ -30,6 +21,15 @@
   }
  ],
  "recent_published": [
+  {
+   "code": "AM-SP-030",
+   "approvals": [],
+   "title": "K리그2 준플레이오프 무승부면 서울E·대구 진출 — 부산은 2연승해야 바로 승격",
+   "last_file_at": "2026-12-01 11:06",
+   "stage": "published",
+   "label": "게시됨",
+   "detail": "2026-12-01 11:20"
+  },
   {
    "code": "AM-DG-025",
    "approvals": [],
@@ -74,18 +74,9 @@
    "stage": "published",
    "label": "게시됨",
    "detail": "2026-11-30 04:4x"
-  },
-  {
-   "code": "AM-SP-029",
-   "approvals": [],
-   "title": "프로농구 순위 6강 경계 — 3위부터 9위까지 7팀이 승차 2경기 안",
-   "last_file_at": "2026-11-30 04:23",
-   "stage": "published",
-   "label": "게시됨",
-   "detail": "2026-11-30 04:3x"
   }
  ],
- "published_total": 99,
+ "published_total": 100,
  "rev_wait": [],
  "cats": {
   "window": 14,
@@ -212,7 +203,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-01 11:04:26",
+   "last_at": "2026-12-01 11:36:30",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -259,7 +250,7 @@
    "node": "이대리 🙋·⏸·👤 → 이부장 즉시",
    "last_at": "2026-12-01 01:09:46",
    "src": "now_log(bid=aroma)",
-   "today_n": 13,
+   "today_n": 15,
    "note": "횟수는 전체 세션",
    "at_node": ""
   },
@@ -275,7 +266,7 @@
   {
    "name": "aromapv 자동 동기",
    "node": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사)",
-   "last_at": "2026-12-01 08:50",
+   "last_at": "2026-12-01 11:23",
    "src": "webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다)",
    "today_n": null,
    "note": "복사된 미리보기 96개",
@@ -284,10 +275,10 @@
  ],
  "unit": {
   "who": "이대리",
-  "state": "대기",
+  "state": "대기(보고 완료·다음 지시 기다림)",
   "jobs": 0,
-  "last_min": 123,
-  "cur": "[이부장 접수 09:00] 이대리 SP-024 미리보기 자리표",
+  "last_min": 12,
+  "cur": "✅ AM-SP-030 게시 https://blog.naver.",
   "lvl": "ok"
  },
  "open_requests": [],
@@ -296,14 +287,8 @@
   "v0": [
    {
     "code": "AM-BO-019",
-    "title": "티빙동시시청2월변경계산",
-    "min": 542,
-    "lvl": "ok"
-   },
-   {
-    "code": "AM-SP-030",
-    "title": "K리그2준플레이오프무승부승격조건",
-    "min": 134,
+    "title": "seg1",
+    "min": 7,
     "lvl": "ok"
    }
   ],
@@ -348,6 +333,11 @@
   },
   "naver": {
    "done": [
+    {
+     "code": "AM-SP-030",
+     "title": "K리그2 준플레이오프 무승부면 서울E·대구 진출 — 부산은 2연승해야 바로 승격",
+     "url": "https://blog.naver.com/aroma-mag/224499471183"
+    },
     {
      "code": "AM-DG-025",
      "title": "닌텐도 스위치 12월 신작 19종, 3일·10일 두 목요일에 15종 몰렸다",
@@ -856,9 +846,9 @@
  },
  "kpi": {
   "today": "2026-12-01",
-  "done_today": 2,
-  "published_today": 2,
-  "boss_wait": 1,
+  "done_today": 3,
+  "published_today": 3,
+  "boss_wait": 0,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -880,10 +870,10 @@
  "units": [
   {
    "who": "이대리",
-   "state": "대기",
+   "state": "대기(보고 완료·다음 지시 기다림)",
    "jobs": 0,
-   "last_min": 123,
-   "cur": "[이부장 접수 09:00] 이대리 SP-024 미리보기 자리표",
+   "last_min": 12,
+   "cur": "✅ AM-SP-030 게시 https://blog.naver.",
    "lvl": "ok"
   },
   {
@@ -895,10 +885,10 @@
  "drivers": [
   {
    "who": "이대리",
-   "state": "대기",
+   "state": "대기(보고 완료·다음 지시 기다림)",
    "jobs": 0,
-   "last_min": 123,
-   "cur": "[이부장 접수 09:00] 이대리 SP-024 미리보기 자리표",
+   "last_min": 12,
+   "cur": "✅ AM-SP-030 게시 https://blog.naver.",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
   },
@@ -918,7 +908,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 1건"
+   "state": "대기"
   }
  ],
  "suppliers": [
@@ -926,7 +916,7 @@
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
    "ran": true,
-   "at": "08:50",
+   "at": "11:29",
    "today": 5,
    "lvl": "ok",
    "order": null,
@@ -944,7 +934,7 @@
  "producers": [
   {
    "who": "이대리",
-   "made": "오늘 새 글 게시 2편 · 파일이 움직인 글 5편",
+   "made": "오늘 새 글 게시 3편 · 파일이 움직인 글 5편",
    "codes": [
     "AM-BO-019",
     "AM-DG-025",
@@ -954,17 +944,15 @@
    ]
   }
  ],
- "approvals": [
-  {
-   "kind": "aroma",
-   "id": "aroma-bo019-1201",
-   "what": "【권고】방송·OTT 새 글 AM-BO-019 「티빙 동시시청 한시 4대 1월 31일 종료, 스탠다드 1대당 월 6,750원」(42자) 발행 승인",
-   "by": "이대리",
-   "waited": ""
-  }
- ],
+ "approvals": [],
  "edits": [],
  "today_events": [
+  {
+   "code": "AM-DG-025",
+   "stage": "proc",
+   "at": "2026-12-01 00:48:07",
+   "src": "파일 수정 시각"
+  },
   {
    "code": "AM-SP-024",
    "stage": "proc",
@@ -975,12 +963,6 @@
    "code": "AM-SP-030",
    "stage": "proc",
    "at": "2026-12-01 01:38:59",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-DG-025",
-   "stage": "proc",
-   "at": "2026-12-01 00:48:07",
    "src": "파일 수정 시각"
   },
   {
@@ -1016,8 +998,20 @@
   {
    "code": "aroma-sp024-upd-1201",
    "stage": "boss",
+   "at": "2026-12-01 11:05:39",
+   "src": "결재 커밋 시각"
+  },
+  {
+   "code": "aroma-bo019-1201",
+   "stage": "boss",
+   "at": "2026-12-01 11:06:17",
+   "src": "결재 커밋 시각"
+  },
+  {
+   "code": "AM-SP-030",
+   "stage": "naver",
    "at": "",
-   "src": "watch done_at(날짜뿐)"
+   "src": "db.json published(날짜만)"
   },
   {
    "code": "AM-DG-025",
@@ -1065,7 +1059,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-01 11:04:26",
+     "chip": "2026-12-01 11:36:30",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1096,7 +1090,7 @@
      "head": "ASIDE_ALERT",
      "lvl": "ok",
      "chip": "2026-12-01 01:09:46",
-     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 13회 · 횟수는 전체 세션"
+     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 15회 · 횟수는 전체 세션"
     },
     {
      "head": "ROUTINE_DONE",
@@ -1107,7 +1101,7 @@
     {
      "head": "aromapv 자동 동기",
      "lvl": "ok",
-     "chip": "2026-12-01 08:50",
+     "chip": "2026-12-01 11:23",
      "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 96개"
     }
    ]
@@ -1193,9 +1187,14 @@
    ]
   },
   {
-   "title": "✅ 최근 게시 · 전체 99편",
+   "title": "✅ 최근 게시 · 전체 100편",
    "empty": "게시 기록 없음",
    "rows": [
+    {
+     "head": "AM-SP-030",
+     "chip": "2026-12-01",
+     "sub": "K리그2 준플레이오프 무승부면 서울E·대구 진출 — 부산은 2연승해야 바로 승격"
+    },
     {
      "head": "AM-DG-025",
      "chip": "2026-12-01",
@@ -1220,11 +1219,6 @@
      "head": "AM-DG-024",
      "chip": "2026-11-30",
      "sub": "엑스박스 게임패스 가격 4종, 1년 총액 129,600원~228,000원"
-    },
-    {
-     "head": "AM-SP-029",
-     "chip": "2026-11-30",
-     "sub": "프로농구 순위 6강 경계 — 3위부터 9위까지 7팀이 승차 2경기 안"
     }
    ]
   }
