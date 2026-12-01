@@ -43049,6 +43049,16 @@
    "by": "이부장",
    "done_at": "2026-12-01",
    "result": "A3-20 라이브 검수: url 200 · og:title 일치 · image_src 591_nps_rate_2027.png 200 · 라벨 1개(정부지원) · 10.0%·150,000 존재 · run 46582947524 success — 전 항목 ✅"
+  },
+  {
+   "id": "aff-source-lost-1201",
+   "added": "2026-12-01",
+   "what": "G1-41·C4-13 affiliate none 이 원본 docs/affiliate_data.json 에 없고 파생 webapp/affiliate.json 만 커밋됨(84bbb17cc·158f5d380). 14:28 pubready ✅ → 14:42 ⛔. 원본이 어디서 되돌려졌는지(syncorigin 되돌림 목록?) 원인 확인",
+   "due": "2026-12-02",
+   "cmd": "python -c \"from studio.affiliate import blogspot_decision as b;print(b('G1-41'),b('C4-13'))\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
