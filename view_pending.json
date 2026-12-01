@@ -1,7 +1,8 @@
 {
- "computed_at": "2026-12-02 06:41:40",
- "source_head": "11131deca646",
+ "computed_at": "2026-12-02 07:19:04",
+ "source_head": "a565ab3bb2cb",
  "ids": [
+  "C1-27",
   "D3-21",
   "E1-06"
  ],
@@ -38,7 +39,7 @@
    "code": "E1-06",
    "title": "12월 3일부터 통신 최적요금제 고지 — 통신3사 후불 가입자가 받을 안내와 고지 시기",
    "go": false,
-   "v0": null,
+   "v0": "pass",
    "files": [
     {
      "label": "초안 통신최적요금제고지_글_HTML.txt",
@@ -60,10 +61,45 @@
     }
    ],
    "light": "todo"
+  },
+  {
+   "code": "C1-27",
+   "title": "거동 불편한 중증장애인 집에서 재활치료 — 12월 1일부터 방문재활, 본인부담 10%·연 24회",
+   "go": false,
+   "v0": null,
+   "files": [
+    {
+     "label": "초안 방문재활서비스신규도입_글_HTML.txt",
+     "path": "방문재활서비스신규도입_글_HTML.txt",
+     "img": false,
+     "exists": true
+    },
+    {
+     "label": "썸네일",
+     "path": "thumbs/604_home_rehab.png",
+     "img": true,
+     "exists": true
+    },
+    {
+     "label": "썸네일(네이버)",
+     "path": "thumbs_naver/604_home_rehab.png",
+     "img": true,
+     "exists": true
+    }
+   ],
+   "light": "todo"
   }
  ],
  "actions": [],
  "actionsFuture": [
+  {
+   "id": "toss-aside-login-1202",
+   "what": "토스 쉐어링크 Aside 로그인 풀림 — 이슈상품 루틴8·9 조회 차단 (루틴8 12-02 막힘 · 사장님이 Aside 에서 토스 비즈니스 재로그인)",
+   "due": "2026-12-03",
+   "cmd": "python tools/aside_read.py \"https://sharelink.toss.im/integration/api-key\" --wait 8 --max 3000",
+   "state": "todo",
+   "kind": "action"
+  },
   {
    "id": "postpartum-source-20261128",
    "what": "산후조리비 국가 원문 미확보(복지부·정책브리핑·복지로·건강보험공단 curl/WebFetch/Aside 실패) · 후보 주제가 G1-14 와 겹침",
