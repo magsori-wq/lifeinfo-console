@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03 02:14:23",
+ "at": "2026-12-03 02:25:28",
  "errors": [],
  "rows": [],
  "old_inflight": [],
@@ -193,7 +193,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-03 02:14:08",
+   "last_at": "2026-12-03 02:25:08",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -232,15 +232,15 @@
    "last_at": "",
    "src": "tick owed(aroma 건)",
    "today_n": null,
-   "note": "aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 12회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
+   "note": "aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 4분째 (15분 넘으면 경보) · 오늘 13회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
    "at_node": ""
   },
   {
    "name": "ASIDE_ALERT",
    "node": "이대리 🙋·⏸·👤 → 이부장 즉시",
-   "last_at": "2026-12-02 18:11:56",
+   "last_at": "2026-12-03 02:20:30",
    "src": "now_log(bid=aroma)",
-   "today_n": 2,
+   "today_n": 4,
    "note": "횟수는 전체 세션",
    "at_node": ""
   },
@@ -265,10 +265,10 @@
  ],
  "unit": {
   "who": "이대리",
-  "state": "대기",
+  "state": "⏸ 대기(남의 차례)",
   "jobs": 0,
-  "last_min": 42,
-  "cur": "▶ 12-03 01:40 루틴10 보충: SP-030 준PO ",
+  "last_min": 4,
+  "cur": "⏸ 대기 02:2x — aroma-sp030-upd-1203 ",
   "lvl": "ok"
  },
  "open_requests": [],
@@ -836,7 +836,7 @@
   "today": "2026-12-03",
   "done_today": 0,
   "published_today": 0,
-  "boss_wait": 1,
+  "boss_wait": 0,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -858,10 +858,10 @@
  "units": [
   {
    "who": "이대리",
-   "state": "대기",
+   "state": "⏸ 대기(남의 차례)",
    "jobs": 0,
-   "last_min": 42,
-   "cur": "▶ 12-03 01:40 루틴10 보충: SP-030 준PO ",
+   "last_min": 4,
+   "cur": "⏸ 대기 02:2x — aroma-sp030-upd-1203 ",
    "lvl": "ok"
   },
   {
@@ -873,10 +873,10 @@
  "drivers": [
   {
    "who": "이대리",
-   "state": "대기",
+   "state": "⏸ 대기(남의 차례)",
    "jobs": 0,
-   "last_min": 42,
-   "cur": "▶ 12-03 01:40 루틴10 보충: SP-030 준PO ",
+   "last_min": 4,
+   "cur": "⏸ 대기 02:2x — aroma-sp030-upd-1203 ",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
   },
@@ -896,7 +896,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 1건"
+   "state": "대기"
   }
  ],
  "suppliers": [
@@ -928,15 +928,7 @@
    ]
   }
  ],
- "approvals": [
-  {
-   "kind": "aroma",
-   "id": "aroma-sp030-upd-1203",
-   "what": "【권고】AM-SP-030(K리그2 준PO) 라이브 글에 12/2 결과 업데이트 박스 삽입 — 서울E 1:1 부산·대구 1:1 화성, 무승부 규칙",
-   "by": "이대리",
-   "waited": ""
-  }
- ],
+ "approvals": [],
  "edits": [],
  "today_events": [
   {
@@ -944,6 +936,12 @@
    "stage": "proc",
    "at": "2026-12-03 01:25:13",
    "src": "파일 수정 시각"
+  },
+  {
+   "code": "aroma-sp030-upd-1203",
+   "stage": "boss",
+   "at": "2026-12-03 02:14:47",
+   "src": "결재 커밋 시각"
   }
  ],
  "incidents": [],
@@ -979,7 +977,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-03 02:14:08",
+     "chip": "2026-12-03 02:25:08",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1004,13 +1002,13 @@
      "head": "TOWER_OWED",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 12회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
+     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 4분째 (15분 넘으면 경보) · 오늘 13회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
     },
     {
      "head": "ASIDE_ALERT",
      "lvl": "ok",
-     "chip": "2026-12-02 18:11:56",
-     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 2회 · 횟수는 전체 세션"
+     "chip": "2026-12-03 02:20:30",
+     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 4회 · 횟수는 전체 세션"
     },
     {
      "head": "ROUTINE_DONE",

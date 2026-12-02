@@ -44386,8 +44386,10 @@
    "due": "2026-12-03",
    "cmd": "grep -c \"환수 통지에 이의\" /c/lifeinfo/docs/qa_enrich/A3-01_after.html   (기대 0 또는 추론 표시 문장 동반)",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "A3-01 정정본 재검수 합격 6/6(환수 문자열 0·Q3 탈락·감액 한정·30초 법문 일치·JSON-LD 일치·삭제 0·출처+기준일 3/3). 단 「조합 해석」 문자열은 0건(의미 표시는 있음) — docs/qa_enrich/verify_A3-01_recheck_20261203.md"
   },
   {
    "id": "kakao-cards-1203",
@@ -44397,6 +44399,36 @@
    "cmd": "python -m studio.draftfind H1-54",
    "owner": "claude",
    "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-A3-02-1203",
+   "added": "2026-12-03",
+   "what": "A3-02 Q&A 검수 불합격 1건: Q1 답변이 령 제45조③을 확정문으로 옮김(원문 「할 수 있다」·「증명하면 그러하지 아니하다」 누락, 「국세 자료」는 원문에 없음) — 이과장 수정 지시 대상",
+   "due": "2026-12-03",
+   "cmd": "PYTHONIOENCODING=utf-8 python -m studio.watch list",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-A3-02-0203",
+   "added": "2026-12-03",
+   "what": "A3-02 정정본 재검수(이과장 정정 보고 뒤 verify 에이전트)",
+   "due": "2026-12-03",
+   "cmd": "grep -c '조문 조합 해석' docs/qa_enrich/A3-02_after.html",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "toss-sharelink-login-1203",
+   "added": "2026-12-03",
+   "what": "토스 쉐어링크 상품 조사 막힘(루틴8 12-02 07:12): ① 상품정보 API=SHARELINK_OPENAPI_PARTNER_NOT_AUTHORIZED(12-03 02:2x 재실측 동일 · 인증 요청 메일은 발송됨, 토스 회신 0건) ② Aside 쉐어링크 로그인 풀림(토스 비즈니스 비밀번호 12-02 13:31 변경 메일 확인 — 새 비밀번호로 Aside 에서 한 번 재로그인 필요, 비밀번호는 사장님만 입력). 풀리면 루틴8·9 상품 후보 재개",
+   "due": "2026-12-03",
+   "cmd": "python -m studio.productprop collect",
+   "owner": "user",
+   "state": "todo",
    "by": "이부장"
   }
  ]
