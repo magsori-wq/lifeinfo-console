@@ -44398,8 +44398,10 @@
    "due": "2026-12-03",
    "cmd": "python -m studio.draftfind H1-54",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "글감 카드 4건·C1-25 발행 카드가 결재함에 올라간 것 확인(approvalcount 05:40). B3-09 는 발행 완료로 제외"
   },
   {
    "id": "verify-A3-02-1203",
@@ -44546,14 +44548,15 @@
   {
    "id": "verify-B3-04-1203",
    "added": "2026-12-03",
-   "what": "qa1202 B3-04 IRP Q&A 초안 검수(판정만, docs/verify_B3-04_20261203.md)",
+   "what": "B3-04 §5·마무리 1,500만원 나눠 받기 설명이 Q&A Q2 인출 순서와 어긋남 + C2-06·B1-01 본문 상충 — fixer 수정 후 재검수, 통과 전에는 라이브 결재 카드에서 제외",
    "due": "2026-12-03",
-   "cmd": "python -m studio.watch show",
+   "cmd": "python -c \"print(open('docs/verify_qa_fix7_20261203.md',encoding='utf-8').read())\"",
    "owner": "claude",
    "state": "done",
    "by": "이부장",
    "done_at": "2026-12-03",
-   "result": "03:29 verify 합격 6/6, 별건 3건 일괄 go 카드로"
+   "result": "03:29 verify 합격 6/6, 별건 3건 일괄 go 카드로",
+   "kind": "action"
   },
   {
    "id": "verify-C1-09-1203",
@@ -44756,6 +44759,47 @@
    "verify": "python -c \"from studio import asidequeue as a; print(a._go_at('B3-09'), a._go_at('H1-54'))\"",
    "kind": "approve",
    "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "b309-gate-block-1203",
+   "added": "2026-12-03",
+   "what": "B3-09·H1-54 게이트⑤: 결재함 approve-b309-h154-sns-1203 승인 오면 코드별 빈 커밋 「[이부장] 결재 회수 기록: publish_go <코드> — 사장님 …「원문」」 2건. 원문 = 채팅·폰이면 받은 말 그대로 / CP 버튼이면 「CP 승인 버튼: approve-b309-h154-sns-1203」+「[사장님] 결재: watch_approve」 커밋 해시를 본문에. 그 뒤 _go_at 확인 → 이과장 통지. approve_server close publish_go 금지(큐 항목 없음). 승인 없으면 아무것도 하지 않음. 17:00 마감",
+   "due": "2026-12-03",
+   "cmd": "python -c \"from studio import asidequeue as a; print(a._go_at('B3-09'), a._go_at('H1-54'))\"",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "e419-title-premise-1203",
+   "added": "2026-12-03",
+   "what": "E4-19 「5G SA 전국망 12월 시작」 카드 제목 전제 오류(SA 여도 상단 아이콘은 5G — LG U+ FAQ): 사장님 승인 시 자동 초안 지시서에 addendum(설정 메뉴 확인·LG U+ 기준만 확보)·제목 수정. F4-42 초안의 화천 접수지난 행도 발행 전 제거",
+   "due": "2026-12-03",
+   "cmd": "docs/verify_docflow_cards_20261203.md 확인",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "c125-go-protect-1203",
+   "added": "2026-12-03",
+   "what": "C1-25 발행 승인(go) 직후: _go_at('C1-25') 확인 + webapp/audit.json 보존(발행 run 시작 전이면 경로 지정 커밋, run 중이면 scratchpad 에 사본). 감사기록 유실 원인 미해결(maint1203audit)",
+   "due": "2026-12-03",
+   "cmd": "python -c \"from studio import asidequeue as a; print(a._go_at('C1-25'))\"",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "approve-h154-photo-1203",
+   "added": "2026-12-03",
+   "what": "【권고】H1-54 「두번째 시그널 12월 7일 첫방송」 참고 사진 1장 내려받기 허락 — Baofeng UV-5R transceiver.jpg(무전기) · 1,394KB · Wikimedia Commons · CC BY-SA 4.0",
+   "due": "2026-12-03",
+   "cmd": "채팅 한 줄: 승인: approve-h154-photo-1203 (사진 보기 https://commons.wikimedia.org/wiki/File:Baofeng_UV-5R_transceiver.jpg) 【근거】보유 사진 중 소재에 맞는 미사용분이 없음(이과장 확인), 같은 사진 재사용은 하지 않음. 【위험】CC BY-SA 4.0 이라 촬영자(Варвара Каминская)·라이선스를 함께 적어야 하고 편집본도 같은 라이선스가 됨. 드라마 소품이 아니므로 「참고 사진」 표기. 파일은 아직 내려받지 않았고 이과장·이부장 모두 사진을 열어 보지 않음. 거절하면 다른 후보를 다시 찾음.",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
    "by": "이부장"
   }
  ]
