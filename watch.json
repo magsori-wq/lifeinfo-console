@@ -44011,11 +44011,13 @@
    "id": "source-a321-b309-confirm-1202",
    "added": "2026-12-02",
    "what": "A3-21 기초연금 2027 개편안·B3-09 배우자공제 소득요건 300만 확정여부 1차출처 확인 중 (출처관 시작 12-02)",
-   "due": "2026-12-02",
+   "due": "2026-12-03",
    "cmd": "docs/source_A3-21_B3-09_확정여부_20261202.md 확인",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-02",
+   "result": "파일 작성 docs/source_A3-21_B3-09_확정여부_20261202.md · A3-21 미확정(정부안)·B3-09 미확정 · 재확인은 source-a321-b309-recheck-1203"
   },
   {
    "id": "h-break-law-unread-1202",
@@ -44030,12 +44032,32 @@
   {
    "id": "xlink-d321",
    "added": "2026-12-02",
-   "what": "🔗 D3-21 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code D3-21",
+   "what": "🔗 D3-21 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code D3-21",
    "due": "2026-12-02",
    "cmd": "python studio/blogger.py crosslink --code D3-21",
    "owner": "claude",
    "state": "todo",
    "by": "naver-link"
+  },
+  {
+   "id": "source-a321-b309-recheck-1203",
+   "added": "2026-12-02",
+   "what": "A3-21·B3-09 확정여부 재확인: 12-02 판정=둘 다 미확정(정부안). 2027예산 본회의 결과·소득세법 제50조(현행 100만)·기초연금법 제8조(현행 20%)·열린국회정보 nwbpacrgavhjryiph 소득세법/기초연금법 처리건수. 파일 docs/source_A3-21_B3-09_확정여부_20261202.md",
+   "due": "2026-12-03",
+   "cmd": "python tools/aside_read.py https://www.law.go.kr/법령/소득세법/제50조 --frames --max 600000 (제50조 100만 여부) + 열린국회정보 nwbpacrgavhjryiph BILL_NM=소득세법/기초연금법 UTF-8 인코딩 조회",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-H1-54-1202",
+   "added": "2026-12-02",
+   "what": "검수 ❌: H1-54 두번째시그널 — 관심근거 2개 중 확인 1개 이하(naverkw 0건 기록·3. 유입 미확인), verify 는 picked 0건이라 미실행",
+   "due": "2026-12-02",
+   "cmd": "python -m studio.naverkw 두번째시그널",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
