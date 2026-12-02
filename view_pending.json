@@ -1,44 +1,68 @@
 {
- "computed_at": "2026-12-02 07:25:44",
- "source_head": "8452aed11df0",
+ "computed_at": "2026-12-02 02:31:43",
+ "source_head": "661e6f97f5e4",
  "ids": [
   "C1-27",
   "D3-21",
   "E1-06"
  ],
- "posts": [],
- "publish": [
+ "posts": [
   {
    "code": "D3-21",
    "title": "은퇴자마을 입주 자격은 만 55세 이상·중위소득 200% 이하 — 의견은 1월 12일까지 낼 수 있다(입법예고)",
-   "go": false,
-   "v0": "pass",
-   "files": [
-    {
-     "label": "초안 은퇴자마을입법예고_글_HTML.txt",
-     "path": "은퇴자마을입법예고_글_HTML.txt",
-     "img": false,
-     "exists": true
+   "slug": "은퇴자마을입법예고",
+   "eng": "retiree_village",
+   "ch": {
+    "naver": {
+     "url": null,
+     "files": [
+      {
+       "label": "네이버 원고",
+       "path": "osmu/네이버용_은퇴자마을입법예고.txt",
+       "img": false,
+       "exists": false
+      },
+      {
+       "label": "첨부 이미지",
+       "path": "thumbs_naver/602_retiree_village.png",
+       "img": true,
+       "exists": true
+      }
+     ],
+     "light": "todo"
     },
-    {
-     "label": "썸네일",
-     "path": "thumbs/602_retiree_village.png",
-     "img": true,
-     "exists": true
+    "threads": {
+     "url": null,
+     "files": [
+      {
+       "label": "쓰레드 캡션",
+       "path": "osmu/쓰레드용_은퇴자마을입법예고.txt",
+       "img": false,
+       "exists": false
+      }
+     ],
+     "light": "todo"
     },
-    {
-     "label": "썸네일(네이버)",
-     "path": "thumbs_naver/602_retiree_village.png",
-     "img": true,
-     "exists": true
+    "instagram": {
+     "url": null,
+     "files": [
+      {
+       "label": "인스타 캡션",
+       "path": "insta/캡션_은퇴자마을입법예고.txt",
+       "img": false,
+       "exists": false
+      }
+     ],
+     "light": "todo"
     }
-   ],
-   "light": "todo"
-  },
+   }
+  }
+ ],
+ "publish": [
   {
    "code": "E1-06",
    "title": "12월 3일부터 통신 최적요금제 고지 — 통신3사 후불 가입자가 받을 안내와 고지 시기",
-   "go": false,
+   "go": true,
    "v0": "pass",
    "files": [
     {
@@ -60,12 +84,12 @@
      "exists": true
     }
    ],
-   "light": "todo"
+   "light": "ready"
   },
   {
    "code": "C1-27",
    "title": "거동 불편한 중증장애인 집에서 재활치료 — 12월 1일부터 방문재활, 본인부담 10%·연 24회",
-   "go": false,
+   "go": true,
    "v0": "pass",
    "files": [
     {
@@ -87,19 +111,11 @@
      "exists": true
     }
    ],
-   "light": "todo"
+   "light": "ready"
   }
  ],
  "actions": [],
  "actionsFuture": [
-  {
-   "id": "toss-aside-login-1202",
-   "what": "토스 쉐어링크 Aside 로그인 풀림 — 이슈상품 루틴8·9 조회 차단 (루틴8 12-02 막힘 · 사장님이 Aside 에서 토스 비즈니스 재로그인)",
-   "due": "2026-12-03",
-   "cmd": "python tools/aside_read.py \"https://sharelink.toss.im/integration/api-key\" --wait 8 --max 3000",
-   "state": "todo",
-   "kind": "action"
-  },
   {
    "id": "postpartum-source-20261128",
    "what": "산후조리비 국가 원문 미확보(복지부·정책브리핑·복지로·건강보험공단 curl/WebFetch/Aside 실패) · 후보 주제가 G1-14 와 겹침",
