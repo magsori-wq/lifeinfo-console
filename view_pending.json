@@ -1,9 +1,10 @@
 {
- "computed_at": "2026-12-03 06:51:19",
- "source_head": "2471991f4d1c",
+ "computed_at": "2026-12-03 08:24:19",
+ "source_head": "7acd0fcc0275",
  "ids": [
   "C1-25",
   "H1-54",
+  "apikey-rotate-1203",
   "mail-security-1202",
   "toss-sharelink-login-1203"
  ],
@@ -95,6 +96,14 @@
   }
  ],
  "actions": [
+  {
+   "id": "apikey-rotate-1203",
+   "what": "【권고】Anthropic API 키 교체 — 12-03 아침 세션 기록에 키 값 전체가 찍혔습니다",
+   "due": "2026-12-03",
+   "cmd": "【권고】Anthropic Console 의 API Keys 에서 그 키를 삭제하고 새로 발급한 뒤, PC 환경변수 LIFEINFO_ANTHROPIC_KEY 값을 새 것으로 바꿔 주세요. 키 값은 어디에도 붙여 넣지 마세요.\n【근거】이과장 보고: 환경변수를 검색하다가 키 값 전체가 그 세션 출력(대화 기록)에 찍혔고, 값은 다른 곳에 옮기지 않았다고 합니다. 대화 기록은 PC 파일에 남고 모델 서버로도 전송됩니다.\n【위험】그대로 두면 기록을 볼 수 있는 사람이 크레딧을 쓸 수 있습니다. 삭제하면 새 값을 넣기 전까지 이 키를 쓰는 것은 멈춥니다. studio·tools·.github 코드에서는 이 이름을 쓰는 곳을 찾지 못했습니다(다른 폴더·프로그램은 못 쟀습니다).",
+   "state": "todo",
+   "kind": "action"
+  },
   {
    "id": "mail-security-1202",
    "what": "본인이 한 것인지 확인(본인이면 무시): ① 12-02 15:52 네이버 새 기기 로그인(ID mags****·Android Chrome·IP 182.224.194.43) 「직접 로그인한 것이 아니라면 비밀번호를 변경하고 '전체 로그아웃'」 ② 12-02 16:30 Pickle 앱에 구글 계정 3개(본계정·8975·aroma) 데이터 액세스 허용 「허용하지 않으셨다면 다른 사람이 내 Google 계정 데이터에 액세스하려는 것일 수도」. 안 하면: 본인이 아니었다면 타인이 계정·데이터에 계속 접근할 수 있음. 어떻게: 구글 연결 화면에서 3계정 각각 Pickle 삭제 / 네이버 기기 화면에서 비밀번호 변경·전체 로그아웃. 구글 https://myaccount.google.com/connections · 네이버 https://nid.naver.com/user2/help/userLoginLog.nhn?m=viewRegistedDevice",

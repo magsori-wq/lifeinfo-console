@@ -44911,8 +44911,10 @@
    "due": "2026-12-03",
    "cmd": "python -m studio.batchboard order --id maint1203audit",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "원인 = blogger.py 무인 판정(분류기 아님). 2f652f82d 로 교차링크 경로 수리·검수 합격. H1-54 는 지시서 addendum 07:45 로 보류 해제(라이브 확인은 xlink-h154-retry-1203). 남은 것 = verify-maint1203audit-A-1203"
   },
   {
    "id": "afflink-20261203-1",
@@ -44941,6 +44943,70 @@
    "what": "C2-34 ②선별 처리=drop(C1-14 중복). 남은 것: C1-14·C2-01 의 미수검 안내가 공단 「전년도 미수검자 추가등록」과 어긋나 보강 여부 판단",
    "due": "2026-12-04",
    "cmd": "python -m studio.topicprop list",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-maint1203audit-A-1203",
+   "added": "2026-12-03",
+   "what": "정비: 공용 _unattended 의 tty 추론·선언 우선 정리 + gmailread 주석 정정 확인",
+   "due": "2026-12-03",
+   "cmd": "python -m studio.batchboard order --id maint1203audit",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "검수 ✅ 2f652f82d(교차링크 경로) · cdb0ed53c·0c85defb8(우회 안내 삭제·_unattended·표식 기록·verify.md) — verify 에이전트 08:10, 시험 29건 OK·enginemap 통과. 남은 것=표식 실측"
+  },
+  {
+   "id": "c2-checkup-correction-1203",
+   "added": "2026-12-03",
+   "what": "C2-01·C2-07 「다음 대상 연도까지 기다려야」 문장이 공단 원문(전년도 미수검자 추가등록)과 어긋남 + C1-14 한 줄 보강 — fixer 로컬 안 검수 뒤 사장님 go 카드(라이브 미변경)",
+   "due": "2026-12-03",
+   "cmd": "ls docs/c2_checkup_update",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "fable-review-mf-1203",
+   "added": "2026-12-03",
+   "what": "875f5eda0(syncorigin 원본 보존)·3f1c63e61 페이블 독립 검증 — 문서 판정 확인 뒤 반려·조건부면 정비 지시. F3-08 은 webapp/f308preview_1203.html 검수·deploy 뒤 go 카드 상정",
+   "due": "2026-12-03",
+   "cmd": "ls docs/검증_페이블_syncorigin_20261203.md webapp/f308preview_1203.html",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "페이블 판정 조건부(docs/검증_페이블_syncorigin_20261203.md) · 지적 5건 maint1203audit 에 덧붙임 08:03"
+  },
+  {
+   "id": "maint1203-routine-marks",
+   "added": "2026-12-03",
+   "what": "maint1203audit ② 루틴 표식 실측 — 다음 루틴 실행 뒤 data/routine_marks.jsonl 확인해 이부장에게 보고(mark 줄은 routinelog run_at 과 시각 대조, beat 줄이 확실한 증거) 후 maint1203audit-1 done",
+   "due": "2026-12-03",
+   "cmd": "cat C:/lifeinfo/data/routine_marks.jsonl; python -m studio.batchboard order --id routinelog",
+   "owner": "claude",
+   "state": "todo",
+   "by": "정비"
+  },
+  {
+   "id": "maint1203-mailread",
+   "added": "2026-12-03",
+   "what": "_unattended 판정 통일(cdb0ed53c) 뒤 첫 메일 브리핑 루틴(daily-email-briefing)이 정상 완료하는지 확인 — 메일 읽기 경로는 읽지 못해 영향 미확인",
+   "due": "2026-12-04",
+   "cmd": "python -m studio.batchboard order --id routinelog",
+   "owner": "claude",
+   "state": "todo",
+   "by": "정비"
+  },
+  {
+   "id": "e411-scope-1205",
+   "added": "2026-12-03",
+   "what": "E4-11 본문: 중개사 광고에 제23조의3②가 적용될 수 있는 듯 적은 2·5절 — 해석 재검토(처벌 수치는 원문 일치 확인). 시행 12-17 전",
+   "due": "2026-12-05",
+   "cmd": "grep -n 중개 docs/source_E4-11_벌칙_20261203.md",
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
