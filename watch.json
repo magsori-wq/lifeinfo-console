@@ -44158,8 +44158,10 @@
    "due": "2026-12-02",
    "cmd": "python -m studio.setgate",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-02",
+   "result": "합격(색인요청·경고는 verify-idx3 로 재확인)"
   },
   {
    "id": "idx-C1-27-1202",
@@ -44168,8 +44170,22 @@
    "due": "2026-12-02",
    "cmd": "python -m studio.gsc_log dates | grep -E 'C1-27|D3-21'",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-02",
+   "result": "verify 실측: C1-27·D3-21·E1-06 색인요청 기록 12-02 · E1-06 인스타 경고 해소 · validate FAIL 0"
+  },
+  {
+   "id": "verify-idx3-1202",
+   "added": "2026-12-02",
+   "what": "색인요청 3건·E1-06 경고 검수",
+   "due": "2026-12-02",
+   "cmd": "python -m studio.gsc_log dates",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-02",
+   "result": "합격"
   }
  ]
 }
