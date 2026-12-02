@@ -1312,6 +1312,8 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
         //    승인 버튼뿐이라 보류한 건을 닫을 길이 없었다. watch_done 에 사유를 실어 닫는다(사장님 env).
         +(x.act==='watch_approve'?btn('watch_hold',x.c,'⏸ 보류·거절(닫기)','no'):'')
         +'</div>':'')
+      // ⏸ 12-02 maint1202close — 막힘(watch_blocked) 카드는 LABEL 이 없어 위 게이트 안에 못 들어간다: 닫을 버튼이 하나도 없었다(사장님 「닫을 버튼이 없어!」).
+      +(x.act==='watch_blocked'?'<div style="margin-top:8px">'+btn('watch_hold',x.c,'⏸ 보류·거절(닫기)','no')+'</div>':'')
       // 🔴 2026-09-03 — pv-btn 을 LABEL 게이트 **밖으로** 뺀다. `LABEL` 에는
       //    publish_go·topic_approve·watch_approve·watch_done 4개만 있어서, 그 안에
       //    갇혀 있던 이 버튼이 `publish_run`(⑧ 발행 실행) 카드에서는 **아예 렌더되지도
