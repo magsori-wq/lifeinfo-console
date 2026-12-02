@@ -44710,8 +44710,20 @@
    "due": "2026-12-03",
    "cmd": "python -m studio.v0check gate --code C1-25",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "V0 통과로 해소 — 검사자 V0검사관 · 2차 남은 필수(의료급여·하위20%에 20% 적용 오독) 해소: 건보 가입자(하위20% 제외)와 전액지원 대상을 갈라 씀. 원본가치 계산예시·판단형 비교·탈락·함정·가상사례 4건. 권장(미반영): 110행 건강보험 "
+  },
+  {
+   "id": "verify-B4-01-1203-inspect",
+   "added": "2026-12-03",
+   "what": "인수검사 ❌: B4-01 합격 기록 없음(인계 「합격」 불일치 · watch verify-B4-01-1203 todo). 0e2164d3d 후 문의 창구 0건(고객센터·국세상담·126 0) — 2차 정정 3곳 중 1곳 미이행",
+   "due": "2026-12-03",
+   "cmd": "grep -c -e '문의 창구' -e '고객센터' -e '국세상담' docs/qa_enrich/B4-01_after.html",
+   "owner": "claude",
+   "state": "todo",
    "by": "이부장"
   }
  ]
