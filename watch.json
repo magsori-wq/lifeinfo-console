@@ -44315,8 +44315,21 @@
    "what": "qa1202 핵심 15편 선별 파일 확인 후 이과장에 addendum 으로 확정 목록 통보",
    "due": "2026-12-02",
    "cmd": "dir docs\\qa_pick15_20261202.md",
-   "state": "wait",
+   "state": "done",
    "owner": "claude",
+   "by": "이부장",
+   "done_at": "2026-12-02",
+   "result": "17:47 선별 파일 확인·15편 확정·이과장 addendum 통보"
+  },
+  {
+   "id": "qa-pilot-b213-go",
+   "added": "2026-12-02",
+   "what": "B2-13 새마을금고 예금자보호 글에 실전 Q&A 3문 삽입 시범 — 라이브 반영 허가. 【권고】허가(삽입분만 추가·기존 문장 무변경, 되돌리기=삽입분 제거) 【근거】3문 모두 법령 조문·기준일 표기·가상 예시 명시·확인 못 한 것 명시, 이과장 dry-run 17:48 완료·이부장이 원문 확인 【위험】Blogger 가 JSON-LD 를 지울 수 있음(지워지면 화면 Q&A만 유지), 구글 색인 효과는 반영 후 측정 전까지 미확인",
+   "due": "2026-12-02",
+   "cmd": "python -m studio.batchboard addendum --id qa1202 --text 사장님go_B2-13시범_라이브반영허가_삽입분만반영후라이브재확인보고",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
    "by": "이부장"
   }
  ]
