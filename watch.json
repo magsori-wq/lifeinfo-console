@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "items": [
   {
    "id": "intro-numbers",
@@ -44343,6 +44343,16 @@
    "cmd": "grep -c '직업안정기관이 인정해야' docs/qa_enrich/A5-01.html",
    "owner": "claude",
    "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "fuel1030-wake-0203",
+   "added": "2026-12-03",
+   "what": "3.(fuel1030) 연료 부족 깨움 도달 확인 — 01:20 SendMessage 미확인 전달",
+   "due": "2026-12-03",
+   "cmd": "python -m studio.batchboard now 2>&1 | grep -i fuel1030",
+   "owner": "claude",
+   "state": "wait",
    "by": "이부장"
   }
  ]
