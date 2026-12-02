@@ -44032,7 +44032,7 @@
   {
    "id": "xlink-d321",
    "added": "2026-12-02",
-   "what": "🔗 D3-21 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code D3-21",
+   "what": "🔗 D3-21 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code D3-21",
    "due": "2026-12-02",
    "cmd": "python studio/blogger.py crosslink --code D3-21",
    "owner": "claude",
@@ -44057,6 +44057,48 @@
    "cmd": "python -m studio.naverkw 두번째시그널",
    "owner": "claude",
    "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-D3-21-1202",
+   "added": "2026-12-02",
+   "what": "D3-21 4채널 검수 결과",
+   "due": "2026-12-02",
+   "cmd": "python -m studio.osmu_manifest table --code D3-21",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-02",
+   "result": "verify 에이전트 6항목 실측: 3채널 URL 200·네이버 제목·블로그스팟 교차링크 ✅, 색인 요청 기록만 없음(이과장 몫)"
+  },
+  {
+   "id": "topicprop-dup-drop-1202",
+   "added": "2026-12-02",
+   "what": "topicprop drop 이 같은 코드 중복 제안(B3-09 2건)에서 최신 1건만 처리 — 오래된 proposed 가 남아 선별 대기가 안 비워진다. 정비 지시서 필요",
+   "due": "2026-12-03",
+   "cmd": "python -m studio.topicprop table | grep B3-09",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "idx-D3-21-1202",
+   "added": "2026-12-02",
+   "what": "D3-21 GSC 색인 생성 요청(이과장 직접 게시 모드, 17:00 전)",
+   "due": "2026-12-02",
+   "cmd": "python -m studio.gsc_log dates | grep D3-21",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-E1-06-naver-1202",
+   "added": "2026-12-02",
+   "what": "E1-06 네이버 원고 수치 대조",
+   "due": "2026-12-02",
+   "cmd": "python -m studio.osmu_manifest table --code E1-06",
+   "owner": "claude",
+   "state": "wait",
    "by": "이부장"
   }
  ]
