@@ -44502,8 +44502,10 @@
    "due": "2026-12-03",
    "cmd": "python -m studio.v0check list",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "V0 결과 기록됨(🟡 통과, docs/v0_B3-09_20261203.md)"
   },
   {
    "id": "deploy-thumb-606",
@@ -44516,6 +44518,72 @@
    "by": "미상",
    "done_at": "2026-12-03",
    "result": "03:04 deploy.bat 실행, 606 썸네일 github.io 200 확인(03:06)"
+  },
+  {
+   "id": "verify-B2-01-1203",
+   "added": "2026-12-03",
+   "what": "B2-01 Q&A verify — ❌1건(Q3 통지 조건 문장) 정정 확인 대기",
+   "due": "2026-12-03",
+   "cmd": "type docs\\verify_B2-01_20261203.md",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "❌ 1건(Q3 통지 조건 문장 원문 대조 불일치) · 나머지 ✅ · docs/verify_B2-01_20261203.md"
+  },
+  {
+   "id": "qa-b201-refix-1203",
+   "added": "2026-12-03",
+   "what": "B2-01 Q&A 정정 후 재검수(Q3 통지 단정·Q1 메모 문구)",
+   "due": "2026-12-03",
+   "cmd": "python -m studio.batchboard order --id qa1202",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "04:07 정정 확인·재검수 합격"
+  },
+  {
+   "id": "verify-B3-04-1203",
+   "added": "2026-12-03",
+   "what": "qa1202 B3-04 IRP Q&A 초안 검수(판정만, docs/verify_B3-04_20261203.md)",
+   "due": "2026-12-03",
+   "cmd": "python -m studio.watch show",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "03:29 verify 합격 6/6, 별건 3건 일괄 go 카드로"
+  },
+  {
+   "id": "verify-C1-09-1203",
+   "added": "2026-12-03",
+   "what": "qa1202 C1-09 본인부담상한제 Q&A 검수(커밋 b03147d31)",
+   "due": "2026-12-03",
+   "cmd": "python -m studio.watch show",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-C2-06-1203",
+   "added": "2026-12-03",
+   "what": "qa1202 C2-06 어르신 예방접종 Q&A 검수(a9bfafed8)",
+   "due": "2026-12-03",
+   "cmd": "cat docs/verify_C2-06_20261203.md",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-B4-01-1203",
+   "added": "2026-12-03",
+   "what": "❌ 2건: B4-01.html L10 상속회복(제79조①)↔증여3개월(제79조②) 연결 오류 · L10 연부연납 증여 5년 단정(조특법 15년 예외 누락). 재확인 = 두 문구 제거 후 0건",
+   "due": "2026-12-03",
+   "cmd": "grep -c -e '상속회복청구소송 등 사후 사유가 생긴 경우는' -e '증여세 5년이고' docs/qa_enrich/B4-01.html",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
