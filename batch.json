@@ -1717,6 +1717,18 @@
      "run_at": "2026-12-02 09:18",
      "at": "2026-12-02 09:19",
      "actor": "미상:28bd0c6f"
+    },
+    {
+     "code": "9-lifeinfo-issue-product-pm-1202",
+     "title": "9-lifeinfo-issue-product-pm (I)",
+     "state": "done",
+     "note": "🛒 후보: 대구축산농협 팔공참한우 1++ 특미 모둠구이, 삼각살 300g · 27,360원 · 리뷰 467·평점 4.7 · 왜 지금: 연말 선물(크리스마스 D-23) — 네이버 실검색어 '크리스마스 선물'·'선물 추천' 확인. 결재함 afflink-9-issue-1202 등록. 토스 collect 는 PARTNER_NOT_AUTHORIZED 로 막혀 Aside 읽기(tools/aside_read.py)로 인기순위 확인. 김장 계열은 20년 장인김치 기게시(20261003-1)라 제외.",
+     "auto_daily": true,
+     "base_code": "9-lifeinfo-issue-product-pm",
+     "date": "2026-12-02",
+     "run_at": "2026-12-02 15:12",
+     "at": "2026-12-02 15:12",
+     "actor": "미상:ff493e74"
     }
    ],
    "order": "🔴 21:27 이부장 — [이부장 21:2x] 막힌 경로 해소 — korea.kr 정책뉴스·보도자료 JS 목록·nhis·kdca·mfds·mohw 목록은 이제 python -m studio.govlist --src korea_press|korea_policy|mohw|mfds|nhis|kdca --days 3 로 읽힌다(이부장 21:2x 6개 출처 전부 실측 목록 반환). 글감 루틴 2·4·6 은 다음 회차부터 목록 단계에서 govlist 를 먼저 쓰고, 원문이 안 열릴 때만 Aside→deepread. 11-28~30 미달분(F·엔터·G·H·C·D·E 칸)은 3.(fuel1030)이 오늘 24:00 전 메우는 중 — D3-16·H1-49·D3-19 등록됨. =====\n🔴 05:30 이부장 — [이부장 05:35 · 👤 사장님 직접 지시 「루틴2 재조사 시켜! 분명 빈손보고 없다고 했을 텐데!」] 루틴2(lifeinfo-daily-topics) 지금 재실행. 11-27 회차는 추천 1(A2-36)·후보 0(탈락 4)으로 끝났는데, 재고가 하한(3) 밑이라 후보를 비워 두면 안 된다(CLAUDE.md 「재고 하한 밑이면 빈손 금지」). 이번 회차: A·B 레인에서 추천+후보 최소 2편 topicprop add(근거 3중 2·1차 출처·dupcheck). 새 공지가 없으면 넓힌다: 12월 시행·마감 확정(연말정산 간소화·12-1 시행 제도·난방비·근로장려금 등)·기존 인기 글 후속. 3.(fuel1030)도 같은 시각에 조사 중이니 topicprop table 로 겹치는지 먼저 본다. 못 채우면 버린 이유를 표로 보고. =====\n📮 routinelog — 예약 루틴 1~9 공통 지시서 (이부장 10-18 갱신)\n\n━━━ 무엇을 ━━━\n  각 루틴은 자기 SKILL.md 대로 실행하고, 끝나면 이 배치에 보고한다(batchboard mark --id routinelog ...). 빈손도 한 줄 보고.\n\n━━━ 어떻게 (10-18 루틴 재점검 반영 — docs/루틴재점검_20261018.md) ━━━\n  ① 시작 전 「🧠 직전 회차 읽기」: 자기 루틴 최근 3회 note · python -m studio.watch list --all 의 done(사장님이 이미 결정한 것) · dupcheck/DB 제목 grep 을 대조한다. 같은 후보·같은 알림을 다시 올리지 않는다.\n  ② 글감·상품 루틴(2·4·6·8·9)은 「🔎 발굴 출발점」부터: korea.kr 정책뉴스·보도자료 목록(curl) · 담당 기관 공지 · python -m studio.kwgap.\n  ③ 1차 출처 '시도' = 웹검색 1번이 아니다. 공식 도메인을 직접 조회(메인→메뉴 따라가기)하고, 그래도 안 되면 source 에이전트에 맡긴다. 「1회 실패면 멈춤」은 본문 수치 규칙이지 글감 발굴을 접는 규칙이 아니다.\n  ④ 추천은 관심 근거(실검색어·유입검색어·지금 찾을 이유) 셋 중 둘 이상일 때만. 할당은 없다 — 다 재고도 없으면 무엇을 재서 왜 버렸는지 적고 빈손.\n\n━━━ 보고 경로 ━━━\n  끝냄: python -m studio.batchboard mark --id routinelog --code <루틴폴더명-MMDD> --state done --note \"<실측 한 줄>\"\n  문제: python -m studio.batchboard now --batch routinelog --step 1 --what \"<무엇이 왜 막혔나>\"\n\n━━━ 막히면 ━━━\n  사장님 손이 필요하면 python -m studio.watch add --id <id> --owner user --due <날짜> --what \"<무엇>\" --cmd \"<명령>\" 로 결재함에 올리고 끝낸다. 라이브 본문은 손대지 않는다(보고까지).",
@@ -19989,17 +20001,47 @@
    ]
   }
  },
- "updated": "2026-12-02 15:10:21",
+ "updated": "2026-12-02 15:23:52",
  "current": {
-  "batch": "tower1202",
+  "batch": "chkmon",
   "code": "",
   "title": "",
-  "step": 5,
-  "what": "15:12 주간 사용량 전체 97%(초기화 12-03 01:00). 이대리 문의 회신 완료(세션 정상·빈칸 보류, 재개 12-03 01:20). 초기화 전까지 반복 알림 턴 최소화 — 에이전트·재조사 자제, 글감은 3.(fuel1030) 24:00 마감 후보만",
-  "since": "09:07",
-  "since_at": "2026-12-02 09:07:34"
+  "step": 1,
+  "what": "🙋 이부장 요청: [점검모니터] 🔴4 🔵1 🟡5 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 막힌 항목 routinelog/lifeinfo-daily-publish-1202 · lifeinfo-daily-publish (F) — 사유: 1차 출처 미확인이라 미제안. C·D; 막힌 항목 routinelog/8-lifeinfo-issue-product-1202 · 8-lifeinfo-is…",
+  "since": "14:39",
+  "since_at": "2026-12-01 14:39:13"
  },
  "log": [
+  {
+   "t": "15:23:52",
+   "text": "✔ 이부장 접수 aroma",
+   "actor": "이부장"
+  },
+  {
+   "t": "15:17:54",
+   "text": "✔ 이부장 ack r0ac62f",
+   "actor": "이부장"
+  },
+  {
+   "t": "15:17:20",
+   "text": "▶   — 1/7단계 · 🙋 이부장 요청: [점검모니터] 🔴4 🔵1 🟡5 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 막힌 항목 routinelog/lifeinfo-daily-publish-1202 · lifeinfo-daily-publish (F) — 사유: 1차 출처 미확인이라 미제안. C·D; 막힌 항목 routinelog/8-lifeinfo-issue-product-1202 · 8-lifeinfo-is…",
+   "actor": "사람"
+  },
+  {
+   "t": "15:14:08",
+   "text": "✔ 이부장 ack re71e9c",
+   "actor": "이부장"
+  },
+  {
+   "t": "15:12:08",
+   "text": "✅ 9-lifeinfo-issue-product-pm-1202 완료 — 9-lifeinfo-issue-product-pm (I)",
+   "actor": "미상:ff493e74"
+  },
+  {
+   "t": "15:11:55",
+   "text": "▶   — 1/7단계 · 🙋 이부장 요청: [점검모니터] 🔴4 🔵1 🟡5 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 막힌 항목 routinelog/lifeinfo-daily-publish-1202 · lifeinfo-daily-publish (F) — 사유: 1차 출처 미확인이라 미제안. C·D; 막힌 항목 routinelog/8-lifeinfo-issue-product-1202 · 8-lifeinfo-is…",
+   "actor": "사람"
+  },
   {
    "t": "15:10:21",
    "text": "▶   — 5/7단계 · 15:12 주간 사용량 전체 97%(초기화 12-03 01:00). 이대리 문의 회신 완료(세션 정상·빈칸 보류, 재개 12-03 01:20). 초기화 전까지 반복 알림 턴 최소화 — 에이전트·재조사 자제, 글감은 3.(fuel1030) 24:00 마감 후보만",
@@ -20169,36 +20211,6 @@
    "t": "12:30:40",
    "text": "✔ 이부장 ack rd24243",
    "actor": "이부장"
-  },
-  {
-   "t": "12:30:19",
-   "text": "✔ 이부장 접수 aroma",
-   "actor": "이부장"
-  },
-  {
-   "t": "12:23:59",
-   "text": "▶   — 1/7단계 · 루틴8 막힘 30분↑ 확인: 원인=토스 Aside 로그인(사장님 손, watch toss-aside-login-1202 기한 12-03). 루틴9 동일 막힘 예상 — 재시도 안 함",
-   "actor": "이부장"
-  },
-  {
-   "t": "12:12:59",
-   "text": "▶   — 1/7단계 · D3-21 4채널 완결 접수(12:12)·verify 검수 중 · 이과장에 색인요청 직접 게시 모드로 안내 · A3-21/B3-09 제외, B3-09 중복 제안 1건 잔존(watch topicprop-dup-drop-1202) · 이대리 idle=사용량 95% 휴지(문의 생략)",
-   "actor": "이부장"
-  },
-  {
-   "t": "12:12:22",
-   "text": "✔ 이부장 접수 pub1202d321",
-   "actor": "이부장"
-  },
-  {
-   "t": "12:10:58",
-   "text": "✅ D3-21 완료 — 은퇴자마을 입주 자격은 만 55세 이상·중위소득 200% 이하",
-   "actor": "이과장"
-  },
-  {
-   "t": "12:08:54",
-   "text": "▶   — 1/7단계 · 🙋 이부장 요청: [점검모니터] 🔴5 🔵1 🟡7 — 즉시: 이대리 요청 정체 idle; 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 막힌 항목 routinelog/lifeinfo-daily-publish-1202 · lifeinfo-daily-publish (F) — 사유: 1차 출처 미확인이라 미제안. C·D; 막힌 항목 routinelog/8-lifeinfo-issue-product-1202…",
-   "actor": "사람"
   }
  ],
  "currents": {
@@ -20657,7 +20669,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "🙋 이부장 요청: [점검모니터] 🔴5 🔵1 🟡7 — 즉시: 이대리 요청 정체 idle; 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 막힌 항목 routinelog/lifeinfo-daily-publish-1202 · lifeinfo-daily-publish (F) — 사유: 1차 출처 미확인이라 미제안. C·D; 막힌 항목 routinelog/8-lifeinfo-issue-product-1202…",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴4 🔵1 🟡5 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 막힌 항목 routinelog/lifeinfo-daily-publish-1202 · lifeinfo-daily-publish (F) — 사유: 1차 출처 미확인이라 미제안. C·D; 막힌 항목 routinelog/8-lifeinfo-issue-product-1202 · 8-lifeinfo-is…",
    "since": "14:39",
    "since_at": "2026-12-01 14:39:13"
   },
@@ -65141,6 +65153,60 @@
    "title": "",
    "owner": "",
    "what": "15:12 주간 사용량 전체 97%(초기화 12-03 01:00). 이대리 문의 회신 완료(세션 정상·빈칸 보류, 재개 12-03 01:20). 초기화 전까지 반복 알림 턴 최소화 — 에이전트·재조사 자제, 글감은 3.(fuel1030) 24:00 마감 후보만",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-02 15:11:55",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴4 🔵1 🟡5 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 막힌 항목 routinelog/lifeinfo-daily-publish-1202 · lifeinfo-daily-publish (F) — 사유: 1차 출처 미확인이라 미제안. C·D; 막힌 항목 routinelog/8-lifeinfo-issue-product-1202 · 8-lifeinfo-is…",
+   "actor": "사람",
+   "sid": "",
+   "req": "re71e9c"
+  },
+  {
+   "ts": "2026-12-02 15:14:08",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack re71e9c — 막힘 4건=연료 부족 한 갈래(3. 이관·토스 인증 외부대기)·사장님 결재 1건 보고·cadaily 확인보류 — 새 지시 없음, 한도 초기화 후 재개",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "re71e9c"
+  },
+  {
+   "ts": "2026-12-02 15:17:20",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴4 🔵1 🟡5 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 막힌 항목 routinelog/lifeinfo-daily-publish-1202 · lifeinfo-daily-publish (F) — 사유: 1차 출처 미확인이라 미제안. C·D; 막힌 항목 routinelog/8-lifeinfo-issue-product-1202 · 8-lifeinfo-is…",
+   "actor": "사람",
+   "sid": "",
+   "req": "r0ac62f"
+  },
+  {
+   "ts": "2026-12-02 15:17:54",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack r0ac62f — 이전 보고(e0dca8a2)와 동일 항목 — 새 진척 없음·전부 진행중 기록, 사장님 결재 1건 대기",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r0ac62f"
+  },
+  {
+   "ts": "2026-12-02 15:23:52",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 15:23] 이대리 ⏸ 대기 보고 접수 — 세션 정상·주간 96% 빈칸 보류·재개 12-03 01:20(문의 idaeri-1202-150835 done) · 다음 확인 01:20",
    "actor": "이부장",
    "sid": "a7dca46f"
   }
