@@ -44366,6 +44366,26 @@
    "owner": "claude",
    "state": "wait",
    "by": "이과장"
+  },
+  {
+   "id": "verify-A1-04-1202",
+   "added": "2026-12-02",
+   "what": "A1-04 Q&A 검수 ❌: Q1 질문문 '석 달 밀리면 끊긴다'가 근거 조건(지원금 타용도 사용+3개월 연체) 누락 — 이과장 수정 필요",
+   "due": "2026-12-02",
+   "cmd": "grep -c '석 달 밀리거나' docs/qa_enrich/A1-04_after.html",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-A2-02-1202",
+   "added": "2026-12-02",
+   "what": "A2-02 Q&A 검수 ❌: Q1 '현금·현물 길은 예외지급뿐' 단정(근거는 못 찾음), Q3 '고시 인용 민원 조문이 현행과 안 맞음' 단정, Q2 질문문에 연탄전환 조건 누락",
+   "due": "2026-12-02",
+   "cmd": "cat docs/source_A2-02_QA_20261202.md | grep -n 현금 ; grep -n 뿐이며 docs/qa_enrich/A2-02_after.html",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
