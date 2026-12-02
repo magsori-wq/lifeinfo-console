@@ -1,9 +1,10 @@
 {
- "computed_at": "2026-12-03 04:34:45",
- "source_head": "0e2164d3d483",
+ "computed_at": "2026-12-03 04:42:54",
+ "source_head": "d4ad5b5148e3",
  "ids": [
   "B3-09",
   "H1-54",
+  "mail-security-1202",
   "toss-sharelink-login-1203"
  ],
  "posts": [],
@@ -64,6 +65,14 @@
   }
  ],
  "actions": [
+  {
+   "id": "mail-security-1202",
+   "what": "본인이 한 것인지 확인(본인이면 무시): ① 12-02 15:52 네이버 새 기기 로그인(ID mags****·Android Chrome·IP 182.224.194.43) 「직접 로그인한 것이 아니라면 비밀번호를 변경하고 '전체 로그아웃'」 ② 12-02 16:30 Pickle 앱에 구글 계정 3개(본계정·8975·aroma) 데이터 액세스 허용 「허용하지 않으셨다면 다른 사람이 내 Google 계정 데이터에 액세스하려는 것일 수도」. 안 하면: 본인이 아니었다면 타인이 계정·데이터에 계속 접근할 수 있음. 어떻게: 구글 연결 화면에서 3계정 각각 Pickle 삭제 / 네이버 기기 화면에서 비밀번호 변경·전체 로그아웃. 구글 https://myaccount.google.com/connections · 네이버 https://nid.naver.com/user2/help/userLoginLog.nhn?m=viewRegistedDevice",
+   "due": "2026-12-03",
+   "cmd": "start https://myaccount.google.com/connections",
+   "state": "todo",
+   "kind": "action"
+  },
   {
    "id": "toss-sharelink-login-1203",
    "what": "토스 쉐어링크 상품 조사 막힘(루틴8 12-02 07:12): ① 상품정보 API=SHARELINK_OPENAPI_PARTNER_NOT_AUTHORIZED(12-03 02:2x 재실측 동일 · 인증 요청 메일은 발송됨, 토스 회신 0건) ② Aside 쉐어링크 로그인 풀림(토스 비즈니스 비밀번호 12-02 13:31 변경 메일 확인 — 새 비밀번호로 Aside 에서 한 번 재로그인 필요, 비밀번호는 사장님만 입력). 풀리면 루틴8·9 상품 후보 재개",
