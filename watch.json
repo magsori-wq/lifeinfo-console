@@ -45268,6 +45268,38 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "verify-21fb44988-1203",
+   "added": "2026-12-03",
+   "what": "정비 21fb44988(maint1203dup 검수 ❌5 보완) 검수",
+   "due": "2026-12-03",
+   "cmd": "git log -1 21fb44988",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "verify 에이전트 7/7 합격: 21fb44988 — 전체 Ran 1408 OK(skipped=1), dupcheck 13·rlog 21 OK, run_at 기준·판정 실패 표시·점수 불변·origin 포함. 24시간 30분 재알림 시각은 안 돌려 봄"
+  },
+  {
+   "id": "verify-CA-DAILY-1203",
+   "added": "2026-12-03",
+   "what": "검수 ❌ cadaily: 유입 검색 상위30 creatoradvisor import 미수행(naver_analytics keywords 최신 11-15, kwgap 18일째) — 닫지 말 것, 남음은 3. 몫",
+   "due": "2026-12-03",
+   "cmd": "python -m studio.kwgap | head -3",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-E4-18-1203",
+   "added": "2026-12-03",
+   "what": "검수 ❌ followup: E4-18·A1-29 색인요청 미기록(_gsc_requested.txt 0건, watch gscretry-e418-a129-1202 wait 기한 12-02 경과) · 20261201-1 solo affiliate 장부 빈 {}(docs/affiliate_data.json)",
+   "due": "2026-12-03",
+   "cmd": "grep -c 'blogspot.com/2026/12/12-31-2032\\|1-on-12-14-18' _gsc_requested.txt; python -m studio.affiliate show --code 20261201-1",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
