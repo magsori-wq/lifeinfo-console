@@ -46328,12 +46328,32 @@
   {
    "id": "xlink-f442",
    "added": "2026-12-04",
-   "what": "🔗 F4-42 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code F4-42",
+   "what": "🔗 F4-42 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code F4-42",
    "due": "2026-12-04",
    "cmd": "python studio/blogger.py crosslink --code F4-42",
    "owner": "claude",
    "state": "todo",
    "by": "naver-link"
+  },
+  {
+   "id": "crosslink-F4-42",
+   "added": "2026-12-04",
+   "what": "F4-42 교차링크 미삽입 — 이과장 창에서 crosslink 가 「무인 실행」으로 거부됨(우회 안 함)",
+   "due": "2026-12-04",
+   "cmd": "python studio/blogger.py crosslink --code F4-42",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장"
+  },
+  {
+   "id": "naver-card-g4-18",
+   "added": "2026-12-04",
+   "what": "NAVER_CARD G4-18 — 제휴 링크 2개 중 카드 0개: 네이버 글에서 URL 한 줄 단독 붙여넣기로 카드 복구",
+   "due": "2026-12-04",
+   "cmd": "curl -s -A Mozilla/5.0 \"https://blog.naver.com/PostView.naver?blogId=magsori8975&logNo=224503471106\" | grep -o se-module-oglink | wc -l",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장"
   }
  ]
 }
