@@ -1,21 +1,26 @@
 {
- "generated": "2026-12-03 09:43",
+ "generated": "2026-12-03 11:07",
  "routines": [
   {
    "num": 1,
    "name": "1-Daily email briefing",
    "id": "daily-email-briefing",
    "on": true,
-   "last": "12/03 08:04",
-   "next": "12/03 11:00",
+   "last": "12/03 11:04",
+   "next": "12/03 14:00",
    "model": "sonnet-5-5",
    "report_day": "1203",
    "report": "12-03 04시대 메일 브리핑: 🔴 사장님 확인 1건(mail-security-1202 — 12-02 15:52 네이버 새 기기 로그인[새로 봄]·16:30 Pickle 3계정 액세스[이어받음], 본인이면 무시, 두 건의 관계는 미확인). 애드센스 API 표기 NEEDS_ATTENTION·새 메일 0. 카카오 Daum 검색 API 종료 공지(studio·tools·.github·webapp js grep 에서 사용 흔적 0). 콘솔 정합성 RED 현재 원인=batch.html 깨진 참조 1건(12-02 기록의 SP030 은 오늘 로그와 다름, 마지막 성공 12-02T16:13Z, watch console-check-batchhtml-ref-1202 기한 지남). 🟡이부장: D5-18 발행 성공 뒤에도 D5-18 재트리거 2회(12-02 11:23·13:37) '본문 파일 없다' 실패 — 해당 커밋 트리엔 파일이 있어 원인 미확인.\n▸ 04:45 12-03 04시대 메일 브리핑: 🔴 사장님 확인 1건(mail-security-1202 — 12-02 15:52 네이버 새 기기 로그인[새로 봄]·16:30 Pickle 3계정 액세스[이어받음], 본인이면 무시, 두 건의 관계 미확인). 애드센스 API 표기 NEEDS_ATTENTION·새 메일 0. 카카오 Daum 검색 API 종료 공지(사용 흔적 grep 0). 콘솔 정합성 RED 현재 원인=batch.html 깨진 참조 1건(watch console-check-batchhtml-ref-1202 기한 지남). 정정: D5-18 발행 실패 3건(46734604045·46794665770·46811205172) 원인=file 입력값에 작은따옴표가 글자 그대로 들어감(성공 46739539802 는 따옴표 없음) — 12-02 기록의 'origin 초안 없음'과 다름. D5-18 라이브 200. 🟡이부장: 뒤 2건(12-02 11:23·13:37)은 발행 끝난 뒤의 재트리거 — 누가 왜 눌렀는지·정규화에 따옴표 제거를 넣을지 확인 필요.\n▸ 08:13 08시대 메일 브리핑: 🔴 사장님 할 일 2건(둘 다 기보고·기한 오늘) = mail-security-1202(네이버 새 기기 로그인·Pickle 데이터 액세스 확인) · toss-sharelink-login-1203(Aside 토스 재로그인). 새 조치 메일 0. 애드센스 API NEEDS_ATTENTION(조치 필요·반려). 커뮤니티 답변(11-27~28)·토스 비밀번호 변경 메일은 기보고. 콘솔 정합성 검사 12-03 07:43 에도 같은 원인(batch.html 깨진 참조 1건)으로 실패 — watch console-check-batchhtml-ref-1202 기존. 04:45 이후 publish run 성공. 점검: gmailread 리더는 개인정보 플러그인 거부로 미실행(재시도 안 함) → 커넥터+전달 메일(8975·aroma)로 조회",
    "runs": [
     {
+     "at": "12/03 11:07",
+     "link": "claude://claude.ai/epitaxy/local_251c892b-63ca-430c-84e2-88b5845b8917",
+     "archived": false
+    },
+    {
      "at": "12/03 08:16",
      "link": "claude://claude.ai/epitaxy/local_0464c4f7-6ce3-4c76-9127-9f53f0ee0ec6",
-     "archived": false
+     "archived": true
     },
     {
      "at": "12/03 04:47",
@@ -30,11 +35,6 @@
     {
      "at": "12/02 17:07",
      "link": "claude://claude.ai/epitaxy/local_793049bd-c869-454f-aa4b-e71dc163fc77",
-     "archived": true
-    },
-    {
-     "at": "12/02 14:07",
-     "link": "claude://claude.ai/epitaxy/local_33344203-9117-47c5-b69b-07e9e4f1d909",
      "archived": true
     }
    ]
@@ -53,7 +53,7 @@
     {
      "at": "12/03 09:23",
      "link": "claude://claude.ai/epitaxy/local_2a0f6cae-93f3-4d4b-bc53-492a91ca3ff3",
-     "archived": false
+     "archived": true
     },
     {
      "at": "12/02 09:22",
@@ -91,7 +91,7 @@
     {
      "at": "12/03 09:05",
      "link": "claude://claude.ai/epitaxy/local_e56676f0-141c-4ece-9fa3-a3099d2d30a1",
-     "archived": false
+     "archived": true
     },
     {
      "at": "12/02 09:05",
@@ -237,13 +237,13 @@
    "last": "12/03 09:34",
    "next": "12/10 09:30",
    "model": "sonnet-5-5",
-   "report_day": "1126",
-   "report": "11-26 inspect 완주 576편(partial=False·오류0) · ①색인 0/576 · ②28일클릭 0(노출1·7일0) · ③네이버구글색인 61(측정 11-05, 21일=낡음) · state Redirect324/Crawled124/Discovered91/unknown37(11-19 301/124/91/30) · 신규30(Redirect23) · 색인 진입·이탈 0 · 사유변경52=Discovered↔unknown 왕복 · 재크롤 8편 전부 Redirect · adsense 사이트 NEEDS_ATTENTION(8차 반려 11-25, 기보고) · 이어받은 것: idx0zero 63일 무갱신·주간실측만 · 이부장 확인: ③ 재측정(Aside) 2주째 미실행 · 상세 전담자료 11-26절\n▸ [이름 고침 lifeinfo-index-check-1126-1126 → lifeinfo-index-check-1126 · 11-28 정비]",
+   "report_day": "1203",
+   "report": "루틴7 12-03 주간 실측: 색인 0/622(완주·미조회0) · 28일클릭 0·노출1 · Redirect error 324→367(신규46 중 42) · Crawled 124 동일 · 테마샘플 6편 Redirect 그대로·PASS0·11-24 뒤 재크롤 없음 · adsense NEEDS_ATTENTION · 네이버 구글색인 65/80(11-05 61) · 이부장 확인: watch themealt-weekly-read-1205 를 이 값으로 닫아 주세요. 전담자료 12-03 절",
    "runs": [
     {
-     "at": "12/03 09:43",
+     "at": "12/03 10:55",
      "link": "claude://claude.ai/epitaxy/local_74c73ac2-4dc0-4c36-89b7-78ab631afab7",
-     "archived": false
+     "archived": true
     },
     {
      "at": "11/26 10:44",
@@ -281,7 +281,7 @@
     {
      "at": "12/03 07:21",
      "link": "claude://claude.ai/epitaxy/local_13db0a2e-91df-4ec9-b5ca-3102f2a8037f",
-     "archived": false
+     "archived": true
     },
     {
      "at": "12/02 07:16",

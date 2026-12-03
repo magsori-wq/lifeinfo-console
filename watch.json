@@ -40380,8 +40380,10 @@
    "due": "2026-12-05",
    "cmd": "python -m studio.searchconsole inspect 결과 index_status.json checked_at 확인 뒤 샘플 6편 state 대조",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "루틴7 12-03 주간 실측(inspect 622/622): 샘플 6편(A5-09·D1-05·B4-07·D3-06·G2-05·D2-21) 전부 Redirect error 그대로·PASS 0·11-24 뒤 재크롤 없음. 이부장 대조: index_status.json 색인 0/622 · Redirect 367·Crawled 124·Discovered 81·unknown 50 일치(샘플 6편 개별 대조는 안 함). 출처 docs/애드센스_서치콘솔_전담자료_20260923.md 12-03 절"
   },
   {
    "id": "stock-1129-plan",
@@ -44891,8 +44893,10 @@
    "due": "2026-12-03",
    "cmd": "curl -s https://magsori-wq.github.io/lifeinfo-console/approval_m.json | grep -c apikey-rotate-1203",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "10:57 이부장 실측: github.io approval_m.json(10:33 생성)에 apikey-rotate-1203 있음, 결재 목록 17건이 로컬(10:55)과 같음 — deploy.bat 불필요"
   },
   {
    "id": "qa14-golive-exec-1203",
@@ -45227,6 +45231,40 @@
    "what": "정비 maint1203dup 검수: dupcheck 3사례(B4-22·E4-11·A2-38) 🟡 확인, 시험·enginemap·validate 재측정",
    "due": "2026-12-03",
    "cmd": "python -m studio.dupcheck \"청년 월세 세액공제 17% 한도 1400만원 2027년부터\"",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "검수: 커밋·설계도·세 사례·enginemap·validate 통과, 전체 시험 3회차 1399 OK. 단 1회차 errors=4(이름·원인 미확인 — 정비에 확인 요청). 이 항목의 올린이 표기는 검수 에이전트가 이부장으로 잘못 적은 것"
+  },
+  {
+   "id": "adsq1127-answer-log-1204",
+   "added": "2026-12-03",
+   "what": "4. 가 adsq1127 11-28 덧붙임(구글 커뮤니티 답변 원문 장부 기록·질문 닫기 판단)을 처리했는지 확인 — 12-03 10:58 깨움",
+   "due": "2026-12-04",
+   "cmd": "python -m studio.batchboard order --id adsq1127",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "4. 12-03 11:03 장부 기록 완료 — docs/adsense_커뮤니티답변_장부_20261203.md 확인 후 batchboard confirm"
+  },
+  {
+   "id": "maint1203dup-postlock-apply",
+   "added": "2026-12-03",
+   "what": "정비: postlock 「만들고 바로 aside repl」 본체 반영(17:00 뒤) → 시험·커밋·푸시·이과장 한 줄",
+   "due": "2026-12-03",
+   "cmd": "python <scratchpad>/patch_pl.py C:/lifeinfo design && ... test && ... code (scratchpad 330b96b0)",
+   "owner": "claude",
+   "state": "todo",
+   "by": "정비"
+  },
+  {
+   "id": "maint-postlock-wake-1700-1203",
+   "added": "2026-12-03",
+   "what": "17:00 뒤 정비에 postlock 본체 반영 깨우기(정비 11:01 ⏸ 요청) + 16:30 근거 파일 보고 확인",
+   "due": "2026-12-03",
+   "cmd": "python -m studio.batchboard order --id maint1203dup",
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
