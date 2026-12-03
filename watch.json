@@ -46066,6 +46066,26 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "weekly-limit-pace-1204",
+   "added": "2026-12-03",
+   "what": "주간 한도 재측정(12-03 18:53 36% 사용, 초기화 12-10 01:00, 하루 몫 약 10%) 뒤 정비 보류분(M-4·M-2 이후, ⑤) 재개 시각 결정",
+   "due": "2026-12-04",
+   "cmd": "get_usage",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "maint-pubstall-clock-1203",
+   "added": "2026-12-03",
+   "what": "PUBLISH_STALL 알림이 17:00 완료선 뒤에도 울린다(12-03 H1-51) — 17:00~다음날 사이 승인분은 미발행 경보를 쉬게 한다. 정비 보류분(주간 한도), 재개 때 maint1203dup 에 넣는다",
+   "due": "2026-12-04",
+   "cmd": "python -m studio.pubready --code H1-51",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
   }
  ]
 }
