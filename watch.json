@@ -44919,8 +44919,10 @@
    "due": "2026-12-03",
    "cmd": "python -c \"import json,io;[print(x[\\\"at\\\"],x[\\\"actor\\\"],x[\\\"action\\\"]) for x in json.load(io.open(\\\"webapp/audit.json\\\",encoding=\\\"utf-8\\\"))[\\\"items\\\"] if x.get(\\\"target\\\")==\\\"approve-qa14-golive-1203\\\"]\"",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "12:02 pub1203c125 덧붙임 지시서 ④로 지시"
   },
   {
    "id": "crosslink-judge-1203",
@@ -45072,8 +45074,10 @@
    "due": "2026-12-03",
    "cmd": "python -m studio.approvalcount",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "12:02 pub1203c125 덧붙임 지시서로 이과장에게 지시(②③)"
   },
   {
    "id": "f308-card-refile-1203",
@@ -45336,8 +45340,10 @@
    "due": "2026-12-03",
    "cmd": "python -m studio.batchboard order --id cadaily",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "3. 세션 살아 있음 — 11:45·11:55 보고 게시"
   },
   {
    "id": "cadaily-retry-1600",
@@ -45349,6 +45355,16 @@
    "state": "todo",
    "note": 1,
    "by": "3.분석"
+  },
+  {
+   "id": "pub1203-17check",
+   "added": "2026-12-03",
+   "what": "12-03 결재분 실행 17:00 마감 확인: C1-25 4채널·C2 정정·F3-08 정정·Q&A 14편·H1-54",
+   "due": "2026-12-03",
+   "cmd": "python -m studio.batchboard order --id pub1203c125",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
   }
  ]
 }
