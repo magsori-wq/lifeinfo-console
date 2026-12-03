@@ -43770,8 +43770,10 @@
    "due": "2026-12-02",
    "cmd": "python C:/lifeinfo-deploy/tools/console_check.py",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-04",
+   "result": "정비 지시(maint1203dup 덧붙임 12-04 08:1x, 기한 15:00) — 결과 확인은 console-check-fix-1204"
   },
   {
    "id": "xlink-d223",
@@ -46459,6 +46461,26 @@
    "by": "3.분석",
    "done_at": "2026-12-04",
    "result": "검색 2회(핫팩 상품0·표기불일치 / 방한 담요 320개). 추천 2개: 테크스킨 무릎담요(리뷰45·39,900) · 바로스포츠 다리토시 겸용(리뷰53·16,000). 결과 docs/brandconnect_F4-43_20261204.md"
+  },
+  {
+   "id": "console-check-fix-1204",
+   "added": "2026-12-04",
+   "what": "정비: 콘솔 점검 오탐 수정 결과 확인(실패 메일 중단됐는지)",
+   "due": "2026-12-04",
+   "cmd": "python C:/lifeinfo-deploy/tools/console_check.py",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "fuel1030-final-1200",
+   "added": "2026-12-04",
+   "what": "fuel1030 12:00 최종 보고 — 추천·후보 상태와 재고 1→하한 3 미달 여부를 batchboard now 로 보고",
+   "due": "2026-12-04",
+   "cmd": "python -m studio.topicprop table && python -m studio.pace && python -m studio.batchboard order --id fuel1030",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석"
   }
  ]
 }
