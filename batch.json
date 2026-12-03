@@ -1813,6 +1813,18 @@
      "run_at": "2026-12-03 10:53",
      "at": "2026-12-03 10:53",
      "actor": "미상:484b3f5e"
+    },
+    {
+     "code": "9-lifeinfo-issue-product-pm-1203",
+     "title": "9-lifeinfo-issue-product-pm (I)",
+     "state": "done",
+     "note": "🛒 후보: 쟈니베어 군인핫팩 특대형 180g 10개 · 5,980원 · 리뷰 694 · 평점 4.8 · 왜 지금: 12월 한파 시즌, 실검색어 '핫팩' 확인 · 결재함 afflink-9-lifeinfo-issue-product-pm 등록(링크 발급은 이부장). 기게시 핫앤핫 핫팩(10-26)과 다른 상품.\n▸ 15:14 🛒 후보: 쟈니베어 군인핫팩 특대형 180g 10개 · 5,980원 · 리뷰 694 · 평점 4.8 · 왜 지금: 12월 한파 시즌, 실검색어 '핫팩' 확인 · 결재함 afflink-9-lifeinfo-issue-product-pm 등록(링크 발급은 이부장). 기게시 핫앤핫 핫팩(10-26)과 다른 상품.",
+     "auto_daily": true,
+     "base_code": "9-lifeinfo-issue-product-pm",
+     "date": "2026-12-03",
+     "run_at": "2026-12-03 15:14",
+     "at": "2026-12-03 15:14",
+     "actor": "미상:8e2ada71"
     }
    ],
    "order": "🔴 21:27 이부장 — [이부장 21:2x] 막힌 경로 해소 — korea.kr 정책뉴스·보도자료 JS 목록·nhis·kdca·mfds·mohw 목록은 이제 python -m studio.govlist --src korea_press|korea_policy|mohw|mfds|nhis|kdca --days 3 로 읽힌다(이부장 21:2x 6개 출처 전부 실측 목록 반환). 글감 루틴 2·4·6 은 다음 회차부터 목록 단계에서 govlist 를 먼저 쓰고, 원문이 안 열릴 때만 Aside→deepread. 11-28~30 미달분(F·엔터·G·H·C·D·E 칸)은 3.(fuel1030)이 오늘 24:00 전 메우는 중 — D3-16·H1-49·D3-19 등록됨. =====\n🔴 05:30 이부장 — [이부장 05:35 · 👤 사장님 직접 지시 「루틴2 재조사 시켜! 분명 빈손보고 없다고 했을 텐데!」] 루틴2(lifeinfo-daily-topics) 지금 재실행. 11-27 회차는 추천 1(A2-36)·후보 0(탈락 4)으로 끝났는데, 재고가 하한(3) 밑이라 후보를 비워 두면 안 된다(CLAUDE.md 「재고 하한 밑이면 빈손 금지」). 이번 회차: A·B 레인에서 추천+후보 최소 2편 topicprop add(근거 3중 2·1차 출처·dupcheck). 새 공지가 없으면 넓힌다: 12월 시행·마감 확정(연말정산 간소화·12-1 시행 제도·난방비·근로장려금 등)·기존 인기 글 후속. 3.(fuel1030)도 같은 시각에 조사 중이니 topicprop table 로 겹치는지 먼저 본다. 못 채우면 버린 이유를 표로 보고. =====\n📮 routinelog — 예약 루틴 1~9 공통 지시서 (이부장 10-18 갱신)\n\n━━━ 무엇을 ━━━\n  각 루틴은 자기 SKILL.md 대로 실행하고, 끝나면 이 배치에 보고한다(batchboard mark --id routinelog ...). 빈손도 한 줄 보고.\n\n━━━ 어떻게 (10-18 루틴 재점검 반영 — docs/루틴재점검_20261018.md) ━━━\n  ① 시작 전 「🧠 직전 회차 읽기」: 자기 루틴 최근 3회 note · python -m studio.watch list --all 의 done(사장님이 이미 결정한 것) · dupcheck/DB 제목 grep 을 대조한다. 같은 후보·같은 알림을 다시 올리지 않는다.\n  ② 글감·상품 루틴(2·4·6·8·9)은 「🔎 발굴 출발점」부터: korea.kr 정책뉴스·보도자료 목록(curl) · 담당 기관 공지 · python -m studio.kwgap.\n  ③ 1차 출처 '시도' = 웹검색 1번이 아니다. 공식 도메인을 직접 조회(메인→메뉴 따라가기)하고, 그래도 안 되면 source 에이전트에 맡긴다. 「1회 실패면 멈춤」은 본문 수치 규칙이지 글감 발굴을 접는 규칙이 아니다.\n  ④ 추천은 관심 근거(실검색어·유입검색어·지금 찾을 이유) 셋 중 둘 이상일 때만. 할당은 없다 — 다 재고도 없으면 무엇을 재서 왜 버렸는지 적고 빈손.\n\n━━━ 보고 경로 ━━━\n  끝냄: python -m studio.batchboard mark --id routinelog --code <루틴폴더명-MMDD> --state done --note \"<실측 한 줄>\"\n  문제: python -m studio.batchboard now --batch routinelog --step 1 --what \"<무엇이 왜 막혔나>\"\n\n━━━ 막히면 ━━━\n  사장님 손이 필요하면 python -m studio.watch add --id <id> --owner user --due <날짜> --what \"<무엇>\" --cmd \"<명령>\" 로 결재함에 올리고 끝낸다. 라이브 본문은 손대지 않는다(보고까지).",
@@ -20838,17 +20850,27 @@
    "order_at": "2026-12-03 12:08:56"
   }
  },
- "updated": "2026-12-03 15:11:07",
+ "updated": "2026-12-03 15:14:47",
  "current": {
-  "batch": "draft1203f442",
+  "batch": "chkmon",
   "code": "",
   "title": "",
   "step": 1,
-  "what": "재시작 전 저장(15:1x). 초안 반값여행12월신청_글_HTML.txt 커밋 246b7b3cf(dstyle·layout·heading·dupcheck·bodydup --live·xlinkcheck 통과), 보드 1/20. 남은 것: 사진 승인→썸네일 610_halfprice_travel → 제휴 결정(커넥트 막힘, add/none 미기록) → pubqueue add. 발행 당일 지역 접수 상태 재확인(화천 유지·산청 추가). 사진 3칸 목록(내려받기 안 함, 라이선스·용량은 Commons API 조회값, 그림 내용은 눈으로 못 봄, 보유분엔 해당 지역 미사용 사진 없음): ①썸네일 밀양 영남루 https://commons.wikimedia.org/wiki/File:Yeongnamru_Miryang_Gyeongsangnamdo.JPG 0.69MB Maru4u CC BY-SA 3.0 ②인스타 표지 태안해안 https://commons.wikimedia.org/wiki/File:TaeanHaean_National_Park,_Korea2.jpg 1.14MB gary4now CC BY 3.0 ③쓰레드 완도 청산도 https://commons.wikimedia.org/wiki/File:Cheongsando2.jpg 0.31MB 김은아89 CC BY-SA 3.0. 재발방지: 신규 — 해당 없음 · 남은 구멍: 강진·산청·거창 신청 기한 규칙, 태안·강진 제외 거주지 미확인(본문에 표시함)",
-  "since": "14:53",
-  "since_at": "2026-12-03 14:53:01"
+  "what": "🙋 이부장 요청: [점검모니터] 🔴5 🔵4 🟡5 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 막힌 항목 routinelog/lifeinfo-daily-topics-1202 · lifeinfo-daily-topics (B) — 사유: busan.go.kr 는 2026 사업 ; 막힌 항목 routinelog/lifeinfo-travel-prep-1203 · lifeinfo-travel-p…",
+  "since": "14:39",
+  "since_at": "2026-12-01 14:39:13"
  },
  "log": [
+  {
+   "t": "15:14:14",
+   "text": "✅ 9-lifeinfo-issue-product-pm-1203 완료 — 9-lifeinfo-issue-product-pm (I)",
+   "actor": "미상:8e2ada71"
+  },
+  {
+   "t": "15:13:46",
+   "text": "▶   — 1/7단계 · 🙋 이부장 요청: [점검모니터] 🔴5 🔵4 🟡5 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 막힌 항목 routinelog/lifeinfo-daily-topics-1202 · lifeinfo-daily-topics (B) — 사유: busan.go.kr 는 2026 사업 ; 막힌 항목 routinelog/lifeinfo-travel-prep-1203 · lifeinfo-travel-p…",
+   "actor": "사람"
+  },
   {
    "t": "15:11:07",
    "text": "📄 draft1203g418 지시서 덧붙임(2026-12-03 15:11:07)",
@@ -21038,16 +21060,6 @@
    "t": "14:10:53",
    "text": "▶ 20261201-1  — 1/7단계 · H1-54 사진: ①다운로드 승인 근거 못 찾음(audit 11-30~12-01 오전 사진 승인 0건, H1-48 때 12-01 02:02 받음) ②출처_commons.md 한 줄 추가·커밋 3902b6391(원본 URL 은 파일명·픽셀 일치 추정, 바이트 대조 안 함) ③게시물 안 고침 / 11:40 건: E4-18·A1-29 색인요청 기록 있음(bcd4c0794)·solo 20261201-1 posted_url 있음·D2-23·E4-18 「주인 불확실」=매니페스트 eng(emergency_yield_penalty·walkie_talkie_2032)와 카드 파일 영문 불일치(파일은 글 코드로 시작) / ⚠️제 명령 1건 분류기 거부: 보드 파일명을 나눠 써 파일명 차단 훅을 비켜 가는 모양 — 재시도 안 함, batchboard 명령만 씀 / 참고: 지시서의 mark --id followup --note 는 --code·--state 필수라 실패 / 재발방지 신규·남은 구멍: 사진 내려받을 때 승인·출처 기록 강제 게이트 없음",
    "actor": "이과장"
-  },
-  {
-   "t": "14:10:41",
-   "text": "✔ 이부장 접수 aroma",
-   "actor": "이부장"
-  },
-  {
-   "t": "14:10:16",
-   "text": "✔ 이부장 접수 pub1203c125",
-   "actor": "이부장"
   }
  ],
  "currents": {
@@ -21506,7 +21518,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "🙋 이부장 요청: [점검모니터] 🔴5 🔵4 🟡4 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 막힌 항목 routinelog/lifeinfo-daily-topics-1202 · lifeinfo-daily-topics (B) — 사유: busan.go.kr 는 2026 사업 ; 막힌 항목 routinelog/lifeinfo-travel-prep-1203 · lifeinfo-travel-p…",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴5 🔵4 🟡5 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 막힌 항목 routinelog/lifeinfo-daily-topics-1202 · lifeinfo-daily-topics (B) — 사유: busan.go.kr 는 2026 사업 ; 막힌 항목 routinelog/lifeinfo-travel-prep-1203 · lifeinfo-travel-p…",
    "since": "14:39",
    "since_at": "2026-12-01 14:39:13"
   },
@@ -25477,28 +25489,6 @@
   }
  ],
  "now_log": [
-  {
-   "ts": "2026-11-19 15:13:13",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "🙋 이부장 요청: [점검모니터] 🔴0 🔵1 🟡5 — 즉시: 사장님 🙋승인 🛒 제휴 링크 발급 요청 — squidjeot1119. 상품: 푸드앳홈 · 묶음: 사건×4 반영 감사×1 (상세 python -m studio.chkmon show)",
-   "actor": "사람",
-   "sid": "",
-   "req": "r1818a8"
-  },
-  {
-   "ts": "2026-11-19 15:13:31",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "🙋 이부장 요청: [점검모니터] 🔴0 🔵1 🟡5 — 즉시: 사장님 🙋승인 🛒 제휴 링크 발급 요청 — squidjeot1119. 상품: 푸드앳홈 · 묶음: 사건×4 반영 감사×1 (상세 python -m studio.chkmon show)",
-   "actor": "사람",
-   "sid": "",
-   "req": "r3086bc"
-  },
   {
    "ts": "2026-11-19 15:16:25",
    "bid": "livefix1119a312",
@@ -69514,6 +69504,17 @@
    "what": "재시작 전 저장(15:1x). 초안 반값여행12월신청_글_HTML.txt 커밋 246b7b3cf(dstyle·layout·heading·dupcheck·bodydup --live·xlinkcheck 통과), 보드 1/20. 남은 것: 사진 승인→썸네일 610_halfprice_travel → 제휴 결정(커넥트 막힘, add/none 미기록) → pubqueue add. 발행 당일 지역 접수 상태 재확인(화천 유지·산청 추가). 사진 3칸 목록(내려받기 안 함, 라이선스·용량은 Commons API 조회값, 그림 내용은 눈으로 못 봄, 보유분엔 해당 지역 미사용 사진 없음): ①썸네일 밀양 영남루 https://commons.wikimedia.org/wiki/File:Yeongnamru_Miryang_Gyeongsangnamdo.JPG 0.69MB Maru4u CC BY-SA 3.0 ②인스타 표지 태안해안 https://commons.wikimedia.org/wiki/File:TaeanHaean_National_Park,_Korea2.jpg 1.14MB gary4now CC BY 3.0 ③쓰레드 완도 청산도 https://commons.wikimedia.org/wiki/File:Cheongsando2.jpg 0.31MB 김은아89 CC BY-SA 3.0. 재발방지: 신규 — 해당 없음 · 남은 구멍: 강진·산청·거창 신청 기한 규칙, 태안·강진 제외 거주지 미확인(본문에 표시함)",
    "actor": "이과장",
    "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-12-03 15:13:46",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴5 🔵4 🟡5 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 막힌 항목 routinelog/lifeinfo-daily-topics-1202 · lifeinfo-daily-topics (B) — 사유: busan.go.kr 는 2026 사업 ; 막힌 항목 routinelog/lifeinfo-travel-prep-1203 · lifeinfo-travel-p…",
+   "actor": "사람",
+   "sid": "",
+   "req": "r304050"
   }
  ]
 }
