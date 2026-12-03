@@ -44792,8 +44792,10 @@
    "due": "2026-12-03",
    "cmd": "docs/verify_docflow_cards_20261203.md 확인",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "12:08 draft1203e419 지시서에 제목 전제 오류·설정 메뉴(LG U+ 기준) 반영, F4-42 지시서에 화천 행 제거 반영"
   },
   {
    "id": "c125-go-protect-1203",
@@ -44845,14 +44847,14 @@
   {
    "id": "xlink-h154",
    "added": "2026-12-03",
-   "what": "🔗 H1-54 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code H1-54",
+   "what": "🔗 H1-54 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code H1-54",
    "due": "2026-12-03",
    "cmd": "python studio/blogger.py crosslink --code H1-54",
    "owner": "claude",
    "state": "done",
    "by": "naver-link",
    "done_at": "2026-12-03",
-   "result": "06:47 crosslink(네이버·인스타) 반영·라이브 href 확인 — 쓰레드는 게시 후 다시"
+   "result": "12:08 교차링크 1회 실행(LIFEINFO_ATTENDED=1) 후 라이브 curl 200, 네이버·인스타·쓰레드 주소 각 1건 확인"
   },
   {
    "id": "xlink-h154-retry-1203",
@@ -44861,8 +44863,10 @@
    "due": "2026-12-03",
    "cmd": "python studio/blogger.py crosslink --code H1-54",
    "owner": "claude",
-   "state": "todo",
-   "by": "이과장"
+   "state": "done",
+   "by": "이과장",
+   "done_at": "2026-12-03",
+   "result": "12:08 교차링크 1회 실행(LIFEINFO_ATTENDED=1) 후 라이브 curl 200, 네이버·인스타·쓰레드 주소 각 1건 확인"
   },
   {
    "id": "approve-qa14-golive-1203",
@@ -45362,6 +45366,16 @@
    "what": "12-03 결재분 실행 17:00 마감 확인: C1-25 4채널·C2 정정·F3-08 정정·Q&A 14편·H1-54",
    "due": "2026-12-03",
    "cmd": "python -m studio.batchboard order --id pub1203c125",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "draft4-2400-1203",
+   "added": "2026-12-03",
+   "what": "승인 글감 초안 4건(G4-18·F4-42·E4-19·H1-51) 24:00 안 완성·V0 → 02:00 결재함",
+   "due": "2026-12-03",
+   "cmd": "python -m studio.pubqueue list",
    "owner": "claude",
    "state": "wait",
    "by": "이부장"
