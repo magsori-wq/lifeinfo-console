@@ -46522,6 +46522,26 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "dlcard-after-go-1204",
+   "added": "2026-12-04",
+   "what": "F4-43 승인 도장이 찍히면 사진 2장 내려받기 승인 카드 올리기(채팅 승인이 먼저 오면 카드 불필요) · 게이트가 발행 대기 중엔 거부",
+   "due": "2026-12-04",
+   "cmd": "python -m studio.pubready --code F4-43",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "maint-dlcard-gate-1204",
+   "added": "2026-12-04",
+   "what": "결재함 게이트 오탐: 내려받기 승인 카드(kind approve)가 발행대기 큐 코드 언급만으로 「발행 카드 중복」 거부 — studio/watch.py 큐 중복 검사. 주간 한도로 보류, 여유 때 정비 지시",
+   "due": "2026-12-10",
+   "cmd": "grep -n v0reject studio/watch.py",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
   }
  ]
 }
