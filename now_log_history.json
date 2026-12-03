@@ -6480,7 +6480,37 @@
    "what": "이부장 접수 06:39 — 정비 phone4 PH4-1~4 완료 보고 접수. 검토: phone3 검수 불합격 2건은 phone5 로 분리 발급(마감 09:00), phone4·phone5 를 같은 배포에 묶어 verify 재검수 후 deploy 예정 09:30",
    "actor": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-20 06:39:56",
+   "bid": "maint1120rhealth",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🔧 이부장 CLAUDE.md 규칙의 장부 형식({루틴·사유·끈 시각·복구 예정일·결정자})을 routinehealth 가 읽도록 맞추는 중(현재 reader 는 {폴더명:{reason,since}} 만 알아 형식이 갈림) · data/routine_paused.json 은 지금 없음 = 빈 장부(켜진 루틴만 있어 비어 있는 게 사실) — 빈 목록 [] 로 명시 시작",
+   "actor": "미상:330b96b0",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-20 06:41:18",
+   "bid": "maint1120rhealth",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "✅ 장부 형식 정합: routinehealth.paused_map 이 이부장 CLAUDE.md 형식 [{루틴(번호·폴더명), 사유, 끈 시각, 복구 예정일, 결정자}] 과 옛 사전 형식을 모두 읽음·복구 예정일이 지났는데 꺼져 있으면 🟡 「복구 예정일 지남」·못 알아본 줄은 readycheck 🟡 로 보임·CLI pause 는 --resume 받아 이부장 형식으로 씀. data/routine_paused.json = 빈 목록 [] 로 명시 시작(지금 꺼진 루틴 0 — 스냅샷 10개 전부 enabled). 시험 8건 OK. git add 완료(routinehealth.py·test)",
+   "actor": "미상:330b96b0",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-20 06:41:29",
+   "bid": "maint1120phone5",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "📋 복창: ①펄스 중 글자 대비 — drvp 등 글자 opacity 를 낮추지 않게(최저 opacity 0.85 이상 또는 글자 고정+점·밑줄만 깜빡) 다른 펄스(alarm·nodered·tpend·sweep·pulse)도 한 번에 점검 ②로드 직후 칩 겹침 — 배치 확정 전 숨김(visibility)·rAF 두 번 뒤 표시 ③검수는 정지+펄스 한 주기 0.1초 샘플 최저 대비·로드 0/0.3/0.6/1.2/1.5초 겹침을 4조합 각각 숫자로 · 하지 않을 것: 커밋·deploy",
+   "actor": "미상:330b96b0",
+   "sid": "330b96b0"
   }
  ],
- "updated": "2026-12-04 06:38:58"
+ "updated": "2026-12-04 06:42:33"
 }
