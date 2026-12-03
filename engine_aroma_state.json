@@ -1,7 +1,17 @@
 {
- "at": "2026-12-04 00:07:28",
+ "at": "2026-12-04 00:38:24",
  "errors": [],
- "rows": [],
+ "rows": [
+  {
+   "code": "AM-DG-027",
+   "approvals": [],
+   "title": "PS포탈플레이어PS5없이총비용",
+   "last_file_at": "2026-12-04 00:38",
+   "stage": "draft",
+   "label": "초안",
+   "detail": "1개 파일"
+  }
+ ],
  "old_inflight": [],
  "discarded": [
   {
@@ -193,7 +203,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-04 00:07:11",
+   "last_at": "2026-12-04 00:38:12",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -240,7 +250,7 @@
    "node": "이대리 🙋·⏸·👤 → 이부장 즉시",
    "last_at": "2026-12-03 22:36:35",
    "src": "now_log(bid=aroma)",
-   "today_n": 0,
+   "today_n": 2,
    "note": "횟수는 전체 세션",
    "at_node": ""
   },
@@ -249,31 +259,38 @@
    "node": "루틴10 → CP",
    "last_at": "",
    "src": "시각 저장 없음(루틴10 꺼짐은 설계도 기재)",
-   "today_n": 0,
+   "today_n": 1,
    "note": "횟수는 lifeinfo 루틴 전체",
    "at_node": ""
   },
   {
    "name": "aromapv 자동 동기",
    "node": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사)",
-   "last_at": "2026-12-03 12:51",
+   "last_at": "2026-12-04 00:37",
    "src": "webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다)",
    "today_n": null,
-   "note": "복사된 미리보기 103개",
+   "note": "복사된 미리보기 104개",
    "at_node": "boss"
   }
  ],
  "unit": {
   "who": "이대리",
-  "state": "대기",
+  "state": "대기(보고 완료·다음 지시 기다림)",
   "jobs": 0,
-  "last_min": 38,
-  "cur": "[이부장 접수 23:28] 루틴10 야간 1/4(23:11):",
+  "last_min": 12,
+  "cur": "⚠ 루틴10 이상 재시도 완료 — 12-04분 새 글 후보 4",
   "lvl": "ok"
  },
  "open_requests": [],
  "nodes": {
-  "draft": [],
+  "draft": [
+   {
+    "code": "AM-DG-027",
+    "title": "PS포탈플레이어PS5없이총비용",
+    "min": 0,
+    "lvl": "ok"
+   }
+  ],
   "v0": [],
   "boss": [],
   "deploy": [],
@@ -878,10 +895,10 @@
  "units": [
   {
    "who": "이대리",
-   "state": "대기",
+   "state": "대기(보고 완료·다음 지시 기다림)",
    "jobs": 0,
-   "last_min": 38,
-   "cur": "[이부장 접수 23:28] 루틴10 야간 1/4(23:11):",
+   "last_min": 12,
+   "cur": "⚠ 루틴10 이상 재시도 완료 — 12-04분 새 글 후보 4",
    "lvl": "ok"
   },
   {
@@ -893,10 +910,10 @@
  "drivers": [
   {
    "who": "이대리",
-   "state": "대기",
+   "state": "대기(보고 완료·다음 지시 기다림)",
    "jobs": 0,
-   "last_min": 38,
-   "cur": "[이부장 접수 23:28] 루틴10 야간 1/4(23:11):",
+   "last_min": 12,
+   "cur": "⚠ 루틴10 이상 재시도 완료 — 12-04분 새 글 후보 4",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
   },
@@ -923,12 +940,12 @@
   {
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
-   "ran": false,
-   "at": "",
-   "today": 0,
-   "lvl": "idle",
+   "ran": true,
+   "at": "00:38",
+   "today": 1,
+   "lvl": "ok",
    "order": null,
-   "note": "오늘 파일(drafts·previews)이 움직인 글 0편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
+   "note": "오늘 파일(drafts·previews)이 움직인 글 1편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
   },
   {
    "who": "루틴10(aroma 야간 글감)",
@@ -942,13 +959,22 @@
  "producers": [
   {
    "who": "이대리",
-   "made": "오늘 새 글 게시 0편 · 파일이 움직인 글 0편",
-   "codes": []
+   "made": "오늘 새 글 게시 0편 · 파일이 움직인 글 1편",
+   "codes": [
+    "AM-DG-027"
+   ]
   }
  ],
  "approvals": [],
  "edits": [],
- "today_events": [],
+ "today_events": [
+  {
+   "code": "AM-DG-027",
+   "stage": "proc",
+   "at": "2026-12-04 00:38:12",
+   "src": "파일 수정 시각"
+  }
+ ],
  "incidents": [],
  "stage_of": {},
  "design_signals": [],
@@ -982,7 +1008,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-04 00:07:11",
+     "chip": "2026-12-04 00:38:12",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1013,19 +1039,19 @@
      "head": "ASIDE_ALERT",
      "lvl": "ok",
      "chip": "2026-12-03 22:36:35",
-     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 0회 · 횟수는 전체 세션"
+     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 2회 · 횟수는 전체 세션"
     },
     {
      "head": "ROUTINE_DONE",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "루틴10 → CP · 출처 시각 저장 없음(루틴10 꺼짐은 설계도 기재) · 오늘 0회 · 횟수는 lifeinfo 루틴 전체"
+     "sub": "루틴10 → CP · 출처 시각 저장 없음(루틴10 꺼짐은 설계도 기재) · 오늘 1회 · 횟수는 lifeinfo 루틴 전체"
     },
     {
      "head": "aromapv 자동 동기",
      "lvl": "ok",
-     "chip": "2026-12-03 12:51",
-     "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 103개"
+     "chip": "2026-12-04 00:37",
+     "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 104개"
     }
    ]
   },

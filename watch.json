@@ -8022,8 +8022,8 @@
   {
    "id": "naver-capture-refresh",
    "added": "2026-10-05",
-   "what": "📸 네이버 화면 캡처 — 유입 검색어 판독이 **18일째**입니다(마지막 2026-11-15). 이 데이터가 낡으면 글감 선별(kwgap)·보강 우선순위가 전부 낡은 근거로 돕니다. 【찍을 화면】 ①애드포스트 수입 ②Creator Advisor 유입분석(유입경로·유입검색어) ③통합데이터 방문분석 ④홈 실시간 조회순위. 저장은 평소 폴더면 이부장이 읽습니다.",
-   "due": "2026-12-03",
+   "what": "📸 네이버 화면 캡처 — 유입 검색어 판독이 **19일째**입니다(마지막 2026-11-15). 이 데이터가 낡으면 글감 선별(kwgap)·보강 우선순위가 전부 낡은 근거로 돕니다. 【찍을 화면】 ①애드포스트 수입 ②Creator Advisor 유입분석(유입경로·유입검색어) ③통합데이터 방문분석 ④홈 실시간 조회순위. 저장은 평소 폴더면 이부장이 읽습니다.",
+   "due": "2026-12-04",
    "cmd": "start https://creator-advisor.naver.com/naver_blog/main",
    "owner": "user",
    "verify": "python -m studio.kwgap",
@@ -46149,6 +46149,28 @@
    "what": "C2-01 보강 검토 — C2-35 V0 FAIL 의 재료(2025 미수검 12/31 추가 신청·암검진 비용 주의)를 C2-01 에 반영할지(라이브 수정은 dry-run·미리보기·사장님 go). 근거: docs/draft_C2-35_국가건강검진추가신청_20261203.txt · docs/source_건강검진연말미수검_20261018.md",
    "due": "2026-12-08",
    "cmd": "python -m studio.watch due",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "fix-watcharchive-date-1204",
+   "added": "2026-12-04",
+   "what": "TestWatchArchive new-1 고정 날짜(11-04, 12-04 만료)를 오늘-1일 상대 날짜로 고침. 커밋 e071d5924(미푸시). 시험 6건 OK, 전체 838건 OK, validate FAIL 0. 남은 것: 이부장 확인",
+   "due": "2026-12-05",
+   "cmd": "python -m unittest tests.test_studio_pure.TestWatchArchive",
+   "owner": "claude",
+   "state": "done",
+   "by": "에이전트",
+   "done_at": "2026-12-04",
+   "result": "verify 검수 합격(TestWatchArchive 6·전체 파일 838 OK, validate FAIL 0). 보고의 'push 안 함'은 정정 — e071d5924 는 00:15:18 push 로 원격에 있음(실행 주체 미확인)"
+  },
+  {
+   "id": "c414-select-1204",
+   "added": "2026-12-04",
+   "what": "C4-14 「공공정책급여 지역가산 본인부담 면제 입법예고(~12/21)」 선별 판단 — 아직 proposed. 입법예고 원문(국민참여입법센터) 확인 전에는 pick 하지 않는다",
+   "due": "2026-12-04",
+   "cmd": "python -m studio.topicprop table",
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
