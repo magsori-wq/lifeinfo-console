@@ -45846,8 +45846,10 @@
    "due": "2026-12-04",
    "cmd": "python -m studio.heading --file 5G단독모드설정확인_글_HTML.txt && git log -1 --oneline -- 5G단독모드설정확인_글_HTML.txt",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "검수 합격(verify) → 16:48 V0 pass(V0검사관)"
   },
   {
    "id": "dl-g418-photo-1203",
@@ -45869,6 +45871,36 @@
    "cmd": "cat docs/source_H칸_20261203.md",
    "owner": "claude",
    "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "maint-bossappr-mislabel-1203",
+   "added": "2026-12-03",
+   "what": "정비 전달(①~④ 뒤): lifeinfo-tower 가 V0 통과로 자동 해소된 카드(v0reject-e4-19, audit actor 세션(CLI) 16:48:43)를 BOSS_APPROVAL 「결재 확인」으로 알림 — 결재 판정은 actor 사장님 인지 확인해야 함",
+   "due": "2026-12-04",
+   "cmd": "grep -n v0reject-e4-19 webapp/audit.json",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "e419-ready-1204",
+   "added": "2026-12-03",
+   "what": "E4-19 「5G 단독모드 설정 확인, LG유플러스 메뉴 위치와 안 될 때」 결재 준비 마감: 썸네일 200·블로그스팟 제휴 결정·V0 유지 확인 → 사장님 12시 CP 확인 전 알림",
+   "due": "2026-12-04",
+   "cmd": "python -m studio.pubready --code E4-19",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "fix-e419-final-1203",
+   "added": "2026-12-03",
+   "what": "E4-19 마무리 수정 반영(커밋 97778dddb, push·발행 안 함): 근거 파일 원문 발췌 25줄 보강(KT는 05:18 aside_n.txt 수집분) · 5절 제목/목차 '업데이트 전에' · 시범 대상에 지원 단말·유심/eSIM 조건 · 2절 LTE 표시 안내. heading·layout·bodydup --live·validate_db 통과(FAIL 0). 남은 것: 정리 박스의 '(요금제 조건 있음)'은 지시 밖이라 안 고침",
+   "due": "2026-12-04",
+   "cmd": "git -C C:/lifeinfo log --oneline -3 -- 5G단독모드설정확인_글_HTML.txt docs/source_E4-19_통신사공지_20261203.md",
+   "owner": "claude",
+   "state": "todo",
    "by": "이부장"
   }
  ]
