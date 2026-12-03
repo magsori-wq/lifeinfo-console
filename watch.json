@@ -44431,11 +44431,11 @@
   {
    "id": "toss-sharelink-login-1203",
    "added": "2026-12-03",
-   "what": "토스 쉐어링크 상품 조사 막힘(루틴8 12-02 07:12): ① 상품정보 API=SHARELINK_OPENAPI_PARTNER_NOT_AUTHORIZED(12-03 02:2x 재실측 동일 · 인증 요청 메일은 발송됨, 토스 회신 0건) ② Aside 쉐어링크 로그인 풀림(토스 비즈니스 비밀번호 12-02 13:31 변경 메일 확인 — 새 비밀번호로 Aside 에서 한 번 재로그인 필요, 비밀번호는 사장님만 입력). 풀리면 루틴8·9 상품 후보 재개",
-   "due": "2026-12-03",
-   "cmd": "python -m studio.productprop collect",
-   "owner": "user",
-   "state": "todo",
+   "what": "토스 상품정보 API 권한 대기(SHARELINK_OPENAPI_PARTNER_NOT_AUTHORIZED, 12-03 15:34 재측정 · 인증 요청 메일 발송됨, 토스 회신 대기). Aside 쉐어링크 로그인은 사장님 확인 12-03 15:46 「쉐어링크 로그인 되어 있어」 — 이 부분은 끝.",
+   "due": "2026-12-04",
+   "cmd": "python -m studio.tosslink best 1",
+   "owner": "claude",
+   "state": "wait",
    "by": "이부장"
   },
   {
@@ -45651,6 +45651,36 @@
    "what": "16:00 — 3. fuel1030 B칸 결과 확인(막힘 5건). 새 보고 0건이면 바로 다시 깨우고 사장님께 알림",
    "due": "2026-12-03",
    "cmd": "python -m studio.batchboard unread --id fuel1030 --since \"2026-12-03 15:35\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "maint-affadd-prepublish-1203",
+   "added": "2026-12-03",
+   "what": "17:03 정비(postlock 다음): pubready 블로그스팟 제휴 관문은 발행 전 링크를 요구하는데 affiliate add 는 발행 전 글을 거부(studio/affiliate.py cmd_add · blogspot_decision, 코드 읽기 확인). G4-18·F4-42 가 걸림. 설계도 먼저, 우회 금지. 02:00 결재함 전까지",
+   "due": "2026-12-03",
+   "cmd": "python -m studio.pubready --code G4-18",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "deploy-thumb-609",
+   "added": "2026-12-03",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(609_gwangju_winter.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-03",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상"
+  },
+  {
+   "id": "f308-insta-check-1620",
+   "added": "2026-12-03",
+   "what": "16:20 — F3-08 인스타 캡션: 이과장 보고 확인(첫 줄 대가성·after 일치). 거부·미보고면 사장님께 즉시 알림(17:00 마감)",
+   "due": "2026-12-03",
+   "cmd": "python -m studio.batchboard unread --id pub1203c125 --since \"2026-12-03 15:45\"",
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
