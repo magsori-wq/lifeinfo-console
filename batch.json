@@ -21000,17 +21000,32 @@
    "order_at": "2026-12-03 17:24:13"
   }
  },
- "updated": "2026-12-03 17:43:40",
+ "updated": "2026-12-03 17:47:29",
  "current": {
-  "batch": "followup",
-  "code": "20261201-1",
+  "batch": "maint1203dup",
+  "code": "",
   "title": "",
   "step": 1,
-  "what": "📋 17:42 지시 접수: 파일 생성 명령과 aside repl 분리 · JS 는 글자 그대로(변수·$( ) 금지) · 거부 시 재시도 없이 문구 보고. F4-42 커넥트 검색은 approve-f442-bcsearch-1203 결재+이부장 통지 전에는 안 돌림(17:43 확인 todo) · ⏸ 대기",
-  "since": "04:42",
-  "since_at": "2026-12-02 04:42:59"
+  "what": "🟧정비 ① 대조 답(F4-42 커넥트 읽기 검색): 셸 변수 $Q 를 JS 에 섞은 원래 모양은 계속 거부(설계대로). 되는 모양 = 검색어를 글자 그대로 넣은 JS 파일을 한 명령에서 만들고, 따로 낸 명령에서 aside repl \"$(cat 파일)\" — 거부 안내문이 시키는 정해진 사용법이고 자물쇠 판정 함수로는 통과(실제 검색은 안 돌림). watch postlock-bcsearch-fp-1203 의 「수리·검수 뒤에만」 조건은 1f8bea47f 검수를 이부장이 확인한 뒤 충족 → 그때 이과장에게 이 모양으로 1회 지시",
+  "since": "09:37",
+  "since_at": "2026-12-03 09:37:06"
  },
  "log": [
+  {
+   "t": "17:47:29",
+   "text": "▶   — 1/7단계 · 🟧정비 ① 대조 답(F4-42 커넥트 읽기 검색): 셸 변수 $Q 를 JS 에 섞은 원래 모양은 계속 거부(설계대로). 되는 모양 = 검색어를 글자 그대로 넣은 JS 파일을 한 명령에서 만들고, 따로 낸 명령에서 aside repl \"$(cat 파일)\" — 거부 안내문이 시키는 정해진 사용법이고 자물쇠 판정 함수로는 통과(실제 검색은 안 돌림). watch postlock-bcsearch-fp-1203 의 「수리·검수 뒤에만」 조건은 1f8bea47f 검수를 이부장이 확인한 뒤 충족 → 그때 이과장에게 이 모양으로 1회 지시",
+   "actor": "정비"
+  },
+  {
+   "t": "17:46:55",
+   "text": "▶   — 1/7단계 · 🙋 이부장 요청: [점검모니터] 🔴6 🔵1 🟡4 — 즉시: 결재 뒤 미발행 G4-18 광주 겨울 축제 12/12 어르신 노래자랑 관람, 12; 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 막힌 항목 routinelog/lifeinfo-daily-topics-1202 · lifeinfo-daily-topics (B) — 사유: busan.go.kr 는 2026 사업 ; 막힌 항목 routinelo…",
+   "actor": "사람"
+  },
+  {
+   "t": "17:46:04",
+   "text": "▶   — 1/7단계 · 🟧정비 ② 끝 efff00f54(origin 0/0): 발행 전 글도 affiliate add 접수 → 초안 맨 앞에 affiliate block --channel blogspot 넣으면 pubready 통과. 관문은 그대로. 새 시험 Ran 8 OK(수정 전 5실패)·전체 Ran 1423 OK(skip1)·enginemap 0·validate FAIL0·falsepos 🔴0. ⚠️G4-18·E4-19·F4-42는 승인(go) 뒤라 링크를 넣으면 초안이 바뀜 → ungo·수정·go(사장님 재승인) 필요. 해시 대조는 directpub만, pubready·pubgo·publish.yml은 안 봄. 상품 없으면 affiliate none --why(원래부터 열림, 초안 안 바뀜). 못잡음: 없는 코드 오타 접수·블로그스팟만 붙인 링크는 미부착으로 셈·solo-add --source 없음. 다음 ③",
+   "actor": "정비"
+  },
   {
    "t": "17:43:40",
    "text": "✔ 이부장 접수 maint1203dup",
@@ -21195,21 +21210,6 @@
    "t": "17:14:03",
    "text": "📄 pub1203e419 작업 지시 등록(11996자, 2026-12-03 17:14:03)",
    "actor": "사람"
-  },
-  {
-   "t": "17:13:10",
-   "text": "🏷️ pub1203e419 담당=이과장",
-   "actor": "사람"
-  },
-  {
-   "t": "17:12:26",
-   "text": "📋 배치 '🚀 E4-19 발행 — 5G 단독모드 설정 확인, LG유플러스 메뉴 위치와 안 될 때 (사장님 승인 완료)' 등록 — 1항목",
-   "actor": "사람"
-  },
-  {
-   "t": "17:10:23",
-   "text": "▶   — 1/7단계 · ⏸ 대기 — 17:09 지시서 재확인: 승인 사진 3장 받음(insta/_src, 15:56·출처_commons.md 138~140줄, 밀양 컷은 썸네일 610 사용) · V0 재반려분은 fixer 담당(원고 손대지 않음) · 제휴 결정은 postlock 수리 통지 뒤. 새로 한 실행 없음",
-   "actor": "이과장"
   }
  ],
  "currents": {
@@ -21668,7 +21668,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "🙋 이부장 요청: [점검모니터] 🔴7 🔵0 🟡4 — 즉시: V0 지연 H1-51 유튜브 보험광고 심의필 확인법, 업무광고 첫 제재; 결재 뒤 미발행 G4-18 광주 겨울 축제 12/12 어르신 노래자랑 관람, 12; 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 막힌 항목 routinelog/lifeinfo-daily-topics-1202 · lifeinfo-daily-topics (B) — 사유…",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴6 🔵1 🟡4 — 즉시: 결재 뒤 미발행 G4-18 광주 겨울 축제 12/12 어르신 노래자랑 관람, 12; 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 막힌 항목 routinelog/lifeinfo-daily-topics-1202 · lifeinfo-daily-topics (B) — 사유: busan.go.kr 는 2026 사업 ; 막힌 항목 routinelo…",
    "since": "14:39",
    "since_at": "2026-12-01 14:39:13"
   },
@@ -25556,7 +25556,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "읽기 검색 차단 대조(판정 함수만, 실행 없음): F4-42 브랜드커넥트 검색이 막힌 이유 = JS 안에 셸 변수($Q)를 넣어 자물쇠가 내용을 못 읽음(설계된 차단). 검색어를 글자 그대로 넣은 인라인·파일 형태는 현행 코드에서 통과. 코드 변경 없음. 🙋 이부장 요청: 글자 그대로 넣은 형태로 F4-42 검색 재실행을 허가할지 정해 주십시오(재시도 금지 watch 때문에 제가 안 돌림). 14:19 건 명령 원문은 못 찾음(확인 못 함). ② 착수",
+   "what": "🟧정비 ① 대조 답(F4-42 커넥트 읽기 검색): 셸 변수 $Q 를 JS 에 섞은 원래 모양은 계속 거부(설계대로). 되는 모양 = 검색어를 글자 그대로 넣은 JS 파일을 한 명령에서 만들고, 따로 낸 명령에서 aside repl \"$(cat 파일)\" — 거부 안내문이 시키는 정해진 사용법이고 자물쇠 판정 함수로는 통과(실제 검색은 안 돌림). watch postlock-bcsearch-fp-1203 의 「수리·검수 뒤에만」 조건은 1f8bea47f 검수를 이부장이 확인한 뒤 충족 → 그때 이과장에게 이 모양으로 1회 지시",
    "since": "09:37",
    "since_at": "2026-12-03 09:37:06"
   },
@@ -25684,16 +25684,6 @@
   }
  ],
  "now_log": [
-  {
-   "ts": "2026-11-19 17:44:58",
-   "bid": "maint1119idwake",
-   "code": "",
-   "title": "",
-   "owner": "정비",
-   "what": "▶ 이부장 답 17:45: maint1119share 는 17:27 등록됐고 정비가 17:39 AROMA-SCR-1·2 완료 보고함(경보 17:29 는 등록 직전 시각). 이어서 maint1119share2(상황실 새 게시 인식)와 이 배치 idwake 를 진행",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
   {
    "ts": "2026-11-19 17:47:29",
    "bid": "aroma",
@@ -70331,6 +70321,37 @@
    "what": "[이부장 접수 17:43] 17:32 대조 접수·1f8bea47f 검수 ✅. F4-42 검색 재실행은 사장님 결재함 상정. 새 지시 없음 — ② 계속 · 다음 확인 22:00",
    "actor": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-03 17:46:04",
+   "bid": "maint1203dup",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🟧정비 ② 끝 efff00f54(origin 0/0): 발행 전 글도 affiliate add 접수 → 초안 맨 앞에 affiliate block --channel blogspot 넣으면 pubready 통과. 관문은 그대로. 새 시험 Ran 8 OK(수정 전 5실패)·전체 Ran 1423 OK(skip1)·enginemap 0·validate FAIL0·falsepos 🔴0. ⚠️G4-18·E4-19·F4-42는 승인(go) 뒤라 링크를 넣으면 초안이 바뀜 → ungo·수정·go(사장님 재승인) 필요. 해시 대조는 directpub만, pubready·pubgo·publish.yml은 안 봄. 상품 없으면 affiliate none --why(원래부터 열림, 초안 안 바뀜). 못잡음: 없는 코드 오타 접수·블로그스팟만 붙인 링크는 미부착으로 셈·solo-add --source 없음. 다음 ③",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-03 17:46:55",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴6 🔵1 🟡4 — 즉시: 결재 뒤 미발행 G4-18 광주 겨울 축제 12/12 어르신 노래자랑 관람, 12; 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 막힌 항목 routinelog/lifeinfo-daily-topics-1202 · lifeinfo-daily-topics (B) — 사유: busan.go.kr 는 2026 사업 ; 막힌 항목 routinelo…",
+   "actor": "사람",
+   "sid": "",
+   "req": "r9832a9"
+  },
+  {
+   "ts": "2026-12-03 17:47:29",
+   "bid": "maint1203dup",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🟧정비 ① 대조 답(F4-42 커넥트 읽기 검색): 셸 변수 $Q 를 JS 에 섞은 원래 모양은 계속 거부(설계대로). 되는 모양 = 검색어를 글자 그대로 넣은 JS 파일을 한 명령에서 만들고, 따로 낸 명령에서 aside repl \"$(cat 파일)\" — 거부 안내문이 시키는 정해진 사용법이고 자물쇠 판정 함수로는 통과(실제 검색은 안 돌림). watch postlock-bcsearch-fp-1203 의 「수리·검수 뒤에만」 조건은 1f8bea47f 검수를 이부장이 확인한 뒤 충족 → 그때 이과장에게 이 모양으로 1회 지시",
+   "actor": "정비",
+   "sid": "330b96b0"
   }
  ]
 }
