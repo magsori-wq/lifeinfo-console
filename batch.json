@@ -1761,6 +1761,18 @@
      "run_at": "2026-12-04 07:12",
      "at": "2026-12-04 07:44",
      "actor": "이부장"
+    },
+    {
+     "code": "daily-email-briefing-1204",
+     "title": "daily-email-briefing (A)",
+     "state": "done",
+     "note": "12-04 08시 메일 브리핑: 🟢 사장님 할 일 없음 ‖ 애드센스 계정 READY · 사이트 NEEDS_ATTENTION(조치 필요, adsense.py status 실측, 새 애드센스 메일 없음) ‖ 새로 본 것: 12-04 새벽 본인 발신 피클 지식iN 답변 초안 메일(참고. 5건짜리의 4번 답변에 12-02 국회 가결 300만·750만 문장이 있음. 앞 회차에 미확인으로 적은 내용이며 이번에도 1차 출처 확인 안 함) ‖ 🟡이부장(기보고·이어받음): 콘솔 정합성 검사 12-03 12:00 KST부터 139회 연속 실패(마지막 성공 11:57), 최신 08:06 KST 실행 로그의 실패는 batch.html 깨진 참조 1건 뿐. 정비 보고문에 인용된 호출 예시를 체커가 로컬 파일 참조로 읽는 오탐. 실패 알림 메일이 계속 쌓임. 기존 watch console-check-batchhtml-ref-1202 기한 지남, 정비 지시는 이부장 판단 ‖ 기보고: 시험 블로그 GSC 등록 · GSC 11-29 새 사유(URL 총계 아님, 사유 안내) · 구글 커뮤니티 답변(11-27~28) · 네이버 2단계 인증·패스키 · Daum 검색 API 종료 · Play 8,500원 · GCP 7,136원 · Claude Dispatch 종료(watch claude-dispatch-retire-1207) ‖ 점검: gmailread 리더는 개인정보 플러그인이 거부(시도했는데 못 얻음, 우회 안 함) → 커넥터(메인 계정) 조회 · 8975 전달 정상 확인(12-04 구글뉴스 1건 도착, 앞 회차의 확인 못 함 해소) · aroma8975 0건(평소) · 발행 워크플로 실패는 12-02 이후 새 건 없음",
+     "auto_daily": true,
+     "base_code": "daily-email-briefing",
+     "date": "2026-12-04",
+     "run_at": "2026-12-04 08:10",
+     "at": "2026-12-04 08:10",
+     "actor": "미상:62011e1a"
     }
    ],
    "order": "🔴 00:01 이부장 — [이부장 12-04 00:0x → 루틴6(lifeinfo-daily-publish, C·D·E)]\n■ 근거: 점검 모니터 「LANE_IDLE C·D·E 마지막 제안 2026-11-30, 3일째 0건」. 12-03 04:51 루틴6 보고의 막힌 경로 2개를 아래처럼 풉니다.\n■ 무엇·어떻게 (이번 회차: 추천 1 + C·D·E 칸 후보 1건씩)\n - 발행대기 큐에 이미 있는 글(C1-25 등)은 추천으로 치지 않습니다. 새 글감으로 추천을 냅니다.\n - 코드가 3.의 보류 줄(D5-17)과 겹치면 포기하지 말고 같은 중분류의 비어 있는 다음 번호를 씁니다(lifeinfo_db·topicprop 에서 확인).\n - 원문은 docs/출입처_건강방송_20261110.md · docs/출입처_경제디지털_20261110.md 에서 직접 조회하고, curl 이 막히면 Aside 읽기 → deepread 순으로 갑니다. 못 닿은 칸은 막힌 경로를 적습니다.\n - 확인 못 한 수치는 넣지 않습니다. 24:00 전에 topicprop add.\n■ 보고 경로: python -m studio.batchboard mark --id routinelog --code lifeinfo-daily-publish --state done --note \"<칸별 코드 / 못 채운 칸과 이유>\"\n■ 막히면: --state blocked 로 mark 하고 「🙋 이부장 요청: <무엇>」. =====\n🔴 21:27 이부장 — [이부장 21:2x] 막힌 경로 해소 — korea.kr 정책뉴스·보도자료 JS 목록·nhis·kdca·mfds·mohw 목록은 이제 python -m studio.govlist --src korea_press|korea_policy|mohw|mfds|nhis|kdca --days 3 로 읽힌다(이부장 21:2x 6개 출처 전부 실측 목록 반환). 글감 루틴 2·4·6 은 다음 회차부터 목록 단계에서 govlist 를 먼저 쓰고, 원문이 안 열릴 때만 Aside→deepread. 11-28~30 미달분(F·엔터·G·H·C·D·E 칸)은 3.(fuel1030)이 오늘 24:00 전 메우는 중 — D3-16·H1-49·D3-19 등록됨. =====\n🔴 05:30 이부장 — [이부장 05:35 · 👤 사장님 직접 지시 「루틴2 재조사 시켜! 분명 빈손보고 없다고 했을 텐데!」] 루틴2(lifeinfo-daily-topics) 지금 재실행. 11-27 회차는 추천 1(A2-36)·후보 0(탈락 4)으로 끝났는데, 재고가 하한(3) 밑이라 후보를 비워 두면 안 된다(CLAUDE.md 「재고 하한 밑이면 빈손 금지」). 이번 회차: A·B 레인에서 추천+후보 최소 2편 topicprop add(근거 3중 2·1차 출처·dupcheck). 새 공지가 없으면 넓힌다: 12월 시행·마감 확정(연말정산 간소화·12-1 시행 제도·난방비·근로장려금 등)·기존 인기 글 후속. 3.(fuel1030)도 같은 시각에 조사 중이니 topicprop table 로 겹치는지 먼저 본다. 못 채우면 버린 이유를 표로 보고. =====\n📮 routinelog — 예약 루틴 1~9 공통 지시서 (이부장 10-18 갱신)\n\n━━━ 무엇을 ━━━\n  각 루틴은 자기 SKILL.md 대로 실행하고, 끝나면 이 배치에 보고한다(batchboard mark --id routinelog ...). 빈손도 한 줄 보고.\n\n━━━ 어떻게 (10-18 루틴 재점검 반영 — docs/루틴재점검_20261018.md) ━━━\n  ① 시작 전 「🧠 직전 회차 읽기」: 자기 루틴 최근 3회 note · python -m studio.watch list --all 의 done(사장님이 이미 결정한 것) · dupcheck/DB 제목 grep 을 대조한다. 같은 후보·같은 알림을 다시 올리지 않는다.\n  ② 글감·상품 루틴(2·4·6·8·9)은 「🔎 발굴 출발점」부터: korea.kr 정책뉴스·보도자료 목록(curl) · 담당 기관 공지 · python -m studio.kwgap.\n  ③ 1차 출처 '시도' = 웹검색 1번이 아니다. 공식 도메인을 직접 조회(메인→메뉴 따라가기)하고, 그래도 안 되면 source 에이전트에 맡긴다. 「1회 실패면 멈춤」은 본문 수치 규칙이지 글감 발굴을 접는 규칙이 아니다.\n  ④ 추천은 관심 근거(실검색어·유입검색어·지금 찾을 이유) 셋 중 둘 이상일 때만. 할당은 없다 — 다 재고도 없으면 무엇을 재서 왜 버렸는지 적고 빈손.\n\n━━━ 보고 경로 ━━━\n  끝냄: python -m studio.batchboard mark --id routinelog --code <루틴폴더명-MMDD> --state done --note \"<실측 한 줄>\"\n  문제: python -m studio.batchboard now --batch routinelog --step 1 --what \"<무엇이 왜 막혔나>\"\n\n━━━ 막히면 ━━━\n  사장님 손이 필요하면 python -m studio.watch add --id <id> --owner user --due <날짜> --what \"<무엇>\" --cmd \"<명령>\" 로 결재함에 올리고 끝낸다. 라이브 본문은 손대지 않는다(보고까지).",
@@ -21150,7 +21162,7 @@
    ]
   }
  },
- "updated": "2026-12-04 08:05:07",
+ "updated": "2026-12-04 08:10:21",
  "current": {
   "batch": "fuel1030",
   "code": "",
@@ -21161,6 +21173,11 @@
   "since_at": "2026-12-01 14:37:53"
  },
  "log": [
+  {
+   "t": "08:10:21",
+   "text": "✅ daily-email-briefing-1204 완료 — daily-email-briefing (A)",
+   "actor": "미상:62011e1a"
+  },
   {
    "t": "08:05:07",
    "text": "✔ 이부장 접수 fuel1030",
@@ -21355,11 +21372,6 @@
    "t": "07:03:59",
    "text": "✔ 이부장 접수 pub1203h151",
    "actor": "이부장"
-  },
-  {
-   "t": "07:01:17",
-   "text": "▶ H1-51  — 1/7단계 · threads 게시·기록 완료 — https://www.threads.com/@magsori8975/post/DggJnEZgXD1 (naver-link 가 자동 보고) · 남음: 채널은 다 찼다(항목 done 은 다시 찍지 않는다)",
-   "actor": "이과장"
   }
  ],
  "currents": {
