@@ -44902,14 +44902,14 @@
   {
    "id": "verify-H1-54-1203",
    "added": "2026-12-03",
-   "what": "H1-54 검수 ❌: 인스타 카드 3장이 승인 외 카메라 사진(broadcast_studio_camera_ccbysa2_ethanlong.jpg, CC BY-SA 2.0 Ethan Long)을 씀. 승인 사진(Baofeng)은 쓰레드 1장뿐. 출처_commons.md 에 이 사진 기록 없음",
+   "what": "pub1203 17:00 검수: H1-54 사진 출처가 지시 원문(Baofeng UV-5R·Варвара Каминская)과 다름 — 라이브는 Ethan Long(CC BY-SA 2.0)·14:46 사장님 사후 승인(approve-h154-ethan-keep-1203)으로 대체",
    "due": "2026-12-03",
-   "cmd": "python -m studio.threadimg H1-54",
+   "cmd": "curl -sA Mozilla/5.0 https://lifeinfo8975.blogspot.com/2026/12/12-7-10.html | grep -o 'Ethan Long[^<]\\{0,40\\}'",
    "owner": "claude",
    "state": "done",
    "by": "이부장",
    "done_at": "2026-12-03",
-   "result": "14:46 사장님 사후 승인 approve-h154-ethan-keep-1203(그대로 두기). 출처_commons.md 에 승인 id 기록"
+   "result": "verify 17:27 보고: 사장님 14:46 approve-h154-ethan-keep-1203(Ethan 사진 유지) 기준이면 ✅ — 지시 원문의 Baofeng 교체는 그 결재로 대체"
   },
   {
    "id": "apikey-card-github-1203",
@@ -45376,8 +45376,10 @@
    "due": "2026-12-03",
    "cmd": "python -m studio.batchboard order --id pub1203c125",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "verify 17:27: C1-25 4채널·C2 정정 3편·F3-08(블로그·네이버·인스타)·Q&A 14편 ✅, H1-54 는 사장님 14:46 사진 유지 결재 기준 ✅. 못 잼: 게시물 그림·Q&A 정정 답변 문장"
   },
   {
    "id": "draft4-2400-1203",
@@ -45949,8 +45951,41 @@
    "due": "2026-12-03",
    "cmd": "git push origin main && python -m studio.pubready --code F4-42",
    "owner": "claude",
+   "state": "done",
+   "by": "에이전트",
+   "done_at": "2026-12-03",
+   "result": "origin/main queue.json 에 F4-42 go 12-03T17:12:38 확인(17:22 git show)"
+  },
+  {
+   "id": "f442-publish-1204",
+   "added": "2026-12-03",
+   "what": "F4-42 「반값여행 12월 신청, 며칠 전까지?」 12-04 첫 발행(태안 예시 12-04 17:00 전). 순서 F4-42→G4-18→E4-19. 지연되면 원고 예시 수정+사장님 재확인",
+   "due": "2026-12-04",
+   "cmd": "python -m studio.pubready --code F4-42",
+   "owner": "claude",
    "state": "todo",
-   "by": "에이전트"
+   "by": "이부장"
+  },
+  {
+   "id": "f442-status-recheck-1204",
+   "added": "2026-12-03",
+   "what": "F4-42 발행 전 화천·산청 접수 상태 재확인(큐 메모와 다르면 이부장 보고) + 제휴 수리 통지 뒤 pubready",
+   "due": "2026-12-04",
+   "cmd": "python -m studio.pubready --code F4-42",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장"
+  },
+  {
+   "id": "approve-f442-bcsearch-1203",
+   "added": "2026-12-03",
+   "what": "【권고】승인 — F4-42 「반값여행 12월 신청, 며칠 전까지?」 네이버 커넥트 상품 검색을 검색어를 글자 그대로 넣은 형태로 다시 실행. 【막힌 것】15시 검색이 게시 자물쇠에 거부(「무엇을 게시하는지 명령에서 읽을 수 없다 — repl 에 변수로 넘긴 JS」). 정비 확인: 검색어를 변수로 넣어 자물쇠가 못 읽은 것, 글자 그대로면 현행 코드에서 통과(정비 대조 보고, 실행 확인 전). 【위험】낮음 — 검색 화면 읽기만, 게시·링크 발급 없음. 다만 막혔던 명령을 모양 바꿔 다시 돌리는 일이라 사장님 허용이 필요합니다. 【승인하면】이과장이 검색 → 상품 판정 → 내일 F4-42 발행 준비. 【안 하면】제휴 결정을 못 해 F4-42 내일 발행이 막힙니다.",
+   "due": "2026-12-03",
+   "cmd": "python -m studio.pubready --code F4-42",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "by": "이부장"
   }
  ]
 }
