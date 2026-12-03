@@ -45058,8 +45058,10 @@
    "due": "2026-12-03",
    "cmd": "python -m studio.approvalcount",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "09:3x 결재함 상정(8번). 미리보기 배포·검수 ✅(200·새 문장·로컬과 동일)"
   },
   {
    "id": "verify-maint1203audit-3",
@@ -45144,6 +45146,80 @@
    "state": "todo",
    "by": "이대리",
    "preview": "aromapv_AM-BO-015_upd_1203.html"
+  },
+  {
+   "id": "verify-a238-1203",
+   "added": "2026-12-03",
+   "what": "A2-38 수정안 조건부 - 지금 문장 본문4곳 라이브와 네이버 글자 일치, 검색설명 일치, 라이브 미수정 확인, korea.kr 원문 대조 OK. 단 ③ 확인 못 한 것에서 시작 월 삭제는 6절 ①과 모순 - 고칠 것 1건",
+   "due": "2026-12-03",
+   "cmd": "type docs\\a238_update\\changes.md",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장"
+  },
+  {
+   "id": "a238-card-1204",
+   "added": "2026-12-03",
+   "what": "A2-38 시작 월 수정안(검수 ✅) — 미리보기 만들어 02:00 결재 묶음에 승인 카드로 올리기",
+   "due": "2026-12-04",
+   "cmd": "type docs\\a238_update\\changes.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "b444-source-1203",
+   "added": "2026-12-03",
+   "what": "B4-44 청년 월세 세액공제: 국회 본회의 2026-12-02 원안가결(공포 전). 한도 정부안 1,200만 -> 확정 1,400만원, 청년 17%(2027-01-01~2029-12-31 지급분) 동일, 시행 2027-01-01, 청년 나이는 대통령령 위임(미확인)",
+   "due": "2026-12-03",
+   "cmd": "type docs\\source_B444_국회_20261203.md",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장"
+  },
+  {
+   "id": "b444-verify-1203",
+   "added": "2026-12-03",
+   "what": "B4-44 검수: (a) 의안 2223419 원안가결 2026-12-02 확인(공포 기록 페이지에 없음) · (b)(c)(d) 대안 문안 1,400만원·17%·시행 2027-01-01·경과조치 원문은 뷰어(JS) 라 curl 로 못 열음 · dupcheck 신규 판정이지만 B4-22(월세 세액공제 1천만원)와 주제 겹침 · postlock $(cat 파일) 은 우회 아님(파일 내용 검사, 읽기 실패 시 건너뜀 허점)",
+   "due": "2026-12-03",
+   "cmd": "curl -s -A Mozilla/5.0 'https://likms.assembly.go.kr/bill/bi/billDetailPage.do?billId=PRC_5B83297D2E854B25B3BF27CC4F510B' | grep -c 원안가결",
+   "owner": "claude",
+   "state": "done",
+   "by": "검수",
+   "done_at": "2026-12-03",
+   "result": "B4-44 제외(B4-22 와 같은 제도), 12-24 b422-promulgation-1224"
+  },
+  {
+   "id": "b422-promulgation-1224",
+   "added": "2026-12-03",
+   "what": "B4-22 월세 세액공제: 조특법 대안 2223419 공포 확인 → 2027년부터 한도 1,400만원·청년 17% 보강안(라이브 수정은 사장님 go). 한도·청년·시행일 원문은 Aside 읽기로 재확인",
+   "due": "2026-12-24",
+   "cmd": "docs/source_B444_국회_20261203.md 읽고 국회 의안정보 billDetailPage billId=PRC_5B83297D2E854B25B3BF27CC4F510B 에서 공포 칸 확인",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-a246-h154-1203",
+   "added": "2026-12-03",
+   "what": "[검수 12-03] A2-46 중복판정=기존글 보강(A2-02 신청기간·대상·방법 중복, 연료소외·직권·출생연도만 신규) · 신청기한 12-31 원문 일치 · H1-54 run 성공·라이브 200·og 일치 · 네이버·인스타 DB기록은 있으나 라이브 링크 0 · 쓰레드 미기록·교차링크 todo",
+   "due": "2026-12-03",
+   "cmd": "curl -s -A Mozilla/5.0 https://lifeinfo8975.blogspot.com/2026/12/12-7-10.html | grep -c 224502115957",
+   "owner": "claude",
+   "state": "done",
+   "by": "검수",
+   "done_at": "2026-12-03",
+   "result": "A2-46 제외(A2-02 보강 감), pub1203h154 확인 닫음, 교차링크 미반영 확인(16:00 예정)"
+  },
+  {
+   "id": "a202-boost-1204",
+   "added": "2026-12-03",
+   "what": "A2-02 에너지바우처 보강 검토(연료소외·연탄 전환 트랙, 직권 신청 — 12/31 마감 전). 수치 원문 확인 뒤 수정안·미리보기, 라이브는 사장님 go",
+   "due": "2026-12-04",
+   "cmd": "docs/draft_A2-46_에너지바우처신청마감_20261203.txt 와 라이브 https://lifeinfo8975.blogspot.com/2026/06/blog-post_15.html 대조",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
