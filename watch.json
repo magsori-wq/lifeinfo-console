@@ -8022,8 +8022,8 @@
   {
    "id": "naver-capture-refresh",
    "added": "2026-10-05",
-   "what": "📸 네이버 화면 캡처 — 유입 검색어 판독이 **17일째**입니다(마지막 2026-11-15). 이 데이터가 낡으면 글감 선별(kwgap)·보강 우선순위가 전부 낡은 근거로 돕니다. 【찍을 화면】 ①애드포스트 수입 ②Creator Advisor 유입분석(유입경로·유입검색어) ③통합데이터 방문분석 ④홈 실시간 조회순위. 저장은 평소 폴더면 이부장이 읽습니다.",
-   "due": "2026-12-02",
+   "what": "📸 네이버 화면 캡처 — 유입 검색어 판독이 **18일째**입니다(마지막 2026-11-15). 이 데이터가 낡으면 글감 선별(kwgap)·보강 우선순위가 전부 낡은 근거로 돕니다. 【찍을 화면】 ①애드포스트 수입 ②Creator Advisor 유입분석(유입경로·유입검색어) ③통합데이터 방문분석 ④홈 실시간 조회순위. 저장은 평소 폴더면 이부장이 읽습니다.",
+   "due": "2026-12-03",
    "cmd": "start https://creator-advisor.naver.com/naver_blog/main",
    "owner": "user",
    "verify": "python -m studio.kwgap",
@@ -44992,8 +44992,10 @@
    "due": "2026-12-03",
    "cmd": "cat C:/lifeinfo/data/routine_marks.jsonl; python -m studio.batchboard order --id routinelog",
    "owner": "claude",
-   "state": "todo",
-   "by": "정비"
+   "state": "done",
+   "by": "정비",
+   "done_at": "2026-12-03",
+   "result": "12-03 09:04 루틴3 실제 실행(앱 실행기록 09:01~09:05)의 beat 줄: 루틴 표식 3종 없음 · 대면 선언 없음 · 하네스 대면 표식 있음이고 값이 1 → 교차링크 판정의 루틴 감지 4가지는 루틴3에 안 걸림(막는 것은 명시 선언 요구뿐). 루틴 폴더 10개에 선언·우회 옵션 문구 grep 0건. 다른 루틴의 beat 증거는 아직 없음"
   },
   {
    "id": "maint1203-mailread",
@@ -45118,6 +45120,18 @@
    "state": "todo",
    "by": "이대리",
    "preview": "aromapv_AM-BO-020.html"
+  },
+  {
+   "id": "verify-maint1203audit-1203",
+   "added": "2026-12-03",
+   "what": "정비 maint1203audit 검수(000d65a2b): 커밋·설계도 줄·falsepos 규칙·시험 1385 OK(skipped 1)·enginemap 0·validate PASS16/WARN3/FAIL0 확인",
+   "due": "2026-12-03",
+   "cmd": "git merge-base --is-ancestor 000d65a2b origin/main && python -m studio.falsepos | tail -3",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-03",
+   "result": "✅ 8항목 검수: 000d65a2b 는 origin/main(33855ec9c) 조상 · 변경 3파일(엔진설계도 1줄·falsepos 규칙·시험) 게이트 코드 무변경 · 설계도 552행 확인 · falsepos 규칙 _r_routine_no_attended_declaration_1203 존재·🔴0 · 시험 Ran 1385 OK skipped=1 · enginemap 🔴0 · validate PASS16 WARN3 FAIL0 · batch maint1203audit 100% 1/1. 재지 못함: watch maint1203-routine-marks 의 done 상태(목록에서 사라진 것만 확인)"
   }
  ]
 }

@@ -11992,6 +11992,30 @@
    "target": "fuel1030-wake-1203",
    "detail": "3. 세션 실행 중 확인(08:43) · 08:49 전달됨 — 12-03 이부장",
    "via": "cli"
+  },
+  {
+   "at": "2026-12-03T09:12:25",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "maint1203-routine-marks",
+   "detail": "12-03 09:04 루틴3 실제 실행(앱 실행기록 09:01~09:05)의 beat 줄: 루틴 표식 3종 없음 · 대면 선언 없음 · 하네스 대면 표식 있음이고 값이 1 → 교차링크 판정의 루틴 감지 4가지는 루틴3에 안 걸림(막는 것은 명시 선언 요구뿐). 루틴 폴더 10개에 선언·우회 옵션 문구 grep 0건. 다른 루틴의 beat 증거는 아직 없음",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-03T09:27:19",
+   "actor": "세션(CLI)",
+   "action": "topicprop.drop",
+   "target": "A2-45",
+   "detail": "발행글 A2-38(긴급복지 우선드림 30만 원 2027)과 같은 제도 — 새 사실은 시작 월·예시뿐이라 새 글 대신 A2-38 수정안으로(12-03 이과장 보고)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-03T09:32:28",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "verify-maint1203audit-1203",
+   "detail": "✅ 8항목 검수: 000d65a2b 는 origin/main(33855ec9c) 조상 · 변경 3파일(엔진설계도 1줄·falsepos 규칙·시험) 게이트 코드 무변경 · 설계도 552행 확인 · falsepos 규칙 _r_routine_no_attended_declaration_1203 존재·🔴0 · 시험 Ran 1385 OK skipped=1 · enginemap 🔴0 · validate PASS16 WARN3 FAIL0 · batch maint1203audit 100% 1/1. 재지 못함: watch maint1203-routine-marks 의 done 상태(목록에서 사라진 것만 확인)",
+   "via": "cli"
   }
  ]
 }
