@@ -1,7 +1,16 @@
 {
- "at": "2026-12-04 00:41:23",
+ "at": "2026-12-04 00:43:30",
  "errors": [],
  "rows": [
+  {
+   "code": "AM-BO-021",
+   "approvals": [],
+   "title": "MBC연기대상후보전 역대대상대조",
+   "last_file_at": "2026-12-04 00:42",
+   "stage": "draft",
+   "label": "초안",
+   "detail": "1개 파일"
+  },
   {
    "code": "AM-DG-027",
    "approvals": [],
@@ -24,7 +33,7 @@
    "code": "AM-SP-032",
    "approvals": [],
    "title": "여자농구순위공동1위맞대결",
-   "last_file_at": "2026-12-04 00:40",
+   "last_file_at": "2026-12-04 00:42",
    "stage": "draft",
    "label": "초안",
    "detail": "1개 파일"
@@ -221,7 +230,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-04 00:41:12",
+   "last_at": "2026-12-04 00:43:13",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -266,7 +275,7 @@
   {
    "name": "ASIDE_ALERT",
    "node": "이대리 🙋·⏸·👤 → 이부장 즉시",
-   "last_at": "2026-12-03 22:36:35",
+   "last_at": "2026-12-04 00:42:52",
    "src": "now_log(bid=aroma)",
    "today_n": 2,
    "note": "횟수는 전체 세션",
@@ -284,34 +293,40 @@
   {
    "name": "aromapv 자동 동기",
    "node": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사)",
-   "last_at": "2026-12-04 00:41",
+   "last_at": "2026-12-04 00:42",
    "src": "webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다)",
    "today_n": null,
-   "note": "복사된 미리보기 106개",
+   "note": "복사된 미리보기 107개",
    "at_node": "boss"
   }
  ],
  "unit": {
   "who": "이대리",
-  "state": "대기(보고 완료·다음 지시 기다림)",
+  "state": "⏸ 대기(남의 차례)",
   "jobs": 0,
-  "last_min": 15,
-  "cur": "⚠ 루틴10 이상 재시도 완료 — 12-04분 새 글 후보 4",
+  "last_min": 0,
+  "cur": "⏸ AM-SP-032 미리보기 webapp 복사가 권한 분류기",
   "lvl": "ok"
  },
  "open_requests": [],
  "nodes": {
   "draft": [
    {
+    "code": "AM-BO-021",
+    "title": "MBC연기대상후보전 역대대상대조",
+    "min": 1,
+    "lvl": "ok"
+   },
+   {
     "code": "AM-DG-027",
     "title": "PS포탈플레이어PS5없이총비용",
-    "min": 1,
+    "min": 3,
     "lvl": "ok"
    },
    {
     "code": "AM-PE-028",
     "title": "태연콘서트2027좌석보류",
-    "min": 0,
+    "min": 2,
     "lvl": "ok"
    },
    {
@@ -919,16 +934,16 @@
   "state": "미확인(aroma 발행챗 상태는 이 방이 읽는 길이 없다)"
  },
  "tower": {
-  "age_min": 0,
+  "age_min": 1,
   "lvl": "ok"
  },
  "units": [
   {
    "who": "이대리",
-   "state": "대기(보고 완료·다음 지시 기다림)",
+   "state": "⏸ 대기(남의 차례)",
    "jobs": 0,
-   "last_min": 15,
-   "cur": "⚠ 루틴10 이상 재시도 완료 — 12-04분 새 글 후보 4",
+   "last_min": 0,
+   "cur": "⏸ AM-SP-032 미리보기 webapp 복사가 권한 분류기",
    "lvl": "ok"
   },
   {
@@ -940,10 +955,10 @@
  "drivers": [
   {
    "who": "이대리",
-   "state": "대기(보고 완료·다음 지시 기다림)",
+   "state": "⏸ 대기(남의 차례)",
    "jobs": 0,
-   "last_min": 15,
-   "cur": "⚠ 루틴10 이상 재시도 완료 — 12-04분 새 글 후보 4",
+   "last_min": 0,
+   "cur": "⏸ AM-SP-032 미리보기 webapp 복사가 권한 분류기",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
   },
@@ -971,11 +986,11 @@
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
    "ran": true,
-   "at": "00:41",
-   "today": 3,
+   "at": "00:42",
+   "today": 4,
    "lvl": "ok",
    "order": null,
-   "note": "오늘 파일(drafts·previews)이 움직인 글 3편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
+   "note": "오늘 파일(drafts·previews)이 움직인 글 4편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
   },
   {
    "who": "루틴10(aroma 야간 글감)",
@@ -989,8 +1004,9 @@
  "producers": [
   {
    "who": "이대리",
-   "made": "오늘 새 글 게시 0편 · 파일이 움직인 글 3편",
+   "made": "오늘 새 글 게시 0편 · 파일이 움직인 글 4편",
    "codes": [
+    "AM-BO-021",
     "AM-DG-027",
     "AM-PE-028",
     "AM-SP-032"
@@ -1007,15 +1023,21 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-SP-032",
+   "code": "AM-BO-021",
    "stage": "proc",
-   "at": "2026-12-04 00:40:02",
+   "at": "2026-12-04 00:42:35",
    "src": "파일 수정 시각"
   },
   {
    "code": "AM-PE-028",
    "stage": "proc",
    "at": "2026-12-04 00:41:16",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-SP-032",
+   "stage": "proc",
+   "at": "2026-12-04 00:42:19",
    "src": "파일 수정 시각"
   }
  ],
@@ -1052,7 +1074,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-04 00:41:12",
+     "chip": "2026-12-04 00:43:13",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1082,7 +1104,7 @@
     {
      "head": "ASIDE_ALERT",
      "lvl": "ok",
-     "chip": "2026-12-03 22:36:35",
+     "chip": "2026-12-04 00:42:52",
      "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 2회 · 횟수는 전체 세션"
     },
     {
@@ -1094,8 +1116,8 @@
     {
      "head": "aromapv 자동 동기",
      "lvl": "ok",
-     "chip": "2026-12-04 00:41",
-     "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 106개"
+     "chip": "2026-12-04 00:42",
+     "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 107개"
     }
    ]
   },
