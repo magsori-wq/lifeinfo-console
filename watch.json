@@ -39720,9 +39720,10 @@
    "what": "산후조리비 국가 원문 미확보(복지부·정책브리핑·복지로·건강보험공단 curl/WebFetch/Aside 실패) · 후보 주제가 G1-14 와 겹침",
    "due": "2026-12-05",
    "cmd": "python -m studio.dupcheck \"산후조리비 지원 신청 방법 총정리 2026\"",
-   "owner": "user",
+   "owner": "claude",
    "state": "blocked",
-   "by": "3.분석"
+   "by": "이부장",
+   "flag": "12-03 이부장: 출처 확보 실패는 사장님 몫이 아니라 3./이부장 몫 — 미완 유지, 닫지 않음"
   },
   {
    "id": "verify-faa2ed515-1128",
@@ -45640,6 +45641,16 @@
    "owner": "user",
    "state": "todo",
    "kind": "approve",
+   "by": "이부장"
+  },
+  {
+   "id": "fuel-wake-check-1600",
+   "added": "2026-12-03",
+   "what": "16:00 — 3. fuel1030 B칸 결과 확인(막힘 5건). 새 보고 0건이면 바로 다시 깨우고 사장님께 알림",
+   "due": "2026-12-03",
+   "cmd": "python -m studio.batchboard unread --id fuel1030 --since \"2026-12-03 15:35\"",
+   "owner": "claude",
+   "state": "todo",
    "by": "이부장"
   }
  ]
