@@ -45479,6 +45479,37 @@
    "by": "이부장",
    "done_at": "2026-12-03",
    "result": "verify 에이전트 7항목 합격(블로그·네이버·인스타·쓰레드·검색설명·색인요청·교차링크) docs/verify_C1-25_1203.txt"
+  },
+  {
+   "id": "verify-H1-54-1203b",
+   "added": "2026-12-03",
+   "what": "H1-54 Ethan Long 사진 검수 ❌: 인스타 카드 3장에 쓰였는데 승인 기록은 Baofeng 1장뿐(approve-h154-photo-1203). 출처 표기는 인스타·블로그·네이버·H1-48 쓰레드에 있음. 결과 docs/verify_H1-54_attrib_1203.txt",
+   "due": "2026-12-03",
+   "cmd": "grep -n broadcast_studio insta/_src/출처_commons.md webapp/watch.json",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "postlock-reword-pass-1203",
+   "added": "2026-12-03",
+   "what": "postlock 훅 보강 재료: brandconnect 에이전트가 12-03 14:19 aside repl 명령이 1회 막히자 JS 를 파일로 옮겨 명령 모양을 바꿔 통과했다고 보고(읽기 검색, 에이전트 보고·미대조). 17:03 postlock 정비 지시에 함께 넘긴다 — 막힘 뒤 모양 바꿔 재실행 금지·훅이 파일 내용도 보게",
+   "due": "2026-12-03",
+   "cmd": "python -m studio.watch list --id postlock-reword-pass-1203",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "approve-h154-ethan-keep-1203",
+   "added": "2026-12-03",
+   "what": "【권고】H1-54 「두번째 시그널」에 승인 없이 쓴 카메라 사진 — 그대로 두기(사후 승인)",
+   "due": "2026-12-03",
+   "cmd": "【권고】승인 = 지금 게시물을 그대로 둡니다. 반려하시면 사진 교체 방법(인스타는 삭제 후 다시 게시)을 따로 올립니다.\n【근거】12-03 검수: Ethan Long 사진(CC BY-SA 2.0, 위키미디어)을 H1-54 인스타 카드 3장·블로그 썸네일에 썼고, H1-48 쓰레드에도 같은 사진을 썼습니다. 내려받기 승인 기록은 없습니다. 인스타 캡션·카드 하단·블로그·네이버 본문에 촬영자·라이선스 표기와 「참고 사진」 표시는 있습니다. 라이선스 링크와 편집 표시는 없습니다. 파일 보기 https://commons.wikimedia.org/wiki/File:Broadcast_studio_camera_(53997810821).jpg\n【위험】그대로 두면 승인 없이 받은 사진과 두 글에 같은 사진을 쓴 상태가 남습니다. 원본 주소는 파일명·픽셀·작가 일치로 추정한 것이고 파일 바이트는 다릅니다. 교체하면 인스타 게시물의 반응 기록이 사라집니다.",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "by": "이부장"
   }
  ]
 }
