@@ -281,6 +281,18 @@
    "advice": "리팩터로 지운 이름(_fi·_rb·_dupkw·_dupfmt)이 남아 쓰이는지 확인",
    "applied": "grep 확인: tick 0건, cmd_add 는 경고 분기 안의 _dupfmt 만 — 정정 커밋 불필요",
    "skip": ""
+  },
+  {
+   "at": "2026-12-03T03:11:29",
+   "advice": "임시파일은 호출마다 새 이름·시스템 임시 폴더, 동시 2건 시험은 Barrier 로 덮임 재현, 새 시험 파일, 다른 경로는 batchboard 에 파일을 넘기는 코드로 검색",
+   "applied": "776684214 에 그대로 반영, autoflow 도 함께 수정",
+   "skip": ""
+  },
+  {
+   "at": "2026-12-03T03:20:14",
+   "advice": "board mark 먼저(done 아님), autoflow 수정 명시, 남은 구멍 열거, 라이브 공유 파일 오염 확인",
+   "applied": "mark doing, 시험 코드가 보드에 없음 확인, 보고에 autoflow·남은 구멍 명시",
+   "skip": ""
   }
  ]
 }
