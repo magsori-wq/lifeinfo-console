@@ -180,6 +180,7 @@
         <button data-t="timeline">🕐 변경 로그</button>
         <button data-t="dispatch">⚡ 디스패치</button>
         <button data-t="progress">📋 발행대기</button>
+        <button data-t="comments">💬 댓글 현황</button>
       </div>
       <!-- 🔴 색인관리를 이 그룹 맨 앞에 둔다 (2026-08-04 근거 유지). "구글이 우리 글을
            가져가고 있는가"는 발행·보강보다 먼저 봐야 할 질문이다. -->
@@ -494,6 +495,7 @@
     <iframe id="f_seo" data-src="seo.html"></iframe>
     <iframe id="f_adsense" data-src="adsense.html"></iframe>
     <iframe id="f_adsensecheck" data-src="adsensecheck.html"></iframe>
+    <iframe id="f_comments" data-src="comments.html"></iframe>
   </div>
 
   <div class="copied" id="copied">복사됨! Claude에 붙여넣기 하세요</div>
@@ -503,7 +505,7 @@
   var nav=document.getElementById('nav');
   /* v2(2026-10-02): batch.json(1.2MB)이 첫 화면에서 2번 내려받아지던 것을 1번으로 — 같은 요청을 공유 */
   (function(){var of=window.fetch,P=null;window.fetch=function(u){if(typeof u==='string'&&u.indexOf('batch_view.json')===0){if(!P)P=of.apply(window,arguments);return P.then(function(r){return r.clone();});}return of.apply(window,arguments);};})();
-  var iframes=['ctrl','search','categories','generator','osmu','jisikin','naverstats','dashboard','progress','batch','approval','temp','pendosmu','naverfix','orders','reports','chkmon','idxboard','gsc','seo','adsense','adsensecheck','incidents','opsguide'];
+  var iframes=['ctrl','search','categories','generator','osmu','jisikin','naverstats','dashboard','progress','batch','approval','temp','pendosmu','naverfix','orders','reports','chkmon','idxboard','gsc','seo','adsense','adsensecheck','incidents','opsguide','comments'];
   // data-t → 그 탭이 속한 그룹(data-g). leafrow 의 data-group 과 맞춰 스스로 유도한다.
   var TAB_GROUP={};
   document.querySelectorAll('.leafrow').forEach(function(row){

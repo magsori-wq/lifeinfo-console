@@ -1,0 +1,77 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>💬 댓글 현황</title>
+<style>
+body{background:#0f1626;color:#dbe3f0;font-family:'Malgun Gothic',sans-serif;margin:0;padding:16px;overflow-wrap:anywhere}
+h1{font-size:19px;margin:0 0 4px}h2{font-size:15px;margin:18px 0 8px}
+.sub{opacity:.65;font-size:13px;margin:0 0 6px;line-height:1.5}
+.warn{background:#3a2616;border:1px solid #7a5226;border-radius:10px;padding:10px 12px;font-size:13px;margin:8px 0}
+.card{background:#16203a;border:1px solid #2a3a5e;border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;opacity:.8;margin:0 0 6px;align-items:center}
+.chip{background:#222f4e;border:1px solid #33436b;border-radius:20px;padding:1px 9px}
+.chip.new{background:#7a1f2b;border-color:#b0384a;opacity:1}
+.body{font-size:14px;line-height:1.55;margin:0 0 6px}
+a{color:#6cb6ff;font-size:13px;display:inline-block;min-height:32px;line-height:32px}
+summary{cursor:pointer;min-height:40px;line-height:40px;font-size:14px}
+.empty{opacity:.55;font-size:13px}
+</style></head><body>
+<h1>💬 댓글 현황 — 네이버 블로그</h1>
+<p class="sub" id="when">불러오는 중…</p>
+<p class="sub">읽기만 합니다(답글·공감 없음). 하루 1번 조회합니다.</p>
+<div id="out"></div>
+<script>
+(function(){
+  var out=document.getElementById('out'), when=document.getElementById('when');
+  function el(tag, cls, text){var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e;}
+  function link(url, text){
+    if(!/^https:\/\/blog\.naver\.com\/[A-Za-z0-9_]+\/\d+$/.test(url)) return el('span','empty',text);
+    var a=el('a',null,text); a.href=url; a.target='_blank'; a.rel='noopener noreferrer'; return a;
+  }
+  function head(d, counts){
+    var t='마지막 조회 '+(d.last_ok||'아직 없음');
+    if(d.last_try && d.last_try!==d.last_ok) t+=' · 마지막 시도 '+d.last_try+' 실패';
+    when.textContent=t+' · '+counts;
+    var today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+    if(!d.last_ok || d.last_ok.slice(0,10)!==today) out.appendChild(el('div','warn','오늘 조회가 아직 없습니다. 아래는 마지막으로 성공한 결과입니다.'));
+    if(d.fails) out.appendChild(el('div','warn','글 '+d.fails+'개는 이번에 읽지 못해 지난 값을 보여 줍니다.'));
+  }
+  function card(r){
+    var c=el('div','card'), m=el('div','meta');
+    if(r.new) m.appendChild(el('span','chip new','새 댓글'));
+    m.appendChild(el('span','chip', r.later?'답했을 수 있음':'답글 없음'));
+    if(r.secret) m.appendChild(el('span','chip','비밀댓글'));
+    m.appendChild(el('span',null,r.t.replace('T',' ')));
+    m.appendChild(el('span',null,r.who));
+    c.appendChild(m);
+    c.appendChild(el('div','body', r.secret?'(비밀댓글 — 네이버에서 확인)':r.body));
+    c.appendChild(link(r.url, r.title||r.url));
+    return c;
+  }
+  function showPrivate(d){
+    head(d, '답 없는 댓글 '+d.items.length+'건 · 도배 '+d.spam.length+'건');
+    if(!d.items.length) out.appendChild(el('p','empty', d.since+' 이후 답 없는 방문자 댓글이 없습니다.'));
+    d.items.forEach(function(r){out.appendChild(card(r));});
+    if(d.spam.length){
+      var det=el('details'); det.appendChild(el('summary',null,'도배 계정 댓글 '+d.spam.length+'건 (접어 둠)'));
+      d.spam.forEach(function(r){det.appendChild(card(r));});
+      out.appendChild(det);
+    }
+  }
+  function showPublic(d){
+    head(d, '답 없는 댓글 '+d.unanswered+'건(새 '+d['new']+' · 비밀 '+d.secret+') · 도배 '+d.spam+'건');
+    out.appendChild(el('div','warn','댓글 내용과 작성자는 PC 의 CP 에서만 보입니다. PC에서 확인하세요.'));
+    (d.posts||[]).forEach(function(p){
+      var c=el('div','card'); c.appendChild(link(p.url, '글 열기 — 답 없는 댓글 '+p.n+'건')); out.appendChild(c);
+    });
+  }
+  function publicView(){
+    fetch('comments_public.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0; return r.json();})
+      .then(showPublic).catch(function(){when.textContent='조회 기록이 없습니다. PC에서 확인하세요.';});
+  }
+  var h=location.hostname;
+  if(h==='localhost'||h==='127.0.0.1'){
+    fetch('http://127.0.0.1:8011/api/comments',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0; return r.json();})
+      .then(function(d){if(!d.ok)throw 0; showPrivate(d);}).catch(publicView);
+  } else publicView();
+})();
+</script>
+</body></html>

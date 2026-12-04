@@ -47146,8 +47146,30 @@
    "cmd": "python -m studio.blogger update-post --code A1-18 --file docs/A1-18_정정안_본문_20261204.html --title \"노인일자리 2027 신청 12월 24일까지, 130만 개로 확대\"",
    "owner": "user",
    "kind": "approve",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-04",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
+  },
+  {
+   "id": "publish-c123-0003-1205",
+   "added": "2026-12-04",
+   "what": "C1-23 「건강검진 확진검사」 발행 — 사장님 승인 12-04 17:37, 17시 마감 뒤라 12-05 00:03 이부장이 트리거(pubready 확인 뒤). 세션 예약이 안 울리면 깨어나는 즉시 실행",
+   "due": "2026-12-05",
+   "cmd": "python -m studio.pubready --code C1-23",
+   "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "fuel1030-no-candidate-1204",
+   "added": "2026-12-04",
+   "what": "fuel1030 추천·A칸 후보 4건 전부 막힘 — 이부장 방향 지정 대기 (23:00 시한)",
+   "due": "2026-12-04",
+   "cmd": "python -m studio.batchboard show --batch fuel1030",
+   "owner": "claude",
+   "state": "wait",
+   "by": "3.분석"
   }
  ]
 }
