@@ -47695,8 +47695,10 @@
    "due": "2026-12-05",
    "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
    "owner": "claude",
-   "state": "todo",
-   "by": "미상"
+   "state": "done",
+   "by": "미상",
+   "done_at": "2026-12-05",
+   "result": "deploy.bat 실행(이부장) · thumbs/621_youth_selfreliance_2027.png 200 확인"
   },
   {
    "id": "postlock-fable-cond-1205",
@@ -47711,12 +47713,22 @@
   {
    "id": "postlock-review-rest-1207",
    "added": "2026-12-05",
-   "what": "게시 자물쇠 독립 검증(docs/postlock_검증_페이블_20261205.md) 남은 지적 1·2·4·5 — 1·2 는 막는 쪽으로 닫거나 설계도 「못 잡는 것」에 적기, 4 는 거부 문구를 풀리는 꼴로(통과 조건 넓히지 않음), 5 는 설계도 범위 한 줄. 닫힌 뒤 검증 문서 커밋",
+   "what": "게시 자물쇠 독립 검증(docs/postlock_검증_페이블_20261205.md) 남은 것 — 지적 1·2 는 막는 쪽으로 닫거나 설계도 「못 잡는 것」에 적기, 3 의 남은 한 갈래(echo·printf 글자를 aside 아닌 다른 해석기로 파이프하면 글자 그대로 판정 — 닫을지 못 잡는 것에 적을지), 4 는 거부 문구를 풀리는 꼴로(통과 조건 넓히지 않음), 5 는 설계도 범위 한 줄, 시험의 효과 없는 replace 한 줄. 닫힌 뒤 검증 문서 커밋",
    "due": "2026-12-07",
    "cmd": "python -m unittest tests.test_postlock_unread_1205",
    "owner": "claude",
    "state": "todo",
    "by": "정비"
+  },
+  {
+   "id": "a131-fix-recheck-1205",
+   "added": "2026-12-05",
+   "what": "A1-31 원고 보강 뒤 고친 줄 재검사(verify) → V0 도장 유효 확인 → 결재 권고 안내",
+   "due": "2026-12-05",
+   "cmd": "python -m studio.v0check gate --code A1-31",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
