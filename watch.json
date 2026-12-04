@@ -46105,7 +46105,7 @@
    "id": "fable-review-1203-batch",
    "added": "2026-12-03",
    "what": "페이블 독립 검증 보류(주간 한도) — b5626de36·2ac4b5f0f·cba979fc5 를 한 번에 묶어 맡긴다(설계도↔코드). haiku verify 는 셋 다 합격(docs/검수_정비4·5_20261203.md). 사용률 재고 여유 있을 때 실행, 그 전까지 CODE_UNVERIFIED 알림은 한 줄 처리",
-   "due": "2026-12-04",
+   "due": "2026-12-10",
    "cmd": "git show --stat b5626de36 2ac4b5f0f cba979fc5",
    "owner": "claude",
    "state": "wait",
@@ -46565,6 +46565,26 @@
    "what": "2027 예산 국회 의결 대조(3.) — A2-25·B4-17 등 게시 글이 어긋나는지 판정 확인, 어긋나면 고칠 문구로 사장님 결재",
    "due": "2026-12-04",
    "cmd": "python -m studio.batchboard unread --id fuel1030 --since \"2026-12-04 09:22:00\"",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "fable-review-defer-a28ebea7a",
+   "added": "2026-12-04",
+   "what": "페이블 독립 검증 보류 묶음에 추가: a28ebea7a(콘솔 점검 오탐 수정) — fable-review-1203-batch(b5626de36·2ac4b5f0f·cba979fc5)와 함께 맡긴다. haiku verify 4/4 합격(console-check-fix-1204). 12-04 09:32 주간 사용률 45%(00:00 37%)라 보류",
+   "due": "2026-12-10",
+   "cmd": "git show --stat a28ebea7a b5626de36 2ac4b5f0f cba979fc5",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "fix1204budget-preview",
+   "added": "2026-12-04",
+   "what": "이과장 A2-25·A3-16 정정 미리보기 확인 → 원문 대조 → 결재함 승인 카드 상정(라이브 반영은 승인 뒤)",
+   "due": "2026-12-04",
+   "cmd": "python -m studio.batchboard order --id fix1204budget",
    "owner": "claude",
    "state": "wait",
    "by": "이부장"
