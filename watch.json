@@ -47441,8 +47441,10 @@
    "due": "2026-12-05",
    "cmd": "python -m studio.watch list",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-05",
+   "result": "12-05 04:4x 이과장 지시(pub1204c123 덧붙임)에 파일 생성·--file 실행 분리 안내를 넣고 같은 시각 정비에 진행 지시(maint1203dup). 안내가 읽혔는지는 read_info 로 따로 본다"
   },
   {
    "id": "nightly-b445-date-verify-1204",
@@ -47578,6 +47580,17 @@
    "cmd": "python -m studio.batchboard show",
    "owner": "claude",
    "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "approve-c123-photo2-1205",
+   "added": "2026-12-05",
+   "what": "사진 내려받기 승인 — C1-23 「건강검진 확진검사」 쓰레드용 1장 (출처 commons.wikimedia.org)\nBlood collection renal function test tube.jpg · 2.4MB · CC0(저작자 표시 의무 없음)\n보기: https://commons.wikimedia.org/wiki/File:Blood_collection_renal_function_test_tube.jpg\n앞서 승인하신 쓰레드용 사진은 손가락 피·다른 단위(mmol/L)가 보여 쓰지 않았고, 보유 사진은 전부 한 번씩 썼습니다.\n【권고】승인 【근거】검진 채혈 소재이고 라이선스 CC0 를 확인했습니다\n【위험】사진은 아직 눈으로 못 봤습니다. 설명이 「신장 기능 검사 채혈관」이라 글(혈압·혈당)과 안 맞거나 피·타인 정보가 보이면 쓰지 않습니다. 승인 전까지 C1-23 쓰레드만 남습니다.",
+   "due": "2026-12-05",
+   "cmd": "python -m studio.batchboard order --id pub1204c123",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
    "by": "이부장"
   }
  ]
