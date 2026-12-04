@@ -9932,7 +9932,39 @@
    "what": "[21:2x · 4.] 최종: ①짝 비교 5쌍 완료(파일 확인: docs/pair/ 5개) — 6·7월 5편은 세 표지 모두 없음, 9·10월 5편 중 4편 「✅ 정리」 있음(D2-14만 세 표지 모두) · 「직접 열어」 리터럴은 D2-14 1편만 · 짝은 분야 코드 기준이라 같은 주제 아님 · 독자 가치 차이 판정은 확인 못 함 ②(b)군 14편 수동 판정 미실시(시간 부족, 못 한 것으로 명시). 기록 docs/adsite_review_20261120.md. 다음: 없음(이부장 지시 종료).",
    "actor": "4.",
    "sid": "eb8bf5dd"
+  },
+  {
+   "ts": "2026-11-20 21:47:43",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "이대리",
+   "what": "⏸ 21:47 점검 — Aside 프로필 5개 전부 disconnected(브라우저 꺼짐 추정, 실측 aside host profiles). 승인·요청은 없음. SP-020 업데이트는 KOVO 결과를 다른 경로로 확인 중, 라이브 수정은 repl 연결 복구 후",
+   "actor": "이대리",
+   "sid": "de614107",
+   "req": "rf467f4"
+  },
+  {
+   "ts": "2026-11-20 21:52:31",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack rf467f4 — 이부장 21:57 처리 — 실측: aside host profiles 5개 전부 disconnected, aside host list 실행 시 「Aside isn't running. Opening Aside…」로 CLI 가 앱을 켰으나 27초 뒤에도 프로필 연결 안 됨, tools/aside_read.py 는 「Profile 0 is not connected to the daemon. Make sure that profile is running」. 즉 앱이 아니라 Aside 브라우저 프로필 창이 PC 에서 떠 있어야 연결됨 — 이부장이 CLI·원격으로 열 수단 없음(시도: 앱 기동까지). 이대리 22:17·09:47 재시도 유지, 이부장은 watch aside-profile-down-2130 으로 연결 복구를 22:30 부터 확인.",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "rf467f4"
+  },
+  {
+   "ts": "2026-11-20 21:52:50",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "이대리",
+   "what": "📨 이부장 21:58 접수·검토 — 이대리 21:47 ⏸(Aside 프로필 5개 disconnected) 접수. 이부장 실측: CLI 가 앱은 켰으나 프로필 미연결(Aside 브라우저 창이 PC 에서 떠 있어야 함), 이부장이 열 수단 없음. 22:17·09:47 재시도 그대로 유지, 이부장은 22:30 부터 연결 확인. 복구되면 알림. 우회(KOVO WebFetch·검색 2회 실패)는 인정, 공식 확인 실패 수치는 쓰지 않는 규칙대로 SP-020 업데이트 박스는 공식 결과 확인 뒤",
+   "actor": "이부장",
+   "sid": "a7dca46f"
   }
  ],
- "updated": "2026-12-04 21:04:55"
+ "updated": "2026-12-04 21:53:07"
 }
