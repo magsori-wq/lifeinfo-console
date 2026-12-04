@@ -46328,8 +46328,10 @@
    "due": "2026-12-04",
    "cmd": "python -m studio.topicprop kakao",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-04",
+   "result": "E2-21·C1-23 글감 승인 확인(topicprop approved) — 초안 지시 draft1204e221·draft1204c123 발급됨"
   },
   {
    "id": "xlink-f442",
@@ -46732,8 +46734,10 @@
    "due": "2026-12-04",
    "cmd": "python -m studio.batchboard unread --id fuel1030 --since \"2026-12-04 10:33:00\"",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-04",
+   "result": "A칸 후보 미충족 확인 → routinelog lifeinfo-daily-topics-1203 부족분 기록·skip 마감"
   },
   {
    "id": "gostamp-push-fail-a5-26-12041217",
@@ -46836,8 +46840,10 @@
    "due": "2026-12-04",
    "cmd": "grep -n '소급 지원' docs/fix1204/A2-25_new.html | head -3",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-04",
+   "result": "A2-25 블로그 제목·검색설명에 '소급 예정' 복원 확인(검수 에이전트), 네이버 제목도 '소급 예정'"
   },
   {
    "id": "approve-fix1204annex",
@@ -46894,8 +46900,10 @@
    "due": "2026-12-04",
    "cmd": "python -m studio.batchboard order --id post1204",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-04",
+   "result": "14:58 확인: 블로그 2편(제목·본문·검색설명·og 200) ✅, 네이버 224439003290·224428272637 제목·날짜·금액 ✅(옛 단정 문장 0). 네이버 A2-25 제목의 '예정'은 13:30 지시 문구. 대표이미지 그림 내용은 못 잼"
   },
   {
    "id": "aroma-threads-pe028-1204",
@@ -46910,6 +46918,48 @@
    "preview": "aromapv_AM-PE-028_threads.html",
    "done_at": "2026-12-04",
    "result": "운영콘솔 전자결재함에서 사장님 승인"
+  },
+  {
+   "id": "claudemd-aroma-poster-1210",
+   "added": "2026-12-04",
+   "what": "CLAUDE.md aroma 쓰레드 게시 주체 문구 대조 — 「이부장이 게시」(11-01) 대 이대리 주장(11-19 17:17 사장님 정정·커밋 697513478, 12-04 승인 카드 「이대리 게시」). 확인 뒤 사장님께 문구 정리 여쭙기",
+   "due": "2026-12-10",
+   "cmd": "git show --stat 697513478",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "deploy-thumb-617",
+   "added": "2026-12-04",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(617_yearend_bulk.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-04",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "done",
+   "by": "미상",
+   "done_at": "2026-12-04",
+   "result": "15:18 deploy.bat 실행(이부장) — thumbs/617_yearend_bulk.png 200 확인"
+  },
+  {
+   "id": "tick-slow-1204",
+   "added": "2026-12-04",
+   "what": "승인 감시 tick 이 15:19:42 회차에 60초 한도 초과(caches 34.7초)로 상태 미저장 약 3분. 평소에도 engine_html 10~21초. 15:21 부터 정상. 정비에 구간 경량화 지시 여부를 주간 한도 초기화 뒤 판단",
+   "due": "2026-12-10",
+   "cmd": "grep -E ' (engine_html|caches) ' data/_tick_phase.log | tail -20",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "efta-decree-1217-final",
+   "added": "2026-12-04",
+   "what": "E2-21: 12-17 대응 전자금융거래법 시행령 확정 공포 여부 못 찾음. 시도: law.go.kr 시행령 화면(2026-04-28판)·efYd=20261217(같은 판)·lsScListR 오류·금융위 보도자료 1~8쪽(11-03까지) 해당 없음. 근거 docs/source_E2-21_별도관리시행일_20261204.md",
+   "due": "2026-12-16",
+   "cmd": "금융위 보도자료(fsc.go.kr/no010101)와 law.go.kr/법령/전자금융거래법시행령 을 다시 열어 12-17 시행 개정령 확인",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장"
   }
  ]
 }
