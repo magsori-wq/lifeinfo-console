@@ -47246,8 +47246,10 @@
    "due": "2026-12-05",
    "cmd": "python -m studio.chkmon show",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-05",
+   "result": "정비 c8d3f976d(①②) 검수 합격 · A1-31 을 daily-topics-1203 에 연결해 그 줄 완료(03:12)"
   },
   {
    "id": "fable-review-defer-870ab6181",
@@ -47540,6 +47542,26 @@
    "what": "RLOG 닫기 두 길(①link ②expired) 커밋을 12-10 페이블 묶음 검증에 포함 — 게이트 느슨화 아님 확인",
    "due": "2026-12-10",
    "cmd": "git log --oneline -15 -- studio/topicprop.py studio/batchboard.py docs/엔진설계도.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "maint-falsepos-c114-1207",
+   "added": "2026-12-05",
+   "what": "falsepos 🔴 dupcheck 동의어(C1-14 를 못 잡고 최유사 C1-23) 확인 — 23:57 점검 모니터 건(12-07) 때 함께 (이부장 12-05 03:12 지시, 정비)",
+   "due": "2026-12-07",
+   "cmd": "python -m studio.falsepos",
+   "owner": "claude",
+   "state": "todo",
+   "by": "정비"
+  },
+  {
+   "id": "rlog-stale-lines-1205",
+   "added": "2026-12-05",
+   "what": "지난 회차 부족분 줄(topics-1130·travel-1201·topics-1202·travel-1203·publish-1203) — 낮에 3. 이 더 메울 줄이 있는지 확인한 뒤, 없는 줄만 --expired-to fuel1030 「못 채움」 종료하고 CP 보고서 탭 「못 채움」 표시 확인",
+   "due": "2026-12-05",
+   "cmd": "python -m studio.batchboard show",
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
