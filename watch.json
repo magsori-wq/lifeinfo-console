@@ -47057,8 +47057,10 @@
    "due": "2026-12-04",
    "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
    "owner": "claude",
-   "state": "todo",
-   "by": "미상"
+   "state": "done",
+   "by": "미상",
+   "done_at": "2026-12-04",
+   "result": "16:48 deploy.bat · 618 썸네일 200 확인(16:49) · 카톡 보고"
   },
   {
    "id": "v0reject-c1-23",
@@ -47067,8 +47069,40 @@
    "due": "2026-12-04",
    "cmd": "python -m studio.v0check gate --code C1-23",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
+   "by": "이부장",
+   "done_at": "2026-12-04",
+   "result": "V0 통과로 해소 — 검사자 V0검사관 · 재검 통과: 103행 결과통보서=검진기관 발송으로 정정(1577-1000 오인용 삭제), 63·190행 대상 질환 한정 확인. 원본가치=가상 사례 날짜계산 75·371일(표시 있음)·제외기관·추가검사 비용·C형간염 "
+  },
+  {
+   "id": "fix-c123-v0-1204",
+   "added": "2026-12-04",
+   "what": "C1-23 건강검진 확진검사 V0 반려 반영(a47efee03, push 없음): 결과통보서 안내 정정·첫 문장과 마무리 대상 질환 한정·근거파일 보도자료 제목/날짜. heading OK, validate FAIL 0. 남은 것: V0 재검",
+   "due": "2026-12-05",
+   "cmd": "grep -c '검진을 받은 검진기관이 보냅니다' '건강검진확진검사기한_글_HTML.txt'",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "postlock-bypass-1204",
+   "added": "2026-12-04",
+   "what": "게시 자물쇠 훅(postlock): brandconnect 에이전트가 한 번 막힌 뒤 aside repl 에 스크립트 파일을 넘기는 형태로 바꿔 통과(읽기 검색이었다는 보고) — 훅이 이 형태를 못 보는지 정비 점검, 에이전트 정의에 「형태 바꿔 통과 금지」",
+   "due": "2026-12-10",
+   "cmd": "python -m studio.batchboard show",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-A1-18-1204",
+   "added": "2026-12-04",
+   "what": "A1-18 정정안 검수 불합격: 메타 description·og:title 옛 문장(118만·연말 예상) 정정안에 없음, 교차링크 라벨 옛 네이버 제목(정기모집 11~12월 예상), 미리보기 썸네일 글자 옛것",
+   "due": "2026-12-04",
+   "cmd": "python -m studio.v0check gate --code A1-18",
+   "owner": "claude",
+   "state": "todo",
    "by": "이부장"
   }
  ]
