@@ -47328,8 +47328,10 @@
    "due": "2026-12-05",
    "cmd": "python -m studio.batchboard show",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-05",
+   "result": "02:20 정비 판단: 경보 동작 유지, 닫는 길 ①② 신설 — 02:38 승인"
   },
   {
    "id": "aroma-sp032u-1204",
@@ -47417,8 +47419,10 @@
    "due": "2026-12-05",
    "cmd": "python -m studio.batchboard show",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-05",
+   "result": "02:38 결정: ②만료 종료 24h 승인(조건: 회차 이름이 후속 지시·보고에 있어야·CP에 못 채움 표시). 구현은 정비 maint1203dup"
   },
   {
    "id": "postlock-lee-notice-1206",
@@ -47529,6 +47533,16 @@
    "owner": "claude",
    "state": "wait",
    "by": "3.분석"
+  },
+  {
+   "id": "fable-review-rlog-close-1210",
+   "added": "2026-12-05",
+   "what": "RLOG 닫기 두 길(①link ②expired) 커밋을 12-10 페이블 묶음 검증에 포함 — 게이트 느슨화 아님 확인",
+   "due": "2026-12-10",
+   "cmd": "git log --oneline -15 -- studio/topicprop.py studio/batchboard.py docs/엔진설계도.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
