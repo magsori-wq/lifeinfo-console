@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05 05:09:18",
+ "at": "2026-12-05 05:35:57",
  "errors": [],
  "rows": [],
  "old_inflight": [],
@@ -36,7 +36,7 @@
    "last_file_at": "2026-12-05 04:48",
    "stage": "published",
    "label": "게시됨",
-   "detail": "2026-12-05 04:50"
+   "detail": "2026-12-05 04:52"
   },
   {
    "code": "AM-BO-021",
@@ -101,8 +101,8 @@
     "cards": [
      {
       "id": "aroma-threads-pe029-1205",
-      "state": "todo",
-      "done_at": "",
+      "state": "done",
+      "done_at": "2026-12-05",
       "slot": "",
       "today": true,
       "off": true,
@@ -220,7 +220,7 @@
    {
     "code": "AM-PE-029",
     "slot": "슬롯 시각을 못 읽음",
-    "state": "todo",
+    "state": "done",
     "posted": false,
     "posted_at": "",
     "tz": "",
@@ -249,7 +249,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-05 04:44:52",
+   "last_at": "2026-12-05 05:35:55",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -285,10 +285,10 @@
   {
    "name": "TOWER_OWED",
    "node": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림)",
-   "last_at": "2026-12-05 04:59:03",
+   "last_at": "",
    "src": "tick owed(aroma 건)",
    "today_n": null,
-   "note": "aroma 건 마지막 경보 2026-12-05 04:59:03 · 장부에 남은 aroma 건 1 · 오늘 1회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
+   "note": "aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 1회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
    "at_node": ""
   },
   {
@@ -296,7 +296,7 @@
    "node": "이대리 🙋·⏸·👤 → 이부장 즉시",
    "last_at": "2026-12-05 04:44:00",
    "src": "now_log(bid=aroma)",
-   "today_n": 7,
+   "today_n": 10,
    "note": "횟수는 전체 세션",
    "at_node": ""
   },
@@ -323,8 +323,8 @@
   "who": "이대리",
   "state": "현장(진행)",
   "jobs": 0,
-  "last_min": 16,
-  "cur": "[이부장 답 04:50] 결재 커밋 확인 — sp032u b8",
+  "last_min": 4,
+  "cur": "AM-PE-029 쓰레드 승인 확인(22c7acf95, 05:",
   "lvl": "ok"
  },
  "open_requests": [],
@@ -372,9 +372,14 @@
      "at": ""
     }
    ],
-   "wait": [],
-   "state": "active",
-   "label": "가동"
+   "wait": [
+    {
+     "code": "AM-PE-029",
+     "title": "AM-PE-029 쓰레드 원고 (제안, 결재 전)"
+    }
+   ],
+   "state": "waiting",
+   "label": "대기(승인·게시 전)"
   },
   "naver": {
    "done": [
@@ -953,7 +958,7 @@
   "today": "2026-12-05",
   "done_today": 3,
   "published_today": 3,
-  "boss_wait": 1,
+  "boss_wait": 0,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -969,7 +974,7 @@
   "state": "미확인(aroma 발행챗 상태는 이 방이 읽는 길이 없다)"
  },
  "tower": {
-  "age_min": 1,
+  "age_min": 0,
   "lvl": "ok"
  },
  "units": [
@@ -977,8 +982,8 @@
    "who": "이대리",
    "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 16,
-   "cur": "[이부장 답 04:50] 결재 커밋 확인 — sp032u b8",
+   "last_min": 4,
+   "cur": "AM-PE-029 쓰레드 승인 확인(22c7acf95, 05:",
    "lvl": "ok"
   },
   {
@@ -992,8 +997,8 @@
    "who": "이대리",
    "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 16,
-   "cur": "[이부장 답 04:50] 결재 커밋 확인 — sp032u b8",
+   "last_min": 4,
+   "cur": "AM-PE-029 쓰레드 승인 확인(22c7acf95, 05:",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
   },
@@ -1013,7 +1018,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 1건"
+   "state": "대기"
   }
  ],
  "suppliers": [
@@ -1047,23 +1052,9 @@
    ]
   }
  ],
- "approvals": [
-  {
-   "kind": "aroma",
-   "id": "aroma-threads-pe029-1205",
-   "what": "【권고】AM-PE-029 에이티즈 콘서트 글을 @magsori8975 쓰레드에 공유(이대리 게시, 이미지 없음, 시각은 이부장 슬롯). 원고: ",
-   "by": "이대리",
-   "waited": ""
-  }
- ],
+ "approvals": [],
  "edits": [],
  "today_events": [
-  {
-   "code": "AM-DG-028",
-   "stage": "proc",
-   "at": "2026-12-05 05:05:49",
-   "src": "파일 수정 시각"
-  },
   {
    "code": "AM-PE-029",
    "stage": "proc",
@@ -1074,6 +1065,12 @@
    "code": "AM-SP-033",
    "stage": "proc",
    "at": "2026-12-05 04:48:45",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-DG-028",
+   "stage": "proc",
+   "at": "2026-12-05 05:05:49",
    "src": "파일 수정 시각"
   },
   {
@@ -1098,6 +1095,12 @@
    "code": "aroma-dg028-goty-1205",
    "stage": "boss",
    "at": "2026-12-05 04:49:40",
+   "src": "결재 커밋 시각"
+  },
+  {
+   "code": "쓰레드 공유 AM-PE-029",
+   "stage": "boss",
+   "at": "2026-12-05 05:29:39",
    "src": "결재 커밋 시각"
   },
   {
@@ -1152,7 +1155,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-05 04:44:52",
+     "chip": "2026-12-05 05:35:55",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1176,14 +1179,14 @@
     {
      "head": "TOWER_OWED",
      "lvl": "ok",
-     "chip": "2026-12-05 04:59:03",
-     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건 마지막 경보 2026-12-05 04:59:03 · 장부에 남은 aroma 건 1 · 오늘 1회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
+     "chip": "시각 기록 없음",
+     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 1회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
     },
     {
      "head": "ASIDE_ALERT",
      "lvl": "ok",
      "chip": "2026-12-05 04:44:00",
-     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 7회 · 횟수는 전체 세션"
+     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 10회 · 횟수는 전체 세션"
     },
     {
      "head": "ROUTINE_DONE",
@@ -1213,13 +1216,13 @@
      "head": "② 오늘 슬롯",
      "chip": "1건",
      "lvl": "amber",
-     "sub": "AM-PE-029 서식 밖 — 사람이 확인(원문: 【권고】AM-PE-029 에이티즈 콘서트 글을 @magsori8975 쓰레드에 공유(이대리 게시, 이미지 없음, 시각은 이부장 슬롯). 원고: 미리보기 그대로. 링크 https://blog.naver.com/arom) · 읽은 값 슬롯 시각을 못 읽음(결재 대기)"
+     "sub": "AM-PE-029 서식 밖 — 사람이 확인(원문: 【권고】AM-PE-029 에이티즈 콘서트 글을 @magsori8975 쓰레드에 공유(이대리 게시, 이미지 없음, 시각은 이부장 슬롯). 원고: 미리보기 그대로. 링크 https://blog.naver.com/arom) · 읽은 값 슬롯 시각을 못 읽음(승인됨)"
     },
     {
      "head": "③ AM-PE-029",
-     "chip": "결재 대기",
+     "chip": "승인됨·게시 대기",
      "lvl": "amber",
-     "sub": "결재 카드 대기 중 · 원고 12-05 05:09 · 카드 aroma-threads-pe029-1205(todo)"
+     "sub": "승인됨 — 게시 기록 아직 없음 · 원고 12-05 05:09 · 카드 aroma-threads-pe029-1205(done 12-05)"
     },
     {
      "head": "③ AM-PE-028",
