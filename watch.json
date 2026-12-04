@@ -46586,8 +46586,10 @@
    "due": "2026-12-04",
    "cmd": "python -m studio.batchboard order --id fix1204budget",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-04",
+   "result": "10:2x 미리보기 대조 합격(검수 에이전트 2회, 5곳 반영 df5c26424) → 승인 카드 approve-fix1204budget 올림"
   },
   {
    "id": "dl-mohw-annex-1204",
@@ -46627,8 +46629,10 @@
    "due": "2026-12-04",
    "cmd": "curl -s -A \"Mozilla/5.0\" https://lifeinfo8975.blogspot.com/2026/10/2027-38.html | grep -c \"공식 확인\"",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-04",
+   "result": "지적 5곳 반영·재검수 합격(df5c26424)"
   },
   {
    "id": "approve-fix1204budget",
@@ -46640,6 +46644,38 @@
    "state": "todo",
    "kind": "approve",
    "by": "이부장"
+  },
+  {
+   "id": "fuel1030-rec-1300",
+   "added": "2026-12-04",
+   "what": "fuel1030 13:00 rec 1건 — 1차 원문 확정 후보 못 찾음, 이부장 판단 대기(청년 첫취업지원제도)",
+   "due": "2026-12-04",
+   "cmd": "python -m studio.batchboard order --id fuel1030",
+   "owner": "claude",
+   "state": "done",
+   "by": "3.분석",
+   "done_at": "2026-12-04",
+   "result": "A5-26 rec 등록 완료(10:4x)"
+  },
+  {
+   "id": "solo2-card-after-dl",
+   "added": "2026-12-04",
+   "what": "dl-solo2-photo-1204 승인되면 이과장에게 단독 상품글 20261203-2 카드 지시(17:00까지, 카드까지만·게시 아님)",
+   "due": "2026-12-04",
+   "cmd": "python -m studio.watch due",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "deploy-thumb-616",
+   "added": "2026-12-04",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(616_youth_first_job.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-04",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상"
   }
  ]
 }
