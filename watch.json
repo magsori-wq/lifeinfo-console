@@ -47635,12 +47635,48 @@
   {
    "id": "xlink-f444",
    "added": "2026-12-05",
-   "what": "🔗 F4-44 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code F4-44",
+   "what": "🔗 F4-44 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code F4-44",
    "due": "2026-12-05",
    "cmd": "python studio/blogger.py crosslink --code F4-44",
    "owner": "claude",
-   "state": "todo",
-   "by": "naver-link"
+   "state": "done",
+   "by": "naver-link",
+   "done_at": "2026-12-05",
+   "result": "F4-44 교차링크 1차 라이브 확인(네이버·인스타). 쓰레드분은 post1205 에서"
+  },
+  {
+   "id": "autodraft-fail-log-1207",
+   "added": "2026-12-05",
+   "what": "초안 자동 지시 실패 기록 확인 — 같은 실패가 다시 났고 원인이 잠금이면 set·order·owner 한 번 저장 묶기(이부장 12-05 05:58 결정, 정비). 파일이 없으면 재발 없음",
+   "due": "2026-12-07",
+   "cmd": "python -c \"import os;p='webapp/_autodraft_fail.log';print(open(p,encoding='utf-8').read()[-2000:] if os.path.exists(p) else '실패 기록 없음')\"",
+   "owner": "claude",
+   "state": "wait",
+   "by": "정비"
+  },
+  {
+   "id": "stale-twin-drop-1205",
+   "added": "2026-12-05",
+   "what": "verify 합격 뒤 선별 옛 줄 3개(B3-09·A1-29·A3-20) 닫고 readycheck ②선별 확인",
+   "due": "2026-12-05",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-05",
+   "result": "옛 줄 3개 닫음 — 남은 proposed 는 도구 출력 참고"
+  },
+  {
+   "id": "xlink-a132",
+   "added": "2026-12-05",
+   "what": "🔗 A1-32 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code A1-32",
+   "due": "2026-12-05",
+   "cmd": "python studio/blogger.py crosslink --code A1-32",
+   "owner": "claude",
+   "state": "done",
+   "by": "naver-link",
+   "done_at": "2026-12-05",
+   "result": "A1-32 교차링크 1차(네이버) 라이브 확인. 인스타·쓰레드 뒤 2차는 post1205"
   }
  ]
 }
