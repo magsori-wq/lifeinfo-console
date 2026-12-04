@@ -46938,6 +46938,26 @@
    "by": "미상",
    "done_at": "2026-12-04",
    "result": "15:18 deploy.bat 실행(이부장) — thumbs/617_yearend_bulk.png 200 확인"
+  },
+  {
+   "id": "tick-slow-1204",
+   "added": "2026-12-04",
+   "what": "승인 감시 tick 이 15:19:42 회차에 60초 한도 초과(caches 34.7초)로 상태 미저장 약 3분. 평소에도 engine_html 10~21초. 15:21 부터 정상. 정비에 구간 경량화 지시 여부를 주간 한도 초기화 뒤 판단",
+   "due": "2026-12-10",
+   "cmd": "grep -E ' (engine_html|caches) ' data/_tick_phase.log | tail -20",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "efta-decree-1217-final",
+   "added": "2026-12-04",
+   "what": "E2-21: 12-17 대응 전자금융거래법 시행령 확정 공포 여부 못 찾음. 시도: law.go.kr 시행령 화면(2026-04-28판)·efYd=20261217(같은 판)·lsScListR 오류·금융위 보도자료 1~8쪽(11-03까지) 해당 없음. 근거 docs/source_E2-21_별도관리시행일_20261204.md",
+   "due": "2026-12-16",
+   "cmd": "금융위 보도자료(fsc.go.kr/no010101)와 law.go.kr/법령/전자금융거래법시행령 을 다시 열어 12-17 시행 개정령 확인",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장"
   }
  ]
 }
