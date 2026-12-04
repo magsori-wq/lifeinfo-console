@@ -47485,6 +47485,48 @@
    "state": "todo",
    "by": "이대리",
    "preview": "aromapv_AM-DG-028.html"
+  },
+  {
+   "id": "fuel1030-e-rec-1205",
+   "added": "2026-12-05",
+   "what": "fuel1030: E칸(디지털·통신) 1차 원문 + 재고 추천 1편(기한형) 재시도 — 실패 시 막힌 경로 보고",
+   "due": "2026-12-05",
+   "cmd": "python -m studio.topicprop table | grep -E 'D5-20|E[0-9]-' ; python -m studio.batchboard show 2>&1 | grep fuel1030",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석"
+  },
+  {
+   "id": "xlink-c123",
+   "added": "2026-12-05",
+   "what": "🔗 C1-23 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C1-23",
+   "due": "2026-12-05",
+   "cmd": "python studio/blogger.py crosslink --code C1-23",
+   "owner": "claude",
+   "state": "done",
+   "by": "naver-link",
+   "done_at": "2026-12-05",
+   "result": "블로그스팟 교차링크 삽입, 라이브 200·네이버 주소 224504592972 1곳 확인(이과장 12-05). 인스타·쓰레드 주소 보탬은 pub1204c123 에서 이어감"
+  },
+  {
+   "id": "hold-d520-c415-1205",
+   "added": "2026-12-05",
+   "what": "D5-20 접수 중 여부·C4-15 시행일: 12-05 17:00 까지 1차 확인 없으면 topicprop drop",
+   "due": "2026-12-05",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "fuel1030-d520-c415-1205",
+   "added": "2026-12-05",
+   "what": "fuel1030 보류건: D5-20(접수 여부) · C4-15(시행일) 1차 원문 재확인 — 확인되면 이부장에게 알림, 17:00 까지 없으면 이부장이 제외",
+   "due": "2026-12-05",
+   "cmd": "python -m studio.topicprop table | grep -E 'D5-20|C4-15'; grep -n '1차' docs/source_C4-15_20261205.md docs/source_취약계층고효율가전_20261205.md | tail -n 6",
+   "owner": "claude",
+   "state": "wait",
+   "by": "3.분석"
   }
  ]
 }
