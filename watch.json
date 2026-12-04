@@ -46469,8 +46469,10 @@
    "due": "2026-12-04",
    "cmd": "python C:/lifeinfo-deploy/tools/console_check.py",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-04",
+   "result": "verify ✅ 4/4 — a28ebea7a origin 포함·검사기 무변경, 콘솔 정합성 검사 08:24 push 2건 success(08:31 도), 실패 0·경고 2, 회귀 시험 Ran 3 OK"
   },
   {
    "id": "fuel1030-final-1200",
@@ -46499,8 +46501,10 @@
    "due": "2026-12-04",
    "cmd": "python -m studio.v0check gate --code E4-20",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-04",
+   "result": "V0 🟡 통과 2026-12-04T08:30(5b8c05bed) · verify ✅ 4/4 · v0check gate 통과 · pubready 승인 도장만 없음"
   },
   {
    "id": "dl-solo2-photo-1204",
@@ -46520,8 +46524,10 @@
    "due": "2026-12-05",
    "cmd": "git -C C:/lifeinfo diff --stat 5b8c05bed HEAD -- 해외직구국내대리인_글_HTML.txt",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-04",
+   "result": "verify ✅ 4/4 + V0 재검 통과(5b8c05bed)"
   },
   {
    "id": "dlcard-after-go-1204",
@@ -46542,6 +46548,16 @@
    "owner": "claude",
    "state": "wait",
    "by": "이부장"
+  },
+  {
+   "id": "f443-naver-after-approval-1204",
+   "added": "2026-12-04",
+   "what": "F4-43 네이버 원고에 남은 2가지: ① 발행 승인 뒤 무릎담요 링크 발급→affiliate add→affiliate block --channel naver(대가성 문구 맨 앞) ② 발행 뒤 '▸ 블로그 원문' 줄 추가 → naverrich --dump 재생성",
+   "due": "2026-12-04",
+   "cmd": "python -m studio.pubready --code F4-43",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장"
   }
  ]
 }
