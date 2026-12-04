@@ -8167,7 +8167,230 @@
    "what": "[자동 → 3.] PRODUCT_TODO F1-23 — brandconnect 에이전트로 네이버 커넥트 상품 조사 → 맞으면 python -m studio.affiliate propose, 안 맞으면 python -m studio.affiliate none --code <코드> --why \"<한 줄>\" (3. 상시 역할, 11-11 재배정)",
    "actor": "사람",
    "sid": ""
+  },
+  {
+   "ts": "2026-11-20 12:48:21",
+   "bid": "pub1120f123",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack r57ba85 — 12:48 처리: F1-23 라이브 200·V0 문장 이부장 직접 확인, 로컬 DB 557편·posts_index 재생성으로 반영(발행 직후 지연 해소)",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r57ba85"
+  },
+  {
+   "ts": "2026-11-20 12:48:31",
+   "bid": "pub1120f123",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "📨 이부장 12:48 — PUBLISH_STALL/미발행 경보는 로컬 DB 지연(오탐): F1-23·B4-36 라이브 200 직접 확인, posts_index 557 재생성, 원격 병합은 이과장 data/_cn 정리 뒤",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-20 12:49:01",
+   "bid": "fuel1030",
+   "code": "",
+   "title": "",
+   "owner": "3.",
+   "what": "12:50 이부장 지시 접수 — PRODUCT_TODO F1-23 브랜드커넥트 조사는 보류(F1-23 affiliate none, 발행 완료). 재고 0 → 14:00 최종 보고 완료(15단계), 18:00 슬롯에 ②④ 재확장 진행 중(16·17단계).",
+   "actor": "3.",
+   "sid": "88de804b"
+  },
+  {
+   "ts": "2026-11-20 12:49:24",
+   "bid": "maint1120phone6",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🔴 이부장 12:55 — 사장님이 12:08 캡처를 재전송(「밝은 박스 안에 밝은 글씨가 잘 보이겠냐」), dee05f 다크 고정은 라이브지만 폰 미확인 → 정비에 화면 진단 줄(테마·시스템·카드칠 값) + 강제 다크 방어(!important·color-scheme dark only) 13:15 요청",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-20 12:50:15",
+   "bid": "maint1120naversrc",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🔄 12:5x 이부장 12:55 요청 반영(webapp/engine.html, 미커밋·git add): ① 「마지막 갱신」 아래 진단줄(12px·글자색=--fg 대비 4.5↑) 「진단 · 테마·시스템 light/dark·meta·배경·카드칠·링칠·글자·관」 — getComputedStyle 실값을 20초마다 갱신. PC(412px)에서 「테마 dark · 시스템 light · meta dark · 배경 #070b10 · 카드칠 #121d29 · 링칠 #301e26 · 글자 #d8e6f0 · 관 #111c27」 표시 확인(스크린샷). ② 방어: 카드 rect·허브 원·링 원·글자 fill 을 data-theme 별 명시색 !important(다크 #121d29/#0e1620/#d8e6f0, 라이트 #f0f4f8/#fff/#15222e)·forced-color-adjust:none·color-scheme dark/only light·meta color-scheme 을 테마와 같이 동기(dark→dark). 라이트로 바꿔도 카드칠 #f0f4f8 로 나옴 확인. 한계: 폰 강제 다크(브라우저가 색 자체를 뒤집는 것)는 CSS 로 못 막을 수 있다 — 진단줄의 폰 값이 위와 같은데 화면이 흰색이면 브라우저 변환 확정. 폰 확인 필요.",
+   "actor": "미상:330b96b0",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-20 12:50:57",
+   "bid": "pub1120b436",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "🙋 이부장 요청(사장님 12:5x 「후속진행안하고 멈춰있는이유가 뭐야? → 이부장에게 보고하고 수정요청해」): 후속(F1-23·B4-36 4채널)이 멈춘 이유 둘 — ① Aside 보류(12:20~13:10, 이부장 지시: 「슬롯 종료」 통지 전 Aside 금지)가 이대리 12:34 슬롯 끝 알림 뒤에도 해제 통지 없이 남아 있음 ② 로컬 원격 동기 막힘(origin 뒤2·앞12, xlink_live.json·assets_manifest.json 양쪽 수정 충돌 + 남의 stage) → 로컬 DB 에 F1-23 발행 기록 없어 naver-draft F1-23 「코드 없음」. 수정 요청: (a) Aside 보류 즉시 해제 통지 (b) 동기 병합 완료 통지(데이터 충돌은 이부장 처리). 지금까지 Aside 없이 한 준비: F1-23 네이버 원고·541n 썸네일, B4-36 네이버 원고(6886자·꺾쇠 0·caveat 유지·금지문구 0)·542n 썸네일·naver-draft·서식본 5091자 ✅, 정정 박스 4건 적용·네이버 정정 2건 준비. 해제 통지 오면 B4-36 네이버 게시부터 즉시 진행",
+   "actor": "이과장",
+   "sid": "c36eea8e",
+   "req": "r78a3d2"
+  },
+  {
+   "ts": "2026-11-20 12:53:07",
+   "bid": "pub1120b436",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack r78a3d2 — 12:55 처리: Aside 보류 해제 통지(12:53, 이부장 잘못 인정), 이과장 B4-36 네이버부터 진행 지시, 로컬 동기 병합은 배포 끝나는 대로 내가 수행",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r78a3d2"
+  },
+  {
+   "ts": "2026-11-20 12:56:42",
+   "bid": "pub1120b436",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "naver 게시·기록 완료 — https://blog.naver.com/magsori8975/224484632604 (naver-link 가 자동 보고) · 남음: 쓰레드, 인스타",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-11-20 12:57:09",
+   "bid": "maint1120phone6",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "👤 사장님 직접 지시 12:56: 「박스안을 밝은색으로 채우지마! 밑에 박스를 참조해! 테스트(대비) 사용하지마!」 → 정비에 #map SVG 전수 명시 어두운 색(!important)·스크린샷 눈 확인 증거·강제 다크 재현 시도 요청(13:15)",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-20 12:58:13",
+   "bid": "maint1120naversrc",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🔄 12:58 사장님 직접 지시 반영(webapp/engine.html + 새 tools/gen_svglock.py, 미커밋·git add): #map SVG 의 fill·stroke·stop-color 중 var() 쓰던 CSS 규칙 78개를 테마별(다크·라이트) 명시색 !important 156개로 자동 생성(<style id=svgLock>, 생성 후 var( 0개 확인) — 파이프·마디 원·게이지 트랙·링·점·칩·상태 클래스(ok/am/rd/pu/term/cr/live/sel) 전부, #hubt 인라인도. 기준색 = 맨 아래 .cp 박스와 같은 남색(#121d29·#0e1620·#111c27). 변수를 바꾸면 python tools/gen_svglock.py 재생성. 증거(대비 숫자 아님 — 화면): 412px 다크로 캡처 위치(②~④ 마디·4채널 카드)를 스크린샷 → 마디 박스·링 원·4채널 카드·허브 원·파이프 모두 어두운 남색 바탕+밝은 글자, 흰색 없음. 파일 C:/Users/magso/.claude/projects/C--lifeinfo--claude-worktrees-priceless-mayer-55f981/330b96b0-ff0a-4c70-bd39-ab1aa090bca5/tool-results/mcp-Claude_Browser-blob-1795147083134-l596nu.jpg · 계산값: 카드칠 rgb(18,29,41)·링칠 rgb(14,22,32)·허브 rgb(18,29,41)·관 rgb(17,28,39). 못 한 것: Chrome 강제 다크(--enable-features=WebContentsForceDark) 시험 — 이 브라우저 패널은 실행 플래그를 못 준다. 폰 실물 미확인(진단줄 값+캡처 필요). 한계: 폰이 색 값 자체를 뒤집는 방식이면 명시색도 뒤집힐 수 있다.",
+   "actor": "미상:330b96b0",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-20 12:58:55",
+   "bid": "maint1120phone6",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "👤 사장님 직접 지시 12:59: 「밝은 바탕을 사용했으면 어두운 텍스트를 사용해!」 → 정비에 칠·글자색 짝 고정(밝은 칠=어두운 글씨) 전수 요청",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-20 13:00:52",
+   "bid": "pub1120b436",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "📨 이부장 13:03 — 원격 동기 완료(병합 515d5e042·push), Aside 보류 해제 유지, B4-36 네이버 원고 직접 검토 통과(대통령령 6·확인못 5·5억 이하/대주주 요건 없이 0·꺾쇠 0) 게시 승인, F1-23 네이버 이어서",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-20 13:01:22",
+   "bid": "maint1120naversrc",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🔄 12:59 사장님 직접 지시(칠·글자 짝 고정) 12:58 분에 합쳐 반영(webapp/engine.html·tools/gen_svglock.py, 미커밋·git add): ① gen_svglock 를 SVG 만이 아니라 HTML color·background 의 var() 규칙까지 확장 → 141규칙→282개 테마별 명시색 !important(생성물 var( 0개). 칠이 밝은 곳 전수(다크 테마 밝은 칠 = 점·진행 틱·탱크 채움·미배정 칩 / 라이트 테마 밝은 칠 = 패널·박스·링·버튼·코드 등 모두 어두운 글자 #15222e 계열)를 목록으로 스캔. ② 실제 어긋남 2건 수정: 다크 「🧳미배정」 칩(밝은 보라 #a46bff 위 흰 글자 3.43)→다크 어두운 글자(#15222e), 라이트 흰 글자 유지 · 탱크 라벨이 채움(빨강) 위에 얹혀 흔들리던 것→라벨 자체에 패널색 알약 바탕. ③ 렌더 배경 기준 글자 329개 대비<4.5 다크 0·라이트 0. 증거 스크린샷(눈 확인, 412px 다크, 사장님 캡처 위치): C:/Users/magso/.claude/projects/C--lifeinfo--claude-worktrees-priceless-mayer-55f981/330b96b0-ff0a-4c70-bd39-ab1aa090bca5/tool-results/mcp-Claude_Browser-blob-1795147261835-76bkoe.jpg (②~④ 마디·4채널 카드·트렁크 칩 전부 어두운 남색 바탕+밝은 글자). 한계: 폰 강제 변환이 색 값 자체를 뒤집으면 명시색도 영향 — 폰 진단줄 캡처 필요.",
+   "actor": "미상:330b96b0",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-20 13:03:39",
+   "bid": "maint1120phone6",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "👤 사장님 직접 지시 13:03: 「pc화면처럼 보이게 하면 안되냐? 뭘자꾸수정하는데!」 → engine.html 13:15 분 이후 동결, 폰 보증용 PC 화면 스크린샷 페이지(engine_pc.html·PNG, Edge 헤드리스) 정비 요청 13:20",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-20 13:04:13",
+   "bid": "pub1120b436",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "instagram 게시·기록 완료 — https://www.instagram.com/magsori8975/p/Df8vyPoke7Z/ (naver-link 가 자동 보고) · 남음: 쓰레드",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-11-20 13:07:12",
+   "bid": "maint1120naversrc",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "✅ 13:08 이부장 13:05 요청 완료(engine.html 동결 — 링크 1개만 추가, 미커밋·git add): tools/engine_snap.py(Chrome 헤드리스 1000px·?theme=dark → webapp/engine_pc.png 굽고 하단 빈 배경 자름, engine_pc.html 의 구운 시각·이미지 버전 갱신, 수동 실행 python tools/engine_snap.py, deploy.bat 미연동) · webapp/engine_pc.html(이미지 한 장·「PC 화면 그대로 · 구운 시각 13:05」 16px·누르면 2배 확대·실시간 상황실 링크) · engine.html 마지막 갱신 줄 아래 「🖼️ PC 화면 그대로 보기」 링크 1개. 실측: PNG 1000×2058 444KB, 화면 확인(지도·4채널·목록 전부 다크, 진단줄 포함), localhost:8000 engine_pc.html 200·png 200, deploy.bat robocopy 가 *.html *.png 포함이라 deploy 때 같이 나감. 단위시험·enginemap 결과는 이 mark 직전 실행(enginemap 🔴0). 이부장이 필요할 때 python tools/engine_snap.py 뒤 deploy.",
+   "actor": "미상:330b96b0",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-20 13:07:52",
+   "bid": "pub1120b436",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "threads 게시·기록 완료 — https://www.threads.com/@magsori8975/post/Df8wY7sgV5t (naver-link 가 자동 보고) · 남음: 채널은 다 찼다(항목 done 은 다시 찍지 않는다)",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-11-20 13:08:25",
+   "bid": "pub1120b436",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "📨 이부장 13:10 — B4-36 네이버 224484632604 라이브 200 확인, 인스타 Aside 지시·캡션 검토 통과(단서·세율·250만 일치)→게시 승인, 쓰레드→F1-23 4채널→정정 박스 순서. promise-4-1230 watch 동기 병합 중 되살아나 재닫음",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-20 13:09:44",
+   "bid": "maint1120phone6",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "👤 사장님 직접 지시 13:09: 「이대로 하고 갤럭시 울트라 S23 에 최적화하고 끝내!」 → PC 스크린샷 보증 화면 취소, 12:58·12:59 반영분 + S23 Ultra(412px) 최적화 1회 후 engine.html 동결, 마감 13:30",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-20 13:11:33",
+   "bid": "pub1120b436",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "📨 이부장 13:15 확인 — B4-36 4채널 완결 직접 실측(네이버·인스타 Df8vyPoke7Z·쓰레드 Df8wY7sgV5t 200, 블로그 교차링크 3종·검색설명 실재), 카톡 완료보고 발송, 남은 것 GSC 색인 요청·F1-23 3채널",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-20 13:12:02",
+   "bid": "maint1120naversrc",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "✅ 13:20 이부장 13:12 최종 지시 완료 — engine.html 동결 선언(이후 사장님 지시 외 수정 금지). ① engine_pc: 링크 제거(engine.html 에 engine_pc 참조 0, 파일 webapp/engine_pc.*·tools/engine_snap.py 는 두되 연결 안 함). ② S23 Ultra 최적화(CSS 412×915, 새 <style id=s23>, 미커밋·git add): 가로 스크롤 0(scrollWidth=innerWidth) · 본문 12px 미만 0(SVG 환산 포함, .fd 9.2→12) · 터치 요소 44px 미만 0(버튼·링크·summary·허브 원 46px) · 칩 16개 겹침 0·잘림 0(cell 64) · 노치·제스처 safe-area 위·아래 여백 · 맨 위 갱신·버전·진단 줄 하단 251px < 915(첫 화면 안). 진단줄·SVG 명시색·칠↔글자 짝은 12:58·12:59 분 그대로. ③ 단위시험 OK·enginemap 🔴0·validate PASS15/WARN4/FAIL0. 한계: Chrome 강제 다크·폰 실물 미확인, 진단줄 폰 캡처 필요. 배포는 이부장.",
+   "actor": "미상:330b96b0",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-20 13:15:48",
+   "bid": "exp1119m1",
+   "code": "",
+   "title": "",
+   "owner": "4.",
+   "what": "📨 이부장 13:17 접수·검토 — 4. 12:27 D1-02 반례(클린 URL 가설 깨짐·요청→크롤 근거 약화, 원인 미확정) 접수, 새 지시서 없음, 일정(D2-21 판독·11-21 18:35·11-22 07:00) 유지, 집착 금지 범위 확인",
+   "actor": "이부장",
+   "sid": "a7dca46f"
   }
  ],
- "updated": "2026-12-04 12:46:28"
+ "updated": "2026-12-04 13:16:00"
 }

@@ -46629,9 +46629,9 @@
   {
    "id": "verify-A2-25-1204",
    "added": "2026-12-04",
-   "what": "A2-25 정정안 불합격: 9쪽 정산·소급 방식 확인 못 함 문구 4곳, alt 7월 1일 이후 1곳 (A3-16 정합)",
+   "what": "A2-25 fix1204: html L92·네이버 L52 '2027년 7월 1일 이후 출생 확대 개편 적용' 행 잔존(7/1 출생 경계, 1월 출생 소급과 충돌). 제목 DB(lifeinfo_db L9624)·지문 재계산 미확인",
    "due": "2026-12-04",
-   "cmd": "python -m studio.watch show verify-A2-25-1204 ; grep -n '확인하지\\|확인 못\\|7월 1일 이후' /c/Users/magso/AppData/Local/Temp/claude/d127bbacf628e9d6/c36eea8e-74a0-4e68-883d-129d7cff22ac/scratchpad/fix/A2-25_new.html",
+   "cmd": "grep -n '7월 1일 이후 출생' docs/fix1204/A2-25_new.html osmu/네이버용_아이맞이지원금2027.txt",
    "owner": "claude",
    "state": "done",
    "by": "이부장",
@@ -46785,6 +46785,38 @@
    "what": "NAVER_CARD F4-43 — 제휴 링크 1개 중 카드 0개: 네이버 글에서 URL 한 줄 단독 붙여넣기로 카드 복구",
    "due": "2026-12-04",
    "cmd": "curl -s -A Mozilla/5.0 \"https://blog.naver.com/PostView.naver?blogId=magsori8975&logNo=224503849422\" | grep -o se-module-oglink | wc -l",
+   "owner": "claude",
+   "state": "done",
+   "by": "이과장",
+   "done_at": "2026-12-04",
+   "result": "2026-12-04 라이브 확인: 링크 카드 1개 저장, naver.me/5wrJQ1uR·블로그 원문 링크 유지, 표·이미지 수 그대로"
+  },
+  {
+   "id": "xlink-f443",
+   "added": "2026-12-04",
+   "what": "🔗 F4-43 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code F4-43",
+   "due": "2026-12-04",
+   "cmd": "python studio/blogger.py crosslink --code F4-43",
+   "owner": "claude",
+   "state": "todo",
+   "by": "naver-link"
+  },
+  {
+   "id": "followup-1204-three",
+   "added": "2026-12-04",
+   "what": "12-04 발행 3편(F4-43·E4-20·A5-26) 4채널·색인·검색설명과 예산 정정(13:30 dry-run) 완료 확인 — 보드의 발행 항목은 12:58 장부 정리로 완료 처리돼 후속은 이 줄로 추적(지시서 pub1204f443 addendum)",
+   "due": "2026-12-04",
+   "cmd": "python -m studio.setgate",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "crosslink-f443",
+   "added": "2026-12-04",
+   "what": "F4-43 서울윈터페스티벌 교차링크 미삽입 — 무인 게이트(대면 또는 이부장 지시 필요)",
+   "due": "2026-12-04",
+   "cmd": "python studio/blogger.py crosslink --code F4-43",
    "owner": "claude",
    "state": "todo",
    "by": "이과장"
