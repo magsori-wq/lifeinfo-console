@@ -46422,8 +46422,10 @@
    "due": "2026-12-04",
    "cmd": "ls insta/thread/ | grep thread_solo_20261203-2",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-04",
+   "result": "14:18 카드 생성·threadsdraft --solo 통과. 게시는 루틴9(15:00) 지시(issueprod 덧붙임)"
   },
   {
    "id": "deploy-thumb-614",
@@ -46810,8 +46812,10 @@
    "due": "2026-12-04",
    "cmd": "python -m studio.setgate",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-04",
+   "result": "검수 에이전트 합격(14:19): F4-43·E4-20·A5-26 4채널·교차링크·검색설명·색인요청 전 항목 ✅"
   },
   {
    "id": "crosslink-f443",
@@ -46843,9 +46847,11 @@
    "cmd": "python -m studio.blogger update-post --code A2-25 --file docs/fix1204/A2-25_new.html --title \"2027 아이맞이지원금 — 첫째 1,000만·둘째 1,200만·셋째 이상 1,500만원, 2027년 1월 1일 출생부터 소급 예정 (정부안·법 개정 전)\" ; python -m studio.blogger update-post --code A3-16 --file docs/fix1204/A3-16_new.html --title \"2027년 기초연금 개편 — 소득 따라 최대 38만원 차등지급, 직역연금자도 포함 (9월 정부안 기준·법 개정 확인 전)\"",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "preview": "fixbudget1204_A2-25.html"
+   "preview": "fixbudget1204_A2-25.html",
+   "done_at": "2026-12-04",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
   },
   {
    "id": "xlink-e420",
@@ -46862,12 +46868,24 @@
   {
    "id": "xlink-a526",
    "added": "2026-12-04",
-   "what": "🔗 A5-26 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code A5-26",
+   "what": "🔗 A5-26 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code A5-26",
    "due": "2026-12-04",
    "cmd": "python studio/blogger.py crosslink --code A5-26",
    "owner": "claude",
+   "state": "done",
+   "by": "naver-link",
+   "done_at": "2026-12-04",
+   "result": "크로스링크 삽입·라이브 확인(네이버 224503926264·쓰레드 Dgg5sJPAZ6q·인스타 Dgg5c9HkdqH 각 1건)"
+  },
+  {
+   "id": "solo-post-check-1204",
+   "added": "2026-12-04",
+   "what": "15:30 확인 — 핫팩 단독글(20261203-2) 루틴9 게시·기록 여부",
+   "due": "2026-12-04",
+   "cmd": "python -m studio.affiliate solo",
+   "owner": "claude",
    "state": "todo",
-   "by": "naver-link"
+   "by": "이부장"
   }
  ]
 }
