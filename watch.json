@@ -47784,8 +47784,40 @@
    "due": "2026-12-05",
    "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
    "owner": "claude",
+   "state": "done",
+   "by": "미상",
+   "done_at": "2026-12-05",
+   "result": "12-05 07:11 github.io thumbs/622_catheter_support.png 200 실측(deploy 33304b5c8, Pages built 07:10)"
+  },
+  {
+   "id": "e409-reinforce-e107-1212",
+   "added": "2026-12-05",
+   "what": "E1-07(중복으로 내림) 후속 — 휴대폰 개통 안면인증 12월 시행 상태 1차 원문이 있으면 E4-09 보강안 작성, 없으면 보류",
+   "due": "2026-12-12",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
    "state": "todo",
-   "by": "미상"
+   "by": "이부장"
+  },
+  {
+   "id": "board-pct-post1205-1210",
+   "added": "2026-12-05",
+   "what": "batchboard show 가 post1205 를 100% 2/2 로 표시하지만 항목 state=todo(live=done) — F4-44·A1-32 후속 남음(12-05 이과장 보고). 정비 재개(12-10 01:00) 뒤 표시 판정 확인. 그 전에는 post1205 를 퍼센트로 끝남 판정하지 않는다",
+   "due": "2026-12-10",
+   "cmd": "python -m studio.batchboard show",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-c416-fix-1205",
+   "added": "2026-12-05",
+   "what": "verify 에이전트: C4-16 보완 커밋 703f3e4f8·930e64082 ①②③ ✅(해당 파일 6줄·숫자 그대로·origin 일치). V0 재확인은 별도 진행",
+   "due": "2026-12-05",
+   "cmd": "git diff dcd6062ca HEAD -- 자가도뇨카테터지원인상_글_HTML.txt",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장"
   }
  ]
 }
