@@ -46599,6 +46599,36 @@
    "state": "todo",
    "kind": "approve",
    "by": "이부장"
+  },
+  {
+   "id": "fuel1030-a-slot-1500",
+   "added": "2026-12-04",
+   "what": "fuel1030 15:00 A칸 후보(루틴2 12-03 빈 칸) — dupcheck + 1차 출처 파일 있는 후보 1건 topicprop add --src 3. --rank alt --for lifeinfo-daily-topics-1203",
+   "due": "2026-12-04",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석"
+  },
+  {
+   "id": "budget2027-law-recheck-1211",
+   "added": "2026-12-04",
+   "what": "2027 정부안 기준 글(A2-25·A3-16) — 아동수당법·기초연금법 개정과 확정 지급액 재확인, 바뀌면 정정안 갱신(근거 docs/fix_budget2027_20261204.md)",
+   "due": "2026-12-11",
+   "cmd": "python -m studio.batchboard order --id fix1204budget",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이과장"
+  },
+  {
+   "id": "verify-A2-25-1204",
+   "added": "2026-12-04",
+   "what": "fix1204budget 정정안 검수 ❌: A2-25·A3-16 현재 '공식 확인 (없음 — 추가)' 표기가 라이브와 다름(라이브엔 공식 확인 블록 존재) · 검색설명 고칠문 소급 지원 귀속 누락 · A3-16 남은 구멍에 DB 제목 동기화 누락",
+   "due": "2026-12-04",
+   "cmd": "curl -s -A \"Mozilla/5.0\" https://lifeinfo8975.blogspot.com/2026/10/2027-38.html | grep -c \"공식 확인\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
