@@ -13,11 +13,19 @@ h1{font-size:19px;margin:0 0 4px}h2{font-size:15px;margin:18px 0 8px}
 a{color:#6cb6ff;font-size:13px;display:inline-block;min-height:32px;line-height:32px}
 summary{cursor:pointer;min-height:40px;line-height:40px;font-size:14px}
 .empty{opacity:.55;font-size:13px}
+.draft{background:#0f1626;border:1px dashed #3d5488;border-radius:8px;padding:8px 10px;margin:6px 0;font-size:14px;line-height:1.55;white-space:pre-wrap}
+.note{font-size:12px;opacity:.75;margin:0 0 6px;white-space:pre-wrap}
+button{background:#24406e;color:#dbe3f0;border:1px solid #41639e;border-radius:8px;min-height:40px;padding:0 14px;font-size:14px;font-family:inherit;cursor:pointer;margin:2px 8px 6px 0}
+button[disabled]{opacity:.5;cursor:default}
+.chip.done{background:#17432b;border-color:#2d7a50}
+.card.is-done{opacity:.7}
 </style></head><body>
 <h1>💬 댓글 현황 — 네이버 블로그</h1>
 <p class="sub" id="when">불러오는 중…</p>
-<p class="sub">읽기만 합니다(답글·공감 없음). 하루 1번 조회합니다.</p>
+<p class="sub">읽기만 합니다(답글·공감 없음). 하루 1번 조회하고, PC 에서는 바로 다시 조회할 수 있습니다.</p>
+<div id="bar"></div>
 <div id="out"></div>
+<script src="cp_clip.js"></script>
 <script>
 (function(){
   var out=document.getElementById('out'), when=document.getElementById('when');
@@ -34,27 +42,55 @@ summary{cursor:pointer;min-height:40px;line-height:40px;font-size:14px}
     if(!d.last_ok || d.last_ok.slice(0,10)!==today) out.appendChild(el('div','warn','오늘 조회가 아직 없습니다. 아래는 마지막으로 성공한 결과입니다.'));
     if(d.fails) out.appendChild(el('div','warn','글 '+d.fails+'개는 이번에 읽지 못해 지난 값을 보여 줍니다.'));
   }
-  function card(r){
-    var c=el('div','card'), m=el('div','meta');
-    if(r.new) m.appendChild(el('span','chip new','새 댓글'));
-    m.appendChild(el('span','chip', r.later?'답했을 수 있음':'답글 없음'));
+  var API='http://127.0.0.1:8011/api/comments';
+  var bar=document.getElementById('bar');
+  var btn=null, msg=null, polling=false;
+  function copy(text, b){
+    function flash(t){b.textContent=t; setTimeout(function(){b.textContent='초안 복사';},2000);}
+    cpCopy(text, function(){flash('복사됨');}, function(){flash('복사 실패 — 직접 선택해 주세요');});
+  }
+  function card(r, kind){
+    var c=el('div', kind==='done'?'card is-done':'card'), m=el('div','meta');
+    if(kind==='done'){
+      m.appendChild(el('span','chip done', r.how==='later'?'✅ 완료(새 댓글 — 시각 추정) '+(r.at||''):'✅ 답글 완료 (확인 '+(r.at||'')+')'));
+    } else {
+      if(r.new) m.appendChild(el('span','chip new','새 댓글'));
+      m.appendChild(el('span','chip', r.later?'답했을 수 있음':'답글 없음'));
+      if(kind==='open' && r.no_entry) m.appendChild(el('span','chip','초안 아직'));
+    }
     if(r.secret) m.appendChild(el('span','chip','비밀댓글'));
     m.appendChild(el('span',null,r.t.replace('T',' ')));
     m.appendChild(el('span',null,r.who));
     c.appendChild(m);
     c.appendChild(el('div','body', r.secret?'(비밀댓글 — 네이버에서 확인)':r.body));
+    if(kind==='open' && r.draft){
+      c.appendChild(el('div','draft', r.draft));
+      var b=el('button',null,'초안 복사'); b.type='button'; b.onclick=function(){copy(r.draft, b);}; c.appendChild(b);
+    }
+    if(kind==='open' && r.note) c.appendChild(el('div','note','메모: '+r.note));
     c.appendChild(link(r.url, r.title||r.url));
     return c;
   }
+  function section(title, rows, kind){
+    var det=el('details'); det.appendChild(el('summary',null,title+' '+rows.length+'건'));
+    rows.forEach(function(r){det.appendChild(card(r, kind));});
+    return det;
+  }
   function showPrivate(d){
-    head(d, '답 없는 댓글 '+d.items.length+'건 · 도배 '+d.spam.length+'건');
-    if(!d.items.length) out.appendChild(el('p','empty', d.since+' 이후 답 없는 방문자 댓글이 없습니다.'));
-    d.items.forEach(function(r){out.appendChild(card(r));});
-    if(d.spam.length){
-      var det=el('details'); det.appendChild(el('summary',null,'도배 계정 댓글 '+d.spam.length+'건 (접어 둠)'));
-      d.spam.forEach(function(r){det.appendChild(card(r));});
-      out.appendChild(det);
+    out.textContent='';
+    if(!d.last_ok){
+      when.textContent=d.last_try?'아직 첫 조회 전입니다 · 마지막 시도 '+d.last_try+' 실패':'아직 첫 조회 전입니다';
+      out.appendChild(el('p','empty','아직 첫 조회 전입니다. 「지금 다시 조회」를 누르거나 하루 1번 조회를 기다려 주세요.'));
+      return;
     }
+    head(d, '답 없는 댓글 '+d.items.length+'건 · 완료 '+d.done.length+'건 · 도배 '+d.spam.length+'건');
+    if(d.drafts_error) out.appendChild(el('div','warn','초안 파일을 읽지 못해 초안 없이 보여 줍니다.'));
+    if(!d.items.length) out.appendChild(el('p','empty', d.since+' 이후 답 없는 방문자 댓글이 없습니다.'));
+    d.items.forEach(function(r){out.appendChild(card(r,'open'));});
+    if(d.done.length){
+      var det=section('✅ 완료', d.done, 'done'); det.open=true; out.appendChild(det);
+    }
+    if(d.spam.length) out.appendChild(section('도배 계정 댓글 (접어 둠)', d.spam, 'spam'));
   }
   function showPublic(d){
     head(d, '답 없는 댓글 '+d.unanswered+'건(새 '+d['new']+' · 비밀 '+d.secret+') · 도배 '+d.spam+'건');
@@ -67,10 +103,35 @@ summary{cursor:pointer;min-height:40px;line-height:40px;font-size:14px}
     fetch('comments_public.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0; return r.json();})
       .then(showPublic).catch(function(){when.textContent='조회 기록이 없습니다. PC에서 확인하세요.';});
   }
+  function load(){
+    return fetch(API,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0; return r.json();})
+      .then(function(d){if(!d.ok)throw 0; return d;});
+  }
+  function say(text, busy){msg.textContent=text; btn.disabled=!!busy;}
+  function poll(tries){
+    polling=true;
+    setTimeout(function(){
+      load().then(function(d){
+        if(d.running && tries<60) return poll(tries+1);
+        polling=false; showPrivate(d);
+        say(d.running?'아직 도는 중입니다. 잠시 뒤 새로고침해 주세요.':(d.error?'조회에 실패했습니다 — 지난 결과를 보여 줍니다.':'다시 조회했습니다.'), false);
+      }).catch(function(){ if(tries<60) return poll(tries+1); polling=false; say('서버에 닿지 않습니다.', false); });
+    }, 5000);
+  }
+  function rerun(){
+    say('조회 중… 1분쯤 걸립니다.', true);
+    fetch(API.replace('/api/comments','/api/comments/run'),{method:'POST',cache:'no-store'})
+      .then(function(r){if(!r.ok)throw 0; return r.json();})
+      .then(function(d){ if(!d.started) say('이미 조회 중입니다. 끝나면 새로 보여 줍니다.', true); if(!polling) poll(0); })
+      .catch(function(){say('다시 조회를 시작하지 못했습니다.', false);});
+  }
+  function addButton(){
+    btn=el('button',null,'지금 다시 조회'); btn.type='button'; btn.onclick=rerun;
+    msg=el('span','empty'); bar.appendChild(btn); bar.appendChild(msg);
+  }
   var h=location.hostname;
   if(h==='localhost'||h==='127.0.0.1'){
-    fetch('http://127.0.0.1:8011/api/comments',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0; return r.json();})
-      .then(function(d){if(!d.ok)throw 0; showPrivate(d);}).catch(publicView);
+    load().then(function(d){addButton(); showPrivate(d); if(d.running){say('조회 중…', true); poll(0);}}).catch(publicView);
   } else publicView();
 })();
 </script>
