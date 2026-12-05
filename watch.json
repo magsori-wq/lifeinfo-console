@@ -48302,6 +48302,36 @@
    "by": "이부장",
    "done_at": "2026-12-06",
    "result": "복지부 2026-09-08 보도자료(list_no=1491824) 「’27년 1월부터 … 복합레진 5~13세」 직접 확인 — C1-16 본문 근거 있음, 정정 불필요. C4-17 출처 파일에 덧붙임"
+  },
+  {
+   "id": "advisor-kst-falsepos-1210",
+   "added": "2026-12-06",
+   "what": "readycheck 「오늘 advisor 검증 기록이 없다」 오탐 추정 — advisorlog 시각이 UTC 라 KST 새벽 기록(12-05T16:xx = 12-06 01:3x)을 전날로 봄. 12-10 보류 정비 목록에서 확인",
+   "due": "2026-12-10",
+   "cmd": "python -m studio.advisorlog",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "gohyang-2027-b106-1215",
+   "added": "2026-12-06",
+   "what": "고향사랑기부 2027 지역 우대 공제율 — 국회 확정 여부 확인. 확정이면 B1-06 갱신안(라이브 수정은 사장님 go), 새 글은 안 냄(근거 docs/source_D행정2027_20261129.md)",
+   "due": "2026-12-15",
+   "cmd": "grep -n 고향사랑 docs/source_D행정2027_20261129.md",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "fuel1030-recheck-1800",
+   "added": "2026-12-06",
+   "what": "fuel1030 18~22시 재탐색(추천 rec 1 먼저 → C·D·E, 담당 밖 카테고리·2027.1.1 시행예정·확정 공지 넓힘, 올리기 전 DB 제목·본문 grep) → 22:00 결과 보고",
+   "due": "2026-12-06",
+   "cmd": "python -m studio.batchboard order --id fuel1030",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석"
   }
  ]
 }
