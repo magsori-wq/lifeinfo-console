@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05 18:27:25",
+ "at": "2026-12-05 18:58:18",
  "errors": [],
  "rows": [],
  "old_inflight": [],
@@ -243,7 +243,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-05 18:27:06",
+   "last_at": "2026-12-05 18:58:07",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -306,7 +306,7 @@
   {
    "name": "aromapv 자동 동기",
    "node": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사)",
-   "last_at": "2026-12-05 18:24",
+   "last_at": "2026-12-05 18:27",
    "src": "webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다)",
    "today_n": null,
    "note": "복사된 미리보기 118개",
@@ -317,8 +317,8 @@
   "who": "이대리",
   "state": "현장(진행)",
   "jobs": 0,
-  "last_min": 2,
-  "cur": "AM-SP-032: 신한은행 74-56 승(7승3패)으로 게시",
+  "last_min": 18,
+  "cur": "[이부장 접수 18:39] 이대리 AM-SP-032 상정 접수",
   "lvl": "ok"
  },
  "open_requests": [],
@@ -958,7 +958,7 @@
   "today": "2026-12-05",
   "done_today": 4,
   "published_today": 4,
-  "boss_wait": 0,
+  "boss_wait": 1,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -982,8 +982,8 @@
    "who": "이대리",
    "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 2,
-   "cur": "AM-SP-032: 신한은행 74-56 승(7승3패)으로 게시",
+   "last_min": 18,
+   "cur": "[이부장 접수 18:39] 이대리 AM-SP-032 상정 접수",
    "lvl": "ok"
   },
   {
@@ -997,8 +997,8 @@
    "who": "이대리",
    "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 2,
-   "cur": "AM-SP-032: 신한은행 74-56 승(7승3패)으로 게시",
+   "last_min": 18,
+   "cur": "[이부장 접수 18:39] 이대리 AM-SP-032 상정 접수",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
   },
@@ -1018,7 +1018,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "대기"
+   "state": "결재 대기 1건"
   }
  ],
  "suppliers": [
@@ -1054,21 +1054,17 @@
    ]
   }
  ],
- "approvals": [],
+ "approvals": [
+  {
+   "kind": "aroma",
+   "id": "aroma-sp032u2-1205",
+   "what": "【권고】AM-SP-032(224503443526) 라이브 수정 승인 — 기존 「12/4 업데이트」 상자를 12/5 결과 새 상자로 교체, 12/",
+   "by": "이대리",
+   "waited": ""
+  }
+ ],
  "edits": [],
  "today_events": [
-  {
-   "code": "AM-PE-029",
-   "stage": "proc",
-   "at": "2026-12-05 05:03:07",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-DG-028",
-   "stage": "proc",
-   "at": "2026-12-05 05:05:49",
-   "src": "파일 수정 시각"
-  },
   {
    "code": "AM-SP-033",
    "stage": "proc",
@@ -1076,15 +1072,27 @@
    "src": "파일 수정 시각"
   },
   {
+   "code": "AM-PE-029",
+   "stage": "proc",
+   "at": "2026-12-05 05:03:07",
+   "src": "파일 수정 시각"
+  },
+  {
    "code": "AM-SP-032",
    "stage": "proc",
-   "at": "2026-12-05 18:24:06",
+   "at": "2026-12-05 18:27:16",
    "src": "파일 수정 시각"
   },
   {
    "code": "AM-BO-022",
    "stage": "proc",
    "at": "2026-12-05 08:35:50",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-DG-028",
+   "stage": "proc",
+   "at": "2026-12-05 05:05:49",
    "src": "파일 수정 시각"
   },
   {
@@ -1199,7 +1207,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-05 18:27:06",
+     "chip": "2026-12-05 18:58:07",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1241,7 +1249,7 @@
     {
      "head": "aromapv 자동 동기",
      "lvl": "ok",
-     "chip": "2026-12-05 18:24",
+     "chip": "2026-12-05 18:27",
      "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 118개"
     }
    ]
