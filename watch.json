@@ -38353,8 +38353,10 @@
    "due": "2026-11-27",
    "cmd": "python -m studio.batchboard order --id maint1127verify",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-05",
+   "result": "12-05 재확인: 11-27 13:42 confirm, c0699812b origin/main 반영"
   },
   {
    "id": "verify-mv2-1127",
@@ -47543,8 +47545,10 @@
    "due": "2026-12-05",
    "cmd": "python -m studio.topicprop table",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-05",
+   "result": "C4-15 선별(고시 2026-237 12-01 시행 확인)·draft1205c415 발급 / D5-20 제외(접수 중 확인 못 함)"
   },
   {
    "id": "fuel1030-d520-c415-1205",
@@ -47981,6 +47985,28 @@
    "preview": "aromapv_AM-SP-033u.html",
    "done_at": "2026-12-05",
    "result": "운영콘솔 전자결재함에서 사장님 승인"
+  },
+  {
+   "id": "aside-profile-fix-1205",
+   "added": "2026-12-05",
+   "what": "16:05 확인: 정비의 aside 프로필 지정 수정 반영 → 되면 이과장 A1-32 인스타부터, 17:00 못 끝낼 것은 이월",
+   "due": "2026-12-05",
+   "cmd": "git log --since='2026-12-05 15:37' --oneline",
+   "owner": "claude",
+   "state": "todo",
+   "kind": "action",
+   "by": "이부장"
+  },
+  {
+   "id": "fable-tickwait-e6e7116f9-1210",
+   "added": "2026-12-05",
+   "what": "정비 e6e7116f9(감시 tick 상황판 굽기 대기 40초 상한) 페이블 독립 검증 — 주간 한도 때문에 12-10 초기화 뒤",
+   "due": "2026-12-10",
+   "cmd": "git show --stat e6e7116f9",
+   "owner": "claude",
+   "state": "todo",
+   "kind": "action",
+   "by": "이부장"
   }
  ]
 }
