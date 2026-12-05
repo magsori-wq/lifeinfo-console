@@ -38227,8 +38227,10 @@
    "due": "2026-11-28",
    "cmd": "curl -s -A Mozilla/5.0 https://support.google.com/adsense/thread/479224358?hl=ko | grep -c 답변",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-05",
+   "result": "12-03 답변 장부(docs/adsense_커뮤니티답변_장부_20261203.md) 기록으로 종료"
   },
   {
    "id": "aroma-sp025-card-0910",
@@ -38353,8 +38355,10 @@
    "due": "2026-11-27",
    "cmd": "python -m studio.batchboard order --id maint1127verify",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-05",
+   "result": "12-05 재확인: 11-27 13:42 confirm, c0699812b origin/main 반영"
   },
   {
    "id": "verify-mv2-1127",
@@ -38514,8 +38518,10 @@
    "due": "2026-11-27",
    "cmd": "python -m studio.batchboard order --id b419fix1127",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-05",
+   "result": "12-05 재확인: B4-19 블로그스팟·네이버 라이브 200, 12월 1일 반영"
   },
   {
    "id": "b419-fix-go-1127",
@@ -47543,8 +47549,10 @@
    "due": "2026-12-05",
    "cmd": "python -m studio.topicprop table",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-05",
+   "result": "C4-15 선별(고시 2026-237 12-01 시행 확인)·draft1205c415 발급 / D5-20 제외(접수 중 확인 못 함)"
   },
   {
    "id": "fuel1030-d520-c415-1205",
@@ -47981,6 +47989,81 @@
    "preview": "aromapv_AM-SP-033u.html",
    "done_at": "2026-12-05",
    "result": "운영콘솔 전자결재함에서 사장님 승인"
+  },
+  {
+   "id": "aside-profile-fix-1205",
+   "added": "2026-12-05",
+   "what": "16:05 확인: 정비의 aside 프로필 지정 수정 반영 → 되면 이과장 A1-32 인스타부터, 17:00 못 끝낼 것은 이월",
+   "due": "2026-12-05",
+   "cmd": "git log --since='2026-12-05 15:37' --oneline",
+   "owner": "claude",
+   "state": "done",
+   "kind": "action",
+   "by": "이부장",
+   "done_at": "2026-12-05",
+   "result": "52884bfa2·9ea7ef573·eaa3f8f6d 반영. verify: 8파일 지정 ✅·test_asideprofile Ran 6 OK·enginemap 0, 전체 discover 는 480초 초과로 미확인. Aside 앱 연결 실패는 별도(aside-restart-1205)"
+  },
+  {
+   "id": "fable-tickwait-e6e7116f9-1210",
+   "added": "2026-12-05",
+   "what": "정비 e6e7116f9(감시 tick 상황판 굽기 대기 40초 상한) 페이블 독립 검증 — 주간 한도 때문에 12-10 초기화 뒤",
+   "due": "2026-12-10",
+   "cmd": "git show --stat e6e7116f9",
+   "owner": "claude",
+   "state": "todo",
+   "kind": "action",
+   "by": "이부장"
+  },
+  {
+   "id": "a402-numbers-recheck",
+   "added": "2026-12-05",
+   "what": "A4-02 본문 수치(국민연금 등) 미확인 항목 재확인 — 11-27 LF-3 15:46 대기 기록, source 에이전트로 1차 원문 대조",
+   "due": "2026-12-10",
+   "cmd": "python -m studio.batchboard order --id livefix1019",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "aside-restart-1205",
+   "added": "2026-12-05",
+   "what": "Aside 앱 완전 종료 후 다시 실행 (30초) — 【막힌 것】 업그레이드 뒤 우리 도구가 Aside 에 안 붙음: 15:53 연결 실패, 15:58 새 탭 시간초과(프로필 지정 수정 뒤에도). A1-32·A1-31·C4-16 의 남은 채널 작업이 멈춤 【위험】 Aside 에 열어 둔 탭·진행 중 화면이 닫힐 수 있음, 이대리 작업도 잠시 끊김. 다시 켜도 안 될 수 있음 【하시면】 이과장이 연결을 1회 확인하고 17:00 안에 끝낼 수 있는 것만 진행, 나머지는 자정 이후",
+   "due": "2026-12-05",
+   "cmd": "Aside 종료(트레이 아이콘 우클릭 → 종료) 후 다시 실행하고, 이부장 창에 「켰음」 한 마디",
+   "owner": "user",
+   "state": "todo",
+   "kind": "action",
+   "by": "이부장"
+  },
+  {
+   "id": "aside-profile-rest-1210",
+   "added": "2026-12-05",
+   "what": "Aside 프로필 미지정 도구 잔여(tools/ca_daily·ca_login_check·ca_postrank·ca_trend·sa_expose, data/_th_reply·_th_links·_nv_*·_bc_*·_gsc_req 등) — 업그레이드 뒤 시간초과 가능. 정비 지시, 전체 시험 완주도 함께",
+   "due": "2026-12-10",
+   "cmd": "python -m studio.batchboard order --id maint1203dup",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "deploy-thumb-623",
+   "added": "2026-12-05",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(623_diabetes_cgm.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-05",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상"
+  },
+  {
+   "id": "c415-live-fix-1205",
+   "added": "2026-12-05",
+   "what": "C4-15 발행 뒤 라이브 수정 4건(V0 권장): 표 라벨 「췌장장애 수준(전 연령)·19세 미만」 모순 · 관련글 C1-12→C1-19 교체 · 판정표 출처 한 줄 · 끝부분 틀 변주 — 미리보기 후 사장님 확인 받고 수정",
+   "due": "2026-12-06",
+   "cmd": "python -m studio.v0check show --code C4-15",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
