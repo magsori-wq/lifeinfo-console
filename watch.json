@@ -47583,8 +47583,10 @@
    "due": "2026-12-05",
    "cmd": "python -m studio.batchboard show",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-05",
+   "result": "routinelog 5줄 미충족 종료(skip, expired-to fuel1030) 12-05 14:35"
   },
   {
    "id": "approve-c123-photo2-1205",
@@ -47641,7 +47643,7 @@
   {
    "id": "xlink-f444",
    "added": "2026-12-05",
-   "what": "🔗 F4-44 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code F4-44",
+   "what": "🔗 F4-44 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code F4-44",
    "due": "2026-12-05",
    "cmd": "python studio/blogger.py crosslink --code F4-44",
    "owner": "claude",
@@ -47882,8 +47884,10 @@
    "due": "2026-12-10",
    "cmd": "python -m studio.alarmlog",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-05",
+   "result": "14:45 정비에 지시(maint1203dup 덧붙임) — 재부팅 직후 engine_html 단계 60초 초과. 결과 확인은 maint-tick-1205"
   },
   {
    "id": "aroma-bo022-photover-1205",
@@ -47916,6 +47920,49 @@
    "owner": "claude",
    "state": "todo",
    "by": "이과장"
+  },
+  {
+   "id": "rlog-1204-close-1206",
+   "added": "2026-12-05",
+   "what": "정정: rlog-stale-lines-1205 는 4줄만 종료(14:33). lifeinfo-travel-prep-1204 는 만료 전이라 거부 — 12-05 21:29 이후 종료",
+   "due": "2026-12-06",
+   "cmd": "python -m studio.batchboard mark --id routinelog --code lifeinfo-travel-prep-1204 --state skip --note \"미충족 종료 — fuel1030 이월\" --expired-to fuel1030",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "fuel1030-d520-1700",
+   "added": "2026-12-05",
+   "what": "fuel1030 D5-20 접수 상태 — 17:00 전 en-ter.co.kr Aside 재시도 1회. 결과 없으면 「확인 못 함」으로 마감하고 C4-15·D5-20 제외",
+   "due": "2026-12-05",
+   "cmd": "python -m studio.batchboard now --batch fuel1030 --step 1 --what \"D5-20 17:00 재시도 결과: <접수중/마감/확인 못 함>\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석"
+  },
+  {
+   "id": "maint-tick-1205",
+   "added": "2026-12-05",
+   "what": "정비 tick 수리(maint1203dup 덧붙임 14:45) 읽힘·결과 확인 — 16:52 점검 때",
+   "due": "2026-12-05",
+   "cmd": "python -m studio.batchboard show | grep maint1203dup",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-05",
+   "result": "verify 14:50 ✅ e6e7116f9 origin/main · Ran 15 OK · 14:46 이후 tick 완주 · enginemap 0"
+  },
+  {
+   "id": "photo-dl-a131-c416-1205",
+   "added": "2026-12-05",
+   "what": "【권고】승인 — 사진 4장 내려받기(위키미디어 커먼즈, 합계 약 27MB): A1-31 「자립정착금 이제 전국에서?」 2장 · C4-16 「자가도뇨 카테터 지원금 인상」 2장, 인스타·쓰레드용",
+   "due": "2026-12-05",
+   "cmd": "【권고】승인 — 받은 뒤 눈으로 확인해 안 맞으면 쓰지 않음 【근거】① Cozy bedroom with suitcase and natural light from the window in a modern apartment setting.jpg · 17,633,539 B · CC BY 2.0  ② Endicott College Stoneridge Hall empty dorm room.jpg · 1,734,838 B · CC BY-SA 4.0  ③ Urinary catheter.JPG · 4,056,591 B · CC BY-SA 3.0  ④ Urinary catheter 2020.jpg · 3,740,683 B · CC0 · 출처 commons.wikimedia.org (목록·주소 docs/photo_candidates_A131_C416_1205.md) 【위험】사진 내용은 아직 아무도 못 봄 — ④는 자가도뇨용이 아닐 수 있고 ②는 미국 기숙사라 「참고 사진」 표기 필요. CC BY·BY-SA 는 출처 표기 의무(BY-SA 는 가공본도 같은 조건). 파일은 하나씩 새 빈 폴더에 받음",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "by": "이부장"
   }
  ]
 }
