@@ -38227,8 +38227,10 @@
    "due": "2026-11-28",
    "cmd": "curl -s -A Mozilla/5.0 https://support.google.com/adsense/thread/479224358?hl=ko | grep -c 답변",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-05",
+   "result": "12-03 답변 장부(docs/adsense_커뮤니티답변_장부_20261203.md) 기록으로 종료"
   },
   {
    "id": "aroma-sp025-card-0910",
@@ -38516,8 +38518,10 @@
    "due": "2026-11-27",
    "cmd": "python -m studio.batchboard order --id b419fix1127",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-05",
+   "result": "12-05 재확인: B4-19 블로그스팟·네이버 라이브 200, 12월 1일 반영"
   },
   {
    "id": "b419-fix-go-1127",
@@ -48004,6 +48008,27 @@
    "due": "2026-12-10",
    "cmd": "git show --stat e6e7116f9",
    "owner": "claude",
+   "state": "todo",
+   "kind": "action",
+   "by": "이부장"
+  },
+  {
+   "id": "a402-numbers-recheck",
+   "added": "2026-12-05",
+   "what": "A4-02 본문 수치(국민연금 등) 미확인 항목 재확인 — 11-27 LF-3 15:46 대기 기록, source 에이전트로 1차 원문 대조",
+   "due": "2026-12-10",
+   "cmd": "python -m studio.batchboard order --id livefix1019",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "aside-restart-1205",
+   "added": "2026-12-05",
+   "what": "Aside 앱 완전 종료 후 다시 실행 (30초) — 【막힌 것】 업그레이드 뒤 우리 도구가 Aside 에 안 붙음: 15:53 연결 실패, 15:58 새 탭 시간초과(프로필 지정 수정 뒤에도). A1-32·A1-31·C4-16 의 남은 채널 작업이 멈춤 【위험】 Aside 에 열어 둔 탭·진행 중 화면이 닫힐 수 있음, 이대리 작업도 잠시 끊김. 다시 켜도 안 될 수 있음 【하시면】 이과장이 연결을 1회 확인하고 17:00 안에 끝낼 수 있는 것만 진행, 나머지는 자정 이후",
+   "due": "2026-12-05",
+   "cmd": "Aside 종료(트레이 아이콘 우클릭 → 종료) 후 다시 실행하고, 이부장 창에 「켰음」 한 마디",
+   "owner": "user",
    "state": "todo",
    "kind": "action",
    "by": "이부장"
