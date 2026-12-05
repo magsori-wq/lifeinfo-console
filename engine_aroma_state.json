@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06 05:06:06",
+ "at": "2026-12-06 05:13:01",
  "errors": [],
  "rows": [],
  "old_inflight": [],
@@ -243,7 +243,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-06 05:05:57",
+   "last_at": "2026-12-06 05:06:57",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -273,7 +273,7 @@
    "last_at": "2026-12-05 22:17",
    "src": "idaeri_idle_at(공백 알림만)",
    "today_n": 0,
-   "note": "열린 요청 0건",
+   "note": "열린 요청 1건",
    "at_node": ""
   },
   {
@@ -315,13 +315,19 @@
  ],
  "unit": {
   "who": "이대리",
-  "state": "대기",
-  "jobs": 0,
-  "last_min": 283,
-  "cur": "[이부장 접수 00:22] 루틴10 빈칸 재시도 후보 2/4 ",
+  "state": "현장(진행)",
+  "jobs": 1,
+  "last_min": 290,
+  "cur": "CP 승인 2건 반영 확인: AM-SP-032 라이브 수정(1",
   "lvl": "ok"
  },
- "open_requests": [],
+ "open_requests": [
+  {
+   "id": "aroma-sp-upd-1206",
+   "text": "CP 승인 2건 반영 확인: AM-SP-032 라이브 수정(12-06 16:00 전) · AM-SP-030 라이브 수정(12/9 19:00 전)",
+   "at": "2026-12-06T05:11"
+  }
+ ],
  "nodes": {
   "draft": [],
   "v0": [],
@@ -958,7 +964,7 @@
   "today": "2026-12-06",
   "done_today": 0,
   "published_today": 0,
-  "boss_wait": 2,
+  "boss_wait": 0,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -980,10 +986,10 @@
  "units": [
   {
    "who": "이대리",
-   "state": "대기",
-   "jobs": 0,
-   "last_min": 283,
-   "cur": "[이부장 접수 00:22] 루틴10 빈칸 재시도 후보 2/4 ",
+   "state": "현장(진행)",
+   "jobs": 1,
+   "last_min": 290,
+   "cur": "CP 승인 2건 반영 확인: AM-SP-032 라이브 수정(1",
    "lvl": "ok"
   },
   {
@@ -995,10 +1001,10 @@
  "drivers": [
   {
    "who": "이대리",
-   "state": "대기",
-   "jobs": 0,
-   "last_min": 283,
-   "cur": "[이부장 접수 00:22] 루틴10 빈칸 재시도 후보 2/4 ",
+   "state": "현장(진행)",
+   "jobs": 1,
+   "last_min": 290,
+   "cur": "CP 승인 2건 반영 확인: AM-SP-032 라이브 수정(1",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
   },
@@ -1018,7 +1024,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 2건"
+   "state": "대기"
   }
  ],
  "suppliers": [
@@ -1048,24 +1054,22 @@
    "codes": []
   }
  ],
- "approvals": [
+ "approvals": [],
+ "edits": [],
+ "today_events": [
   {
-   "kind": "aroma",
-   "id": "aroma-sp032u2-1205",
-   "what": "【권고】AM-SP-032(224503443526) 라이브 수정 승인 — 기존 「12/4 업데이트」 상자를 12/5 결과 새 상자로 교체, 12/",
-   "by": "이대리",
-   "waited": ""
+   "code": "aroma-sp032u2-1205",
+   "stage": "boss",
+   "at": "2026-12-06 05:06:32",
+   "src": "결재 커밋 시각"
   },
   {
-   "kind": "aroma",
-   "id": "aroma-sp030u3-1205",
-   "what": "【권고】AM-SP-030(224499471183) 라이브 수정 승인 — 제목 「K리그 승강플레이오프 일정, 서울이랜드·광주 12/9·12/12 ",
-   "by": "이대리",
-   "waited": ""
+   "code": "aroma-sp030u3-1205",
+   "stage": "boss",
+   "at": "2026-12-06 05:07:24",
+   "src": "결재 커밋 시각"
   }
  ],
- "edits": [],
- "today_events": [],
  "incidents": [],
  "stage_of": {},
  "design_signals": [],
@@ -1099,7 +1103,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-06 05:05:57",
+     "chip": "2026-12-06 05:06:57",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1118,7 +1122,7 @@
      "head": "IDAERI_STALL",
      "lvl": "ok",
      "chip": "2026-12-05 22:17",
-     "sub": "요청 → 이행(30분)·활동 공백(09~23시 중 3시간 · 열린 요청 STALL 이 없을 때만 1회) · 출처 idaeri_idle_at(공백 알림만) · 오늘 0회 · 열린 요청 0건"
+     "sub": "요청 → 이행(30분)·활동 공백(09~23시 중 3시간 · 열린 요청 STALL 이 없을 때만 1회) · 출처 idaeri_idle_at(공백 알림만) · 오늘 0회 · 열린 요청 1건"
     },
     {
      "head": "TOWER_OWED",
