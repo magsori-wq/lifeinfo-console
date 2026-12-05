@@ -48398,6 +48398,38 @@
    "state": "todo",
    "kind": "approve",
    "by": "이부장"
+  },
+  {
+   "id": "h-refill-check-1206",
+   "added": "2026-12-06",
+   "what": "재고 0편 — 3.의 추천 1편(칸 무관) 보고 확인 → pick → 이과장 초안 지시(08:30)",
+   "due": "2026-12-06",
+   "cmd": "python -m studio.batchboard show",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "followup-read-check-1206",
+   "added": "2026-12-06",
+   "what": "12-06 06:30 이과장이 followup 지시(5편 4채널 추적)를 읽었는지 확인 — 닫힌 배치라 안 읽힐 수 있음(done→todo 되돌리기는 게이트가 막아 두었음, 우회 안 함)",
+   "due": "2026-12-06",
+   "cmd": "python -c \"from studio.sessionstate import read_info;print(read_info('followup'))\"",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-06",
+   "result": "read_info followup last_read 12-06 05:51:12 확인"
+  },
+  {
+   "id": "refill-routine2-1206",
+   "added": "2026-12-06",
+   "what": "09:13 2번 루틴(A·B) 추천 확인 → pick → 이과장 초안 지시 — 재고 0편, 발행 마감 17:00",
+   "due": "2026-12-06",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
