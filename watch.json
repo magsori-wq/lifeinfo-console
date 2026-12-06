@@ -49295,6 +49295,48 @@
    "owner": "claude",
    "state": "wait",
    "by": "이부장"
+  },
+  {
+   "id": "swfix-verify-merge-1207",
+   "added": "2026-12-07",
+   "what": "sw.js 수정 verify 통과 → git merge --no-edit maint/maint1207sw → push(발행 run 없을 때) → 127.0.0.1:8000 로드로 새 SW 활성·v1 삭제 확인(사장님 04:59 삭제 승인 완료)",
+   "due": "2026-12-07",
+   "cmd": "git log --oneline -3 -- webapp/sw.js",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-07",
+   "result": "verify ✅(3186e313b, 4항목) → main 병합·푸시 e33f1124f(05:07, 발행 run 없음). 캐시 v1 은 PC 점검 세션이 사장님 승인(04:59)으로 05:05 삭제 실행."
+  },
+  {
+   "id": "disk-free-recheck-1207",
+   "added": "2026-12-07",
+   "what": "C: 여유 공간 재측정(pccheck) — 12-06 밤 400GB 급증·소멸 원인 추적, sw.js 캐시 재발 확인",
+   "due": "2026-12-07",
+   "cmd": "powershell -c \"(Get-Volume C).SizeRemaining/1GB\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "lifeinfo-ee"
+  },
+  {
+   "id": "swfix-live-check-1207",
+   "added": "2026-12-07",
+   "what": "sw.js v2 실가동 확인 — Aside 로 127.0.0.1:8000 열어 caches.keys()=v2 만·항목 수 SHELL 3 이내, 며칠 뒤 Aside CacheStorage 폴더 크기 재증가 없음. 겸해 verify 에이전트가 남긴 scratchpad 5GB 추출 폴더(maint1207sw_full) 정리 확인. github.io 배포는 다음 deploy.bat 묶음에",
+   "due": "2026-12-08",
+   "cmd": "git log --oneline -2 -- webapp/sw.js",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "disk-400gb-unknown-1207",
+   "added": "2026-12-07",
+   "what": "디스크 12-06 16:15 여유 45.5GB → 19:36 Volsnap 「C: 공간 부족」 → 12-07 04:56 여유 453GB. 하룻밤 ~400GB 생겼다 사라진 원인 미확인(PC 점검 세션 05:05 보고). 확인: 원인 규명 보고 + 같은 시간대(12-06 16~20시) 쓰레드 타임아웃·S0 40초 지연과 겹치는지 대조(D5-17 d517-threads-timeout-check 와 함께)",
+   "due": "2026-12-08",
+   "cmd": "python -m studio.watch due",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
   }
  ]
 }

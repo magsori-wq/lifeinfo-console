@@ -22835,17 +22835,32 @@
    ]
   }
  },
- "updated": "2026-12-07 04:57:22",
+ "updated": "2026-12-07 05:05:34",
  "current": {
-  "batch": "chkmon",
+  "batch": "pccheck",
   "code": "",
-  "title": "",
-  "step": 1,
-  "what": "🙋 이부장 요청: [점검모니터] 🔴5 🔵6 🟡21 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1205 · lifeinfo-travel-prep (D) — 사유: H칸: 고용보험 월 보수 전환은 부칙 시행일; 막힌 항목 routinelog/lifeinfo-daily-publish-1206 · lifeinfo-daily-publish (F) — 사유: -wait 6)로 열어 docs/so; 막힌 항목 routinelog/lifeinfo-daily-topics-1206 · lifeinfo-daily-…",
-  "since": "14:39",
-  "since_at": "2026-12-01 14:39:13"
+  "title": "PC 점검 세션",
+  "step": 9,
+  "what": "✅ 12-07 04:5x 사장님 「캐시삭제허용」 실행: Aside 에서 caches.delete('lifeinfo-approval-v1') = true · 캐시 키 0 · 디스크에서 실제로 줄어드는 중(68.2→62.9GB/1분, 진행 중) · C: 여유 465.8GB(Get-Volume). ⚠️ 사장님 캡처(PC Manager 907.3/952.1GB)는 12-06 마지막 검사 값 — 지금 실측 사용 ~486GB. 새 발견: 12-06 16:15 여유 45.5GB → 19:36 Volsnap 24·35「C: 공간 부족, 복원지점 중단」(디스크 가득) → 12-07 04:56 여유 453GB. 하룻밤 사이 ~400GB 가 생겼다 사라짐 — 무엇인지 미확인(복원지점 13.9GB→0 은 일부). sw.js 수정은 정비 대기(재발 예상)",
+  "since": "13:18",
+  "since_at": "2026-10-24 13:18:24"
  },
  "log": [
+  {
+   "t": "05:05:33",
+   "text": "▶  PC 점검 세션 — 9/7단계 · ✅ 12-07 04:5x 사장님 「캐시삭제허용」 실행: Aside 에서 caches.delete('lifeinfo-approval-v1') = true · 캐시 키 0 · 디스크에서 실제로 줄어드는 중(68.2→62.9GB/1분, 진행 중) · C: 여유 465.8GB(Get-Volume). ⚠️ 사장님 캡처(PC Manager 907.3/952.1GB)는 12-06 마지막 검사 값 — 지금 실측 사용 ~486GB. 새 발견: 12-06 16:15 여유 45.5GB → 19:36 Volsnap 24·35「C: 공간 부족, 복원지점 중단」(디스크 가득) → 12-07 04:56 여유 453GB. 하룻밤 사이 ~400GB 가 생겼다 사라짐 — 무엇인지 미확인(복원지점 13.9GB→0 은 일부). sw.js 수정은 정비 대기(재발 예상)",
+   "actor": "미상:cf890880"
+  },
+  {
+   "t": "05:01:05",
+   "text": "✔ 이부장 접수 maint1206tick",
+   "actor": "이부장"
+  },
+  {
+   "t": "04:59:24",
+   "text": "▶   — 19/7단계 · 🟧정비 04:5x sw.js 캐시 누수 수정 완료 — 브랜치 maint/maint1207sw 커밋 3186e313b(origin/main 2ad9236e8 기준 3파일). 원인: fetch 가 모든 GET(쿼리 포함)을 put 만 함. 수정: SHELL 3파일만·쿼리 뗀 키·나머지 네트워크만·캐시 v2·activate 가 v1 삭제(network-first 유지). 설계도 사건 대입 추가(enginemap 🔴0/🟡0). 시험 tests/test_swjs.py 4건 OK(Ran 4, node 가짜 caches; 옛 sw.js 로는 4건 실패). ⚠ 브라우저 실화면은 못 확인(main 병합 전이라 :8000 이 옛 sw.js 를 서빙). ⚠ 새 SW 가 활성화되면 그 origin 의 v1(69.6GB)을 activate 가 자동 삭제 — 한 번에 큰 삭제가 일어나니 병합·배포 시점은 이부장 판단. verify 뒤 병합 바람.",
+   "actor": "정비"
+  },
   {
    "t": "04:57:22",
    "text": "✔ 이부장 ack r0e8783",
@@ -23030,21 +23045,6 @@
    "t": "03:20:07",
    "text": "📄 maint1206tick 지시서 덧붙임(2026-12-07 03:20:07)",
    "actor": "이부장"
-  },
-  {
-   "t": "03:19:27",
-   "text": "📄 maint1206tick 지시서 덧붙임(2026-12-07 03:19:27)",
-   "actor": "이부장"
-  },
-  {
-   "t": "03:18:41",
-   "text": "📄 followup 지시서 덧붙임(2026-12-07 03:18:41)",
-   "actor": "이부장"
-  },
-  {
-   "t": "03:17:34",
-   "text": "✔ 이부장 접수 maint1206tick",
-   "actor": "이부장"
   }
  ],
  "currents": {
@@ -23224,7 +23224,7 @@
    "code": "",
    "title": "PC 점검 세션",
    "step": 9,
-   "what": "🙋 이부장(긴급·디스크): 12-07 04:5x 실측 — 디스크 급증 최대 원인 = CP 서비스워커 webapp/sw.js. 모든 GET(?t= 쿼리 붙은 요청 포함)을 캐시 lifeinfo-approval-v1 에 put 만 하고 지우지 않음 → Aside 프로필 Service Worker\\CacheStorage\\8b2cf732…\\b2d72723… 하나가 69.6GB·287,345파일(11-30 생성, origin http://127.0.0.1:8000/). 정비 지시 필요: sw.js fetch 에서 m.html·manifest·approval_m.json(SHELL)만 캐시하고 나머지는 put 금지(+ ignoreSearch/쿼리 제거) · 캐시 이름 v2 로 올려 activate 에서 v1 삭제. 즉시 정리(사장님 승인 대기): Aside 에서 127.0.0.1:8000 탭 열어 caches.delete('lifeinfo-approval-v1'). 그 밖 31일 증가: Program Files 61GB(업데이트 포함)·lifeinfo 18GB·.claude 17GB·Claude-Data 14GB·Google 13GB",
+   "what": "✅ 12-07 04:5x 사장님 「캐시삭제허용」 실행: Aside 에서 caches.delete('lifeinfo-approval-v1') = true · 캐시 키 0 · 디스크에서 실제로 줄어드는 중(68.2→62.9GB/1분, 진행 중) · C: 여유 465.8GB(Get-Volume). ⚠️ 사장님 캡처(PC Manager 907.3/952.1GB)는 12-06 마지막 검사 값 — 지금 실측 사용 ~486GB. 새 발견: 12-06 16:15 여유 45.5GB → 19:36 Volsnap 24·35「C: 공간 부족, 복원지점 중단」(디스크 가득) → 12-07 04:56 여유 453GB. 하룻밤 사이 ~400GB 가 생겼다 사라짐 — 무엇인지 미확인(복원지점 13.9GB→0 은 일부). sw.js 수정은 정비 대기(재발 예상)",
    "since": "13:18",
    "since_at": "2026-10-24 13:18:24"
   },
@@ -27804,8 +27804,8 @@
    "batch": "maint1206tick",
    "code": "",
    "title": "",
-   "step": 18,
-   "what": "🟧정비 03:42 접수: 쓰레드 _th_post 작업 중단(커밋·병합 없음 — 초안은 스크래치에만, 요청 시 재개 가능). S0 계측 분석: 병합(4cf1ff1c4) 뒤 S0/S6 실행 기록이 아직 없다(data/_igtmp/D5-17 에 marks_*.log 없음, state.json log 마지막은 ST 03:32) → 분석할 표지 데이터 0건. 다음 S0 가 돌아 marks·last_mark 가 state.json log 에 남으면(출력 「구간 표지(상대 ms)」·「마지막 도달 표지」) 그 줄로 멈춘 호출을 가른다. 그 전엔 대기 — 대기 중 (2) 공유 전 장수 읽기 조사로 갈지 지시 바람.",
+   "step": 19,
+   "what": "🟧정비 04:5x sw.js 캐시 누수 수정 완료 — 브랜치 maint/maint1207sw 커밋 3186e313b(origin/main 2ad9236e8 기준 3파일). 원인: fetch 가 모든 GET(쿼리 포함)을 put 만 함. 수정: SHELL 3파일만·쿼리 뗀 키·나머지 네트워크만·캐시 v2·activate 가 v1 삭제(network-first 유지). 설계도 사건 대입 추가(enginemap 🔴0/🟡0). 시험 tests/test_swjs.py 4건 OK(Ran 4, node 가짜 caches; 옛 sw.js 로는 4건 실패). ⚠ 브라우저 실화면은 못 확인(main 병합 전이라 :8000 이 옛 sw.js 를 서빙). ⚠ 새 SW 가 활성화되면 그 origin 의 v1(69.6GB)을 activate 가 자동 삭제 — 한 번에 큰 삭제가 일어나니 병합·배포 시점은 이부장 판단. verify 뒤 병합 바람.",
    "since": "15:54",
    "since_at": "2026-12-06 15:54:39"
   },
@@ -74437,6 +74437,36 @@
    "actor": "이부장",
    "sid": "a7dca46f",
    "ack": "r0e8783"
+  },
+  {
+   "ts": "2026-12-07 04:59:24",
+   "bid": "maint1206tick",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🟧정비 04:5x sw.js 캐시 누수 수정 완료 — 브랜치 maint/maint1207sw 커밋 3186e313b(origin/main 2ad9236e8 기준 3파일). 원인: fetch 가 모든 GET(쿼리 포함)을 put 만 함. 수정: SHELL 3파일만·쿼리 뗀 키·나머지 네트워크만·캐시 v2·activate 가 v1 삭제(network-first 유지). 설계도 사건 대입 추가(enginemap 🔴0/🟡0). 시험 tests/test_swjs.py 4건 OK(Ran 4, node 가짜 caches; 옛 sw.js 로는 4건 실패). ⚠ 브라우저 실화면은 못 확인(main 병합 전이라 :8000 이 옛 sw.js 를 서빙). ⚠ 새 SW 가 활성화되면 그 origin 의 v1(69.6GB)을 activate 가 자동 삭제 — 한 번에 큰 삭제가 일어나니 병합·배포 시점은 이부장 판단. verify 뒤 병합 바람.",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-07 05:01:05",
+   "bid": "maint1206tick",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 05:01] sw.js 캐시 누수 수정 완료 보고(3186e313b, maint/maint1207sw) 접수 · 다음 확인 verify 통과 → 병합·푸시 → 새 SW 활성화로 v1 삭제 확인(Aside)",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-07 05:05:32",
+   "bid": "pccheck",
+   "code": "",
+   "title": "PC 점검 세션",
+   "owner": "",
+   "what": "✅ 12-07 04:5x 사장님 「캐시삭제허용」 실행: Aside 에서 caches.delete('lifeinfo-approval-v1') = true · 캐시 키 0 · 디스크에서 실제로 줄어드는 중(68.2→62.9GB/1분, 진행 중) · C: 여유 465.8GB(Get-Volume). ⚠️ 사장님 캡처(PC Manager 907.3/952.1GB)는 12-06 마지막 검사 값 — 지금 실측 사용 ~486GB. 새 발견: 12-06 16:15 여유 45.5GB → 19:36 Volsnap 24·35「C: 공간 부족, 복원지점 중단」(디스크 가득) → 12-07 04:56 여유 453GB. 하룻밤 사이 ~400GB 가 생겼다 사라짐 — 무엇인지 미확인(복원지점 13.9GB→0 은 일부). sw.js 수정은 정비 대기(재발 예상)",
+   "actor": "미상:cf890880",
+   "sid": "cf890880"
   }
  ]
 }
