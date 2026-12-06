@@ -22727,17 +22727,22 @@
    ]
   }
  },
- "updated": "2026-12-06 16:26:17",
+ "updated": "2026-12-06 16:29:10",
  "current": {
   "batch": "followup",
   "code": "D5-17",
   "title": "",
   "step": 16,
-  "what": "⏸ 네이버 게시 1회 재시도(16:2x, 이부장 16:21 지시): 또 Aside 연결 불가(127.0.0.1:21420). 지시대로 즉시 중단 — Aside 앱 쪽 문제로 보임(이부장 직접 확인은 16:20 정상이었으나 naverwrite 시점엔 불가, 원인 미확인). 🙋 이부장: Aside 앱·naverwrite 가 쓰는 연결 경로 점검 요청. 17:00 안 완결 불가 가능성 큼",
+  "what": "⏸ 네이버 게시 재시도(16:3x, 이부장 16:26 지시) 실패 — RESULT 원문: {\"ok\": false, \"step\": \"no-result\", \"out\": \"Error: Could not connect to Aside at http://127.0.0.1:21420. Check the browser and local network permissions.\"} — 지시대로 멈춤. 🙋 이부장: 이 문구로 원인 점검 요청(naverwrite 실행 순간에만 연결 불가)",
   "since": "15:10",
   "since_at": "2026-12-06 15:10:52"
  },
  "log": [
+  {
+   "t": "16:29:10",
+   "text": "▶ D5-17  — 16/7단계 · ⏸ 네이버 게시 재시도(16:3x, 이부장 16:26 지시) 실패 — RESULT 원문: {\"ok\": false, \"step\": \"no-result\", \"out\": \"Error: Could not connect to Aside at http://127.0.0.1:21420. Check the browser and local network permissions.\"} — 지시대로 멈춤. 🙋 이부장: 이 문구로 원인 점검 요청(naverwrite 실행 순간에만 연결 불가)",
+   "actor": "이과장"
+  },
   {
    "t": "16:26:17",
    "text": "✔ 이부장 ack r171504",
@@ -22931,11 +22936,6 @@
   {
    "t": "14:45:32",
    "text": "📄 followup 지시서 덧붙임(2026-12-06 14:45:32)",
-   "actor": "이부장"
-  },
-  {
-   "t": "14:45:19",
-   "text": "🏁 pub1206d517 이부장 확인 — 끝남",
    "actor": "이부장"
   }
  ],
@@ -27058,7 +27058,7 @@
    "code": "D5-17",
    "title": "",
    "step": 16,
-   "what": "⏸ 네이버 게시 1회 재시도(16:2x, 이부장 16:21 지시): 또 Aside 연결 불가(127.0.0.1:21420). 지시대로 즉시 중단 — Aside 앱 쪽 문제로 보임(이부장 직접 확인은 16:20 정상이었으나 naverwrite 시점엔 불가, 원인 미확인). 🙋 이부장: Aside 앱·naverwrite 가 쓰는 연결 경로 점검 요청. 17:00 안 완결 불가 가능성 큼",
+   "what": "⏸ 네이버 게시 재시도(16:3x, 이부장 16:26 지시) 실패 — RESULT 원문: {\"ok\": false, \"step\": \"no-result\", \"out\": \"Error: Could not connect to Aside at http://127.0.0.1:21420. Check the browser and local network permissions.\"} — 지시대로 멈춤. 🙋 이부장: 이 문구로 원인 점검 요청(naverwrite 실행 순간에만 연결 불가)",
    "since": "15:10",
    "since_at": "2026-12-06 15:10:52"
   },
@@ -73573,6 +73573,17 @@
    "actor": "이부장",
    "sid": "a7dca46f",
    "ack": "r171504"
+  },
+  {
+   "ts": "2026-12-06 16:29:10",
+   "bid": "followup",
+   "code": "D5-17",
+   "title": "",
+   "owner": "이과장(작업 세션)",
+   "what": "⏸ 네이버 게시 재시도(16:3x, 이부장 16:26 지시) 실패 — RESULT 원문: {\"ok\": false, \"step\": \"no-result\", \"out\": \"Error: Could not connect to Aside at http://127.0.0.1:21420. Check the browser and local network permissions.\"} — 지시대로 멈춤. 🙋 이부장: 이 문구로 원인 점검 요청(naverwrite 실행 순간에만 연결 불가)",
+   "actor": "이과장",
+   "sid": "c36eea8e",
+   "req": "r845ad6"
   }
  ]
 }
