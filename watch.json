@@ -48726,7 +48726,7 @@
   {
    "id": "xlink-d517",
    "added": "2026-12-06",
-   "what": "🔗 D5-17 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code D5-17",
+   "what": "🔗 D5-17 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code D5-17",
    "due": "2026-12-07",
    "cmd": "python studio/blogger.py crosslink --code D5-17",
    "owner": "claude",
@@ -49194,7 +49194,7 @@
   {
    "id": "docflow-1207-E108C419",
    "added": "2026-12-07",
-   "what": "docflow 12-07 03:14: E1-08 pick+지시서 draft1207e108(자동발급)+보강(순서·출처·V0축) 완료 / C4-19 pick(alt 카드, 초안지시 없음) 완료. 남은 것: 이부장이 C4-19 를 C2 로 재코드·E1-08 재코드 여부 결정, ordercheck(백그라운드 b6omasnfd) 0건 확인, 02:00 카드 상정",
+   "what": "docflow 12-07: E1-08 코드유지(지시서 draft1207e108 보강 완료). C4-19→C2-36 재코드 완료(옛 C4-19 drop, C2-36 alt 카드 picked, 출처 URL 포함 verify 통과 URL 경고 해소). 남은 것: 02:00 카드 상정, ordercheck b6omasnfd 0건 확인",
    "due": "2026-12-08",
    "cmd": "python -m studio.topicprop table",
    "owner": "claude",
@@ -49207,6 +49207,46 @@
    "what": "D5-17 인스타 게시 검수 ❌: insta_post --list 에 D5-17 미표시, C4b files= 기록 없음(state.json 에 C4b 없음·c_*.log 없음), C 스텝 03:07 실패 후 S6 재시도로 게시",
    "due": "2026-12-07",
    "cmd": "python -m studio.insta_post --list | grep D5-17 ; python -c \"import json;print(json.load(open('data/_igtmp/D5-17/state.json'))['steps'])\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-IGS-1207",
+   "added": "2026-12-07",
+   "what": "인스타 S0·S6 표지 계측(19e0e0e24) 검수: 임시서버 기동·표지 파일 열기는 repl try 이전이라 실패 시 호출 중단(JS fetch 실패는 흐름 계속). 실측 실패 재현 필요 · JS fetch 는 단위시험 밖",
+   "due": "2026-12-08",
+   "cmd": "python -m unittest tests.test_igstep 2>&1 | tail -n 3",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "aside-21420-th-d517-1207",
+   "added": "2026-12-07",
+   "what": "쓰레드 D5-17 게시(_th_post.py) 2회 모두 Could not connect to Aside at 127.0.0.1:21420 로 실행 전 실패 — 로그 data/_th_d517_post.log(03:23, 251B), data/_th_d517_post2.log(03:26, 0B 미완). 같은 시각대 인스타 ST 는 03:19:29 성공(data/_igtmp/D5-17/state.json). 포트는 aside CLI 내부 값이라 스크립트엔 없음. _th_post.py 는 asidelock 을 안 잡음(igstep 은 잡음). 12-06 D5-17 인스타 3회 실패와 같은 패턴. 원인 미확정.",
+   "due": "2026-12-08",
+   "cmd": "grep -c 'Could not connect' data/_th_d517_post.log data/_th_d517_post2.log; PYTHONIOENCODING=utf-8 python -m studio.asidestate | head -3",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "codeverify-igcomb2-1207",
+   "added": "2026-12-07",
+   "what": "페이블 독립 검증(주간한도 리셋 12-10 01:00 뒤): a4a7095ee·19e0e0e24·dd59d71(합본 C 손잡이→창 수신기·계측·_mark_server) — codeverify-igcomb-1206 과 묶어 한 번에. 그 전엔 verify 에이전트 ✅ 로 병합 완료(035cef6f5·4cf1ff1c4)",
+   "due": "2026-12-10",
+   "cmd": "git log --oneline -8 -- data/_ig_step.py studio/igstep.py",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "d517-threads-timeout-check",
+   "added": "2026-12-07",
+   "what": "D5-17 쓰레드 3차 시도 CDP timeout(02로그 03:27 55s·03로그 03:33 53s, 게시 클릭 후 중단). 실측: 공개 URL DgngcttEsyX 200·og:title 안전신문고 본문·og:image 1080px 실사진, DB threads 기록 03:37 커밋. 중복 게시 여부는 프로필 HTML 이 피드를 안 그려 확인 못 함",
+   "due": "2026-12-08",
+   "cmd": "curl -s -o /dev/null -w %{http_code} -A Mozilla/5.0 https://www.threads.com/@magsori8975/post/DgngcttEsyX",
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
