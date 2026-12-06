@@ -48673,6 +48673,29 @@
    "state": "todo",
    "by": "이부장",
    "verify": "C:/Users/magso/AppData/Local/Aside/CLI/current/aside.exe repl 'const p=await openTab(\"about:blank\"); console.log(await p.evaluate(()=>1+1)); await closeTab(p)'"
+  },
+  {
+   "id": "approve-D5-17-bodyfix-1206",
+   "added": "2026-12-06",
+   "what": "D5-17 라이브 본문 보정 4건 반영 승인(안전신문고 포상금 최대 100만 원). ①S5 인용을 FAQ 원문 「긴급하지 않은 일상 생활 속의 모든 위해요소」로 정정 ②S2 끝 이벤트 응모는 신고 유형 무관(기간 중 ‘안전신고’ 메뉴 신고, 행정처분 수반 제외) 한 줄 ③S4 앞 중복 응모 가능·중복 당첨 여부는 확인 못 함 한 줄 ④S1 끝 마일리지도 행정처분 수반 신고 제외 한 줄. 제목·숫자·구조 불변(11375→11600자). 【권고】승인 — 틀린 인용 1건과 누락 조건 3건 정정, 이과장 dry-run 통과·verify 가 원문 대조 일치 확인. 【근거】V0 비차단 지적 3건+원문 재확인, 변경은 문장 4곳뿐. 【위험】라이브 본문 수정이라 이미 색인된 글이 바뀜(소폭). 되돌리기=git 초안 직전판(aa266468e)로 다시 update-post. 승인 지문 fp=D5-17:c490ac721eef.",
+   "due": "2026-12-06",
+   "cmd": "python studio/blogger.py update-post --code D5-17 --file 안전신문고겨울철집중신고포상금_글_HTML.txt",
+   "owner": "user",
+   "kind": "approve",
+   "state": "wait",
+   "by": "이부장",
+   "req_by": "이과장",
+   "verify": "python -m studio.seodesc scan --only D5-17"
+  },
+  {
+   "id": "verify-D5-17-1206",
+   "added": "2026-12-06",
+   "what": "D5-17 보정 검수: 커밋·4건 반영·인용 일치는 OK. 결재 카드 approve-D5-17-bodyfix-1206 본문에 【권고】【근거】【위험】 없음 — 결재 형식 미달",
+   "due": "2026-12-06",
+   "cmd": "python -c \"import json;d=json.load(open('webapp/watch.json',encoding='utf-8'));print([ (i.get('owner'),i.get('state'),all(k in i.get('what','') for k in ['【권고】','【근거】','【위험】'])) for i in (d if isinstance(d,list) else d.get('items',[])) if i.get('id')=='approve-D5-17-bodyfix-1206'])\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
