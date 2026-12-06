@@ -48665,13 +48665,14 @@
   {
    "id": "aside-cdp-hang-1206",
    "added": "2026-12-06",
-   "what": "x",
+   "what": "🙋 Aside 브라우저 응답 정지 — 빈 탭 열기도 CDP 시간 초과(Page.enable 36초, 14:57 이부장 실측, 이과장 naverwrite 2회 동일). 【권고】Aside 앱을 한 번 종료 후 다시 실행. 【근거】host profiles 는 connected 인데 openTab 이 36초 만에 timeout — 앱 내부 정지. 같은 시각 상황판 굽기도 17s→40s 지연(PC 부하 동반 가능). 【위험】Aside 에 열어 둔 탭은 닫힘(로그인 유지). 안 하면 D5-17 후속 채널 작업이 17:00 안에 못 끝남.",
    "due": "2026-12-06",
-   "cmd": "x",
+   "cmd": "Aside 앱을 종료한 뒤 다시 실행한다(손으로)",
    "owner": "user",
    "kind": "action",
    "state": "todo",
-   "by": "이부장"
+   "by": "이부장",
+   "verify": "C:/Users/magso/AppData/Local/Aside/CLI/current/aside.exe repl 'const p=await openTab(\"about:blank\"); console.log(await p.evaluate(()=>1+1)); await closeTab(p)'"
   }
  ]
 }
