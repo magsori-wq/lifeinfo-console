@@ -8022,8 +8022,8 @@
   {
    "id": "naver-capture-refresh",
    "added": "2026-10-05",
-   "what": "📸 네이버 화면 캡처 — 유입 검색어 판독이 **21일째**입니다(마지막 2026-11-15). 이 데이터가 낡으면 글감 선별(kwgap)·보강 우선순위가 전부 낡은 근거로 돕니다. 【찍을 화면】 ①애드포스트 수입 ②Creator Advisor 유입분석(유입경로·유입검색어) ③통합데이터 방문분석 ④홈 실시간 조회순위. 저장은 평소 폴더면 이부장이 읽습니다.",
-   "due": "2026-12-06",
+   "what": "📸 네이버 화면 캡처 — 유입 검색어 판독이 **22일째**입니다(마지막 2026-11-15). 이 데이터가 낡으면 글감 선별(kwgap)·보강 우선순위가 전부 낡은 근거로 돕니다. 【찍을 화면】 ①애드포스트 수입 ②Creator Advisor 유입분석(유입경로·유입검색어) ③통합데이터 방문분석 ④홈 실시간 조회순위. 저장은 평소 폴더면 이부장이 읽습니다.",
+   "due": "2026-12-07",
    "cmd": "start https://creator-advisor.naver.com/naver_blog/main",
    "owner": "user",
    "verify": "python -m studio.kwgap",
@@ -48726,8 +48726,8 @@
   {
    "id": "xlink-d517",
    "added": "2026-12-06",
-   "what": "🔗 D5-17 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code D5-17",
-   "due": "2026-12-06",
+   "what": "🔗 D5-17 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code D5-17",
+   "due": "2026-12-07",
    "cmd": "python studio/blogger.py crosslink --code D5-17",
    "owner": "claude",
    "state": "todo",
@@ -49180,6 +49180,36 @@
    "by": "이부장",
    "done_at": "2026-12-07",
    "result": "verify ✅ 6/6 · 병합 b0fc52bf9 푸시"
+  },
+  {
+   "id": "fuel1207-rlog-handoff",
+   "added": "2026-12-07",
+   "what": "routinelog 막힘 2건(travel-prep-1205·daily-publish-1207) fuel1030 이관 — 3. 부족분 채움 확인 후 mark 로 닫기",
+   "due": "2026-12-07",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "docflow-1207-E108C419",
+   "added": "2026-12-07",
+   "what": "docflow 12-07 03:14: E1-08 pick+지시서 draft1207e108(자동발급)+보강(순서·출처·V0축) 완료 / C4-19 pick(alt 카드, 초안지시 없음) 완료. 남은 것: 이부장이 C4-19 를 C2 로 재코드·E1-08 재코드 여부 결정, ordercheck(백그라운드 b6omasnfd) 0건 확인, 02:00 카드 상정",
+   "due": "2026-12-08",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-D5-17-1207",
+   "added": "2026-12-07",
+   "what": "D5-17 인스타 게시 검수 ❌: insta_post --list 에 D5-17 미표시, C4b files= 기록 없음(state.json 에 C4b 없음·c_*.log 없음), C 스텝 03:07 실패 후 S6 재시도로 게시",
+   "due": "2026-12-07",
+   "cmd": "python -m studio.insta_post --list | grep D5-17 ; python -c \"import json;print(json.load(open('data/_igtmp/D5-17/state.json'))['steps'])\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
