@@ -22839,17 +22839,27 @@
    ]
   }
  },
- "updated": "2026-12-07 05:42:13",
+ "updated": "2026-12-07 06:08:16",
  "current": {
-  "batch": "pccheck",
+  "batch": "chkmon",
   "code": "",
-  "title": "PC 점검 세션",
-  "step": 9,
-  "what": "✅ 12-07 04:5x 사장님 「캐시삭제허용」 실행: Aside 에서 caches.delete('lifeinfo-approval-v1') = true · 캐시 키 0 · 디스크에서 실제로 줄어드는 중(68.2→62.9GB/1분, 진행 중) · C: 여유 465.8GB(Get-Volume). ⚠️ 사장님 캡처(PC Manager 907.3/952.1GB)는 12-06 마지막 검사 값 — 지금 실측 사용 ~486GB. 새 발견: 12-06 16:15 여유 45.5GB → 19:36 Volsnap 24·35「C: 공간 부족, 복원지점 중단」(디스크 가득) → 12-07 04:56 여유 453GB. 하룻밤 사이 ~400GB 가 생겼다 사라짐 — 무엇인지 미확인(복원지점 13.9GB→0 은 일부). sw.js 수정은 정비 대기(재발 예상)",
-  "since": "13:18",
-  "since_at": "2026-10-24 13:18:24"
+  "title": "",
+  "step": 1,
+  "what": "🙋 이부장 요청: [점검모니터] 🔴6 🔵5 🟡20 — 즉시: 반영 어긋남 · 화면 생성물 신선도; 막힌 항목 routinelog/lifeinfo-travel-prep-1205 · lifeinfo-travel-prep (D) — 사유: H칸: 고용보험 월 보수 전환은 부칙 시행일; 막힌 항목 routinelog/lifeinfo-daily-publish-1206 · lifeinfo-daily-publish (F) — 사유: -wait 6)로 열어 docs/so; 막힌 항목 routinelog/lifeinfo-daily-topics-1…",
+  "since": "14:39",
+  "since_at": "2026-12-01 14:39:13"
  },
  "log": [
+  {
+   "t": "06:08:16",
+   "text": "✔ 이부장 ack rc94cae",
+   "actor": "이부장"
+  },
+  {
+   "t": "06:07:03",
+   "text": "▶   — 1/7단계 · 🙋 이부장 요청: [점검모니터] 🔴6 🔵5 🟡20 — 즉시: 반영 어긋남 · 화면 생성물 신선도; 막힌 항목 routinelog/lifeinfo-travel-prep-1205 · lifeinfo-travel-prep (D) — 사유: H칸: 고용보험 월 보수 전환은 부칙 시행일; 막힌 항목 routinelog/lifeinfo-daily-publish-1206 · lifeinfo-daily-publish (F) — 사유: -wait 6)로 열어 docs/so; 막힌 항목 routinelog/lifeinfo-daily-topics-1…",
+   "actor": "사람"
+  },
   {
    "t": "05:42:13",
    "text": "🏁 followup 이부장 확인 — 끝남",
@@ -23039,16 +23049,6 @@
    "t": "03:25:27",
    "text": "✔ 이부장 접수 fuel1030",
    "actor": "이부장"
-  },
-  {
-   "t": "03:23:56",
-   "text": "▶ D5-17  — 16/7단계 · 🟦 03:50 보고 ① [빈틈1 공유 회차 로그] 03:18 C --share 출력은 data/_igtmp/D5-17/c_share_0318.log 에 저장했으나 이후 S6 실행 때 폴더가 state.json 만 남고 정리돼 파일이 사라짐(제 삭제 아님 — igstep 의 후속 단계 정리로 추정, 미확인). 원문 요지는 이 보드 직전 보고에 있음: files=3 src=window·SHARE_CLICKED·poll 3회 '공유 중'·총 62초. 정비께 공유 회차 로그 보존 요청. ② [빈틈2] C ❌ 사유 = 공유 후 3회 poll 이 모두 '공유 중'에서 끝나(게시 완료 문구 못 잡음) ok=false 로 표시, 실제 게시는 재 S6=posted(Dgndh7RE-qp). 장수 3 화면 증거 = 게시물 페이지(Aside 읽기 전용)에서 '다음' 2번 클릭 뒤 버튼 소멸 → 3장, 뒤로 버튼 0. 스크린샷 파일은 안 남김(텍스트 진단만). ③ [쓰레드] D5-17 gate(threads) 통과 후 data/_th_post.py --post 가 두 번 모두 'Could not connect to Aside at 127.0.0.1:21420' 로 실행 전에 실패(탭도 못 열어 게시 0 — 로그 data/_th_d517_post.log, 도장 2번 소모). 사이 ST 는 정상(짧은 호출만 됨). 쓰레드 프로필은 자동화로 안 열려 목록 확인 불가(빈 []). 재시도·추가 도장 보류, 교차링크는 쓰레드 뒤라 보류. 🙋 정비·이부장: Aside 연결 안정 확인 뒤 재개 지시 부탁.",
-   "actor": "이과장"
-  },
-  {
-   "t": "03:22:14",
-   "text": "▶   — 17/7단계 · 🟧정비 03:22 지적 반영: _mark_server 를 자체 try/except 로(실패 시 표지 없이 진행+한 줄 출력)·last_mark=마지막 확인 표지 설계도·설계안 명시·시험 1건 추가. 새 커밋 dd59d71705b91eee7faa4e1078c312b6c7f9f7f8 (maint/maint1206s0trace, 부모 19e0e0e24, amend 아님) · Ran 71 OK · enginemap 🔴0/🟡0 · verify 재통과 요청. (2)번 조사는 병합 뒤 착수.",
-   "actor": "정비"
   }
  ],
  "currents": {
@@ -23507,7 +23507,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "🙋 이부장 요청: [점검모니터] 🔴5 🔵6 🟡21 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1205 · lifeinfo-travel-prep (D) — 사유: H칸: 고용보험 월 보수 전환은 부칙 시행일; 막힌 항목 routinelog/lifeinfo-daily-publish-1206 · lifeinfo-daily-publish (F) — 사유: -wait 6)로 열어 docs/so; 막힌 항목 routinelog/lifeinfo-daily-topics-1206 · lifeinfo-daily-…",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴6 🔵5 🟡20 — 즉시: 반영 어긋남 · 화면 생성물 신선도; 막힌 항목 routinelog/lifeinfo-travel-prep-1205 · lifeinfo-travel-prep (D) — 사유: H칸: 고용보험 월 보수 전환은 부칙 시행일; 막힌 항목 routinelog/lifeinfo-daily-publish-1206 · lifeinfo-daily-publish (F) — 사유: -wait 6)로 열어 docs/so; 막힌 항목 routinelog/lifeinfo-daily-topics-1…",
    "since": "14:39",
    "since_at": "2026-12-01 14:39:13"
   },
@@ -27883,36 +27883,6 @@
   }
  ],
  "now_log": [
-  {
-   "ts": "2026-11-23 05:09:38",
-   "bid": "pub1123f434",
-   "code": "",
-   "title": "",
-   "owner": "이과장",
-   "what": "[이부장 접수 05:12] 이과장 F4-34 ② 준비 완료(게시 아님) 보고 접수 — 파일·manifest 직접 확인. 다음: 네이버 게시는 사장님 「허용」 후(D1-27→F4-34 순) · 인스타·쓰레드는 네이버 뒤 · 새 지시 불필요 · 답장 불필요",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-11-23 05:11:09",
-   "bid": "pub1123f434",
-   "code": "",
-   "title": "",
-   "owner": "이과장",
-   "what": "F4-34 매니페스트 정합 완료 — table 재실행: 네이버 ✅ 552_hwacheon_2027.png 연결 · 쓰레드 ✅ thread_F4-34_hwacheon_2027.png · 인스타 ✅ F4-34_hwacheon_2027_01~03 (주인 불확실 해소). D1-27(551_)·C2-32(553_) 네이버 썸네일도 같은 규칙으로 thumbs_naver 에 연결해 둠. 게시는 네이버 허용 뒤",
-   "actor": "이과장",
-   "sid": "c36eea8e"
-  },
-  {
-   "ts": "2026-11-23 05:39:50",
-   "bid": "pub1123f434",
-   "code": "",
-   "title": "",
-   "owner": "이과장",
-   "what": "[이부장 접수 05:40] 이과장 F4-34 매니페스트 정합 완료 보고 접수·table 직접 재확인(위 출력). 다음=네이버 사장님 「허용」 뒤 · 새 지시 불필요 · 답장 불필요",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
   {
    "ts": "2026-11-23 09:01:20",
    "bid": "chkmon",
@@ -74471,6 +74441,28 @@
    "what": "✅ 12-07 04:5x 사장님 「캐시삭제허용」 실행: Aside 에서 caches.delete('lifeinfo-approval-v1') = true · 캐시 키 0 · 디스크에서 실제로 줄어드는 중(68.2→62.9GB/1분, 진행 중) · C: 여유 465.8GB(Get-Volume). ⚠️ 사장님 캡처(PC Manager 907.3/952.1GB)는 12-06 마지막 검사 값 — 지금 실측 사용 ~486GB. 새 발견: 12-06 16:15 여유 45.5GB → 19:36 Volsnap 24·35「C: 공간 부족, 복원지점 중단」(디스크 가득) → 12-07 04:56 여유 453GB. 하룻밤 사이 ~400GB 가 생겼다 사라짐 — 무엇인지 미확인(복원지점 13.9GB→0 은 일부). sw.js 수정은 정비 대기(재발 예상)",
    "actor": "미상:cf890880",
    "sid": "cf890880"
+  },
+  {
+   "ts": "2026-12-07 06:07:03",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴6 🔵5 🟡20 — 즉시: 반영 어긋남 · 화면 생성물 신선도; 막힌 항목 routinelog/lifeinfo-travel-prep-1205 · lifeinfo-travel-prep (D) — 사유: H칸: 고용보험 월 보수 전환은 부칙 시행일; 막힌 항목 routinelog/lifeinfo-daily-publish-1206 · lifeinfo-daily-publish (F) — 사유: -wait 6)로 열어 docs/so; 막힌 항목 routinelog/lifeinfo-daily-topics-1…",
+   "actor": "사람",
+   "sid": "",
+   "req": "rc94cae"
+  },
+  {
+   "ts": "2026-12-07 06:08:16",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack rc94cae — 신규 없음 — 막힘 5건 fuel1030 이관 진행중·사장님 몫 5건 미결(취침)·코드 미검증 17건 12-10 이후, 화면 생성물 신선도는 자동 완료",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "rc94cae"
   }
  ]
 }
