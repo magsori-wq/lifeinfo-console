@@ -49268,7 +49268,20 @@
    "due": "2026-12-07",
    "cmd": "curl -s -o /dev/null -w %{http_code} https://magsori-wq.github.io/lifeinfo-console/thumbs/626_epeople_phone_auth.png",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-07",
+   "result": "deploy.bat 04:35 실행(PowerShell) 후 썸네일 200 확인"
+  },
+  {
+   "id": "disk-sw-cache-purge-1207",
+   "added": "2026-12-07",
+   "what": "【권고】승인 — CP 서비스워커 캐시 69.6GB 삭제(Aside 프로필 lifeinfo-approval-v1). 【근거】PC 점검 세션 실측: sw.js 가 모든 GET 을 put 만 해 287,345파일 누적, 디스크 C: 452GB 여유(53% 사용)라 급하진 않으나 계속 증가. 【위험】캐시일 뿐이라 삭제해도 다음 접속 때 다시 받음(폰 결재함 첫 로드만 한 번 느림). sw.js 수정(정비)이 먼저 배포돼야 다시 안 쌓임 — 승인 후 이부장이 수정 확인 뒤 Aside 로 caches.delete 실행.",
+   "due": "2026-12-07",
+   "cmd": "echo 승인하면 이부장이 sw.js 수정 확인 후 Aside 대기열로 caches.delete('lifeinfo-approval-v1') 실행",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
    "by": "이부장"
   }
  ]
