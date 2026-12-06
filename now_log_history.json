@@ -16489,7 +16489,27 @@
    "what": "✅ (w) 커밋 완료 — 배포는 이부장. 소식 계산을 순수 함수 enginestate._unit_news(act, infos, nowlog, keys, who, now) 로 분리(build 안은 호출 한 줄), 규칙 변경 없음. 행동 시험 test_news_scenarios_A_to_H 로 A~H 고정(+읽기 실패=모름 1건), 소스 문자열 시험은 삭제·교체. 시험: python -m unittest discover -s tests = Ran 1022 tests OK · enginemap 🔴 없음 · validate FAIL 0. [질문 답 — 원인만, 고치지 않음] 330b96b0 은 이 정비 세션의 id 이고 등록부(whoami)에는 정비가 07ebc0 로 올라 있어 actor 가 「미상:330b96b0」(85건: maint·maint1120* 배치, 마지막 11-20 14:49)로 기록됐다 — 운전자 4칸(이과장·3.·4.·이대리)과 무관해 소식에서 빠져도 영향 없음. de614107 18건은 aroma 배치(이대리 옛 세션, 마지막 11-13). 3.세션 소식 396 vs now_log 427 어긋남은 미상 때문이 아니다: 상황실 값은 열린 배치 fuel1030 의 last_report 17:26:23(이부장 「접수 답」 줄이 보고로 셈) 에서, now_log 3. actor 최신은 16:55:43 — 이부장이 3.세션 배치에 쓴 접수 답이 3.세션의 「보고」로 읽히는 sessionstate 판정 때문. 고치려면 sessionstate 의 last_report 산정에서 actor=이부장 줄을 빼야 하는데 그것은 별도 판단(지시 시 진행).",
    "actor": "정비",
    "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-23 00:37:22",
+   "bid": "draft1123c232",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "🔄 이부장 00:38 접수·검토 — 이과장 C2-32 초안 시작·완료 보고 접수. V0 00:35 FAIL(건강 YMYL 정확성 필수 4건·원본가치 충족) → fixer 수정 중(이과장은 초안 파일 문장 건드리지 마라). 통과 후 deploy·결재 상정. 새 지시 불필요",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-23 00:37:33",
+   "bid": "pub1123d127",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "🔄 이부장 00:38 TOWER_OWED 확인 — D1-27 네이버 게시 ⏸ 은 사장님 채팅 「허용」 대기(결재함 카드 naver-write-allow-d127-1123·카톡 00:23 발송, 아직 답 없음). 이과장 대기 유지·우회 안 함·도장 만료(~01:40) 시 gate 재실행",
+   "actor": "이부장",
+   "sid": "a7dca46f"
   }
  ],
- "updated": "2026-12-07 00:31:29"
+ "updated": "2026-12-07 00:37:44"
 }
