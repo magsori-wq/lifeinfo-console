@@ -22807,17 +22807,27 @@
    ]
   }
  },
- "updated": "2026-12-07 00:46:18",
+ "updated": "2026-12-07 01:44:54",
  "current": {
-  "batch": "followup",
-  "code": "C4-16",
+  "batch": "maint1206tick",
+  "code": "",
   "title": "",
-  "step": 16,
-  "what": "🙋 이부장: C4-16 쓰레드 사진 2차 후보(브라질 약국 제네릭 진열대, CC0 Wilfredo Rodríguez, 23,099,440B) 눈 확인 — 얼굴·노출 없음, 큰 외국 상표·본문과 충돌하는 약 식별 안 됨, 소재는 카테터 아님(약국 일반). 사용 가능 판정, 캡션 「참고 사진입니다. 본문 소재 사진이 아닙니다」+출처·라이선스. 23MB 다운로드 승인 카드 부탁(승인 전 다운로드 안 함). 기록 d180f15a2",
-  "since": "00:28",
-  "since_at": "2026-12-07 00:28:03"
+  "step": 13,
+  "what": "🟧정비 maint1206s0tab ㄱ·ㄴ 구현 끝(커밋 38799804c4ded12a4c5ea3c1e1b6df063b74b056, 브랜치 maint/maint1206s0tab, origin/main 6031f5fe9 위 2커밋·5파일 +97/-5): ㄴ grid href 를 evaluateAll 1회로(왕복 6→1, S0·S6 공통)·구간 표지 G1~G4 · ㄱ S0 시작 시 읽기 전용 IG_TABS 줄 + S0/S6 시간 초과 직후 같은 잠금 안에서 읽기 전용 ST 1회→남은 인스타 탭 수를 state log(ig_tabs_after_timeout)·출력에 기록. 닫기·붙어 읽기(ㄷ)·chrome.tabs.remove·postlock 무변경. 설계도 IG-S 먼저 고침(enginemap 🔴0·🟡0). 시험 tests.test_igstep Ran 64 OK(+5, 문자열·parse_ig_tabs·시간초과 모의 2). node --check S0·S6·ST 생성 JS rc=0 직접 실행. 다음: verify→병합·푸시 → 이과장 D5-17 재시험.",
+  "since": "15:54",
+  "since_at": "2026-12-06 15:54:39"
  },
  "log": [
+  {
+   "t": "01:44:54",
+   "text": "✔ 이부장 접수 maint1206tick",
+   "actor": "이부장"
+  },
+  {
+   "t": "01:42:18",
+   "text": "▶   — 13/7단계 · 🟧정비 maint1206s0tab ㄱ·ㄴ 구현 끝(커밋 38799804c4ded12a4c5ea3c1e1b6df063b74b056, 브랜치 maint/maint1206s0tab, origin/main 6031f5fe9 위 2커밋·5파일 +97/-5): ㄴ grid href 를 evaluateAll 1회로(왕복 6→1, S0·S6 공통)·구간 표지 G1~G4 · ㄱ S0 시작 시 읽기 전용 IG_TABS 줄 + S0/S6 시간 초과 직후 같은 잠금 안에서 읽기 전용 ST 1회→남은 인스타 탭 수를 state log(ig_tabs_after_timeout)·출력에 기록. 닫기·붙어 읽기(ㄷ)·chrome.tabs.remove·postlock 무변경. 설계도 IG-S 먼저 고침(enginemap 🔴0·🟡0). 시험 tests.test_igstep Ran 64 OK(+5, 문자열·parse_ig_tabs·시간초과 모의 2). node --check S0·S6·ST 생성 JS rc=0 직접 실행. 다음: verify→병합·푸시 → 이과장 D5-17 재시험.",
+   "actor": "정비"
+  },
   {
    "t": "00:46:18",
    "text": "✔ 이부장 접수 followup",
@@ -23006,16 +23016,6 @@
   {
    "t": "00:09:22",
    "text": "🏁 pub1205a132 이부장 확인 — 끝남",
-   "actor": "이부장"
-  },
-  {
-   "t": "00:08:37",
-   "text": "▶   — 11/7단계 · [정비] ① node --check 4조합 재실행(병합본 f628cc9db 의 build_js C, 3장): share=True/media_check=True rc=0 · True/False rc=0 · False/True rc=0 · False/False rc=0 (stderr 없음). ② postlock 오탐 조건(offline 재현, postlock.units+classify 직접 호출·훅 실행 아님): 명령 'node --check <절대경로>.mjs' 는 _parse_node 가 --check 를 그냥 플래그로 건너뛰고 파일을 '실행하는 노드 파일'로 읽는다(구문검사 전용 인식 없음) → 파일 본문에 쓰기낱말(setInputFiles·insertText 등 _WRITE)+instagram.com 주소가 있으면 kinds={insta}, 인자·본문에 글 코드가 없어 codes=∅ → decide 가 'insta 게시인데 글 코드를 명령 인자에서 못 찾았다' 로 막음. 상대경로(node --check c_11.mjs)는 훅 cwd 에서 파일이 안 읽혀 text 비어 통과 — 제 시험이 통과한 이유이며 verify 가 막힌 이유(절대경로)와 갈림. 즉 걸리는 조건 = node -c/--check + 읽히는 .mjs/.js + 본문에 쓰기낱말+채널 호스트 + 코드 없음. 완화·우회는 안 했습니다. 수정이 필요하면(예: _parse_node 가 --check/-c 를 'syntax' 종류로 분류해 classify 제외) 설계도 먼저 지시 대기. 임시 우회로는 이과장이 보는 python 에서 subprocess 로 node --check 를 돌리는 것이나 그건 훅 우회 성격이라 권하지 않습니다.",
-   "actor": "정비"
-  },
-  {
-   "t": "00:06:47",
-   "text": "📄 maint1206tick 지시서 덧붙임(2026-12-07 00:06:47)",
    "actor": "이부장"
   }
  ],
@@ -27776,8 +27776,8 @@
    "batch": "maint1206tick",
    "code": "",
    "title": "",
-   "step": 12,
-   "what": "[정비] S0 그리드 40초 timeout·남은 탭 — 실측+처리 안 보고(코드 미변경, 설계안 12절만 · 브랜치 maint/maint1206s0tab 30a787c913b19f8c67748b2c53249b8d0edc61c1, origin/main 6031f5fe9 기준). ① 멈춘 대기 지점은 현재 기록으로 못 가린다: D5-17 state.json log 는 마지막 S0 1줄(00:10:12 40.2초 실패)뿐(S0 가 호출마다 state 를 새로 씀), S0 본문은 grid() 하나(탭열기·3초·링크수·href 최대 6왕복·닫기)에 WAIT 줄 없음, aside repl 출력이 종료 후 일괄 도착이라 40초에 죽으면 STEP 줄 0. ② 남은 프로필 탭은 코드로 못 닫는다(죽은 repl 추적에서 빠져 closeTab not tracked, attach 후 closeTab 은 연결만 놓음 10-13 실측, chrome.tabs.remove 는 REPL 차단) — 다음 S0 를 느리게 하는지는 미실측. 안(승인 대기): ㄱ) grid 안 mark+시작 시 읽기전용 IG_TABS 줄, S0 timeout 직후 자동 ST 1회를 state log 에 기록 ㄴ) href 읽기를 evaluateAll 1회로(왕복 6→1, 단순 repl 이 2.4~2.7초라 왕복=시간) ㄷ)(선택·별도 결정) 같은 주소 남은 탭이 있으면 attach 해서 읽고 닫지 않음. postlock·프로세스·chrome.tabs.remove 안 건드림. 구현 지시 대기.",
+   "step": 13,
+   "what": "🟧정비 maint1206s0tab ㄱ·ㄴ 구현 끝(커밋 38799804c4ded12a4c5ea3c1e1b6df063b74b056, 브랜치 maint/maint1206s0tab, origin/main 6031f5fe9 위 2커밋·5파일 +97/-5): ㄴ grid href 를 evaluateAll 1회로(왕복 6→1, S0·S6 공통)·구간 표지 G1~G4 · ㄱ S0 시작 시 읽기 전용 IG_TABS 줄 + S0/S6 시간 초과 직후 같은 잠금 안에서 읽기 전용 ST 1회→남은 인스타 탭 수를 state log(ig_tabs_after_timeout)·출력에 기록. 닫기·붙어 읽기(ㄷ)·chrome.tabs.remove·postlock 무변경. 설계도 IG-S 먼저 고침(enginemap 🔴0·🟡0). 시험 tests.test_igstep Ran 64 OK(+5, 문자열·parse_ig_tabs·시간초과 모의 2). node --check S0·S6·ST 생성 JS rc=0 직접 실행. 다음: verify→병합·푸시 → 이과장 D5-17 재시험.",
    "since": "15:54",
    "since_at": "2026-12-06 15:54:39"
   },
@@ -27842,47 +27842,6 @@
   }
  ],
  "now_log": [
-  {
-   "ts": "2026-11-23 00:47:04",
-   "bid": "maint1122phonefx",
-   "code": "",
-   "title": "",
-   "owner": "정비",
-   "what": "🔄 이부장 00:48 — (w) 독립 검수 ✅(verify 에이전트·3092904fa·15885bfd8, 소식 계산 분리 동일·행동 시험 A~H·1022 OK)·검증 기록 verify-maint1122unitlast-w-1123 완료. (x) 작업 중 Stop 하네스 TestDirectiveLine.test_wired 실패(소스 문자열 시험이 touch_report 로 바뀐 batchboard.py 와 어긋남) — 정비에 사실 공유(🤝), (x) 커밋 때 시험도 함께 고치도록",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-11-23 00:50:57",
-   "bid": "maint1122phonefx",
-   "code": "",
-   "title": "",
-   "owner": "정비",
-   "what": "✅ (x) 커밋 완료 — 배포는 이부장. 소비처 표(고치기 전 grep, last_report 읽는 곳): ①enginestate _unit_news(운전자 소식)·carrier_ready(작성 단계 「지시 뒤 담당 보고」)·2113~2115·2202 CONFIRM 적체 — 이부장 접수 줄이 세션 보고로 세어 소식이 짧게·「보고 도착」이 거짓으로 나오던 것이 바로잡힘 ②loopcheck 550 「보고 후 정체」 — 접수 줄이 시계를 초기화해 정체를 가리던 것 해소 ③wake 153·255·wakewatch 「깨움 닿음」 — 이부장 접수가 깨움 성공으로 잡히던 것 해소(세션 read/보고만 닿음) ④sessionstall 97·sessionwatch 130~163·orderwatch 197·timeline 124·reports 285(CP 보고 정렬·오늘 건수)·cpstate 60·towertick fuel_wake3(이미 이부장 줄 제외)·2344·2348 — 같은 방향(세션 보고만 셈). 읽음 판정(orderwatch·readycheck·loopcheck ⑦ 지시서 읽음)은 reads/last_read 를 쓰며 이번 수정은 이부장 줄의 읽음 표시도 안 남기지만 이부장은 원래 implied_read 제외라 달라지는 것 없음. 수정: 쓰는 쪽 두 곳(now·mark)을 batchboard.touch_report 한 곳으로 모으고, 실행 주체=이부장 + 그 배치 담당이 비어 있지 않고 이부장 아님이면 touch_work 를 부르지 않음(state·reads_since_report·waiting_since 도 안 건드림). 이부장 자신의 배치(owner 에 이부장)·담당 미상은 기존대로 보고로 셈. 시험: 행동 4건(이부장 줄만→last_report 없음, 세션 보고 섞임→세션 시각 유지, 지시 줄·자기 배치) + 깨진 TestDirectiveLine.test_wired 를 touch_report 구조로 교체, python -m unittest discover -s tests = 1026 OK, falsepos 「보고 시각」 규칙을 touch_report 도 인정하게 갱신. 남은 것(건드리지 않음·보고): 이부장 now 줄은 currents(지금 진행 중 표시)도 덮는다 — 3.세션 진행 표시가 이부장 접수 줄로 바뀔 수 있음, 별도 판단. 기존 17:26 기록은 소급 안 됨.",
-   "actor": "정비",
-   "sid": "330b96b0"
-  },
-  {
-   "ts": "2026-11-23 01:06:58",
-   "bid": "pub1123d127",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "이부장 ack re7a360 — 결재함 naver-write-allow-d127-1123 등록 + 카톡 01:10 발송 완료. 사장님 「허용」 채팅 대기(분류기 거부는 우회하지 않음). 도장 ~01:40 만료 시 asidequeue gate 재발급",
-   "actor": "이부장",
-   "sid": "a7dca46f",
-   "ack": "re7a360"
-  },
-  {
-   "ts": "2026-11-23 01:11:13",
-   "bid": "maint1122phonefx",
-   "code": "",
-   "title": "",
-   "owner": "정비",
-   "what": "[이부장 접수 01:14] (x) 876d86927 verify ✅ — 코드 변경(studio)만이라 배포 불필요 · 다음 지시 없음 · 답장 불필요",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
   {
    "ts": "2026-11-23 03:20:08",
    "bid": "fuel1030",
@@ -74235,6 +74194,26 @@
    "title": "",
    "owner": "",
    "what": "[이부장 접수 00:46] 이과장 C4-16 사진 2차 후보 눈 확인 보고 · 다음 확인 photo-dl3-c416-1207 승인 대기 · 도장 뒤 다운로드→변환→쓰레드 준비",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-07 01:42:18",
+   "bid": "maint1206tick",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🟧정비 maint1206s0tab ㄱ·ㄴ 구현 끝(커밋 38799804c4ded12a4c5ea3c1e1b6df063b74b056, 브랜치 maint/maint1206s0tab, origin/main 6031f5fe9 위 2커밋·5파일 +97/-5): ㄴ grid href 를 evaluateAll 1회로(왕복 6→1, S0·S6 공통)·구간 표지 G1~G4 · ㄱ S0 시작 시 읽기 전용 IG_TABS 줄 + S0/S6 시간 초과 직후 같은 잠금 안에서 읽기 전용 ST 1회→남은 인스타 탭 수를 state log(ig_tabs_after_timeout)·출력에 기록. 닫기·붙어 읽기(ㄷ)·chrome.tabs.remove·postlock 무변경. 설계도 IG-S 먼저 고침(enginemap 🔴0·🟡0). 시험 tests.test_igstep Ran 64 OK(+5, 문자열·parse_ig_tabs·시간초과 모의 2). node --check S0·S6·ST 생성 JS rc=0 직접 실행. 다음: verify→병합·푸시 → 이과장 D5-17 재시험.",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-07 01:44:54",
+   "bid": "maint1206tick",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 01:44] 정비 maint1206s0tab ㄱ·ㄴ 구현 완료(38799804c · Ran 64 OK · node --check rc=0) · 다음 확인 verify 검수 → ✅면 병합·푸시(발행 run 없음 확인) → 이과장 D5-17 재시험 지시",
    "actor": "이부장",
    "sid": "a7dca46f"
   }

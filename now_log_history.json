@@ -16519,7 +16519,48 @@
    "what": "🔄 이부장 00:47 — C2-32 V0 재검사 🟢 통과·도장 원격 반영(cfa339315)·deploy.bat 완료·라이브 확인: 썸네일 553_cholera_domestic.png 200·원고 페이지 rv_C2-32_43f9fac0a09380a7.html 200(본문 사진 없음). 결재 카드 올라가 있음. 남은 것: 제휴 결정(발행 전)",
    "actor": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-23 00:47:04",
+   "bid": "maint1122phonefx",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🔄 이부장 00:48 — (w) 독립 검수 ✅(verify 에이전트·3092904fa·15885bfd8, 소식 계산 분리 동일·행동 시험 A~H·1022 OK)·검증 기록 verify-maint1122unitlast-w-1123 완료. (x) 작업 중 Stop 하네스 TestDirectiveLine.test_wired 실패(소스 문자열 시험이 touch_report 로 바뀐 batchboard.py 와 어긋남) — 정비에 사실 공유(🤝), (x) 커밋 때 시험도 함께 고치도록",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-23 00:50:57",
+   "bid": "maint1122phonefx",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "✅ (x) 커밋 완료 — 배포는 이부장. 소비처 표(고치기 전 grep, last_report 읽는 곳): ①enginestate _unit_news(운전자 소식)·carrier_ready(작성 단계 「지시 뒤 담당 보고」)·2113~2115·2202 CONFIRM 적체 — 이부장 접수 줄이 세션 보고로 세어 소식이 짧게·「보고 도착」이 거짓으로 나오던 것이 바로잡힘 ②loopcheck 550 「보고 후 정체」 — 접수 줄이 시계를 초기화해 정체를 가리던 것 해소 ③wake 153·255·wakewatch 「깨움 닿음」 — 이부장 접수가 깨움 성공으로 잡히던 것 해소(세션 read/보고만 닿음) ④sessionstall 97·sessionwatch 130~163·orderwatch 197·timeline 124·reports 285(CP 보고 정렬·오늘 건수)·cpstate 60·towertick fuel_wake3(이미 이부장 줄 제외)·2344·2348 — 같은 방향(세션 보고만 셈). 읽음 판정(orderwatch·readycheck·loopcheck ⑦ 지시서 읽음)은 reads/last_read 를 쓰며 이번 수정은 이부장 줄의 읽음 표시도 안 남기지만 이부장은 원래 implied_read 제외라 달라지는 것 없음. 수정: 쓰는 쪽 두 곳(now·mark)을 batchboard.touch_report 한 곳으로 모으고, 실행 주체=이부장 + 그 배치 담당이 비어 있지 않고 이부장 아님이면 touch_work 를 부르지 않음(state·reads_since_report·waiting_since 도 안 건드림). 이부장 자신의 배치(owner 에 이부장)·담당 미상은 기존대로 보고로 셈. 시험: 행동 4건(이부장 줄만→last_report 없음, 세션 보고 섞임→세션 시각 유지, 지시 줄·자기 배치) + 깨진 TestDirectiveLine.test_wired 를 touch_report 구조로 교체, python -m unittest discover -s tests = 1026 OK, falsepos 「보고 시각」 규칙을 touch_report 도 인정하게 갱신. 남은 것(건드리지 않음·보고): 이부장 now 줄은 currents(지금 진행 중 표시)도 덮는다 — 3.세션 진행 표시가 이부장 접수 줄로 바뀔 수 있음, 별도 판단. 기존 17:26 기록은 소급 안 됨.",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-23 01:06:58",
+   "bid": "pub1123d127",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack re7a360 — 결재함 naver-write-allow-d127-1123 등록 + 카톡 01:10 발송 완료. 사장님 「허용」 채팅 대기(분류기 거부는 우회하지 않음). 도장 ~01:40 만료 시 asidequeue gate 재발급",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "re7a360"
+  },
+  {
+   "ts": "2026-11-23 01:11:13",
+   "bid": "maint1122phonefx",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "[이부장 접수 01:14] (x) 876d86927 verify ✅ — 코드 변경(studio)만이라 배포 불필요 · 다음 지시 없음 · 답장 불필요",
+   "actor": "이부장",
+   "sid": "a7dca46f"
   }
  ],
- "updated": "2026-12-07 00:45:49"
+ "updated": "2026-12-07 01:42:18"
 }
