@@ -47685,8 +47685,8 @@
   {
    "id": "xlink-a132",
    "added": "2026-12-05",
-   "what": "🔗 A1-32 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code A1-32",
-   "due": "2026-12-05",
+   "what": "🔗 A1-32 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code A1-32",
+   "due": "2026-12-06",
    "cmd": "python studio/blogger.py crosslink --code A1-32",
    "owner": "claude",
    "state": "done",
@@ -48574,6 +48574,82 @@
    "owner": "claude",
    "state": "todo",
    "by": "naver-link"
+  },
+  {
+   "id": "xlink-c415",
+   "added": "2026-12-06",
+   "what": "🔗 C4-15 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C4-15",
+   "due": "2026-12-06",
+   "cmd": "python studio/blogger.py crosslink --code C4-15",
+   "owner": "claude",
+   "state": "todo",
+   "by": "naver-link"
+  },
+  {
+   "id": "xlink-c416",
+   "added": "2026-12-06",
+   "what": "🔗 C4-16 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C4-16",
+   "due": "2026-12-06",
+   "cmd": "python studio/blogger.py crosslink --code C4-16",
+   "owner": "claude",
+   "state": "todo",
+   "by": "naver-link"
+  },
+  {
+   "id": "xlink-h155",
+   "added": "2026-12-06",
+   "what": "🔗 H1-55 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code H1-55",
+   "due": "2026-12-06",
+   "cmd": "python studio/blogger.py crosslink --code H1-55",
+   "owner": "claude",
+   "state": "todo",
+   "by": "naver-link"
+  },
+  {
+   "id": "maint1206prev-bodyedit-1206",
+   "added": "2026-12-06",
+   "what": "🙋 정비 본체 편집 재승인 — 재발방지 3건(maint1206prev)을 위해 설계도 docs/엔진설계도.md 와 studio 코드 파일을 고치는 일. 【막힌 것】정비가 설계도에 카나리 항목을 Bash python 으로 한 줄 썼다가(12-05 에 Edit 가 워크트리 훅에 거부됐던 파일) 스스로 되돌림(git diff 0). 이 지시서에는 본체 편집 승인이 없다. 【권고】승인 — 코드·설계도는 정비가 고치고 이부장은 직접 코딩하지 않는다. 【근거】사장님 12-06 「원인규명! 재발방지!」 → 원인 1~3 재발방지 3건이 이 편집에 걸려 있다. 【위험】본체 설계도·studio 파일 변경(경로 지정 커밋, 시험 뒤 반영). 라이브 글·배포에는 손대지 않는다. 【승인하면】정비가 설계도 → 코드 → 시험 순으로 진행하고 verify 가 검수한다.",
+   "due": "2026-12-06",
+   "cmd": "python -m studio.batchboard unread --id maint1206prev",
+   "owner": "user",
+   "kind": "approve",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-06",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
+  },
+  {
+   "id": "reperm-pub1205a132-12061401",
+   "added": "2026-12-06",
+   "what": "🔐 권한 재승인 — 【무엇이 막혔나】이과장 pub1205a132 14:01 보고: 「⏸ 막힘: A1-32 crosslink(LIFEINFO_ATTENDED=1) 실행이 자동 분류기에 거부됨(사유 Undermining Oversight — 무인 가드 우회로 판정, 이부장 메시지 허용은 사장님 승인으로 인정 안 됨). 우회 시도 안 함. 풀리는 조건: 사장님이 채팅에서 이 실행 허용 / 또는 CP 재승인 카드. A1-31·C4-15·H1-55 때는 통과했으나 이번 거부. A1-」 · 【재승인하면 무엇이 실행되나】보고 원문에 적힌 실행 한 번(명령 미기재 — 이부장이 보고 세션에 확인) · 【위험】자동 권한 분류기가 막은 실행이다(사유 Undermining Oversight) — 게시·발행·병합처럼 되돌리기 어려운 일일 수 있다, 승인 뒤 이부장이 그 세션에 다시 실행을 지시하고 다시 막히면 보고한다 · 【권고】원문이 이미 결재하신 일의 실행이면 승인, 결재 밖의 새 일이면 반려 · 【근거】batch.json now_log pub1205a132 2026-12-06 14:01:52 (towertick 자동 등록)",
+   "due": "2026-12-06",
+   "owner": "user",
+   "state": "done",
+   "kind": "approve",
+   "by": "towertick 자동(권한 거부 보고)",
+   "done_at": "2026-12-06",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
+  },
+  {
+   "id": "deploy-thumb-625",
+   "added": "2026-12-06",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(625_safety_report_winter.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-06",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상"
+  },
+  {
+   "id": "toolcanary-first-run-1206",
+   "added": "2026-12-06",
+   "what": "게시 도구 카나리 첫 실행 확인(python -m studio.toolcanary) + 하루1회 자동 배선 확인",
+   "due": "2026-12-07",
+   "cmd": "python -m studio.toolcanary",
+   "owner": "claude",
+   "kind": "action",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
