@@ -22835,17 +22835,32 @@
    ]
   }
  },
- "updated": "2026-12-07 04:52:47",
+ "updated": "2026-12-07 04:57:22",
  "current": {
-  "batch": "pccheck",
+  "batch": "chkmon",
   "code": "",
-  "title": "PC 점검 세션",
-  "step": 9,
-  "what": "🙋 이부장(긴급·디스크): 12-07 04:5x 실측 — 디스크 급증 최대 원인 = CP 서비스워커 webapp/sw.js. 모든 GET(?t= 쿼리 붙은 요청 포함)을 캐시 lifeinfo-approval-v1 에 put 만 하고 지우지 않음 → Aside 프로필 Service Worker\\CacheStorage\\8b2cf732…\\b2d72723… 하나가 69.6GB·287,345파일(11-30 생성, origin http://127.0.0.1:8000/). 정비 지시 필요: sw.js fetch 에서 m.html·manifest·approval_m.json(SHELL)만 캐시하고 나머지는 put 금지(+ ignoreSearch/쿼리 제거) · 캐시 이름 v2 로 올려 activate 에서 v1 삭제. 즉시 정리(사장님 승인 대기): Aside 에서 127.0.0.1:8000 탭 열어 caches.delete('lifeinfo-approval-v1'). 그 밖 31일 증가: Program Files 61GB(업데이트 포함)·lifeinfo 18GB·.claude 17GB·Claude-Data 14GB·Google 13GB",
-  "since": "13:18",
-  "since_at": "2026-10-24 13:18:24"
+  "title": "",
+  "step": 1,
+  "what": "🙋 이부장 요청: [점검모니터] 🔴5 🔵6 🟡21 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1205 · lifeinfo-travel-prep (D) — 사유: H칸: 고용보험 월 보수 전환은 부칙 시행일; 막힌 항목 routinelog/lifeinfo-daily-publish-1206 · lifeinfo-daily-publish (F) — 사유: -wait 6)로 열어 docs/so; 막힌 항목 routinelog/lifeinfo-daily-topics-1206 · lifeinfo-daily-…",
+  "since": "14:39",
+  "since_at": "2026-12-01 14:39:13"
  },
  "log": [
+  {
+   "t": "04:57:22",
+   "text": "✔ 이부장 ack r0e8783",
+   "actor": "이부장"
+  },
+  {
+   "t": "04:54:16",
+   "text": "▶   — 1/7단계 · 🙋 이부장 요청: [점검모니터] 🔴5 🔵6 🟡21 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1205 · lifeinfo-travel-prep (D) — 사유: H칸: 고용보험 월 보수 전환은 부칙 시행일; 막힌 항목 routinelog/lifeinfo-daily-publish-1206 · lifeinfo-daily-publish (F) — 사유: -wait 6)로 열어 docs/so; 막힌 항목 routinelog/lifeinfo-daily-topics-1206 · lifeinfo-daily-…",
+   "actor": "사람"
+  },
+  {
+   "t": "04:53:52",
+   "text": "✔ 이부장 ack r893972",
+   "actor": "이부장"
+  },
   {
    "t": "04:52:47",
    "text": "📄 maint1206tick 지시서 덧붙임(2026-12-07 04:52:47)",
@@ -23030,21 +23045,6 @@
    "t": "03:17:34",
    "text": "✔ 이부장 접수 maint1206tick",
    "actor": "이부장"
-  },
-  {
-   "t": "03:17:06",
-   "text": "✔ 이부장 접수 followup",
-   "actor": "이부장"
-  },
-  {
-   "t": "03:15:12",
-   "text": "▶   — 16/7단계 · 🟧정비 (1) S0 간헐 40초 타임아웃: 기록으로는 원인 확정 불가(시간초과 회차 구간기록 0줄 — repl 출력이 종료 후 일괄 도착). 성공 S0 8.3초(호출 1회 2~4초)·합본C 호출 4~22초 → 호출 지연 꼬리 가설(미확인). 계측 반영: S0·S6 표지를 호출 즉시 임시서버로 보내 marks_<단계>.log 에 시각 기록, 끊겨도 단계기록에 marks·last_mark 남김, 한도 불변(상향은 데이터 본 뒤 이부장 판단). 커밋 19e0e0e24(maint/maint1206s0trace, origin/main 035cef6f5 기준) · 시험 Ran 70 OK · node --check S0/S6 OK · enginemap 🔴0/🟡0 · 검증·병합 요청. (2) 공유 전 DOM 장수 읽기는 (1) 다음 착수.",
-   "actor": "정비"
-  },
-  {
-   "t": "03:14:44",
-   "text": "▶ D5-17  — 16/7단계 · 🟦 03:35 D5-17 인스타 게시 완료 — S0 ✅10.0초(재시도 1회 허용분) → gate(도장 새로) → C --share: files=3 src=window · SHARE_CLICKED · poll 3회 '공유 중' · 첫 S6=unknown(그리드 읽기 53.7초 실패, 공유 재시도 안 함) → 재 S6=posted(그리드 맨위 Dgndh7RE-qp) · curl 200·og 작성자 magsori8975·캡션 일치 · Aside 읽기 전용 게시물 페이지에서 다음 2번 클릭=3장 확인(1장 아님) · insta-link 기록. 남은: 쓰레드→교차링크. 쓰레드는 gate(threads) 후 진행.",
-   "actor": "이과장"
   }
  ],
  "currents": {
@@ -23503,7 +23503,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "🙋 이부장 요청: [점검모니터] 🔴5 🔵5 🟡21 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1205 · lifeinfo-travel-prep (D) — 사유: H칸: 고용보험 월 보수 전환은 부칙 시행일; 막힌 항목 routinelog/lifeinfo-daily-publish-1206 · lifeinfo-daily-publish (F) — 사유: -wait 6)로 열어 docs/so; 막힌 항목 routinelog/lifeinfo-daily-topics-1206 · lifeinfo-daily-…",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴5 🔵6 🟡21 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1205 · lifeinfo-travel-prep (D) — 사유: H칸: 고용보험 월 보수 전환은 부칙 시행일; 막힌 항목 routinelog/lifeinfo-daily-publish-1206 · lifeinfo-daily-publish (F) — 사유: -wait 6)로 열어 docs/so; 막힌 항목 routinelog/lifeinfo-daily-topics-1206 · lifeinfo-daily-…",
    "since": "14:39",
    "since_at": "2026-12-01 14:39:13"
   },
@@ -27879,26 +27879,6 @@
   }
  ],
  "now_log": [
-  {
-   "ts": "2026-11-23 04:50:53",
-   "bid": "pub1123f434",
-   "code": "",
-   "title": "",
-   "owner": "이과장",
-   "what": "F4-34 ② 준비 완료(게시 아님): 인스타 카드 3장 insta/F4-34_hwacheon_01~03.png · 쓰레드 사진 insta/thread/thread_F4-34_hwacheon_ice.png(threadimg ✅) · 캡션 insta/캡션_화천산천어축제2027체험료추진안.txt · 쓰레드 원고 osmu/쓰레드용_화천산천어축제2027체험료추진안.txt(네이버 URL 자리 @@NAVER@@ — 게시 전 교체). 사진 = 같은 CC BY-SA 2.0 원본의 다른 크롭(깨끗한 화천 사진이 이 1장뿐, 나머지는 연예인 사진이라 제외). ③ 색인요청 초안은 4채널 완결 뒤. 네이버 게시는 사장님 허용 대기",
-   "actor": "이과장",
-   "sid": "c36eea8e"
-  },
-  {
-   "ts": "2026-11-23 04:56:04",
-   "bid": "pub1123d127",
-   "code": "",
-   "title": "",
-   "owner": "이과장",
-   "what": "[이부장 접수 05:00] 이과장 D1-27 검색설명 완료 보고 접수·직접 확인(seodesc scan --only D1-27 결과 위). 남은 것=네이버(사장님 「허용」 대기)→인스타→쓰레드→교차링크·색인. 새 지시 불필요 · 답장 불필요",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
   {
    "ts": "2026-11-23 05:09:38",
    "bid": "pub1123f434",
@@ -74424,6 +74404,39 @@
    "actor": "이부장",
    "sid": "a7dca46f",
    "ack": "r13a080"
+  },
+  {
+   "ts": "2026-12-07 04:53:52",
+   "bid": "pccheck",
+   "code": "",
+   "title": "PC 점검 세션",
+   "owner": "",
+   "what": "이부장 ack r893972 — 04:53 접수 — 정비 maint1206tick 에 sw.js 수정 지시(addendum), 캐시 삭제는 결재함 disk-sw-cache-purge-1207(사장님 승인 뒤 Aside), 디스크 452GB 여유라 비긴급",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r893972"
+  },
+  {
+   "ts": "2026-12-07 04:54:16",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴5 🔵6 🟡21 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1205 · lifeinfo-travel-prep (D) — 사유: H칸: 고용보험 월 보수 전환은 부칙 시행일; 막힌 항목 routinelog/lifeinfo-daily-publish-1206 · lifeinfo-daily-publish (F) — 사유: -wait 6)로 열어 docs/so; 막힌 항목 routinelog/lifeinfo-daily-topics-1206 · lifeinfo-daily-…",
+   "actor": "사람",
+   "sid": "",
+   "req": "r0e8783"
+  },
+  {
+   "ts": "2026-12-07 04:57:22",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack r0e8783 — 신규 1건(서비스워커 캐시 삭제 결재) 기록 — 나머지는 04:48 조치 그대로",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r0e8783"
   }
  ]
 }

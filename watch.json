@@ -49280,8 +49280,20 @@
    "due": "2026-12-07",
    "cmd": "echo 승인하면 이부장이 sw.js 수정 확인 후 Aside 대기열로 caches.delete('lifeinfo-approval-v1') 실행",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
+   "by": "이부장",
+   "done_at": "2026-12-07",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
+  },
+  {
+   "id": "swfix-maint-1207",
+   "added": "2026-12-07",
+   "what": "sw.js 캐시 누수 수정(정비 maint1206tick addendum 04:52) 완료 확인 → 캐시 삭제 결재(disk-sw-cache-purge-1207) 실행 순서",
+   "due": "2026-12-07",
+   "cmd": "git log --oneline -3 -- webapp/sw.js",
+   "owner": "claude",
+   "state": "wait",
    "by": "이부장"
   }
  ]
