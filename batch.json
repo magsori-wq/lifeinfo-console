@@ -1782,6 +1782,18 @@
      "run_at": "2026-12-06 08:08",
      "at": "2026-12-06 08:08",
      "actor": "미상:b99d348f"
+    },
+    {
+     "code": "lifeinfo-daily-topics-1206",
+     "title": "lifeinfo-daily-topics (B)",
+     "state": "blocked",
+     "note": "[조사장부] 추천 0 · 후보 A2-47(선별·검증 통과, 글감 카드) · B칸 후보 0편 — 부족분 1편 · 막힌 경로: 세금 신규 후보 3건 전부 탈락 또는 1차 미확인 (B4-29 가상자산 유예 강한중복 0.70 · 신용카드 세액공제 B1-06·B2-18 관련주의 · 외국인근로자 단일세율 21%는 2차 출처만 확인, 재정경제부 보도자료 korea.kr 원문 미확보). 다음 회차 B칸 1편 확보 필요 · B3-10 국민연금 첫보험료는 원문에 금액·신청방법 없어 제외",
+     "auto_daily": true,
+     "base_code": "lifeinfo-daily-topics",
+     "date": "2026-12-06",
+     "run_at": "2026-12-06 09:22",
+     "at": "2026-12-06 09:22",
+     "actor": "미상:368b71b8"
     }
    ],
    "order": "🔴 14:31 이부장 — [이부장 12-04 14:32 → 루틴9(15:00)] 14:21 덧붙임의 보고 경로 정정 — issueprod 배치는 없습니다. 나머지 내용은 그대로입니다.\n■ 보고 경로: python -m studio.batchboard now --batch routinelog --step 1 --what \"<20261203-2 게시 결과>\"\n■ 막히면: 같은 명령에 「🙋 이부장 요청: <무엇>」. 우회하지 않습니다. =====\n🔴 14:20 이부장 — [이부장 12-04 14:21 → 루틴9(15:00)] 오늘 쓰레드 단독 상품글은 20261203-2 (쟈니베어 군인핫팩 10개) 1건\n■ 카드 준비됨(14:18 이과장): insta/thread/thread_solo_20261203-2_hotpack.png · threadsdraft --solo 통과(표시·승인·첨부 ✅). 결재 solo-20261203-2 승인됨.\n■ 게시 조건·방법은 루틴9 SKILL.md 그대로(하루 1건 · 기게시 아님 · 대가성 문구 맨 앞 · 게시 뒤 og:image 가 profile_pic 이면 완료 처리 금지). 오늘 이미 단독글이 나갔으면 올리지 않습니다.\n■ 다른 미게시 승인분(소갈비탕·감자탕·크리스마스 트리)은 오늘 올리지 않습니다.\n■ 보고 경로: python -m studio.batchboard now --batch issueprod --step 1 --what \"<결과>\"\n■ 막히면: 같은 명령에 「🙋 이부장 요청: <무엇>」. 우회하지 않습니다. =====\n🔴 00:01 이부장 — [이부장 12-04 00:0x → 루틴6(lifeinfo-daily-publish, C·D·E)]\n■ 근거: 점검 모니터 「LANE_IDLE C·D·E 마지막 제안 2026-11-30, 3일째 0건」. 12-03 04:51 루틴6 보고의 막힌 경로 2개를 아래처럼 풉니다.\n■ 무엇·어떻게 (이번 회차: 추천 1 + C·D·E 칸 후보 1건씩)\n - 발행대기 큐에 이미 있는 글(C1-25 등)은 추천으로 치지 않습니다. 새 글감으로 추천을 냅니다.\n - 코드가 3.의 보류 줄(D5-17)과 겹치면 포기하지 말고 같은 중분류의 비어 있는 다음 번호를 씁니다(lifeinfo_db·topicprop 에서 확인).\n - 원문은 docs/출입처_건강방송_20261110.md · docs/출입처_경제디지털_20261110.md 에서 직접 조회하고, curl 이 막히면 Aside 읽기 → deepread 순으로 갑니다. 못 닿은 칸은 막힌 경로를 적습니다.\n - 확인 못 한 수치는 넣지 않습니다. 24:00 전에 topicprop add.\n■ 보고 경로: python -m studio.batchboard mark --id routinelog --code lifeinfo-daily-publish --state done --note \"<칸별 코드 / 못 채운 칸과 이유>\"\n■ 막히면: --state blocked 로 mark 하고 「🙋 이부장 요청: <무엇>」. =====\n🔴 21:27 이부장 — [이부장 21:2x] 막힌 경로 해소 — korea.kr 정책뉴스·보도자료 JS 목록·nhis·kdca·mfds·mohw 목록은 이제 python -m studio.govlist --src korea_press|korea_policy|mohw|mfds|nhis|kdca --days 3 로 읽힌다(이부장 21:2x 6개 출처 전부 실측 목록 반환). 글감 루틴 2·4·6 은 다음 회차부터 목록 단계에서 govlist 를 먼저 쓰고, 원문이 안 열릴 때만 Aside→deepread. 11-28~30 미달분(F·엔터·G·H·C·D·E 칸)은 3.(fuel1030)이 오늘 24:00 전 메우는 중 — D3-16·H1-49·D3-19 등록됨. =====\n🔴 05:30 이부장 — [이부장 05:35 · 👤 사장님 직접 지시 「루틴2 재조사 시켜! 분명 빈손보고 없다고 했을 텐데!」] 루틴2(lifeinfo-daily-topics) 지금 재실행. 11-27 회차는 추천 1(A2-36)·후보 0(탈락 4)으로 끝났는데, 재고가 하한(3) 밑이라 후보를 비워 두면 안 된다(CLAUDE.md 「재고 하한 밑이면 빈손 금지」). 이번 회차: A·B 레인에서 추천+후보 최소 2편 topicprop add(근거 3중 2·1차 출처·dupcheck). 새 공지가 없으면 넓힌다: 12월 시행·마감 확정(연말정산 간소화·12-1 시행 제도·난방비·근로장려금 등)·기존 인기 글 후속. 3.(fuel1030)도 같은 시각에 조사 중이니 topicprop table 로 겹치는지 먼저 본다. 못 채우면 버린 이유를 표로 보고. =====\n📮 routinelog — 예약 루틴 1~9 공통 지시서 (이부장 10-18 갱신)\n\n━━━ 무엇을 ━━━\n  각 루틴은 자기 SKILL.md 대로 실행하고, 끝나면 이 배치에 보고한다(batchboard mark --id routinelog ...). 빈손도 한 줄 보고.\n\n━━━ 어떻게 (10-18 루틴 재점검 반영 — docs/루틴재점검_20261018.md) ━━━\n  ① 시작 전 「🧠 직전 회차 읽기」: 자기 루틴 최근 3회 note · python -m studio.watch list --all 의 done(사장님이 이미 결정한 것) · dupcheck/DB 제목 grep 을 대조한다. 같은 후보·같은 알림을 다시 올리지 않는다.\n  ② 글감·상품 루틴(2·4·6·8·9)은 「🔎 발굴 출발점」부터: korea.kr 정책뉴스·보도자료 목록(curl) · 담당 기관 공지 · python -m studio.kwgap.\n  ③ 1차 출처 '시도' = 웹검색 1번이 아니다. 공식 도메인을 직접 조회(메인→메뉴 따라가기)하고, 그래도 안 되면 source 에이전트에 맡긴다. 「1회 실패면 멈춤」은 본문 수치 규칙이지 글감 발굴을 접는 규칙이 아니다.\n  ④ 추천은 관심 근거(실검색어·유입검색어·지금 찾을 이유) 셋 중 둘 이상일 때만. 할당은 없다 — 다 재고도 없으면 무엇을 재서 왜 버렸는지 적고 빈손.\n\n━━━ 보고 경로 ━━━\n  끝냄: python -m studio.batchboard mark --id routinelog --code <루틴폴더명-MMDD> --state done --note \"<실측 한 줄>\"\n  문제: python -m studio.batchboard now --batch routinelog --step 1 --what \"<무엇이 왜 막혔나>\"\n\n━━━ 막히면 ━━━\n  사장님 손이 필요하면 python -m studio.watch add --id <id> --owner user --due <날짜> --what \"<무엇>\" --cmd \"<명령>\" 로 결재함에 올리고 끝낸다. 라이브 본문은 손대지 않는다(보고까지).",
@@ -22491,19 +22503,84 @@
      "note": "라이브 발행 검수 통과(verify 07:45): DB url 일치·200·og:title·og:image 200·검색설명 있음. 4채널·색인은 followup/post1205 에서 추적"
     }
    ]
+  },
+  "tower1206": {
+   "title": "관제탑 12-06",
+   "note": "12-05 요약: H1-55·A1-31·C4-16 발행 run 확인, 4채널은 도구 수리·사진 승인 대기",
+   "items": [
+    {
+     "code": "TW1206-1",
+     "title": "[관제탑] 결재 대기 9건 — 도구 수리 승인 시 fixer→이과장 무게시 시험→4채널 재개 지시, 사진 승인 시 이과장 내려받기 지시, aroma 건은 이대리 흐름 확인",
+     "state": "todo",
+     "note": "AM-SP-034 14:00 전 · AM 새 글 4편 17:00 전"
+    },
+    {
+     "code": "TW1206-2",
+     "title": "[관제탑] 발행 재고 0편(하한 3) — 09:13 루틴2 추천 선별→초안 지시→V0→결재함(정오 목표)→17:00 전 발행",
+     "state": "doing",
+     "note": "09:00 3. 추가 깨우기 안 함(06:18 탐색 종료 결정)"
+    },
+    {
+     "code": "TW1206-3",
+     "title": "[관제탑] 4채널 미완 5편(A1-31·A1-32·C4-15·C4-16·H1-55) — 도구 수리·사진 승인 뒤 재개, 교차링크·색인까지",
+     "state": "blocked",
+     "note": "결재 maint1206-postlock-edit2·photo-dl2-c415-c416-1206·photo-dl-h155-1206 대기"
+    },
+    {
+     "code": "TW1206-4",
+     "title": "[관제탑] 11:30 확인 — post1205·maint1206nwvault·followup·점검모니터",
+     "state": "todo",
+     "note": ""
+    }
+   ]
   }
  },
- "updated": "2026-12-06 08:52:37",
+ "updated": "2026-12-06 09:23:48",
  "current": {
-  "batch": "aroma",
+  "batch": "chkmon",
   "code": "",
   "title": "",
   "step": 1,
-  "what": "PE-030 결재 상정(aroma-pe030-pokseol-1206, V0 PASS 91) · SP-034·BO-023 수정 후 재검증 중 · 결재 대기 4건(DG-029·PE-030·닐슨·SP-030) · 게시 0",
-  "since": "14:53",
-  "since_at": "2026-10-29 14:53:41"
+  "what": "🙋 이부장 요청: [점검모니터] 🔴4 🔵10 🟡15 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1205 · lifeinfo-travel-prep (D) — 사유: H칸: 고용보험 월 보수 전환은 부칙 시행일; 막힌 항목 routinelog/lifeinfo-daily-publish-1206 · lifeinfo-daily-publish (F) — 사유: -wait 6)로 열어 docs/so; 막힌 항목 routinelog/lifeinfo-daily-topics-1206 · lifeinfo-daily…",
+  "since": "14:39",
+  "since_at": "2026-12-01 14:39:13"
  },
  "log": [
+  {
+   "t": "09:23:48",
+   "text": "▶   — 1/7단계 · 🙋 이부장 요청: [점검모니터] 🔴4 🔵10 🟡15 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1205 · lifeinfo-travel-prep (D) — 사유: H칸: 고용보험 월 보수 전환은 부칙 시행일; 막힌 항목 routinelog/lifeinfo-daily-publish-1206 · lifeinfo-daily-publish (F) — 사유: -wait 6)로 열어 docs/so; 막힌 항목 routinelog/lifeinfo-daily-topics-1206 · lifeinfo-daily…",
+   "actor": "사람"
+  },
+  {
+   "t": "09:22:33",
+   "text": "⛔ lifeinfo-daily-topics-1206 차단 — lifeinfo-daily-topics (B)",
+   "actor": "미상:368b71b8"
+  },
+  {
+   "t": "09:20:16",
+   "text": "▶   — 1/7단계 · ⏸ 대기 — 사장님 결재 6건(SP-034는 14:00 전 권장 · PE-030 오늘 · BO-023 21:10 전 · DG-029 · SP-030 정정 · 닐슨 방침) · 이대리 할 일 0건",
+   "actor": "이대리"
+  },
+  {
+   "t": "09:13:49",
+   "text": "▶   — 1/7단계 · BO-020 「기프트」: 1회 뒤 tvN 경기일정 3:12·한줄 요약 확인·보관 — 2회(12/6 21:10)까지 묶어 12/7 오전 업데이트 박스 결재 예정 · 결재 대기 6건 · 게시 0",
+   "actor": "이대리"
+  },
+  {
+   "t": "09:01:06",
+   "text": "📋 배치 '관제탑 12-06' 등록 — 4항목",
+   "actor": "이부장"
+  },
+  {
+   "t": "08:55:26",
+   "text": "✔ 이부장 접수 aroma",
+   "actor": "이부장"
+  },
+  {
+   "t": "08:54:49",
+   "text": "▶   — 1/7단계 · 오늘 4편 모두 결재 상정(DG-029·PE-030·SP-034·BO-023, V0 87~91) · 결재 대기 6건(+닐슨·SP-030) · 17시 전 게시 목표 · 게시 0(승인 전)",
+   "actor": "이대리"
+  },
   {
    "t": "08:52:37",
    "text": "✔ 이부장 접수 aroma",
@@ -22668,41 +22745,6 @@
    "t": "06:00:20",
    "text": "▶   — 3/7단계 · ⏸ 막힘 · 칸 제한 해제 후 추천 1편 탐색 — 찾지 못함. 탈락: ① 자동차세 연납(B1-01 강한중복 0.87) ② 문화누리카드 12/31 마감(A2-05 2026-07 발행, 같은 제도·사용기한 각도 — 중복 판정) ③ 연말 개인 환급 1차 공지: 웹검색 결과에 해당 공지 없음(근로장려금 9/15 신청·3/31 소득세 환급은 기한 불일치). 못 찾은 것: 2027.1.1 시행 개인 할 일 공지의 1차 원문. 필요: 이부장 지정 탐색 방향 또는 시간 연장(18:00 재탐색으로 넘김).",
    "actor": "3."
-  },
-  {
-   "t": "05:59:06",
-   "text": "✔ 이부장 접수 fuel1030",
-   "actor": "이부장"
-  },
-  {
-   "t": "05:58:48",
-   "text": "📄 fuel1030 지시서 덧붙임(2026-12-06 05:58:48)",
-   "actor": "이부장"
-  },
-  {
-   "t": "05:58:18",
-   "text": "▶ E4-19  — 1/7단계 · ⏸ [이과장] followup 준비 현황(12-06, 내려받기 없음) ‖ ① A1-31 「자립정착금 이제 전국에서?」: 네이버 원고·썸네일·인스타 카드 3·쓰레드 이미지 있음 → 게시 도구 재승인 대기 ‖ ② A1-32 「2027 농어촌 기본소득 지역」: 인스타 카드 3·캡션·쓰레드 원고·이미지 있음(네이버 게시됨) → 재승인 대기 ‖ ③ C4-15 「연속혈당측정기 지원」: 네이버 원고·썸네일 있음, 카드 0·쓰레드 이미지 0 → 사진 카드 photo-dl2-c415-c416-1206 대기(todo) ‖ ④ C4-16 「자가도뇨 카테터 지원금」: 네이버 원고·썸네일·카드 3 있음, 쓰레드 이미지 0 → 같은 사진 카드 대기 ‖ ⑤ H1-55 「다자녀 고속도로 통행료 할인」: 네이버 원고·썸네일(624n) 있음, 카드 0·쓰레드 이미지 0, 보유 사진 중 맞는 것 파일명 기준 없음 ‖ 🙋 이부장 요청: H1-55 사진 2장 내려받기 승인 카드 — 출처 Wikimedia Commons, 둘 다 CC0: 「Pyeongtaek tollgate in South Korea expressway highway.jpg」(633,751바이트, 2560x1430), 「Gyeongbu Expressway Okcheon IC Tollgate 20240729.jpg」(3,981,460바이트, 5328x4000). 파일 정보만 조회했고 사진 내용은 아직 못 봄 ‖ 재발방지: 신규 — 해당 없음 · 남은 구멍: 위 사진·재승인 전에는 게시 불가",
-   "actor": "이과장"
-  },
-  {
-   "t": "05:57:08",
-   "text": "▶   — 3/7단계 · ⏸ 막힘 · H칸 접음: 2027.1.1 판(lsiSeq=285369 efYd=20270101) 조회 → 시행예정 판 없음(오류 페이지). 대체 후보 2건 점검 → 모두 중복으로 불가: ① 외래 300회 본인부담 90%·12/24 CT·MRI(korea.kr 정책뉴스 newsId=148971555, 복지부 2026.09.09)는 기발행 C1-17에 전부 담김(dupcheck 🔴). 후보 0편. 막힌 길: 2027 시행 원문 보도자료 또는 다른 1차 공지 후보 발굴 필요.",
-   "actor": "3."
-  },
-  {
-   "t": "05:52:51",
-   "text": "▶ E4-19  — 1/7단계 · [이부장 05:53] 완료 확인(confirm) 보류 — 05:50 에 4채널 5편 지시를 새로 덧붙였고 05:51 이과장이 읽음. 12-03 보고는 이전 지시 것이며, 새 지시의 보고를 받은 뒤 확인한다",
-   "actor": "이부장"
-  },
-  {
-   "t": "05:50:48",
-   "text": "📄 followup 지시서 덧붙임(2026-12-06 05:50:48)",
-   "actor": "이부장"
-  },
-  {
-   "t": "05:49:46",
-   "text": "✔ 이부장 접수 pub1206h155",
-   "actor": "이부장"
   }
  ],
  "currents": {
@@ -22990,7 +23032,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "PE-030 결재 상정(aroma-pe030-pokseol-1206, V0 PASS 91) · SP-034·BO-023 수정 후 재검증 중 · 결재 대기 4건(DG-029·PE-030·닐슨·SP-030) · 게시 0",
+   "what": "⏸ 대기 — 사장님 결재 6건(SP-034는 14:00 전 권장 · PE-030 오늘 · BO-023 21:10 전 · DG-029 · SP-030 정정 · 닐슨 방침) · 이대리 할 일 0건",
    "since": "14:53",
    "since_at": "2026-10-29 14:53:41"
   },
@@ -23161,7 +23203,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "🙋 이부장 요청: [점검모니터] 🔴4 🔵6 🟡13 — 즉시: 반영 어긋남 · 화면 생성물 신선도; 막힌 항목 routinelog/lifeinfo-travel-prep-1205 · lifeinfo-travel-prep (D) — 사유: H칸: 고용보험 월 보수 전환은 부칙 시행일; 막힌 항목 routinelog/lifeinfo-daily-publish-1206 · lifeinfo-daily-publish (F) — 사유: -wait 6)로 열어 docs/so; 막힌 항목 maint1206nwvault/maint1206nwvault-…",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴4 🔵10 🟡15 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1205 · lifeinfo-travel-prep (D) — 사유: H칸: 고용보험 월 보수 전환은 부칙 시행일; 막힌 항목 routinelog/lifeinfo-daily-publish-1206 · lifeinfo-daily-publish (F) — 사유: -wait 6)로 열어 docs/so; 막힌 항목 routinelog/lifeinfo-daily-topics-1206 · lifeinfo-daily…",
    "since": "14:39",
    "since_at": "2026-12-01 14:39:13"
   },
@@ -27474,102 +27516,6 @@
   }
  ],
  "now_log": [
-  {
-   "ts": "2026-11-22 08:59:42",
-   "bid": "fuel1030",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "이부장 ack ra7066d — 이부장 08:18 watch yeonmal2026-recheck-1201 등록(기한 12-01, 국세청 보도자료 bbsId=1028 확인 명령)",
-   "actor": "이부장",
-   "sid": "a7dca46f",
-   "ack": "ra7066d"
-  },
-  {
-   "ts": "2026-11-22 08:59:57",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "이부장 ack r7a3043 — 이부장 08:5x: chkmon 해당 항목 done 기록(E2-19·C2-31 V0 🟢·도장·카드 상정, 초안 게이트 해소)",
-   "actor": "이부장",
-   "sid": "a7dca46f",
-   "ack": "r7a3043"
-  },
-  {
-   "ts": "2026-11-22 09:00:14",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "이부장 ack r132d9c — 이부장 08:5x: chkmon 해당 항목 done 기록(E2-19·C2-31 V0 🟢·도장·카드 상정, 초안 게이트 해소)",
-   "actor": "이부장",
-   "sid": "a7dca46f",
-   "ack": "r132d9c"
-  },
-  {
-   "ts": "2026-11-22 09:00:29",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "이부장 ack r0adf12 — 이부장 08:5x: chkmon 해당 항목 done 기록(E2-19·C2-31 V0 🟢·도장·카드 상정, 초안 게이트 해소)",
-   "actor": "이부장",
-   "sid": "a7dca46f",
-   "ack": "r0adf12"
-  },
-  {
-   "ts": "2026-11-22 09:00:44",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "이부장 ack ref2e00 — 이부장 08:5x: chkmon 해당 항목 done 기록(E2-19·C2-31 V0 🟢·도장·카드 상정, 초안 게이트 해소)",
-   "actor": "이부장",
-   "sid": "a7dca46f",
-   "ack": "ref2e00"
-  },
-  {
-   "ts": "2026-11-22 09:01:09",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "🙋 이부장 요청: [점검모니터] 🔴1 🔵3 🟡2 — 즉시: 이대리 요청 정체 idle; 사장님 결재 대기 E2-19 구독 해지 막는 다크패턴, 위반 예시 4가지 — 전자상; 사장님 결재 대기 C2-31 어린이 독감 접종 무료 14세까지 확대 — 우리 아이; 사장님 🙋승인 🛒 제휴 링크 발급 요청 — daebonggam1122. 상품: 대봉감, · 묶음: 사건×1 반영 감사×1 (상세 python -m studio.chkmon show)",
-   "actor": "사람",
-   "sid": "",
-   "req": "rada33b"
-  },
-  {
-   "ts": "2026-11-22 09:02:35",
-   "bid": "aroma",
-   "code": "",
-   "title": "",
-   "owner": "이대리",
-   "what": "이부장 문의 답: 막힘·대기 없음. 승인 5건 종결, 다음 09:47 MAMA 재확인·10:53 Threads 유입 기록 예정",
-   "actor": "이대리",
-   "sid": "de614107"
-  },
-  {
-   "ts": "2026-11-22 09:03:20",
-   "bid": "aroma",
-   "code": "",
-   "title": "",
-   "owner": "이대리",
-   "what": "idaeri-1122-090212 문의 회신·종결(막힘 없음). 다음 09:47 점검",
-   "actor": "이대리",
-   "sid": "de614107"
-  },
-  {
-   "ts": "2026-11-22 09:13:34",
-   "bid": "aroma",
-   "code": "",
-   "title": "",
-   "owner": "이대리",
-   "what": "[이부장 접수 09:1x] 이대리 문의 회신(막힘·대기 없음, 09:47 MAMA·10:53 Threads 예정) 접수·문의 종결 — 새 요청 없음",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
   {
    "ts": "2026-11-22 09:35:20",
    "bid": "draft1122b437",
@@ -73126,6 +73072,58 @@
    "what": "[이부장 접수 08:52] PE-030 결재 카드 접수 · 새 지시 불필요 · 다음 확인 09:40",
    "actor": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-06 08:54:49",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "이대리",
+   "what": "오늘 4편 모두 결재 상정(DG-029·PE-030·SP-034·BO-023, V0 87~91) · 결재 대기 6건(+닐슨·SP-030) · 17시 전 게시 목표 · 게시 0(승인 전)",
+   "actor": "이대리",
+   "sid": "de614107"
+  },
+  {
+   "ts": "2026-12-06 08:55:26",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 08:55] 오늘 4편 결재 카드 접수 · 새 지시 불필요 · 다음 확인 09:40",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-06 09:13:49",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "이대리",
+   "what": "BO-020 「기프트」: 1회 뒤 tvN 경기일정 3:12·한줄 요약 확인·보관 — 2회(12/6 21:10)까지 묶어 12/7 오전 업데이트 박스 결재 예정 · 결재 대기 6건 · 게시 0",
+   "actor": "이대리",
+   "sid": "de614107"
+  },
+  {
+   "ts": "2026-12-06 09:20:16",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "이대리",
+   "what": "⏸ 대기 — 사장님 결재 6건(SP-034는 14:00 전 권장 · PE-030 오늘 · BO-023 21:10 전 · DG-029 · SP-030 정정 · 닐슨 방침) · 이대리 할 일 0건",
+   "actor": "이대리",
+   "sid": "de614107",
+   "req": "rd00379"
+  },
+  {
+   "ts": "2026-12-06 09:23:48",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴4 🔵10 🟡15 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1205 · lifeinfo-travel-prep (D) — 사유: H칸: 고용보험 월 보수 전환은 부칙 시행일; 막힌 항목 routinelog/lifeinfo-daily-publish-1206 · lifeinfo-daily-publish (F) — 사유: -wait 6)로 열어 docs/so; 막힌 항목 routinelog/lifeinfo-daily-topics-1206 · lifeinfo-daily…",
+   "actor": "사람",
+   "sid": "",
+   "req": "r7815c6"
   }
  ]
 }
