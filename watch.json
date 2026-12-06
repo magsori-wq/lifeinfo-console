@@ -48919,6 +48919,46 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "verify-igimpl-1206-ng",
+   "added": "2026-12-06",
+   "what": "igimpl 검수 ❌: --legacy 가 S5 재시도 가드를 우회(_ig_step.py:54) · 게시 뒤 cleanup 이 done 표식 삭제 → S0 재시작으로 같은 코드 재게시 가능",
+   "due": "2026-12-06",
+   "cmd": "git -C /c/lifeinfo show maint/maint1206igimpl:data/_ig_step.py | grep -n -e check_order -e legacy",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-igimpl2-1206",
+   "added": "2026-12-06",
+   "what": "maint/maint1206igimpl 정정 재검수(1643576)",
+   "due": "2026-12-06",
+   "cmd": "python -m studio.watch list",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "ig-s1-test-1206",
+   "added": "2026-12-06",
+   "what": "D5-17 인스타 S1 시험 결과(STEP 시간·업로드 성공) 이과장 보고 확인",
+   "due": "2026-12-06",
+   "cmd": "python -m studio.batchboard show",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "ig-combined-impl-1206",
+   "added": "2026-12-06",
+   "what": "IG 합본(S1~S5 한 repl) 구현 정비 보고 확인 → verify → 병합 → 이과장 재시험",
+   "due": "2026-12-06",
+   "cmd": "python -m studio.batchboard show",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
