@@ -49007,6 +49007,52 @@
    "due": "2026-12-06",
    "cmd": "python -m studio.watch list",
    "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-06",
+   "result": "검수 완료 ❌ — 정비 정정 대기"
+  },
+  {
+   "id": "verify-igcomb-1206b",
+   "added": "2026-12-06",
+   "what": "③ BUDGET_SEC 미집행(100초 예산 상수 미사용·실제 kill 110초·90초 가드는 JS T0 기준) · ④⑤ PRE_SHARE 스트림 도착 전제 미실측(kill 시 share_started 미표식 → S0 재시작 중복 공유 위험)",
+   "due": "2026-12-06",
+   "cmd": "python -m studio.watch list",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-06",
+   "result": "verify ❌ 1건(예산 집행 부재) + 스트림 전제 위험 → 정비에 정정 지시 20:37, 새 커밋 후 재검수"
+  },
+  {
+   "id": "verify-igcomb2-1206",
+   "added": "2026-12-06",
+   "what": "maint/maint1206comb 정정 재검수(1ef4e902b)",
+   "due": "2026-12-06",
+   "cmd": "python -m studio.watch due",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-06",
+   "result": "verify ❌ 2건(S6 연속성·Busy 오분류) → 정비 정정 지시 20:48"
+  },
+  {
+   "id": "verify-igcomb2-1206-fail",
+   "added": "2026-12-06",
+   "what": "maint1206comb 재검수 ❌: S6 두 번 연속 조건이 시간간격·연속성 미강제(same_count 미초기화), 잠금 Busy 가 unknown-after-C 로 오분류",
+   "due": "2026-12-06",
+   "cmd": "python -m studio.watch due",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-igcomb3-1206",
+   "added": "2026-12-06",
+   "what": "maint/maint1206comb 재정정 검수(170fbffa4)",
+   "due": "2026-12-06",
+   "cmd": "python -m studio.watch due",
+   "owner": "claude",
    "state": "todo",
    "by": "이부장"
   }
