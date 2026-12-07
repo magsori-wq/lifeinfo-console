@@ -49383,6 +49383,48 @@
    "state": "todo",
    "by": "이대리",
    "preview": "aromapv_AM-BO-024.html"
+  },
+  {
+   "id": "source-sebeop2027-1207",
+   "added": "2026-12-07",
+   "what": "세법 2027 원문 확보(source 에이전트)",
+   "due": "2026-12-07",
+   "cmd": "python -m studio.draftfind --help",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "sebeop2027-source-done-1207",
+   "added": "2026-12-07",
+   "what": "세법 2027 원문 파일 완성 확인 뒤 3.에 알림(source 에이전트 a20bf8ea)",
+   "due": "2026-12-07",
+   "cmd": "ls -la docs/source_세법2027_종부세신용카드_20261207.md",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "acell-cand-1207",
+   "added": "2026-12-07",
+   "what": "A칸 후보 발굴 에이전트(haiku) 결과 확인 → 후보 있으면 3.에 topicprop add 전달",
+   "due": "2026-12-07",
+   "cmd": "ls -la docs/cand_A칸_20261207.md",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-07",
+   "result": "haiku 발굴: 조건 통과 후보 0(최근접 신청주의 6법 공포일 미확인) → source 에이전트가 공포일·시행일 확인 중(docs/source_A칸_신청주의6법_20261207.md)"
+  },
+  {
+   "id": "acell-source-1207",
+   "added": "2026-12-07",
+   "what": "A칸 신청주의 6법 공포일·대체 후보 확인(source 에이전트) 뒤 3.에 전달",
+   "due": "2026-12-07",
+   "cmd": "ls -la docs/source_A칸_신청주의6법_20261207.md",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
   }
  ]
 }
