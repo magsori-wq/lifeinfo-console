@@ -49486,6 +49486,26 @@
    "owner": "claude",
    "state": "todo",
    "by": "미상"
+  },
+  {
+   "id": "b447-fix-v0-1207",
+   "added": "2026-12-07",
+   "what": "B4-47 V0 🟡 문구 3곳 정정(fixer) 끝나면 verify→v0check pass→커밋·푸시→topicprop kakao",
+   "due": "2026-12-07",
+   "cmd": "python -m studio.v0check list",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "fix-b447-v0-0207",
+   "added": "2026-12-07",
+   "what": "B4-47 초안 V0 지적 B-1·B-2·B-3 반영(시행령 단정 3곳·2026년분 무관 단정 4곳 단서·4절 제목 낮춤+확인못함 한 줄). heading·layout 전후 동일. 상세 docs/fix_B4-47_20261207.md. 남은 것: V0 도장·bodydup 재확인은 이부장.",
+   "due": "2026-12-08",
+   "cmd": "python -m studio.heading --file 종부세2027기본공제_글_HTML.txt && grep -c '적용시기가 제출안 그대로라면' 종부세2027기본공제_글_HTML.txt",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
