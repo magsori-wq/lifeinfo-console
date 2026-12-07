@@ -49696,6 +49696,28 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "verify-maint1207harness",
+   "added": "2026-12-07",
+   "what": "maint1207harness(d326192f8) run_checks 지문 건너뜀 검수 — 합격 조건 6개 실측",
+   "due": "2026-12-07",
+   "cmd": "cd /c/lifeinfo && git show d326192f8:tests/test_runchecks_skip.py > /dev/null && git diff origin/main...d326192f8 --stat",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-07",
+   "result": "✅ 합격: 시험 5/5 OK(test_runchecks_skip) · 실제 run_checks 666 OK 후 두 번째 실행 건너뜀 확인 · settings.json 미변경"
+  },
+  {
+   "id": "gate-draft-autoorder-miss-1207",
+   "added": "2026-12-07",
+   "what": "승인 뒤 초안 자동 지시 누락(C2-36·B1-13) 원인 — 정비 점검 필요, draft1207c236 로 수동 해소",
+   "due": "2026-12-08",
+   "cmd": "python -m studio.draftfind",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
   }
  ]
 }
