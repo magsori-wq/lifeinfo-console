@@ -49576,6 +49576,116 @@
    "by": "이부장",
    "done_at": "2026-12-07",
    "result": "run 47744712968 success, 라이브 200·og:title 일치·썸네일 200, 이과장 후속 지시(draft1207b447 addendum 12:55)"
+  },
+  {
+   "id": "a-cell-fill-a528-1207",
+   "added": "2026-12-07",
+   "what": "A칸 부족분 A5-28 고용보험 80만원 후보 — 3.(fuel1030)이 topicprop add 했는지, 24:00 전",
+   "due": "2026-12-07",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "gobo-income-sihaengryeong-1207",
+   "added": "2026-12-07",
+   "what": "고용보험법 시행령 제3조 소득 기준 80만원 공포본 미확인 - 시도: 시행예정 709건 목록에 시행령 없음(미공포), law.go.kr 시행령 제3조 CDP timeout 2회, 7/10 개정령안 pdf 뷰어 277자/시간초과. 확인한 것: 법 제10조 2027-01-01 시행(부칙), 80만원은 입법예고안(공고 제2026-357호) 기준. 근거 docs/source_A칸_법제처시행예정_20261207.md",
+   "due": "2026-12-31",
+   "cmd": "python tools/aside_read.py \"https://www.law.go.kr/법령/고용보험법시행령/제3조\" --frames --wait 20",
+   "owner": "claude",
+   "state": "wait",
+   "by": "출처관"
+  },
+  {
+   "id": "verify-A5-28-1207",
+   "added": "2026-12-07",
+   "what": "A5-28 출처파일 공포상태 표기 불일치: 0·4절 단정(공포본 없다·공포 전) vs 8절 비단정",
+   "due": "2026-12-07",
+   "cmd": "grep -n 공포 docs/source_A칸_법제처시행예정_20261207.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "a528-source-fix-verify-1207",
+   "added": "2026-12-07",
+   "what": "A5-28 출처 문서 공포 표기 통일 fixer 결과 확인 → verify 재검수",
+   "due": "2026-12-07",
+   "cmd": "grep -n 공포 docs/source_A칸_법제처시행예정_20261207.md",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "fix-a-law-promul-1207",
+   "added": "2026-12-07",
+   "what": "source_A칸_법제처시행예정 공포상태 표기를 통일 문장 틀로(3·6·54·55·61·86행), 80만원 태그(6·40·41·45·49·51·61·66·80행). 로그 docs/fix_A칸법제처_20261207.md. 재검수 대기·커밋 안 함",
+   "due": "2026-12-08",
+   "cmd": "grep -c '공포 여부는 단정하지 않는다' docs/source_A칸_법제처시행예정_20261207.md; grep -n '공포 전이다\\|공포본은 없' docs/source_A칸_법제처시행예정_20261207.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-A-law-1207",
+   "added": "2026-12-07",
+   "what": "A칸 법제처 글감 재검수 ❌4건(16·79행 공포 단정, 54·64행 80만원 태그 누락)",
+   "due": "2026-12-07",
+   "cmd": "grep -n \"미공포\\|공포 전에\\|입법예고안)\\|입법예고안(2026\" docs/source_A칸_법제처시행예정_20261207.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "maint1207harness-check-1207",
+   "added": "2026-12-07",
+   "what": "정비 maint1207harness(하네스 시험 지문 생략) 결과 — 시험 건수·fail-closed 확인 후 verify",
+   "due": "2026-12-08",
+   "cmd": "python -m studio.batchboard show",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-A-law-1207-v3",
+   "added": "2026-12-07",
+   "what": "A칸 법제처 글감 재검수3 검증 — 미공포 0건, 80만원 태그 누락 1건(70행 dupcheck 제목), 단정 문구 1건(6행 법 공포됐고), 기간 03-30/03-31 불일치(9행). 판정 docs/verify3_A칸법제처_20261207.md",
+   "due": "2026-12-07",
+   "cmd": "grep -n '80만원' docs/source_A칸_법제처시행예정_20261207.md; grep -n '공포됐\\|03-30' docs/source_A칸_법제처시행예정_20261207.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "pccheck-ab-effect-1208",
+   "added": "2026-12-07",
+   "what": "A+B 적용 효과 재측정 — 24h 시험 실행 횟수·%TEMP% tmp* 일일 증가·CPU·가용 메모리(적용 전: 415회/일·약 2만개/일·CPU 100%·가용 0MB)",
+   "due": "2026-12-08",
+   "cmd": "powershell -c \"(Get-ChildItem $env:TEMP -Directory -Filter tmp* | ? CreationTime -gt (Get-Date).AddDays(-1)).Count\"",
+   "owner": "claude",
+   "state": "wait",
+   "by": "lifeinfo-ee"
+  },
+  {
+   "id": "verify-A-law-1207-v4",
+   "added": "2026-12-07",
+   "what": "A칸 법제처 1207 fixer 3곳 수정 재검수(v4) + 03-30/03-31 근거 확인",
+   "due": "2026-12-07",
+   "cmd": "grep -n '03-3[01]\\|공포\\|21473' docs/source_A칸_법제처시행예정_20261207.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "e108-naver-retry-1350",
+   "added": "2026-12-07",
+   "what": "E1-08 네이버 게시 재시도 13:50 (메모리 회복 확인 후) — 실패 시 asidequeue 전환",
+   "due": "2026-12-07",
+   "cmd": "python -m studio.asidestate",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
   }
  ]
 }
