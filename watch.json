@@ -49775,6 +49775,78 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "ce-deepread-1210-msit",
+   "added": "2026-12-10",
+   "what": "CE칸 심층독해 1210: 과기정통부 12월 보도자료 날짜 미확인(WebFetch 1페이지 날짜열 공백), 식약처 회수·판매중지 전용 게시판 미특정",
+   "due": "2026-12-14",
+   "cmd": "python -m studio.dupcheck 스미싱",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-10",
+   "result": "과기정통부 12-07~12-09 확인분(Aside 1·2페이지)에 스미싱·개인정보 제목 0건. 12-01~06 은 3페이지 이후라 미확인 → ce-msit-p3-1210 로 이월"
+  },
+  {
+   "id": "a4-10-source-1210",
+   "added": "2026-12-10",
+   "what": "A4-10 중소기업육성자금 1차 공고 미확보 — 세종 공고 못 열림(sejong.go.kr 302 SSO), bizinfo 검색 0건, 통합공고 첨부엔 세종 항목 없음",
+   "due": "2026-12-11",
+   "cmd": "python tools/aside_read.py \"https://www.sejong.go.kr/\" --wait 8",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "f4-46-dup-f4-33",
+   "added": "2026-12-10",
+   "what": "F4-46 탈락 — 기발행 F4-33 과 같은 공고(지리산전남 제2026-24호·2027.1.1.·1,870명). dupcheck 은 🟡0.50 관련주의로만 떠서 DB 수동 대조로 잡음 · 근거 docs/deepread_F4-46_F4-47_20261210.md",
+   "due": "2026-12-10",
+   "cmd": "PYTHONIOENCODING=utf-8 python -m studio.dupcheck \"지리산 노고단 2027년 탐방 예약 변경\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "f4-47-zone-list",
+   "added": "2026-12-10",
+   "what": "F4-47 조건부 — 생태탐방원 2027 객실료 20% 대상 지점 목록 미확인(포스터·본문에 지점명 없음) · 근거 docs/source_F4-47_20261210.md",
+   "due": "2026-12-11",
+   "cmd": "curl -sL -A \"Mozilla/5.0\" -o /dev/null -w \"%{http_code}\" https://res.knps.or.kr/contents/E/serviceGuideIntro.do",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "ce-msit-p3-1210",
+   "added": "2026-12-10",
+   "what": "과기정통부 보도자료 12-01~12-06 항목 미확인(3페이지 이후). 스미싱·개인정보 제목 있는지 확인",
+   "due": "2026-12-14",
+   "cmd": "python tools/aside_read.py \"https://www.msit.go.kr/bbs/list.do?sCode=user&mId=307&mPid=208&pageIndex=3\" --wait 6 --max 6000",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "deploy-thumb-629",
+   "added": "2026-12-10",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(629_employment_insurance_income.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-10",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상"
+  },
+  {
+   "id": "fix-a528-v0minor-1210",
+   "added": "2026-12-10",
+   "what": "A5-28 V0 경미 권고 4건 반영(127/141/144/151/159행). validate_db PASS. 남은 것: 발행 전 시행령 제3조 공포본 재확인·v0check 재검사/도장은 이부장",
+   "due": "2026-12-11",
+   "cmd": "grep -c '3개월 넘게' 고용보험가입기준월보수80만원_글_HTML.txt",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
