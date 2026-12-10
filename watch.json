@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "items": [
   {
    "id": "intro-numbers",
@@ -8022,8 +8022,8 @@
   {
    "id": "naver-capture-refresh",
    "added": "2026-10-05",
-   "what": "📸 네이버 화면 캡처 — 유입 검색어 판독이 **25일째**입니다(마지막 2026-11-15). 이 데이터가 낡으면 글감 선별(kwgap)·보강 우선순위가 전부 낡은 근거로 돕니다. 【찍을 화면】 ①애드포스트 수입 ②Creator Advisor 유입분석(유입경로·유입검색어) ③통합데이터 방문분석 ④홈 실시간 조회순위. 저장은 평소 폴더면 이부장이 읽습니다.",
-   "due": "2026-12-10",
+   "what": "📸 네이버 화면 캡처 — 유입 검색어 판독이 **26일째**입니다(마지막 2026-11-15). 이 데이터가 낡으면 글감 선별(kwgap)·보강 우선순위가 전부 낡은 근거로 돕니다. 【찍을 화면】 ①애드포스트 수입 ②Creator Advisor 유입분석(유입경로·유입검색어) ③통합데이터 방문분석 ④홈 실시간 조회순위. 저장은 평소 폴더면 이부장이 읽습니다.",
+   "due": "2026-12-11",
    "cmd": "start https://creator-advisor.naver.com/naver_blog/main",
    "owner": "user",
    "verify": "python -m studio.kwgap",
@@ -50038,8 +50038,10 @@
    "due": "2026-12-10",
    "cmd": "python -m studio.batchboard show",
    "owner": "claude",
-   "state": "todo",
-   "by": "3.분석"
+   "state": "done",
+   "by": "3.분석",
+   "done_at": "2026-12-10",
+   "result": "이부장 접수 23:46 — 새 후보 0건 · 살아 있는 후보 A2-52·F4-47 · 못 채운 칸 이유 보고 완료"
   },
   {
    "id": "card-photo-1210",
@@ -50623,8 +50625,44 @@
    "due": "2026-12-11",
    "cmd": "python -m studio.topicprop table 및 fuel1030 보고 확인 → batchboard order 로 초안 지시",
    "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-10",
+   "result": "3. 최종: 새 후보 0건(추천 0) — 초안 지시 대상 없음. 남은 것은 후보 카드 2건(A2-52·F4-47) 02:00 결재함, 부족 칸은 12-11 글감 루틴·3. 이 이어감"
+  },
+  {
+   "id": "stock0-morning-1211",
+   "added": "2026-12-10",
+   "what": "발행 재고 0 — 07~09시 글감 루틴 결과를 보고 추천(rec)급이 있으면 바로 초안 지시, 없으면 3. 에 막힌 경로(법제처·부산시 목록·KISA·식약처) Aside 열람 지시",
+   "due": "2026-12-11",
+   "cmd": "python -m studio.topicprop table → batchboard order",
+   "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "verify-stall-1210",
+   "added": "2026-12-10",
+   "what": "verify 에이전트 검수 통과: c53f19f79 (maint1211stall)",
+   "due": "2026-12-10",
+   "cmd": "기록용 — 추가 실행 없음",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-10",
+   "result": "c53f19f79 검수 통과"
+  },
+  {
+   "id": "verify-rlog-1210",
+   "added": "2026-12-11",
+   "what": "페이블 독립 검증: b9aa4b221 (maint1210rlog)",
+   "due": "2026-12-11",
+   "cmd": "기록용 — 추가 실행 없음",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-11",
+   "result": "b9aa4b221 페이블 검증: 결함 1건(시각 없는 routinelog 줄이 하루 1회 경보로 내려감) — 후속 ac56716ef 에서 이미 고쳐짐(HEAD 로 61분 뒤 재경보 확인). 다른 문제 없음. 라이브 batch.json 분류·enginemap 은 못 쟀다"
   }
  ]
 }
