@@ -49919,6 +49919,26 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "verify-maint1210rlog-1210",
+   "added": "2026-12-10",
+   "what": "maint1210rlog 검수 불합격: 글 시각(run_at·at) 없거나 해석 불가인 지시서 이관 막힘 줄이 하루 1회로 억제됨(기준선은 60분 경보). 수정 필요 — rlog_stale_step 의 slow 판정을 시각 해석 성공(24h 경과 확인) 조건으로 좁힐 것",
+   "due": "2026-12-10",
+   "cmd": "cd /c/lifeinfo && python -X utf8 -c \"import sys,datetime;sys.path.insert(0,'C:/lifeinfo');from studio import towertick as T;print(T.rlog_order_handed({'code':'x','state':'blocked','run_at':'','at':''},{'order':'x travel-prep-1205','items':[{'code':'F','state':'doing'}]},datetime.datetime(2026,12,10,9)))\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "routine-resume-1210-boss",
+   "added": "2026-12-10",
+   "what": "루틴 5(야간 사실검증)·8(이슈상품 아침) 다시 켜기 — 12-05 승인(12-10 재개)이었으나 자동 권한 판정이 이부장의 켜기를 거부(9번은 켜짐). 【권고】 Desktop 「루틴」 화면에서 5번·8번 토글을 켜거나, 이부장 창에 「5·8번 켜 줘 허용」 한 줄 【근거】 주간 한도 12-10 01:00 초기화·승인 원문이 12-10 재개 【위험】 켜면 사용량 증가, 안 켜면 야간 점검·상품 소개 공백 지속",
+   "due": "2026-12-10",
+   "cmd": "Desktop 루틴 화면: 5-Lifeinfo nightly verify · 8-Lifeinfo issue product 토글 켜기",
+   "owner": "user",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
