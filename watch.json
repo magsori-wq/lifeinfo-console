@@ -50587,6 +50587,42 @@
    "due": "2026-12-11",
    "cmd": "python -m studio.batchboard order --id maint1210fv 확인, 12-11 09:00 에 미병합이면 정비 재촉·쓰레드 게시 보류 유지",
    "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-10",
+   "result": "병합·push e3ab22321, 이과장에게 게시 가능 알림"
+  },
+  {
+   "id": "verify-fable-1210",
+   "added": "2026-12-10",
+   "what": "페이블 독립 검증 완료: dc484f2bb · 8f23edcf8 · 80f0de5d5 (설계도=코드 흐름 일치, 결함 4건 → maint1210fv)",
+   "due": "2026-12-10",
+   "cmd": "기록용 — 추가 실행 없음",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-10",
+   "result": "dc484f2bb · 8f23edcf8 · 80f0de5d5 페이블 후 검증 완료(결함 4건은 a97ccdf8c 에서 수정, 검수 중)"
+  },
+  {
+   "id": "verify-fv-1210",
+   "added": "2026-12-10",
+   "what": "verify 에이전트 검수 통과: a97ccdf8c · 24e31cabb (maint1210fv) · d38e4eea1 (maint1210owed)",
+   "due": "2026-12-10",
+   "cmd": "기록용 — 추가 실행 없음",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-10",
+   "result": "a97ccdf8c · 24e31cabb · d38e4eea1 검수 통과. tests/test_th_post_run.py 는 검수에서 안 돌림(정비 보고 Ran 22 OK)"
+  },
+  {
+   "id": "stock0-draft-1211",
+   "added": "2026-12-10",
+   "what": "발행 재고 0 — 3. 의 24:00 마지막 보고에서 추천(rec)급이 있으면 초안 지시, 없으면 카드 2건(A2-52·F4-47) 사장님 선택 대기 상태로 보고",
+   "due": "2026-12-11",
+   "cmd": "python -m studio.topicprop table 및 fuel1030 보고 확인 → batchboard order 로 초안 지시",
+   "owner": "claude",
    "state": "todo",
    "by": "이부장"
   }
