@@ -50079,7 +50079,7 @@
   {
    "id": "xlink-c236",
    "added": "2026-12-10",
-   "what": "🔗 C2-36 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C2-36",
+   "what": "🔗 C2-36 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C2-36",
    "due": "2026-12-10",
    "cmd": "python studio/blogger.py crosslink --code C2-36",
    "owner": "claude",
@@ -50283,9 +50283,11 @@
    "due": "2026-12-10",
    "cmd": "승인: d418-live-fix-appr-1210",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "kind": "approve"
+   "kind": "approve",
+   "done_at": "2026-12-10",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
   },
   {
    "id": "verify-C2-36-1210",
@@ -50336,6 +50338,26 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "naver-card-d4-18",
+   "added": "2026-12-10",
+   "what": "NAVER_CARD D4-18 — 제휴 링크 2개 중 카드 0개: 네이버 글에서 URL 한 줄 단독 붙여넣기로 카드 복구",
+   "due": "2026-12-10",
+   "cmd": "curl -s -A Mozilla/5.0 \"https://blog.naver.com/PostView.naver?blogId=magsori8975&logNo=224511246052\" | grep -o se-module-oglink | wc -l",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장"
+  },
+  {
+   "id": "xlink-d418",
+   "added": "2026-12-10",
+   "what": "🔗 D4-18 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code D4-18",
+   "due": "2026-12-10",
+   "cmd": "python studio/blogger.py crosslink --code D4-18",
+   "owner": "claude",
+   "state": "todo",
+   "by": "naver-link"
   }
  ]
 }
