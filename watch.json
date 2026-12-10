@@ -50460,6 +50460,49 @@
    "owner": "claude",
    "state": "done",
    "by": "이부장"
+  },
+  {
+   "id": "reflect-memory-archive-1214",
+   "added": "2026-12-10",
+   "what": "점검모니터 「반영 낡음·메모리 색인」 68건은 오탐 — MEMORY.md+보관 색인 2개 합치면 누락 0(198파일, 12-10 실측). 반영 감사가 보관 색인도 읽게 정비에 지시(급하지 않음)",
+   "due": "2026-12-14",
+   "cmd": "정비 지시: studio 반영 감사의 메모리 색인 검사에 index-archive-pc.md·index-archive-ops.md 포함",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "c416-threads-1211",
+   "added": "2026-12-10",
+   "what": "C4-16 「자가도뇨 카테터 지원금 인상」 쓰레드 게시 — 4채널 마지막 1건(이과장 진행, 기한 12-11 17:00)",
+   "due": "2026-12-11",
+   "cmd": "python -m studio.autoflow | grep C4-16",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-A1-32-1210",
+   "added": "2026-12-10",
+   "what": "post1205 검수 ❌: A1-32 batch item state=todo(live done) · 12-06 인스타·쓰레드 게시 완료 보고 누락(unread 에 없음)",
+   "due": "2026-12-10",
+   "cmd": "python -m studio.batchboard order --id post1205",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-10",
+   "result": "A1-32 항목 done 처리·post1205 confirm. 12-06 완료 보고 누락은 형식 미비로 기록"
+  },
+  {
+   "id": "photo-dl-c416-threads-1210",
+   "added": "2026-12-10",
+   "what": "【권고】승인 — 사진 1장 내려받기: C4-16 「자가도뇨 카테터 지원금 인상」 쓰레드용. commons.wikimedia.org 「52nd MDG Pharmacy (7580222).jpg」 3,277,729 B(약 3.3MB)·퍼블릭 도메인. 【근거】보유 사진에 맞는 것이 없음(이과장 보고). 글 앵글이 「처방전」이라 약국 조제 장면을 참고 사진으로 씀. 【위험】미군 약국(독일 기지) 약사가 알약 세는 장면이라 카테터와 직접 관련 없음·인물이 나옴·그림 자체는 아직 못 봄. 【안 하면】C4-16 쓰레드만 비고 블로그·네이버·인스타는 그대로",
+   "due": "2026-12-11",
+   "cmd": "결재함에서 승인",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
