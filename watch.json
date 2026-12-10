@@ -48592,8 +48592,8 @@
   {
    "id": "xlink-c416",
    "added": "2026-12-06",
-   "what": "🔗 C4-16 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C4-16",
-   "due": "2026-12-06",
+   "what": "🔗 C4-16 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C4-16",
+   "due": "2026-12-10",
    "cmd": "python studio/blogger.py crosslink --code C4-16",
    "owner": "claude",
    "state": "todo",
@@ -50518,6 +50518,16 @@
    "what": "개선 5편 ?m=1 색인 요청 뒤 재크롤·색인 확인(D2-01·D2-02·D2-03·C1-10·G2-01)",
    "due": "2026-12-13",
    "cmd": "indexlab 에이전트로 5편 ?m=1 재조회해 docs/색인_m1_6편_20261210.md 와 비교",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "m1-crawlwatch-verify-1211",
+   "added": "2026-12-10",
+   "what": "?m=1 검사 병합(0f069e3ce) 뒤 첫 crawl_watch 실행 확인 — 새 REDIRECT_ERROR 🔴 없음·?m=1 조회(최대 25회) 기록",
+   "due": "2026-12-11",
+   "cmd": "gh run list -R magsori-wq/lifeinfo-source --workflow crawl-watch.yml --limit 3  (결과는 verify 에이전트로 로그 확인)",
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
