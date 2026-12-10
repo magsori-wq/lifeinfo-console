@@ -50567,6 +50567,28 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "fable-verify-1210",
+   "added": "2026-12-10",
+   "what": "설계도 변경 2건(dc484f2bb ?m=1 검사 · 0c1c8d4a6 th_post 틀) 페이블 후 검증 결과 받기 → 결함 있으면 정비 지시, 없으면 CODE_UNVERIFIED 해소 기록",
+   "due": "2026-12-11",
+   "cmd": "페이블 에이전트 결과 확인(없으면 다시 맡김)",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-10",
+   "result": "페이블 검증 완료(dc484f2bb·0c1c8d4a6): 설계도=코드 흐름 일치, 결함 4건 → 정비 maint1210fv 지시"
+  },
+  {
+   "id": "maint1210fv-merge",
+   "added": "2026-12-10",
+   "what": "maint1210fv(쓰레드 게시 틀 본문 검사·탭 유지, ?m=1 낡은 값) 보고 → verify 검수 → 병합 → 이과장에게 게시 가능 알림",
+   "due": "2026-12-11",
+   "cmd": "python -m studio.batchboard order --id maint1210fv 확인, 12-11 09:00 에 미병합이면 정비 재촉·쓰레드 게시 보류 유지",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
