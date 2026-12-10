@@ -22310,7 +22310,69 @@
    "what": "[이부장 접수 15:37] TOK-1 db29c61c6 확인 — 단위시험 821 OK·enginemap 0·NEVER_DELAY 목록 확인 · origin 푸시 완료 → mark done 하시오 · TOK-2·3 계속",
    "actor": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-26 15:39:04",
+   "bid": "maint1126token",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "⚠️ TOK-3 중 발견: Stop 하네스(run_checks.py)가 tests/test_studio_pure.py 를 스크립트로 돌리는데 그 파일 8117행 중간에 if __name__ == '__main__': unittest.main(verbosity=2) 가 있어 그 뒤에 정의된 시험 클래스는 매 턴 하네스에서 안 돈다 — 실측 python tests/test_studio_pure.py Ran 654 · python -m unittest tests.test_studio_pure Ran 821(167개 누락, 시간 21초 vs 54초) · 지시서 「검사 항목·빈도 안 바꿈」이라 고치지 않음(main 을 끝으로 옮기면 매 턴 +33초) · 이부장 판단 요청: 끝으로 옮길지(사장님 결정 사안일 수 있음) · TOK-3 은 -q·stderr 로그로 계속",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-26 15:44:20",
+   "bid": "maint1126token",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🟧정비 TOK-3 커밋 949dfb991(미푸시 — 푸시는 이부장): 누가 정비 · 언제 11-26 · 무엇 Stop 하네스 run_checks.py · 어떻게 순수함수 시험 -q, stderr→data/_run_checks_stderr.log(덮어쓰기·gitignore), 성공=무출력 / 실패=FAIL·ERROR 이름+끝 40줄+로그 경로 · 실행 빈도·검사 항목 그대로 · 왜 매 턴 stderr 185,525자가 대화에 실림 → 실측 163자(rc 0, 남은 것은 INFO 검사 SyntaxWarning) · 시험 2(강제 실패 이름이 stderr 에 닿음·성공은 조용) · 전체 unittest 1089 OK · enginemap 🔴0 · validate FAIL 0. 재발방지: 실패 요약이 tail 밖 시험 이름도 모아 숨지 않음 · 남은 구멍: ⚠️ test_studio_pure.py 8117행 중간 unittest.main 때문에 하네스는 654/821 시험만 돈다(끝으로 옮기면 턴마다 약 +33초 — 검사 항목 변경이라 손대지 않음, 이부장 판단 요청). 푸시 확인 뒤 TOK-3 mark done 하겠습니다.",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-26 15:45:16",
+   "bid": "maint1126token",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 15:45] TOK-3 949dfb991 푸시 완료 — mark done 하세요. 167개 누락은 TOK-4 로 지시(아래) · 다음 확인 16:30",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-26 15:51:59",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴2 🔵0 🟡2 — 즉시: 반영 어긋남 · 코드↔설계도; 반영 어긋남 · 화면 생성물 신선도 · 묶음: 사건×2 (상세 python -m studio.chkmon show)",
+   "actor": "사람",
+   "sid": "",
+   "req": "r7eee51"
+  },
+  {
+   "ts": "2026-11-26 15:52:55",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack r7eee51 — 코드↔설계도 = 정비 TOK-4 진행 중(16:30 재확인) · 신선도·사건 코드검증 완료 · 연료(재고 0)는 3. fuel1030 24:00 진행",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r7eee51"
+  },
+  {
+   "ts": "2026-11-26 15:55:40",
+   "bid": "maint1126token",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🟧정비 TOK-4 커밋 53d6d5b1b(미푸시 — 푸시는 이부장): 시험 파일 중간 main → 빠른 묶음 경계(LIFEINFO_FAST_TESTS=1 일 때만) · 진짜 main 은 파일 끝 · run_checks.py 가 환경변수를 켜 매 턴 654개 그대로(실측 Ran 654, stderr 163자, +33초 없음) · selfcheck 29) 전체 826개(실패면 🔴+시험 이름, 로그 data/_selfcheck_fulltests.log) · 옮긴 뒤 뒤쪽 172개 실패 0건(스크립트 전체 Ran 826 OK) → 실패 이름 목록 없음 · 시험 3 · discover OK · enginemap 🔴0 · validate FAIL 0 · pre-push 는 건드리지 않음(밀 때마다 느려지고 급한 push 를 막을 수 있어 selfcheck 로). 재발방지: 시험 구조 시험이 진짜 main 이 맨 끝인지 매번 확인 · 남은 구멍: selfcheck 가 안 도는 날엔 뒤쪽 시험도 안 돈다(selfcheck 실행 빈도에 묶임) · 시험 로그 1.7MB 덮어쓰기. 다음: 푸시 확인 뒤 TOK-4 mark done(16:30 확인 시각).",
+   "actor": "정비",
+   "sid": "330b96b0"
   }
  ],
- "updated": "2026-12-10 15:37:03"
+ "updated": "2026-12-10 15:55:58"
 }

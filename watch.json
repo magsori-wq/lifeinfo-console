@@ -50366,8 +50366,10 @@
    "due": "2026-12-10",
    "cmd": "curl -s -A Mozilla/5.0 <D4-18 라이브 주소> | grep -c '최대 3만 원'",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-10",
+   "result": "verify 검수: 라이브 「최대 3만 원」·「1인당 100만 원」 반영·제목 불변·교차링크 3개 일치(12-10 15:4x)"
   },
   {
    "id": "fix-d418-draft-1210",
@@ -50393,6 +50395,28 @@
    "by": "이부장",
    "done_at": "2026-12-10",
    "result": "운영콘솔 전자결재함에서 사장님 승인"
+  },
+  {
+   "id": "photo-reuse-gate-1210",
+   "added": "2026-12-10",
+   "what": "글 사이 인스타·쓰레드 카드 사진 재사용 검사 — 정비 지시 검토(D4-18 사례, 주간 한도 보며)",
+   "due": "2026-12-14",
+   "cmd": "python -m studio.threadimg",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-D4-18-1210",
+   "added": "2026-12-10",
+   "what": "D4-18 승인 후 원고 4줄 수정(1a6467e75): go 도장 sha 5662bb84 ≠ 현재 초안 sha 4f465103, V0 기록은 수정 전 해시 — 수정분 재검·승인 근거 확인 필요",
+   "due": "2026-12-10",
+   "cmd": "python -m studio.v0check gate --code D4-18",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-10",
+   "result": "발행 뒤 수정이라 지문 불일치는 예상된 상태 — 수정은 사장님 CP 승인(approve-d4-18-b1fb0a, fp 일치) · loopcheck 에 D4-18 없음 · 네이버·인스타·쓰레드에 수정 전 문구 0건"
   }
  ]
 }
