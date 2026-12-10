@@ -49961,9 +49961,11 @@
    "due": "2026-12-10",
    "cmd": "승인: 사진 4장 내려받기 (E1-08·B4-47)",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
-   "by": "이부장"
+   "by": "이부장",
+   "done_at": "2026-12-10",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
   },
   {
    "id": "xlink-b447",
@@ -49982,9 +49984,11 @@
    "due": "2026-12-10",
    "cmd": "승인: 사진 1장 내려받기 (C4-16)",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
-   "by": "이부장"
+   "by": "이부장",
+   "done_at": "2026-12-10",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
   },
   {
    "id": "xlink-attend-rule-1210",
@@ -50013,6 +50017,16 @@
    "what": "fuel1030 B칸(세금·금융) 오후 재확인 — 국세청 보도 목록·금융위 보도 목록 재확인, 행안부 지방세 URL 은 교체 필요",
    "due": "2026-12-10",
    "cmd": "python tools/aside_read.py https://www.nts.go.kr/nts/na/ntt/selectNttList.do?mi=2201&bbsId=1028 --frames --wait 8",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석"
+  },
+  {
+   "id": "fuel1030-final-1210",
+   "added": "2026-12-10",
+   "what": "fuel1030 최종 보고 — 루틴6 C·D·E, 루틴4 F·엔터·G·H·B 부족분 24:00 결과(채운 편수·막힌 경로)를 batchboard 에 mark",
+   "due": "2026-12-10",
+   "cmd": "python -m studio.batchboard show",
    "owner": "claude",
    "state": "todo",
    "by": "3.분석"
