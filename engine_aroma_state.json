@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10 13:52:13",
+ "at": "2026-12-10 14:12:49",
  "errors": [],
  "rows": [
   {
@@ -24,7 +24,7 @@
    "code": "AM-DG-032",
    "approvals": [],
    "title": "TGA후보작스팀가격",
-   "last_file_at": "2026-12-10 12:44",
+   "last_file_at": "2026-12-10 14:12",
    "stage": "v0",
    "label": "V0 단계",
    "detail": "_v0_AM-DG-032_20261210.md · 판정 미확인"
@@ -32,8 +32,8 @@
   {
    "code": "AM-PE-032",
    "approvals": [],
-   "title": "둠스데이듄러닝타임예매율",
-   "last_file_at": "2026-12-10 12:44",
+   "title": "seg1",
+   "last_file_at": "2026-12-10 13:54",
    "stage": "v0",
    "label": "V0 단계",
    "detail": "_v0_AM-PE-032_20261210.md · 판정 미확인"
@@ -295,7 +295,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-10 13:51:52",
+   "last_at": "2026-12-10 13:52:53",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -334,7 +334,7 @@
    "last_at": "",
    "src": "tick owed(aroma 건)",
    "today_n": null,
-   "note": "aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 13회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
+   "note": "aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 16회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
    "at_node": ""
   },
   {
@@ -342,7 +342,7 @@
    "node": "이대리 🙋·⏸·👤 → 이부장 즉시",
    "last_at": "2026-12-10 12:51:23",
    "src": "now_log(bid=aroma)",
-   "today_n": 30,
+   "today_n": 31,
    "note": "횟수는 전체 세션",
    "at_node": ""
   },
@@ -369,7 +369,7 @@
   "who": "이대리",
   "state": "대기",
   "jobs": 0,
-  "last_min": 39,
+  "last_min": 60,
   "cur": "이부장 ack r5ecec0 — 결재함 4건 상정됨·사장님께 ",
   "lvl": "ok"
  },
@@ -380,37 +380,37 @@
    {
     "code": "AM-BO-025",
     "title": "",
-    "min": 3731,
+    "min": 3751,
     "lvl": "ok"
    },
    {
     "code": "AM-BO-026",
     "title": "기프트 넷플릭스첫주순위 3회전따라잡기",
-    "min": 66,
+    "min": 86,
     "lvl": "ok"
    },
    {
     "code": "AM-DG-032",
     "title": "TGA후보작스팀가격",
-    "min": 68,
+    "min": 0,
     "lvl": "ok"
    },
    {
     "code": "AM-PE-032",
-    "title": "둠스데이듄러닝타임예매율",
-    "min": 68,
+    "title": "seg1",
+    "min": 18,
     "lvl": "ok"
    },
    {
     "code": "AM-SP-035",
     "title": "",
-    "min": 4645,
+    "min": 4665,
     "lvl": "ok"
    },
    {
     "code": "AM-SP-038",
     "title": "챔피언스리그6차전결과한국선수4팀",
-    "min": 63,
+    "min": 83,
     "lvl": "ok"
    }
   ],
@@ -1087,7 +1087,7 @@
   "today": "2026-12-10",
   "done_today": 0,
   "published_today": 0,
-  "boss_wait": 3,
+  "boss_wait": 0,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1111,7 +1111,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 39,
+   "last_min": 60,
    "cur": "이부장 ack r5ecec0 — 결재함 4건 상정됨·사장님께 ",
    "lvl": "ok"
   },
@@ -1126,7 +1126,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 39,
+   "last_min": 60,
    "cur": "이부장 ack r5ecec0 — 결재함 4건 상정됨·사장님께 ",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1147,7 +1147,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 3건"
+   "state": "대기"
   }
  ],
  "suppliers": [
@@ -1155,7 +1155,7 @@
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
    "ran": true,
-   "at": "12:49",
+   "at": "14:12",
    "today": 4,
    "lvl": "ok",
    "order": null,
@@ -1182,41 +1182,19 @@
    ]
   }
  ],
- "approvals": [
-  {
-   "kind": "aroma",
-   "id": "aroma-dg032-1210",
-   "what": "【권고】AM-DG-032 새 글 게시(디지털, 홈판형) 「더 게임 어워드 2026 후보작 스팀 가격, 007 디럭스가 본편보다 싸다」. 【근거】",
-   "by": "이대리",
-   "waited": ""
-  },
-  {
-   "kind": "aroma",
-   "id": "aroma-bo026-1210",
-   "what": "【권고】AM-BO-026 새 글 게시(방송·OTT, 홈판형) 「기프트 드라마 넷플릭스 첫 주 7위, 집계 7일 중 이틀만 공개됐다」. 【근거】넷",
-   "by": "이대리",
-   "waited": ""
-  },
-  {
-   "kind": "aroma",
-   "id": "aroma-sp038-1210",
-   "what": "【권고】AM-SP-038 새 글 게시(스포츠, 홈판형) 「챔피언스리그 결과 바이에른 3-5 패, 포르투는 리버풀 잡고 14위」. 【근거】UEFA",
-   "by": "이대리",
-   "waited": ""
-  }
- ],
+ "approvals": [],
  "edits": [],
  "today_events": [
+  {
+   "code": "AM-PE-032",
+   "stage": "proc",
+   "at": "2026-12-10 12:41:31",
+   "src": "파일 수정 시각"
+  },
   {
    "code": "AM-SP-038",
    "stage": "proc",
    "at": "2026-12-10 12:49:21",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-BO-026",
-   "stage": "proc",
-   "at": "2026-12-10 12:46:26",
    "src": "파일 수정 시각"
   },
   {
@@ -1226,16 +1204,34 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-PE-032",
+   "code": "AM-BO-026",
    "stage": "proc",
-   "at": "2026-12-10 12:41:31",
+   "at": "2026-12-10 12:46:26",
    "src": "파일 수정 시각"
   },
   {
    "code": "aroma-pe032-1210",
    "stage": "boss",
-   "at": "",
-   "src": "watch done_at(날짜뿐)"
+   "at": "2026-12-10 13:52:21",
+   "src": "결재 커밋 시각"
+  },
+  {
+   "code": "aroma-dg032-1210",
+   "stage": "boss",
+   "at": "2026-12-10 13:54:44",
+   "src": "결재 커밋 시각"
+  },
+  {
+   "code": "aroma-bo026-1210",
+   "stage": "boss",
+   "at": "2026-12-10 13:53:58",
+   "src": "결재 커밋 시각"
+  },
+  {
+   "code": "aroma-sp038-1210",
+   "stage": "boss",
+   "at": "2026-12-10 13:53:19",
+   "src": "결재 커밋 시각"
   }
  ],
  "incidents": [],
@@ -1271,7 +1267,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-10 13:51:52",
+     "chip": "2026-12-10 13:52:53",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1296,13 +1292,13 @@
      "head": "TOWER_OWED",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 13회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
+     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 16회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
     },
     {
      "head": "ASIDE_ALERT",
      "lvl": "ok",
      "chip": "2026-12-10 12:51:23",
-     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 30회 · 횟수는 전체 세션"
+     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 31회 · 횟수는 전체 세션"
     },
     {
      "head": "ROUTINE_DONE",
