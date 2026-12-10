@@ -50441,8 +50441,10 @@
    "due": "2026-12-10",
    "cmd": "python -m studio.osmu_manifest table --code E1-08",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-10",
+   "result": "게시 DgxL4T1EiJa · curl 200 · og:image 첨부 이미지(profile_pic 아님, 별도 검수) · 이과장 실사진 확인"
   },
   {
    "id": "approve-e108-threads-1210",
@@ -50484,8 +50486,10 @@
    "due": "2026-12-11",
    "cmd": "python -m studio.autoflow | grep C4-16",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-10",
+   "result": "게시 DgxMp71kte8 · curl 200 · 원고 블로그·네이버 주소 · 사진 3,277,729 B 1개(승인분 크기 일치, 별도 검수)"
   },
   {
    "id": "verify-A1-32-1210",
@@ -50528,6 +50532,38 @@
    "what": "?m=1 검사 병합(0f069e3ce) 뒤 첫 crawl_watch 실행 확인 — 새 REDIRECT_ERROR 🔴 없음·?m=1 조회(최대 25회) 기록",
    "due": "2026-12-11",
    "cmd": "gh run list -R magsori-wq/lifeinfo-source --workflow crawl-watch.yml --limit 3  (결과는 verify 에이전트로 로그 확인)",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "xlink-c416-1211",
+   "added": "2026-12-10",
+   "what": "C4-16 자가도뇨 카테터 지원금 인상 — 블로그 본문에 쓰레드(DgxMp71kte8) 교차링크 확인(TW1206-3 마감 전 마지막 칸)",
+   "due": "2026-12-11",
+   "cmd": "verify 에이전트로 C4-16 라이브 본문에서 DgxMp71kte8 확인, 없으면 이과장 교차링크 지시",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "maint1210th-merge",
+   "added": "2026-12-10",
+   "what": "maint1210th(쓰레드 게시 틀) 2번째 커밋 보고 받으면 verify 검수·병합 — 다음 쓰레드 게시(12-11) 전까지",
+   "due": "2026-12-11",
+   "cmd": "git log --oneline -3 maint/maint1210th  뒤 verify 에이전트 검수 → 병합·push",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-10",
+   "result": "병합·push 0c1c8d4a6"
+  },
+  {
+   "id": "th-post-tpl-live-1211",
+   "added": "2026-12-10",
+   "what": "병합한 쓰레드 게시 틀의 첫 실사용 확인 — 스크립트가 도는지(문법), 게시 뒤 data/_th_url.py 가 주소를 읽는지(프로필 피드가 안 열릴 수 있음)",
+   "due": "2026-12-12",
+   "cmd": "다음 쓰레드 게시 보고에서 두 가지 확인, 보고에 없으면 이과장에게 한 줄 질문",
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
