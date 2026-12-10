@@ -22279,7 +22279,38 @@
    "actor": "사람",
    "sid": "",
    "req": "r64d4e9"
+  },
+  {
+   "ts": "2026-11-26 15:35:47",
+   "bid": "maint1126token",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "TOK-2 완료(커밋 7efd14e8b main, push 뒤 mark done) · 정비가 studio/batchboard.py 에 receipt 서브명령 추가: python -m studio.batchboard receipt --id <배치> --what <무엇> --next <HH:MM> → now_log 에 접수 줄(actor 이부장, 머리 [이부장 접수 HH:MM]) + stdout 에 「SendMessage 문안: … · 답장 불필요」 · is_tower_session 아니면 거부(rc 3)·없는 배치 거부(rc 2) · 시험 3개(임시 보드): 쓴 줄을 towertick._loop_acked 가 접수로 읽음(False→True) · Ran 1087 tests OK · enginemap 🔴 없음 · validate FAIL 0 · 이부장 사용법: 접수 때 SendMessage 대신 receipt 한 줄 → 출력 문안을 그대로 보냄 · 남은 구멍: _loop_acked 는 actor 무관하게 그 머리만 봐도 접수로 읽음(다른 세션 자기 접수 가능, 안 고침) · 다음 TOK-3",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-26 15:36:14",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack r64d4e9 — 🔵 결재 2건 사장님 대기 · 🟡 묶음 기존 처리분",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r64d4e9"
+  },
+  {
+   "ts": "2026-11-26 15:36:28",
+   "bid": "maint1126token",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "[이부장 접수 15:37] TOK-1 db29c61c6 확인 — 단위시험 821 OK·enginemap 0·NEVER_DELAY 목록 확인 · origin 푸시 완료 → mark done 하시오 · TOK-2·3 계속",
+   "actor": "이부장",
+   "sid": "a7dca46f"
   }
  ],
- "updated": "2026-12-10 15:35:23"
+ "updated": "2026-12-10 15:37:03"
 }
