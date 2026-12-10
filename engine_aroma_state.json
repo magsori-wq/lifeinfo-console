@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10 14:40:15",
+ "at": "2026-12-10 14:44:53",
  "errors": [],
  "rows": [
   {
@@ -15,7 +15,7 @@
    "code": "AM-DG-032",
    "approvals": [],
    "title": "TGA후보작스팀가격",
-   "last_file_at": "2026-12-10 14:12",
+   "last_file_at": "2026-12-10 14:42",
    "stage": "v0",
    "label": "V0 단계",
    "detail": "_v0_AM-DG-032_20261210.md · 판정 미확인"
@@ -126,8 +126,8 @@
     "cards": [
      {
       "id": "aroma-threads-pe032-1210",
-      "state": "todo",
-      "done_at": "",
+      "state": "done",
+      "done_at": "2026-12-10",
       "slot": "",
       "today": true,
       "off": true,
@@ -270,7 +270,7 @@
    {
     "code": "AM-PE-032",
     "slot": "슬롯 시각을 못 읽음",
-    "state": "todo",
+    "state": "done",
     "posted": false,
     "posted_at": "",
     "tz": "",
@@ -299,7 +299,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-10 14:39:57",
+   "last_at": "2026-12-10 14:44:27",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -373,7 +373,7 @@
   "who": "이대리",
   "state": "대기(보고 완료·다음 지시 기다림)",
   "jobs": 0,
-  "last_min": 12,
+  "last_min": 17,
   "cur": "쓰레드 판정 3건 완료(PE-032 해당→aroma-threa",
   "lvl": "ok"
  },
@@ -384,19 +384,19 @@
    {
     "code": "AM-BO-025",
     "title": "",
-    "min": 3779,
+    "min": 3783,
     "lvl": "ok"
    },
    {
     "code": "AM-DG-032",
     "title": "TGA후보작스팀가격",
-    "min": 28,
+    "min": 2,
     "lvl": "ok"
    },
    {
     "code": "AM-SP-035",
     "title": "",
-    "min": 4693,
+    "min": 4697,
     "lvl": "ok"
    }
   ],
@@ -447,9 +447,14 @@
      "at": ""
     }
    ],
-   "wait": [],
-   "state": "active",
-   "label": "가동"
+   "wait": [
+    {
+     "code": "AM-PE-032",
+     "title": "AM-PE-032 쓰레드 원고 (제안, 결재 전)"
+    }
+   ],
+   "state": "waiting",
+   "label": "대기(승인·게시 전)"
   },
   "naver": {
    "done": [
@@ -1088,7 +1093,7 @@
   "today": "2026-12-10",
   "done_today": 3,
   "published_today": 3,
-  "boss_wait": 2,
+  "boss_wait": 0,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1112,7 +1117,7 @@
    "who": "이대리",
    "state": "대기(보고 완료·다음 지시 기다림)",
    "jobs": 0,
-   "last_min": 12,
+   "last_min": 17,
    "cur": "쓰레드 판정 3건 완료(PE-032 해당→aroma-threa",
    "lvl": "ok"
   },
@@ -1127,7 +1132,7 @@
    "who": "이대리",
    "state": "대기(보고 완료·다음 지시 기다림)",
    "jobs": 0,
-   "last_min": 12,
+   "last_min": 17,
    "cur": "쓰레드 판정 3건 완료(PE-032 해당→aroma-threa",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1148,7 +1153,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 2건"
+   "state": "대기"
   }
  ],
  "suppliers": [
@@ -1156,7 +1161,7 @@
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
    "ran": true,
-   "at": "14:25",
+   "at": "14:42",
    "today": 4,
    "lvl": "ok",
    "order": null,
@@ -1183,34 +1188,19 @@
    ]
   }
  ],
- "approvals": [
-  {
-   "kind": "aroma",
-   "id": "aroma-dg032b-1210",
-   "what": "【권고】AM-DG-032 「더 게임 어워드 2026 후보작 스팀 가격, 007 디럭스가 본편보다 싸다」 게시 — 다시 승인 부탁드립니다. 앞 카",
-   "by": "이대리",
-   "waited": ""
-  },
-  {
-   "kind": "aroma",
-   "id": "aroma-threads-pe032-1210",
-   "what": "【권고】AM-PE-032 둠스데이·듄 같은 날 개봉 글을 @magsori8975 쓰레드에 공유(이대리 게시, 이미지 없음). 원고: 미리보기 그",
-   "by": "이대리",
-   "waited": ""
-  }
- ],
+ "approvals": [],
  "edits": [],
  "today_events": [
-  {
-   "code": "AM-BO-026",
-   "stage": "proc",
-   "at": "2026-12-10 12:46:26",
-   "src": "파일 수정 시각"
-  },
   {
    "code": "AM-DG-032",
    "stage": "proc",
    "at": "2026-12-10 12:44:26",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-BO-026",
+   "stage": "proc",
+   "at": "2026-12-10 12:46:26",
    "src": "파일 수정 시각"
   },
   {
@@ -1247,6 +1237,18 @@
    "code": "aroma-sp038-1210",
    "stage": "boss",
    "at": "2026-12-10 13:53:19",
+   "src": "결재 커밋 시각"
+  },
+  {
+   "code": "aroma-dg032b-1210",
+   "stage": "boss",
+   "at": "2026-12-10 14:41:31",
+   "src": "결재 커밋 시각"
+  },
+  {
+   "code": "쓰레드 공유 AM-PE-032",
+   "stage": "boss",
+   "at": "2026-12-10 14:41:02",
    "src": "결재 커밋 시각"
   },
   {
@@ -1301,7 +1303,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-10 14:39:57",
+     "chip": "2026-12-10 14:44:27",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1362,13 +1364,13 @@
      "head": "② 오늘 슬롯",
      "chip": "1건",
      "lvl": "amber",
-     "sub": "AM-PE-032 서식 밖 — 사람이 확인(원문: 【권고】AM-PE-032 둠스데이·듄 같은 날 개봉 글을 @magsori8975 쓰레드에 공유(이대리 게시, 이미지 없음). 원고: 미리보기 그대로. 링크 https://blog.naver.com/aroma-mag/) · 읽은 값 슬롯 시각을 못 읽음(결재 대기)"
+     "sub": "AM-PE-032 서식 밖 — 사람이 확인(원문: 【권고】AM-PE-032 둠스데이·듄 같은 날 개봉 글을 @magsori8975 쓰레드에 공유(이대리 게시, 이미지 없음). 원고: 미리보기 그대로. 링크 https://blog.naver.com/aroma-mag/) · 읽은 값 슬롯 시각을 못 읽음(승인됨)"
     },
     {
      "head": "③ AM-PE-032",
-     "chip": "결재 대기",
+     "chip": "승인됨·게시 대기",
      "lvl": "amber",
-     "sub": "결재 카드 대기 중 · 원고 12-10 14:25 · 카드 aroma-threads-pe032-1210(todo)"
+     "sub": "승인됨 — 게시 기록 아직 없음 · 원고 12-10 14:25 · 카드 aroma-threads-pe032-1210(done 12-10)"
     },
     {
      "head": "③ AM-PE-029",
