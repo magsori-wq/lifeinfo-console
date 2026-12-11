@@ -51397,6 +51397,18 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "naverfix-c421-title-1211",
+   "added": "2026-12-11",
+   "what": "C4-21 어린이재활의료기관 네이버 제목만 바꾸기 → 「어린이재활치료 병원 54곳 지정, 집중재활 9세 미만까지」 (권고: 승인 — 지금 블로그 제목과 글자까지 같음 · 실측: 네이버 라이브 제목 대조)",
+   "due": "2026-12-11",
+   "cmd": "【권고】승인 — B5-16 네 채널 뒤 이과장이 기존 글 수정 화면에서 제목만 변경 【근거】네이버·블로그 제목 동일(원문 복사 금지 규칙) · 새 제목 앞말은 실검색어 확인 【위험】게시 직후 글 수정 1회. naverwrite --fix 는 새 글이 하나 더 올라가므로 쓰지 않음",
+   "owner": "user",
+   "verify": "curl -s -A Mozilla 'https://blog.naver.com/PostView.naver?blogId=magsori8975&logNo=224512566057' | grep -o 'og:title. content=.[^>]*'",
+   "kind": "approve",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
