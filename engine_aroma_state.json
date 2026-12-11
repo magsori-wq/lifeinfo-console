@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11 23:25:21",
+ "at": "2026-12-11 23:26:00",
  "errors": [],
  "rows": [
   {
@@ -20,6 +20,23 @@
    "no_preview": false
   },
   {
+   "code": "AM-DG-034",
+   "approvals": [
+    {
+     "id": "aroma-am-dg-034-approve-1211",
+     "state": "todo",
+     "kind": "approve",
+     "at": "2026-12-11"
+    }
+   ],
+   "title": "에픽무료배포스컬앤본즈",
+   "last_file_at": "2026-12-11 23:25",
+   "stage": "boss_wait",
+   "label": "결재 대기",
+   "detail": "aroma-am-dg-034-approve-1211",
+   "no_preview": false
+  },
+  {
    "code": "AM-PE-034",
    "approvals": [
     {
@@ -35,15 +52,6 @@
    "label": "결재 대기",
    "detail": "aroma-am-pe-034-approve-1211",
    "no_preview": false
-  },
-  {
-   "code": "AM-DG-034",
-   "approvals": [],
-   "title": "에픽무료배포스컬앤본즈",
-   "last_file_at": "2026-12-11 23:24",
-   "stage": "draft",
-   "label": "초안",
-   "detail": "1개 파일"
   }
  ],
  "old_inflight": [],
@@ -347,7 +355,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-11 23:25:22",
+   "last_at": "2026-12-11 23:25:52",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -410,10 +418,10 @@
   {
    "name": "aromapv 자동 동기",
    "node": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사)",
-   "last_at": "2026-12-11 23:24",
+   "last_at": "2026-12-11 23:25",
    "src": "webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다)",
    "today_n": null,
-   "note": "복사된 미리보기 144개",
+   "note": "복사된 미리보기 145개",
    "at_node": "boss"
   }
  ],
@@ -421,32 +429,31 @@
   "who": "이대리",
   "state": "현장(진행)",
   "jobs": 0,
-  "last_min": 4,
+  "last_min": 5,
   "cur": "23:22 루틴10(Sonnet 첫 회차) 초안 3편(BO-0",
   "lvl": "ok"
  },
  "open_requests": [],
  "nodes": {
-  "draft": [
-   {
-    "code": "AM-DG-034",
-    "title": "에픽무료배포스컬앤본즈",
-    "min": 1,
-    "lvl": "ok"
-   }
-  ],
+  "draft": [],
   "v0": [],
   "boss": [
    {
     "code": "AM-BO-028",
     "title": "KBS연예대상일시MC",
+    "min": 2,
+    "lvl": "ok"
+   },
+   {
+    "code": "AM-DG-034",
+    "title": "에픽무료배포스컬앤본즈",
     "min": 1,
     "lvl": "ok"
    },
    {
     "code": "AM-PE-034",
     "title": "국립발레단호두까기인형가격시간",
-    "min": 1,
+    "min": 2,
     "lvl": "ok"
    }
   ],
@@ -1174,7 +1181,7 @@
   "today": "2026-12-11",
   "done_today": 4,
   "published_today": 4,
-  "boss_wait": 2,
+  "boss_wait": 3,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1198,7 +1205,7 @@
    "who": "이대리",
    "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 4,
+   "last_min": 5,
    "cur": "23:22 루틴10(Sonnet 첫 회차) 초안 3편(BO-0",
    "lvl": "ok"
   },
@@ -1213,7 +1220,7 @@
    "who": "이대리",
    "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 4,
+   "last_min": 5,
    "cur": "23:22 루틴10(Sonnet 첫 회차) 초안 3편(BO-0",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1234,7 +1241,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 2건"
+   "state": "결재 대기 3건"
   }
  ],
  "suppliers": [
@@ -1242,7 +1249,7 @@
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
    "ran": true,
-   "at": "23:24",
+   "at": "23:25",
    "today": 8,
    "lvl": "ok",
    "order": null,
@@ -1287,22 +1294,17 @@
    "what": "【권고】AM-BO-028 2026 KBS 연예대상 12월 26일 밤 9시 20분, MC 신동엽·성시경·나연 — 게시 승인 【근거】자동완성(202",
    "by": "이대리",
    "waited": ""
+  },
+  {
+   "kind": "aroma",
+   "id": "aroma-am-dg-034-approve-1211",
+   "what": "【권고】AM-DG-034 에픽게임즈 무료배포 스컬 앤 본즈 디럭스, 12월 18일 새벽 1시까지 — 게시 승인 【근거】자동완성(에픽게임즈 무료배",
+   "by": "이대리",
+   "waited": ""
   }
  ],
  "edits": [],
  "today_events": [
-  {
-   "code": "AM-BO-027",
-   "stage": "proc",
-   "at": "2026-12-11 09:10:45",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-PE-034",
-   "stage": "proc",
-   "at": "2026-12-11 23:23:59",
-   "src": "파일 수정 시각"
-  },
   {
    "code": "AM-DG-033",
    "stage": "proc",
@@ -1316,9 +1318,15 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-BO-028",
+   "code": "AM-PE-033",
    "stage": "proc",
-   "at": "2026-12-11 23:24:59",
+   "at": "2026-12-11 09:10:45",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-BO-027",
+   "stage": "proc",
+   "at": "2026-12-11 09:10:45",
    "src": "파일 수정 시각"
   },
   {
@@ -1328,15 +1336,21 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-PE-033",
+   "code": "AM-BO-028",
    "stage": "proc",
-   "at": "2026-12-11 09:10:45",
+   "at": "2026-12-11 23:24:59",
    "src": "파일 수정 시각"
   },
   {
    "code": "AM-SP-031",
    "stage": "proc",
    "at": "2026-12-11 23:24:59",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-PE-034",
+   "stage": "proc",
+   "at": "2026-12-11 23:23:59",
    "src": "파일 수정 시각"
   },
   {
@@ -1427,7 +1441,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-11 23:25:22",
+     "chip": "2026-12-11 23:25:52",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1469,8 +1483,8 @@
     {
      "head": "aromapv 자동 동기",
      "lvl": "ok",
-     "chip": "2026-12-11 23:24",
-     "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 144개"
+     "chip": "2026-12-11 23:25",
+     "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 145개"
     }
    ]
   },
