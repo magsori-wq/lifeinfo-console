@@ -51628,12 +51628,12 @@
   {
    "id": "recur-merge-wipe-1218",
    "added": "2026-12-11",
-   "what": "병합이 미저장 기록을 되돌린 사고(12-11 18:02) — 안전 병합 도구 반영·재발 0 확인",
+   "what": "재발확인(maint1211root 안전 병합): 병합 뒤 미저장 파일이 되돌아간 일이 없는지 — 새 refs/recover/premerge-* 와 .git/syncorigin_unresolved.json 표지 확인, 이부장이 날 것 git merge 대신 safemerge 를 쓰는지(reflog)",
    "due": "2026-12-18",
-   "cmd": "git for-each-ref refs/recover; python -m studio.batchboard order --id maint1211root",
+   "cmd": "git for-each-ref refs/recover; ls .git/syncorigin_unresolved.json; git reflog -n 40",
    "owner": "claude",
    "state": "todo",
-   "by": "이부장"
+   "by": "정비"
   },
   {
    "id": "claudemd-slim-stage2-1218",
@@ -51673,6 +51673,26 @@
    "what": "12-11 색인 전수 inspect 완주 뒤: 색인 수·재크롤 변화 확인(PASS 0편은 매칭 오류 의심) + boostexp snap 으로 24편 새로 재고 일일 기록 보정",
    "due": "2026-12-12",
    "cmd": "python -m studio.boostexp snap",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "recur-seodesc-shared-1218",
+   "added": "2026-12-11",
+   "what": "seodesc scan 이 공통 설명(shared)을 미입력으로 세는지 확인",
+   "due": "2026-12-18",
+   "cmd": "python -m studio.seodesc scan --only E4-22",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "recheck-rg-gaps-1213",
+   "added": "2026-12-11",
+   "what": "재발 관문 틈 4곳 수정 뒤 페이블 재검증(통과 판정 줄) — 그 전까지 CODE_UNVERIFIED ee5d3ce31·bc1745cc7·d86494af9 는 정상 알림",
+   "due": "2026-12-13",
+   "cmd": "python -m studio.batchboard order --id maint1211root",
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
