@@ -1,7 +1,23 @@
 {
- "at": "2026-12-12 02:27:24",
+ "at": "2026-12-12 02:28:15",
  "errors": [],
  "rows": [
+  {
+   "code": "AM-PE-034",
+   "approvals": [
+    {
+     "id": "aroma-am-pe-034-approve-1211",
+     "state": "done",
+     "kind": "approve",
+     "at": "2026-12-12"
+    }
+   ],
+   "title": "국립발레단호두까기인형가격시간",
+   "last_file_at": "2026-12-11 23:24",
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 8ed354b89"
+  },
   {
    "code": "AM-BO-028",
    "approvals": [
@@ -34,23 +50,6 @@
    "stage": "boss_wait",
    "label": "결재 대기",
    "detail": "aroma-am-dg-034-approve-1211",
-   "no_preview": false
-  },
-  {
-   "code": "AM-PE-034",
-   "approvals": [
-    {
-     "id": "aroma-am-pe-034-approve-1211",
-     "state": "todo",
-     "kind": "approve",
-     "at": "2026-12-11"
-    }
-   ],
-   "title": "국립발레단호두까기인형가격시간",
-   "last_file_at": "2026-12-11 23:24",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-pe-034-approve-1211",
    "no_preview": false
   }
  ],
@@ -355,7 +354,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-12 02:26:59",
+   "last_at": "2026-12-12 02:27:59",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -429,7 +428,7 @@
   "who": "이대리",
   "state": "대기",
   "jobs": 0,
-  "last_min": 128,
+  "last_min": 129,
   "cur": "[00:20 접수] 루틴10 점검 PASS 4/4 · asid",
   "lvl": "ok"
  },
@@ -441,24 +440,25 @@
    {
     "code": "AM-BO-028",
     "title": "KBS연예대상일시MC",
-    "min": 183,
+    "min": 184,
     "lvl": "ok"
    },
    {
     "code": "AM-DG-034",
     "title": "에픽무료배포스컬앤본즈",
-    "min": 182,
-    "lvl": "ok"
-   },
-   {
-    "code": "AM-PE-034",
-    "title": "국립발레단호두까기인형가격시간",
     "min": 183,
     "lvl": "ok"
    }
   ],
   "deploy": [],
-  "publish": [],
+  "publish": [
+   {
+    "code": "AM-PE-034",
+    "title": "국립발레단호두까기인형가격시간",
+    "min": 0,
+    "lvl": "ok"
+   }
+  ],
   "osmu": []
  },
  "channels": {
@@ -1167,7 +1167,11 @@
      "url": "https://blog.naver.com/aroma-mag/224454765191"
     }
    ],
-   "wait": []
+   "wait": [
+    {
+     "code": "AM-PE-034"
+    }
+   ]
   }
  },
  "topics": [],
@@ -1181,7 +1185,7 @@
   "today": "2026-12-12",
   "done_today": 0,
   "published_today": 0,
-  "boss_wait": 4,
+  "boss_wait": 3,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1205,7 +1209,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 128,
+   "last_min": 129,
    "cur": "[00:20 접수] 루틴10 점검 PASS 4/4 · asid",
    "lvl": "ok"
   },
@@ -1220,7 +1224,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 128,
+   "last_min": 129,
    "cur": "[00:20 접수] 루틴10 점검 PASS 4/4 · asid",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1241,7 +1245,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 4건"
+   "state": "결재 대기 3건"
   }
  ],
  "suppliers": [
@@ -1274,13 +1278,6 @@
  "approvals": [
   {
    "kind": "aroma",
-   "id": "aroma-am-pe-034-approve-1211",
-   "what": "【권고】AM-PE-034 국립발레단 호두까기인형 서울 공연 12월 27일까지, 가격 1만~12만원 — 게시 승인 【근거】자동완성(서울·예매·캐스",
-   "by": "이대리",
-   "waited": ""
-  },
-  {
-   "kind": "aroma",
    "id": "aroma-am-bo-028-approve-1211",
    "what": "【권고】AM-BO-028 2026 KBS 연예대상 12월 26일 밤 9시 20분, MC 신동엽·성시경·나연 — 게시 승인 【근거】자동완성(202",
    "by": "이대리",
@@ -1302,7 +1299,14 @@
   }
  ],
  "edits": [],
- "today_events": [],
+ "today_events": [
+  {
+   "code": "AM-PE-034",
+   "stage": "boss",
+   "at": "2026-12-12 02:27:53",
+   "src": "결재 커밋 시각"
+  }
+ ],
  "incidents": [],
  "stage_of": {},
  "design_signals": [],
@@ -1336,7 +1340,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-12 02:26:59",
+     "chip": "2026-12-12 02:27:59",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
