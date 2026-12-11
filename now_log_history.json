@@ -24888,7 +24888,261 @@
    "what": "[이부장 접수 13:33] B4-19 네이버 정정 Aside 연결 끊김(미저장·라이브 무변경) 보고 · 다음 확인 이부장이 Aside 연결 실측 후 13:45까지 복구 경로 통지",
    "actor": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-27 13:35:13",
+   "bid": "maint1127verify",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "✅ 🟧정비 MV-4 커밋 c0699812b(push 대기·이부장). 누가 정비 · 언제 11-27 13:3x~14:0x · 어디서 studio/pubtrigger.py(신규)·studio/bashguard.py·tools/pubgo.py·wiring·enginemap·설계도 마디 PT · 무엇: 원인 실측 — 이과장 pubready 12:21:37 끝(run 없음, 판정 정확) → 이부장 run 45933715448 12:21:43 → 이과장 12:23:07 재측정 없이 맨 gh workflow run(run 45933863804 실패·라이브 영향 없음). pubready 가 아니라 점검~트리거 사이 90초 구멍 · 맨 gh 는 pubgo 가드 우회 · pubgo 장부가 세션별 임시폴더. 어떻게: bashguard 가 gh workflow run publish.yml 명령 순간 진행 중·대기 run + 120초 장부(코드 무관·data/ 공용) 재측정 → PUBLISH_BUSY 로 막음. inputs 대조는 불가(runs API inputs 없음 실측·제목 전부 동일) → 발행 run 전체로 막음(더 엄격). 재현 테스트: test_a236_timeline(T0+6 트리거 통과 → T0+90 맨 gh 막힘) 포함 7/7 OK · unittest 1099 OK · enginemap 🔴0 · 배선 48 정상 · validate_db FAIL 0 · 일반 명령 훅 0.23초. 재발방지: 트리거 순간 재측정 · 공용 장부 · 남은 구멍: Claude Code 밖 사장님 PowerShell 직접 트리거·approve_server 직접 발행(directpub)은 장부 안 씀(pubready·잠금 파일이 별도 방어), gh 조회 실패 시 통과. 참고: 보드에 MV-4 항목이 없어(MV-1·MV-3 todo 는 MV-2 커밋에 이미 포함) mark 할 code 지정 필요",
+   "actor": "정비",
+   "sid": "330b96b0",
+   "req": "rc0d80b"
+  },
+  {
+   "ts": "2026-11-27 13:36:17",
+   "bid": "maint1127verify",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 13:36] MV-4 A2-36 이중 트리거 수리 커밋 c0699812b · 다음 확인 이부장 verify 검수·push 14:00 전 · MV-1·MV-3 은 MV-2 커밋 근거로 정비가 mark done, MV-4 는 batchboard now 로 기록",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-27 13:38:07",
+   "bid": "maint1127verify",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🟧정비 MV-4 실측: 재현 시험 test_a236_timeline — T0+6s 이부장 트리거 통과·T0+90s 이과장 맨 gh → ⛔ PUBLISH_BUSY 막힘 · test_pubtrigger 7/7 OK · 전체 1099 OK · 커밋 c0699812b(push 대기·이부장 verify)",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-27 13:38:40",
+   "bid": "maint1127nwgate",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🟧정비 복창: naverwrite 새 글 게시 진입점에 ⑥ 결재 도장 관문(기존 pubready/asidequeue.gate 판정 재사용) — 없으면 exit 2 · 정정은 첫 줄 「정정」+결재 카드 done 통과 · 설계도 먼저·시험 3건(A2-36 통과·가짜 거부·B4-19 정정 통과)·falsepos 한 줄 · 착수 13:40",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-27 13:39:06",
+   "bid": "livefix1019",
+   "code": "",
+   "title": "",
+   "owner": "이과장(작업 세션)",
+   "what": "⏸ 대기 — 🟦이과장 13:4x 지시서 다시 읽음(39일 미갱신, 2/4). 남은 LF-3 출처박스·LF-4 교차링크는 대상 편 목록이 지시서에 없고 10-19 근거 문서 기준이라 지금도 유효한지 확인 못 함 · 지금 우선은 pub1127a236 A2-36 4채널(17:00 마감, 네이버 허용 a236-naver-allow-1127 대기) · 🙋 이부장 요청: LF-3·LF-4 를 계속할지·대상 편을 갱신된 지시서로 주십시오. 재발방지: 오래된 지시서는 대상 재확인 뒤에만 라이브 수정 · 남은 구멍: 없음",
+   "actor": "이과장",
+   "sid": "c36eea8e",
+   "req": "r95be83"
+  },
+  {
+   "ts": "2026-11-27 13:39:22",
+   "bid": "themealt1120b",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "⏸ 대기 — 🟦이과장 13:4x 지시서 다시 읽음(1/2). 남은 1건은 제목상 48h 판독(이부장 몫)으로 읽힘 — 이과장 몫 남은 일이 있는지 확인 못 함 · 🙋 이부장 요청: 이과장 몫이 남았으면 지시서 갱신해 주십시오. 재발방지: 없음 · 남은 구멍: 없음",
+   "actor": "이과장",
+   "sid": "c36eea8e",
+   "req": "r586404"
+  },
+  {
+   "ts": "2026-11-27 13:40:38",
+   "bid": "livefix1019",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 13:40] LF-3·LF-4 유효성 확인 요청 · 다음 확인 이부장 실측(에이전트) 후 15:00까지 지시서 갱신 또는 중단 판단",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-27 13:40:47",
+   "bid": "themealt1120b",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 13:40] 남은 1건 이과장 몫 여부 문의 · 다음 확인 남은 건은 48h 판독 = 이부장 몫, 이과장 몫 없음",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-27 13:43:54",
+   "bid": "maint1127nwgate",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "✅ 🟧정비 nwgate 커밋 70c98ca20(push 대기·이부장 verify) — 실측: 새 글 ⑥ 도장 관문은 11-12 MT-34 direct_gate ⑤ 로 이미 있었다. 실데이터 4건(브라우저 실행만 막고): A2-36 exit 0 · 가짜 Z9-99 exit 2(⑤ 결재 없음) · B4-19 --fix --approval approve-b419fix1127 exit 0 · B4-19 --fix(카드 없음) exit 2 fix-approval. 구멍 수리: 정정이 「발행 사실」(MT-41)로 카드 없이 통과하던 것 → naverwrite 는 --approval 필수(대기열은 그대로 — 이부장이 뒤집을 수 있음). 시험 7/7·전체 1106 OK·enginemap 0·validate FAIL 0. 11-27 A2-36 정체 원인은 권한 분류기 → 상시 허용 한 줄은 사장님. 재발방지: 결재 없는 새 글·정정 모두 naverwrite 에서 거부 · 남은 구멍: aside repl 직접 게시는 postlock 도장으로만 막힘(이번 범위 밖)",
+   "actor": "정비",
+   "sid": "330b96b0",
+   "req": "rd16bcd"
+  },
+  {
+   "ts": "2026-11-27 13:44:17",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴0 🔵1 🟡4 — 즉시: 사장님 결재 대기 1건 · 묶음: 에이전트×1 사건×1 반영 감사×1 기타×1 (상세 python -m studio.chkmon show)",
+   "actor": "사람",
+   "sid": "",
+   "req": "r98b6db"
+  },
+  {
+   "ts": "2026-11-27 13:47:31",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴1 🔵0 🟡4 — 즉시: 반영 어긋남 · 화면 생성물 신선도 · 묶음: 에이전트×1 사건×1 반영 감사×1 기타×1 (상세 python -m studio.chkmon show)",
+   "actor": "사람",
+   "sid": "",
+   "req": "rc7b4fe"
+  },
+  {
+   "ts": "2026-11-27 13:48:05",
+   "bid": "maint1127nwgate",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "NW-1 시험 근거 보충: python -m unittest tests.test_naverwrite_gate → Ran 7 tests OK · python -m unittest discover -s tests → Ran 1106 tests OK (skipped=1)",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-27 13:48:28",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack r98b6db — 즉시·묶음 항목 이미 처리(✅3)·fuel 은 3. fuel1030 14:00 보고 대기·A2-36 은 13:46 네이버 게시 지시(결재 approve-a236naver1127)",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r98b6db"
+  },
+  {
+   "ts": "2026-11-27 13:48:46",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack rc7b4fe — 즉시·묶음 항목 이미 처리(✅3)·fuel 은 3. fuel1030 14:00 보고 대기·A2-36 은 13:46 네이버 게시 지시(결재 approve-a236naver1127)",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "rc7b4fe"
+  },
+  {
+   "ts": "2026-11-27 13:50:18",
+   "bid": "pub1127a236",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "naver 게시·기록 완료 — https://blog.naver.com/magsori8975/224494542980 (naver-link 가 자동 보고) · 남음: 쓰레드, 인스타",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-11-27 13:50:55",
+   "bid": "pub1127a236",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "🟦이과장 13:5x A2-36 네이버 게시 완료(naverwrite, 결재 approve-a236naver1127) — https://blog.naver.com/magsori8975/224494542980 · PostView 200·제목 일치·블로그스팟 주소 포함·카드 0·이미지 1·태그 7 유지 · naverfind 로 naver-link 기록 · 다음 인스타",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-11-27 13:52:30",
+   "bid": "pub1127a236",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 13:52] A2-36 네이버 게시 접수 — 이부장 PostView 200·본문 「보훈증명서」·블로그스팟 링크 5회 직접 확인(logNo 224494542980) · 다음 확인 인스타 → 쓰레드 → 교차링크 → 색인요청 17:00 안",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-27 13:53:03",
+   "bid": "maint1127bossask",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🟧정비 복창: ① 설계도 마디 먼저 ② towertick 이 batchboard now 보고 중 「권한 거부·분류기·denied」 낱말 줄을 결재함 재승인 카드(watch kind=approve owner=user, 【무엇이 막혔나】【위험】【재승인하면 실행되는 것】+원문 인용)로 자동 등록 ③ 이부장 Stop 훅이 마지막 답변 「사장님 하실 일」 줄의 「창에…입력」(「」 인용 제외)을 1회 차단 ④ 시험·enginemap·validate ⑤ 경로 커밋 · 착수 13:58",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-27 13:54:32",
+   "bid": "maint1127nwgate",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 13:54] 정비 nwgate 보고 접수 — verify 6/6·원격 반영 확인 후 끝남 처리(13:52) · 다음 확인 없음(끝남)",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-27 13:54:44",
+   "bid": "livefix1019",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 13:54] LF-3 출처박스·LF-4 교차링크 대상 편 목록 없음 보고 접수 — measure 에이전트가 대상 실측 중 · 다음 확인 15:00 까지 대상 편 목록 넣어 지시서 갱신 또는 중단 판정",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-27 13:54:55",
+   "bid": "pub1127a236",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "instagram 게시·기록 완료 — https://www.instagram.com/p/DgO3cYHEfWA/ (naver-link 가 자동 보고) · 남음: 쓰레드",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-11-27 13:55:07",
+   "bid": "pub1127a236",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "🟦이과장 13:5x A2-36 인스타 게시 완료(aside repl, 카드 3장·캡션 663자 일치·공유됨) — https://www.instagram.com/p/DgO3cYHEfWA/ curl 200·og:description 캡션 첫 줄 일치 · insta-link 기록 · 다음 쓰레드",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-11-27 13:58:24",
+   "bid": "pub1127a236",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "threads 게시·기록 완료 — https://www.threads.com/@magsori8975/post/DgO31lZAfcI (naver-link 가 자동 보고) · 남음: 채널은 다 찼다(항목 done 은 다시 찍지 않는다)",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-11-26 15:18:07",
+   "bid": "zz_receipt_test",
+   "actor": "3.",
+   "what": "⏸ 16:00 첫 후보 0편"
+  },
+  {
+   "ts": "2026-11-27 14:01:01",
+   "bid": "themealt1120b",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 14:01] 48h 판독은 이부장 몫 — measure 에이전트 실측 중 · 다음 확인 15:00 판독 결과·이과장 몫 남은 일 유무 통보",
+   "actor": "이부장",
+   "sid": "a7dca46f"
   }
  ],
- "updated": "2026-12-11 13:33:34"
+ "updated": "2026-12-11 14:01:02"
 }

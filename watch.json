@@ -51013,12 +51013,82 @@
   {
    "id": "xlink-a252",
    "added": "2026-12-11",
-   "what": "🔗 A2-52 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code A2-52",
+   "what": "🔗 A2-52 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code A2-52",
    "due": "2026-12-11",
    "cmd": "python studio/blogger.py crosslink --code A2-52",
    "owner": "claude",
    "state": "todo",
    "by": "naver-link"
+  },
+  {
+   "id": "routine8-resume-1217",
+   "added": "2026-12-11",
+   "what": "루틴8(이슈상품 아침) 꺼 둔 상태 — 12-17 01:00 주간 한도 초기화 뒤 켤지 사장님께 여쭙기",
+   "due": "2026-12-17",
+   "cmd": "python -m studio.routinehealth",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "routine5-run-check-1212",
+   "added": "2026-12-11",
+   "what": "루틴5 재가동 확인 — 12-11 22:30 회차가 실제로 돌았고 routinelog 에 보고했는지",
+   "due": "2026-12-12",
+   "cmd": "python -m studio.routinehealth",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "rootcause-ledger-drift-1211",
+   "added": "2026-12-11",
+   "what": "LEDGER_DRIFT 반복 원인 2개를 정비 지시서에 포함: ① reconcile 이 동결 배치 남은 줄(A1-28, 실측 완료)까지 후보로 셈 ② 발행 배치가 「(라이브 발행)」 한 줄에 4채널 후속을 담아 열림/완료가 현실과 어긋남(naver-link 자동 완료는 쓰레드까지만, 교차링크·검색설명 남음)",
+   "due": "2026-12-11",
+   "cmd": "python -m studio.reconcile",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "a252-seodesc-record-1211",
+   "added": "2026-12-11",
+   "what": "A2-52 겨울방학 틈새돌봄 검색설명 기록 누락(라이브 meta 는 있음) — 이과장이 14:30 확인 때까지 기록했는지",
+   "due": "2026-12-11",
+   "cmd": "python -m studio.seodesc scan --only A2-52",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "rootcause-index-todo-1211",
+   "added": "2026-12-11",
+   "what": "정비 지시서에 포함: INDEX_REQUEST_TODO 알림이 gsc_log 기록(이과장이 13:00 에 이미 요청)을 안 보고 뜸 · 직접 게시 모드인데 「Aside 대기열」로 안내함",
+   "due": "2026-12-11",
+   "cmd": "python -m studio.reconcile",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "xlink-f447",
+   "added": "2026-12-11",
+   "what": "🔗 F4-47 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code F4-47",
+   "due": "2026-12-11",
+   "cmd": "python studio/blogger.py crosslink --code F4-47",
+   "owner": "claude",
+   "state": "todo",
+   "by": "naver-link"
+  },
+  {
+   "id": "rootcause-postlock-1211",
+   "added": "2026-12-11",
+   "what": "정비 근본원인: postlock 「판정 불가」 반복(12-03·12-04·12-11) — 직접 게시 도우미가 JS 생성과 실행을 한 명령에 묶음. 생성/실행 2단계 고정+지시서에 표준 꼴. 17:00 후속 뒤 정비 지시서에 포함. 덧: F4-47 인스타 도장 13:41 미소모(게시됨) 확인",
+   "due": "2026-12-11",
+   "cmd": "python -m studio.batchboard order --id pub1211f447",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
