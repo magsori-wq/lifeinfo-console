@@ -51833,8 +51833,10 @@
    "cmd": "【권고】허용 — 12-12 낮 루틴 전에 정비가 루틴4 지침 371·425행과 출입처 문서 해당 줄만 고침. 【근거】docs/여행_출입처_대체목록_20261211.md. 【위험】루틴 지침은 설정 파일이라 잘못 고치면 다음 회차에 영향. 줄 추가만 하고 고친 줄을 보고받음.",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-12",
+   "result": "사장님 채팅 「승인: routine4-source-urls-1212 (여행 글감 루틴의 지침 파일에 출처 목록 주소 ) (폰 탭 02:14)」 02:20 — 이부장 회수 · 폰 승인 회수(이부장 CLI)"
   },
   {
    "id": "verify-follow3-1211",
@@ -52003,6 +52005,16 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "gatesync-push-fail-12120217",
+   "added": "2026-12-12",
+   "what": "게이트 도장 원격 반영 실패 — 러너가 옛 판정을 본다(발행이 V0 미검사로 막힐 수 있음): push 재시도도 실패(syncorigin exit 0): ====================================================\nerror: failed to push some refs to 'https://github.com/magsori-wq/lifeinfo-source.git'\n",
+   "due": "2026-12-12",
+   "cmd": "git status -sb && python -m studio.gatesync",
+   "owner": "claude",
+   "state": "todo",
+   "by": "에이전트"
   }
  ]
 }
