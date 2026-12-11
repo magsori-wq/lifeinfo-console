@@ -1,7 +1,24 @@
 {
- "at": "2026-12-11 23:23:55",
+ "at": "2026-12-11 23:24:17",
  "errors": [],
  "rows": [
+  {
+   "code": "AM-PE-034",
+   "approvals": [
+    {
+     "id": "aroma-am-pe-034-approve-1211",
+     "state": "todo",
+     "kind": "approve",
+     "at": "2026-12-11"
+    }
+   ],
+   "title": "국립발레단호두까기인형가격시간",
+   "last_file_at": "2026-12-11 23:23",
+   "stage": "boss_wait",
+   "label": "결재 대기",
+   "detail": "aroma-am-pe-034-approve-1211",
+   "no_preview": false
+  },
   {
    "code": "AM-BO-028",
    "approvals": [],
@@ -15,15 +32,6 @@
    "code": "AM-DG-034",
    "approvals": [],
    "title": "에픽무료배포스컬앤본즈",
-   "last_file_at": "2026-12-11 23:23",
-   "stage": "draft",
-   "label": "초안",
-   "detail": "1개 파일"
-  },
-  {
-   "code": "AM-PE-034",
-   "approvals": [],
-   "title": "국립발레단호두까기인형가격시간",
    "last_file_at": "2026-12-11 23:23",
    "stage": "draft",
    "label": "초안",
@@ -394,10 +402,10 @@
   {
    "name": "aromapv 자동 동기",
    "node": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사)",
-   "last_at": "2026-12-11 14:25",
+   "last_at": "2026-12-11 23:23",
    "src": "webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다)",
    "today_n": null,
-   "note": "복사된 미리보기 142개",
+   "note": "복사된 미리보기 143개",
    "at_node": "boss"
   }
  ],
@@ -415,24 +423,25 @@
    {
     "code": "AM-BO-028",
     "title": "KBS연예대상일시MC",
-    "min": 0,
+    "min": 1,
     "lvl": "ok"
    },
    {
     "code": "AM-DG-034",
     "title": "에픽무료배포스컬앤본즈",
-    "min": 0,
-    "lvl": "ok"
-   },
-   {
-    "code": "AM-PE-034",
-    "title": "국립발레단호두까기인형가격시간",
-    "min": 0,
+    "min": 1,
     "lvl": "ok"
    }
   ],
   "v0": [],
-  "boss": [],
+  "boss": [
+   {
+    "code": "AM-PE-034",
+    "title": "국립발레단호두까기인형가격시간",
+    "min": 1,
+    "lvl": "ok"
+   }
+  ],
   "deploy": [],
   "publish": [],
   "osmu": []
@@ -1157,7 +1166,7 @@
   "today": "2026-12-11",
   "done_today": 4,
   "published_today": 4,
-  "boss_wait": 0,
+  "boss_wait": 1,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1173,7 +1182,7 @@
   "state": "미확인(aroma 발행챗 상태는 이 방이 읽는 길이 없다)"
  },
  "tower": {
-  "age_min": 0,
+  "age_min": 1,
   "lvl": "ok"
  },
  "units": [
@@ -1217,7 +1226,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "대기"
+   "state": "결재 대기 1건"
   }
  ],
  "suppliers": [
@@ -1256,15 +1265,17 @@
    ]
   }
  ],
- "approvals": [],
+ "approvals": [
+  {
+   "kind": "aroma",
+   "id": "aroma-am-pe-034-approve-1211",
+   "what": "【권고】AM-PE-034 국립발레단 호두까기인형 서울 공연 12월 27일까지, 가격 1만~12만원 — 게시 승인 【근거】자동완성(서울·예매·캐스",
+   "by": "이대리",
+   "waited": ""
+  }
+ ],
  "edits": [],
  "today_events": [
-  {
-   "code": "AM-BO-027",
-   "stage": "proc",
-   "at": "2026-12-11 09:10:45",
-   "src": "파일 수정 시각"
-  },
   {
    "code": "AM-BO-028",
    "stage": "proc",
@@ -1272,13 +1283,13 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-PE-033",
+   "code": "AM-DG-034",
    "stage": "proc",
-   "at": "2026-12-11 09:10:45",
+   "at": "2026-12-11 23:23:50",
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-DG-034",
+   "code": "AM-PE-034",
    "stage": "proc",
    "at": "2026-12-11 23:23:50",
    "src": "파일 수정 시각"
@@ -1290,21 +1301,27 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-DG-033",
+   "code": "AM-BO-027",
    "stage": "proc",
-   "at": "2026-12-11 14:14:07",
+   "at": "2026-12-11 09:10:45",
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-PE-034",
+   "code": "AM-PE-033",
    "stage": "proc",
-   "at": "2026-12-11 23:23:50",
+   "at": "2026-12-11 09:10:45",
    "src": "파일 수정 시각"
   },
   {
    "code": "AM-SP-039",
    "stage": "proc",
    "at": "2026-12-11 02:17:36",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-DG-033",
+   "stage": "proc",
+   "at": "2026-12-11 14:14:07",
    "src": "파일 수정 시각"
   },
   {
@@ -1437,8 +1454,8 @@
     {
      "head": "aromapv 자동 동기",
      "lvl": "ok",
-     "chip": "2026-12-11 14:25",
-     "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 142개"
+     "chip": "2026-12-11 23:23",
+     "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 143개"
     }
    ]
   },
