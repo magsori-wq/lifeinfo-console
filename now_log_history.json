@@ -25173,7 +25173,49 @@
    "what": "DG-021 제휴 수정 결재 상정 aroma-am-dg-021-upd-aff-1127(미리보기 첨부): 관련 상품 2개(호후 충전독·조이트론 스탠드)+대가성 문구 3곳, V0 PASS 90·필수 0, 라이브 백업 완료. 지침: 애드포스트 미승인·모든 글 유사/관련 상품 제휴 반영",
    "actor": "이대리",
    "sid": "de614107"
+  },
+  {
+   "ts": "2026-11-27 14:07:22",
+   "bid": "maint1127bossask",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 14:07] 정비 BA-1 복창 접수(설계도 마디 → towertick 재승인 카드 자동 → Stop 훅) · 다음 확인 완료 보고 오면 verify 검수 뒤 push",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-27 14:08:26",
+   "bid": "maint1127bossask",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "✅ BA-1 완료(커밋 6a31602e6, push 대기): ①설계도 TO14 ②towertick PERM_REAPPROVE — 막힘 보고(⏸⛔⚠🙋+분류기/권한 거부/denied+막힘 동사) → watch add --kind approve --owner user 재승인 카드(【무엇이 막혔나】원문 인용·【재승인하면 무엇이 실행되나】·【위험】·【권고】·【근거】, 게이트 그대로·백필 없음·같은 글 1장, 거부 시 PERM_REAPPROVE_FAIL) ③Stop 관문 stopask — 관제탑 답변 「사장님 하실 일」에 세션 창 입력 요청이면 1회 차단. 실측: 보고 2,597줄 → 막힘 14줄 전부 실제 거부(오탐 0) · 이부장 답변 5,375건 → 7건 전부 실제 요청(오탐 0) · 시험 1116 OK · enginemap 🔴0 · validate FAIL 0 · 배선 50 정상 · run_checks 끝까지 3경로(null rc0 / 관제탑+요청 rc2+문구 / active rc0)",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-27 14:11:06",
+   "bid": "livefix1019",
+   "code": "",
+   "title": "",
+   "owner": "이과장(작업 세션)",
+   "what": "🙋 이부장 요청: LF-3 출처박스 — blogger.py update-post 결재 게이트(_approval_gate)가 글 코드별 approve·done 카드를 요구. 1번 E2-04 보이스피싱 대처·지급정지 피해환급 카드 없음(17편 중 9편 카드 0건, 나머지 8편은 다른 목적 카드라 이번 수정 승인으로 볼 수 없음). 우회(--force-approve) 금지라 실행 멈춤 · 풀리는 조건: LF-3 17편(또는 E2-04부터) approve 카드 등록 · 그동안 E2-04 1차 출처 확인·dry-run 파일만 준비",
+   "actor": "이과장",
+   "sid": "c36eea8e",
+   "req": "r1b3cb9"
+  },
+  {
+   "ts": "2026-11-27 14:12:28",
+   "bid": "livefix1019",
+   "code": "",
+   "title": "",
+   "owner": "이과장(작업 세션)",
+   "what": "⏸ LF-3 1) E2-04 보이스피싱 대처·지급정지 피해환급 — dry-run 통과(5939→6457자, div 10/10, 라이브 본문 그대로 + .end 앞 src 박스 1개만 추가: 특별법 law.go.kr·금감원 fss.or.kr·통합신고대응센터 counterscam112.go.kr, 3곳 curl 200, 기준일 11-27). 본문 수치(3영업일·약 2개월)는 법령 원문 대조 못 함(DRF API 사용자검증 실패 1회 — 박스에 수치 근거라고 쓰지 않음). 실행은 approve 카드 대기 · 파일 scratchpad/e204_new.html",
+   "actor": "이과장",
+   "sid": "c36eea8e",
+   "req": "r82e0e5"
   }
  ],
- "updated": "2026-12-11 14:07:09"
+ "updated": "2026-12-11 14:13:43"
 }
