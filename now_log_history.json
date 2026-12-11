@@ -25557,7 +25557,88 @@
    "what": "✅ P8K-4 커밋 bb6f73070 — ① 교체본 준비(tools/cp/startup_vbs.py, 기본 보기만) · 실제 시작프로그램 VBS 는 안 바꿈: 시작프로그램 변경은 사장님 결재 몫 → 결재 뒤 python tools/cp/startup_vbs.py --apply ② 전수: 8000 기동 = 시작프로그램 Lifeinfo_Server_8000.vbs 하나 · HKCU/HKLM Run·예약작업에 8000·http.server 없음(시작 폴더 다른 항목: 전자결재 서버 lnk=approve_server 8011, 생활정보 CP lnk=Aside 앱) ③ readycheck 「CP 화면」 지금 🟡 「부팅(11-27 14:52) 뒤 cpserve 기동 기록이 없다」 실측 ④ 지금 8000 은 안 건드림 · 시험 3건 · 전체 1136 OK",
    "actor": "정비",
    "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-27 15:25:00",
+   "bid": "followup",
+   "code": "",
+   "title": "",
+   "owner": "이과장(작업 세션)",
+   "what": "🧵 solo-20261127-1 제주 서귀포 감귤 5kg 쓰레드 단독 게시 완료 15:3x — https://www.threads.com/@magsori8975/post/DgPB4xiAa7t · curl 200 · og:image cdninstagram t51(profile_pic 아님) · 대가성 문구 맨 앞 171자 · affiliate solo-posted 기록 · 첨부 insta/thread/thread_solo_20261127-1_gamgyul.png(PD 감귤 사진+자체 문구, 상품 사진 아님 — 같은 사진을 10-02 solo 에도 썼음) · 8971 서버 꺼져 있어 재기동",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-11-27 15:27:22",
+   "bid": "livefix1019",
+   "code": "",
+   "title": "",
+   "owner": "이과장(작업 세션)",
+   "what": "LF-3 F1-05 여행자보험: 출처박스(금감원 보도자료 2026-07-12·2025-04-29, 면책·분실·실손 중복 원문 확인) 라이브 반영 · getByPath 7442자·src✅·rel✅·div 9/9·HTTP 200 · 의료비 권장 한도는 공식 기준 아님을 박스에 밝힘. ── 5편 경과 보고: 반영 3(E2-04·F1-04·F1-05) · 보류 2(F1-02·F1-03 국제교류기여금 불일치, 이부장 source 확인 대기) · 다음 F3-03 면세 한도",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-11-27 15:27:45",
+   "bid": "maint1127cp8000",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "verify: P8K-4 bb6f73070 — 기본실행 전후 VBS sha256 동일(2897eca0…749f, 실파일 불변) · --help 는 보기 모드로 돌고 --apply 문구는 모듈 docstring 에만(--help 미구현 ❌) · data/backup 없음 · readycheck CP 화면 🟡 cpserve 아닌 서버 감지 ✅ · test_cpserve 12건 OK(apply 는 temp 에서만) · validate_db exit 0 · enginemap exit 0",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-27 15:28:03",
+   "bid": "maint1122phonefx",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "verify: F4-34 2992458c5 — 변경파일 5개(engine.html·enginestate.py 포함) · test_engine_termdone 7건 OK · enginemap 🔴0 · validate_db exit 0 · engine.html 200, +N 접힘 코드(884·888행) 존재 · 412px 실화면은 이부장 몫(재지 못함)",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-27 15:29:00",
+   "bid": "maint1122phonefx",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "⏸ 대기 — 412px 스크린샷: 8001 은 꺼짐(000) → 8000(200·build 9ad501b91a40 같음)으로 전환. Aside 공용 잠금(asideprobe)이 15:12·15:19·15:28 계속 걸려 못 찍음 · 잠금이 풀리면 바로 찍어 붙임(이부장 15:25 지시)",
+   "actor": "정비",
+   "sid": "330b96b0",
+   "req": "r344e1b"
+  },
+  {
+   "ts": "2026-11-27 15:29:34",
+   "bid": "livefix1019",
+   "code": "",
+   "title": "",
+   "owner": "이과장(작업 세션)",
+   "what": "LF-3 F3-03 면세 한도: 출처박스(관세청 여행자 휴대품 통관 — 800달러·주류 2L/400달러·담배 200개비·향수 100ml·자진신고 30%·가산세 40/60% 원문 확인) 라이브 반영 · getByPath 10395자·src✅·rel✅·div 12/12·HTTP 200 · 본문의 「감면 한도 20만원」은 이 페이지에 없어 박스에 안 실음 · 다음 F3-01",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-11-27 15:30:52",
+   "bid": "livefix1019",
+   "code": "",
+   "title": "",
+   "owner": "이과장(작업 세션)",
+   "what": "LF-3 F3-01 트래블 체크카드: 출처박스(트래블월렛·하나카드·신한·토스뱅크 공식 누리집 4곳 200) 라이브 반영 · getByPath 7822자·src✅·rel✅·div 9/9·HTTP 200 · ⚠️ 본문 「DCC 3~8% 추가 수수료」는 금감원 DCC 보도자료(2021-06-17) 본문에서 확인 못 해 박스에 안 실음(본문 정정 여부는 이부장 판단) · 다음 F3-02",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-11-27 15:31:38",
+   "bid": "livefix1019",
+   "code": "",
+   "title": "",
+   "owner": "이과장(작업 세션)",
+   "what": "LF-3 못 찾음: F3-02 해외여행 환전 — 금감원 환전·DCC 보도자료(nttId 137910·16381) 본문이 첨부(hwp)에만 있어 웹 본문에서 「우대율 뜻·공항 환전·DCC 3~8%」 원문 확인 못 함(1회 시도) → 박스 미부착·건너뜀 · 다음 F3-04",
+   "actor": "이과장",
+   "sid": "c36eea8e"
   }
  ],
- "updated": "2026-12-11 15:21:42"
+ "updated": "2026-12-11 15:31:50"
 }
