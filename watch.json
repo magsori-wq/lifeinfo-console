@@ -51463,13 +51463,15 @@
    "due": "2026-12-11",
    "cmd": "python -m studio.approvalcount",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-11",
+   "result": "17:22 결재함 상정, 17:23 사장님 승인"
   },
   {
    "id": "xlink-e422",
    "added": "2026-12-11",
-   "what": "🔗 E4-22 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code E4-22",
+   "what": "🔗 E4-22 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code E4-22",
    "due": "2026-12-11",
    "cmd": "python studio/blogger.py crosslink --code E4-22",
    "owner": "claude",
@@ -51483,10 +51485,10 @@
    "due": "2026-12-11",
    "cmd": "scratchpad/speed_audit.md 확인 후 advisor",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
    "done_at": "2026-12-11",
-   "result": "x"
+   "result": "실측(speed_audit.md)+어드바이저 검토 → 정비 maint1211root 덧붙임 17:38, 사장님 보고"
   },
   {
    "id": "approve-pub1211e422",
@@ -51511,6 +51513,38 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "recur-gate-check-1218",
+   "added": "2026-12-11",
+   "what": "재발 관문(RG) 1주 뒤 확인 — 12-11 이후 정비 지시서가 원천 줄을 달고 같은 파일 반복이 줄었나 (maint1211root RT1211-1 병합 뒤 명령이 돈다)",
+   "due": "2026-12-18",
+   "cmd": "python -m studio.recur --since 2026-12-11",
+   "owner": "claude",
+   "state": "todo",
+   "by": "정비"
+  },
+  {
+   "id": "speed-order-template-1211",
+   "added": "2026-12-11",
+   "what": "다음 이과장 초안 지시서에 넣기: V0 요소(계산예시·판단 비교·함정)를 초안 쓰기 전 점검 · 발행 흐름 중 selfcheck 실행 안 함 · 글마다 코드 새로 짜지 말고 기존 틀 재사용 (속도 점검 12-11)",
+   "due": "2026-12-12",
+   "cmd": "python -m studio.batchboard order --id <다음 초안 배치>",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "approve-insta-dup-e422",
+   "added": "2026-12-11",
+   "what": "E4-22 연계정보 분리보관 — 인스타에 설명 없는 중복 게시물 1건 삭제 승인. 삭제: instagram.com/p/DgzTHXFkZXb (설명 없음, 첫 시도 때 올라감) · 남김: /p/DgzTRSPEQBT (설명 있음·기록됨). 【권고】설명 없는 것 삭제 【근거】같은 카드가 두 번 보이고 설명·링크 없음(이부장 두 주소 직접 확인) 【위험】삭제 후 휴지통 30일 지나면 복구 불가 · 댓글·좋아요 0",
+   "due": "2026-12-11",
+   "cmd": "E4-22 인스타 설명 없는 게시물 DgzTHXFkZXb 삭제 승인",
+   "owner": "user",
+   "kind": "approve",
+   "state": "wait",
+   "by": "이부장",
+   "req_by": "이과장"
   }
  ]
 }
