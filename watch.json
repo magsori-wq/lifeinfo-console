@@ -8022,8 +8022,8 @@
   {
    "id": "naver-capture-refresh",
    "added": "2026-10-05",
-   "what": "📸 네이버 화면 캡처 — 유입 검색어 판독이 **26일째**입니다(마지막 2026-11-15). 이 데이터가 낡으면 글감 선별(kwgap)·보강 우선순위가 전부 낡은 근거로 돕니다. 【찍을 화면】 ①애드포스트 수입 ②Creator Advisor 유입분석(유입경로·유입검색어) ③통합데이터 방문분석 ④홈 실시간 조회순위. 저장은 평소 폴더면 이부장이 읽습니다.",
-   "due": "2026-12-11",
+   "what": "📸 네이버 화면 캡처 — 유입 검색어 판독이 **27일째**입니다(마지막 2026-11-15). 이 데이터가 낡으면 글감 선별(kwgap)·보강 우선순위가 전부 낡은 근거로 돕니다. 【찍을 화면】 ①애드포스트 수입 ②Creator Advisor 유입분석(유입경로·유입검색어) ③통합데이터 방문분석 ④홈 실시간 조회순위. 저장은 평소 폴더면 이부장이 읽습니다.",
+   "due": "2026-12-12",
    "cmd": "start https://creator-advisor.naver.com/naver_blog/main",
    "owner": "user",
    "verify": "python -m studio.kwgap",
@@ -51929,6 +51929,46 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "fuel1030-rec-0900-1212",
+   "added": "2026-12-12",
+   "what": "09:00 확인 — 3. 의 추천 1편·E칸 후보 1편(fuel1030 00:20 덧붙임)이 topicprop 에 올라왔는지, 추천은 17:00 발행분 초안 지시까지",
+   "due": "2026-12-12",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "c424-draft-v0-1212",
+   "added": "2026-12-12",
+   "what": "12:00 까지 C4-24 초안·썸네일·pubqueue 확인 → v0 에이전트 → 발행 결재 카드(17:00 발행)",
+   "due": "2026-12-12",
+   "cmd": "python -m studio.batchboard order --id draft1212c424",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "fuel1030-e-alm-watch-1215",
+   "added": "2026-12-12",
+   "what": "E칸 후보 재확인 — 알뜰폰 이용자 안내(피해 신고·개인정보 유출 확인) 공지가 나오면 후보 등록 (00:36 이부장 접수: E칸은 이용자 안내 공지 나오면 알려 달라)",
+   "due": "2026-12-15",
+   "cmd": "python -m studio.govlist --days 7 --pages 3 | grep -E '통신|알뜰|개인정보|피싱|스미싱|과기정통'",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석"
+  },
+  {
+   "id": "deploy-thumb-641",
+   "added": "2026-12-12",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(641_nonalcohol.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-12",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상"
   }
  ]
 }
