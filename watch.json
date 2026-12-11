@@ -51680,18 +51680,38 @@
   {
    "id": "recur-seodesc-shared-1218",
    "added": "2026-12-11",
-   "what": "seodesc scan 이 공통 설명(shared)을 미입력으로 세는지 확인",
+   "what": "검색설명 공통 설명 폴백이 다시 '설명 있음'으로 세어지는지(E4-22 재발)",
    "due": "2026-12-18",
-   "cmd": "python -m studio.seodesc scan --only E4-22",
+   "cmd": "python -m unittest tests.test_seodesc_shared_1211 · python -m studio.seodesc list",
    "owner": "claude",
    "state": "todo",
-   "by": "이부장"
+   "by": "정비"
   },
   {
    "id": "recheck-rg-gaps-1213",
    "added": "2026-12-11",
    "what": "재발 관문 틈 4곳 수정 뒤 페이블 재검증(통과 판정 줄) — 그 전까지 CODE_UNVERIFIED ee5d3ce31·bc1745cc7·d86494af9 는 정상 알림",
    "due": "2026-12-13",
+   "cmd": "python -m studio.batchboard order --id maint1211root",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "recheck-rg-merge-62374b1a5-1213",
+   "added": "2026-12-11",
+   "what": "관문 재검증(recheck-rg-gaps-1213) 때 병합 커밋 62374b1a5 해시도 검증 문서에 포함 — 빠지면 CODE_UNVERIFIED 가 계속 뜬다",
+   "due": "2026-12-13",
+   "cmd": "python -m studio.batchboard order --id maint1211root",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "recur-rg-followup-1218",
+   "added": "2026-12-11",
+   "what": "재발 관문 조건부 후속 3건(대상 실재 확인 확대·문서전용 안내·설계도 한 줄) 정비 반영 확인",
+   "due": "2026-12-18",
    "cmd": "python -m studio.batchboard order --id maint1211root",
    "owner": "claude",
    "state": "todo",
