@@ -51794,8 +51794,10 @@
    "due": "2026-12-13",
    "cmd": "python -m studio.batchboard order --id maint1211root",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-11",
+   "result": "1829a1e43 병합 — verify 에이전트가 사본 재현으로 P1·P2 확인"
   },
   {
    "id": "verify-speed-1211",
@@ -51836,6 +51838,18 @@
    "what": "follow3·verify 검수: 1829a1e43 0b0fc4884 7bad9e9d6 ",
    "due": "2026-12-11",
    "cmd": "git log --oneline b803fc41d..HEAD",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-11",
+   "result": "verify 에이전트 2건 병합 가(P1·P2·P5·설계도 6줄 확인, 새 시험 통과). 전체 시험은 못 잼. 페이블 검증은 아님. 1829a1e43 0b0fc4884 7bad9e9d6 "
+  },
+  {
+   "id": "routinelog-close-1212",
+   "added": "2026-12-11",
+   "what": "routinelog travel-prep-1211·daily-publish-1211 부족분 줄을 「못 채움 … 미충족 종료」로 닫기(mark --state skip --expired-to fuel1030)",
+   "due": "2026-12-12",
+   "cmd": "python -m studio.batchboard order --id routinelog",
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
