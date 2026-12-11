@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12 02:29:15",
+ "at": "2026-12-12 02:30:07",
  "errors": [],
  "rows": [
   {
@@ -19,6 +19,22 @@
    "detail": "watch done + 커밋 ff689ea63"
   },
   {
+   "code": "AM-DG-034",
+   "approvals": [
+    {
+     "id": "aroma-am-dg-034-approve-1211",
+     "state": "done",
+     "kind": "approve",
+     "at": "2026-12-12"
+    }
+   ],
+   "title": "에픽무료배포스컬앤본즈",
+   "last_file_at": "2026-12-11 23:25",
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 7662396c5"
+  },
+  {
    "code": "AM-PE-034",
    "approvals": [
     {
@@ -33,23 +49,6 @@
    "stage": "approved",
    "label": "승인됨(게시 전)",
    "detail": "watch done + 커밋 8ed354b89"
-  },
-  {
-   "code": "AM-DG-034",
-   "approvals": [
-    {
-     "id": "aroma-am-dg-034-approve-1211",
-     "state": "todo",
-     "kind": "approve",
-     "at": "2026-12-11"
-    }
-   ],
-   "title": "에픽무료배포스컬앤본즈",
-   "last_file_at": "2026-12-11 23:25",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-dg-034-approve-1211",
-   "no_preview": false
   }
  ],
  "old_inflight": [],
@@ -427,7 +426,7 @@
   "who": "이대리",
   "state": "대기",
   "jobs": 0,
-  "last_min": 130,
+  "last_min": 131,
   "cur": "[00:20 접수] 루틴10 점검 PASS 4/4 · asid",
   "lvl": "ok"
  },
@@ -435,26 +434,25 @@
  "nodes": {
   "draft": [],
   "v0": [],
-  "boss": [
-   {
-    "code": "AM-DG-034",
-    "title": "에픽무료배포스컬앤본즈",
-    "min": 184,
-    "lvl": "ok"
-   }
-  ],
+  "boss": [],
   "deploy": [],
   "publish": [
    {
     "code": "AM-BO-028",
     "title": "KBS연예대상일시MC",
+    "min": 1,
+    "lvl": "ok"
+   },
+   {
+    "code": "AM-DG-034",
+    "title": "에픽무료배포스컬앤본즈",
     "min": 0,
     "lvl": "ok"
    },
    {
     "code": "AM-PE-034",
     "title": "seg1",
-    "min": 1,
+    "min": 2,
     "lvl": "ok"
    }
   ],
@@ -1171,6 +1169,9 @@
      "code": "AM-BO-028"
     },
     {
+     "code": "AM-DG-034"
+    },
+    {
      "code": "AM-PE-034"
     }
    ]
@@ -1187,7 +1188,7 @@
   "today": "2026-12-12",
   "done_today": 0,
   "published_today": 0,
-  "boss_wait": 2,
+  "boss_wait": 1,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1211,7 +1212,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 130,
+   "last_min": 131,
    "cur": "[00:20 접수] 루틴10 점검 PASS 4/4 · asid",
    "lvl": "ok"
   },
@@ -1226,7 +1227,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 130,
+   "last_min": 131,
    "cur": "[00:20 접수] 루틴10 점검 PASS 4/4 · asid",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1247,7 +1248,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 2건"
+   "state": "결재 대기 1건"
   }
  ],
  "suppliers": [
@@ -1282,13 +1283,6 @@
  "approvals": [
   {
    "kind": "aroma",
-   "id": "aroma-am-dg-034-approve-1211",
-   "what": "【권고】AM-DG-034 에픽게임즈 무료배포 스컬 앤 본즈 디럭스, 12월 18일 새벽 1시까지 — 게시 승인 【근거】자동완성(에픽게임즈 무료배",
-   "by": "이대리",
-   "waited": ""
-  },
-  {
-   "kind": "aroma",
    "id": "aroma-am-sp-031u-approve-1211",
    "what": "【권고】AM-SP-031 2026 골든글러브 글에 수상자 10명 업데이트 박스 삽입(포수 허인서, 제목 「2026 골든글러브 수상자 10명, 포",
    "by": "이대리",
@@ -1313,6 +1307,12 @@
    "code": "AM-BO-028",
    "stage": "boss",
    "at": "2026-12-12 02:28:38",
+   "src": "결재 커밋 시각"
+  },
+  {
+   "code": "AM-DG-034",
+   "stage": "boss",
+   "at": "2026-12-12 02:29:43",
    "src": "결재 커밋 시각"
   }
  ],
