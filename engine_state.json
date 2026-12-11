@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12 02:31:13",
+ "at": "2026-12-12 02:39:53",
  "nodes": {
   "draft": [],
   "v0": [],
@@ -11,24 +11,24 @@
     "code": "C4-24",
     "title": "무알코올 맥주와 비알코올, 라벨에서 갈리는 1% 차이",
     "left": [
-     "네이버",
      "인스타",
      "쓰레드"
     ],
     "ch": {
      "blog": true,
-     "naver": false,
+     "naver": true,
      "insta": false,
      "threads": false
     },
-    "who": {},
+    "who": {
+     "naver": "lee"
+    },
     "plan": {
-     "naver": "lee",
      "insta": "lee",
      "threads": "lee"
     },
     "pub": "2026-12-12",
-    "last_at": "",
+    "last_at": "2026-12-12",
     "lvl": "amber"
    }
   ],
@@ -547,8 +547,8 @@
    "who": "3.세션",
    "kind": "글감",
    "ran": true,
-   "at": "02:30",
-   "note": "[02:3x 3.] 02:29 이부장 지시 접수: 재고 0 확인, E칸 09:00 유지. 03:00까지 「언제까지 몇 편」 보",
+   "at": "02:33",
+   "note": "[02:4x 3.] A·B·H 부족분 점검(7일 목록 2쪽): 독자 행동·기한이 원문으로 확인되는 항목 아직 없음. 검토한 것",
    "today": 4,
    "order": null,
    "lvl": "ok"
@@ -612,8 +612,8 @@
   {
    "who": "이과장",
    "state": "현장(진행)",
-   "jobs": 5,
-   "last_min": 14,
+   "jobs": 6,
+   "last_min": 22,
    "cur": "🚀 C4-24 발행 — 무알코올 맥주와 비알코올, 라벨에서 갈",
    "lvl": "ok",
    "role": "②처리·④발행 운전"
@@ -622,7 +622,7 @@
    "who": "4.세션",
    "state": "대기",
    "jobs": 0,
-   "last_min": 12448,
+   "last_min": 12456,
    "cur": "",
    "lvl": "ok",
    "role": "애드센스 정비"
@@ -659,8 +659,8 @@
   {
    "who": "이과장",
    "state": "현장(진행)",
-   "jobs": 5,
-   "last_min": 14,
+   "jobs": 6,
+   "last_min": 22,
    "cur": "🚀 C4-24 발행 — 무알코올 맥주와 비알코올, 라벨에서 갈",
    "lvl": "ok"
   },
@@ -668,7 +668,7 @@
    "who": "3.세션",
    "state": "현장(진행)",
    "jobs": 1,
-   "last_min": 0,
+   "last_min": 6,
    "cur": "⛽ 3. 글감 연료 공급 상시(재고 하한 미만 시)",
    "lvl": "ok"
   },
@@ -676,16 +676,16 @@
    "who": "4.세션",
    "state": "대기",
    "jobs": 0,
-   "last_min": 12448,
+   "last_min": 12456,
    "cur": "",
    "lvl": "ok"
   },
   {
    "who": "이대리",
-   "state": "현장(진행)",
-   "jobs": 1,
-   "last_min": 132,
-   "cur": "아로마 승인 4건(PE-034·BO-028·DG-034·SP-",
+   "state": "⏸ 대기(남의 차례)",
+   "jobs": 0,
+   "last_min": 4,
+   "cur": "⏸ 02:36 AM-PE-034 승인 완료·게시 대기 — 다른",
    "lvl": "ok"
   },
   {
@@ -899,6 +899,13 @@
   "naver": {
    "done": [
     {
+     "code": "C4-24",
+     "title": "무알코올 맥주와 비알코올, 라벨에서 갈리는 1% 차이",
+     "url": "https://blog.naver.com/magsori8975/224513105061",
+     "at": "2026-12-12",
+     "who": "lee"
+    },
+    {
      "code": "A2-52",
      "title": "겨울방학 틈새돌봄 신청 12월 14일부터, 초등생 점심",
      "url": "https://blog.naver.com/magsori8975/224512365386",
@@ -1011,12 +1018,7 @@
      "who": "lee"
     }
    ],
-   "wait": [
-    {
-     "code": "C4-24",
-     "title": "무알코올 맥주와 비알코올, 라벨에서 갈리는 1% 차이"
-    }
-   ]
+   "wait": []
   },
   "insta": {
    "done": [
@@ -1344,6 +1346,13 @@
   },
   {
    "code": "C4-24",
+   "stage": "naver",
+   "at": "",
+   "src": "DB osmu_at(날짜뿐)",
+   "who": "lee"
+  },
+  {
+   "code": "C4-24",
    "stage": "blog",
    "at": "",
    "src": "pub_dates(날짜뿐)"
@@ -1621,7 +1630,7 @@
   "bad": 0,
   "na": 0,
   "at": "2026-12-12 02:31:09",
-  "age_min": 0
+  "age_min": 8
  },
  "design_signals": [
   "ALERT_CLASS",
@@ -1730,19 +1739,19 @@
  "fired": [
   {
    "day": "2026-12-12",
-   "total": 44,
+   "total": 46,
    "kinds": [
     [
      "ASIDE_ALERT",
-     11
+     12
+    ],
+    [
+     "BOSS_APPROVAL",
+     7
     ],
     [
      "NEW_BOSS_ITEM",
      7
-    ],
-    [
-     "BOSS_APPROVAL",
-     6
     ],
     [
      "REPORT_UNACKED",
