@@ -51720,6 +51720,40 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "recur-tickstate-loss-1214",
+   "added": "2026-12-11",
+   "what": "감시 상태 읽기 실패 시 보류 알림 소실(A-2)·감시 고장 알림 즉시화(A-1) 정비 반영 확인",
+   "due": "2026-12-14",
+   "cmd": "python -m studio.batchboard order --id maint1211root",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "verify-usage-1211",
+   "added": "2026-12-11",
+   "what": "주간 한도 화면 커밋 726d10c30 c12a423cd 587495d5d 검수(표시 화면 — 설계 마디 아님)",
+   "due": "2026-12-11",
+   "cmd": "git show --stat 587495d5d",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-11",
+   "result": "verify 에이전트 2회: 범위·시험·겹침 ✅, 중복 0은 이어받기 복사본 제외 뒤 확인. 726d10c30 c12a423cd 587495d5d. 페이블 검증은 아님"
+  },
+  {
+   "id": "verify-seodesc-1211",
+   "added": "2026-12-11",
+   "what": "검색설명 미입력 판정 커밋 e43fd3873 39db4d1c8 검수",
+   "due": "2026-12-11",
+   "cmd": "git show --stat 39db4d1c8",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-11",
+   "result": "verify 에이전트: 누적 head 39db4d1c8 병합 가(시험 새 실패 0·겹침 없음). e43fd3873 39db4d1c8. 페이블 검증은 아님(버그 수정)"
   }
  ]
 }
