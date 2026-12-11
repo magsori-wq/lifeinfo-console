@@ -50858,8 +50858,20 @@
    "due": "2026-12-11",
    "cmd": "python -m studio.v0check gate --code F4-47",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
+   "by": "이부장",
+   "done_at": "2026-12-11",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
+  },
+  {
+   "id": "fix-f447-v0-1211",
+   "added": "2026-12-11",
+   "what": "F4-47 V0 반려 4건 반영(일반 예약 정책 명시, 어른끼리 표현, 당일 12시 이후 환불 없음, 가상 사례). validate_db FAIL 0. 남은 것: 44행 성인 부부·친구 행 표현 확인, V0 재검",
+   "due": "2026-12-12",
+   "cmd": "PYTHONIOENCODING=utf-8 python -c \"t=open('C:/lifeinfo/생태탐방원주중객실료할인_글_HTML.txt',encoding='utf-8').read();print(all(k in t for k in ('이벤트 전용 예약 개시일','대학생 모임이 아닌 어른끼리','미사용으로 처리돼 환불이 없습니다','가상 사례')))\"",
+   "owner": "claude",
+   "state": "todo",
    "by": "이부장"
   }
  ]
