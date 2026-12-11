@@ -25992,7 +25992,100 @@
    "what": "복창: STE-1 stopask stdin 바이트 UTF-8 디코드(3.14·cp949 재현 → 카드 문구) + 시험 · STE-2 permcard 거부했/permission denied·해소 안 됨 오판·머리줄 아래 목록 + 시험 · STE-3 towertick cpserve _scan_fail · 설계도 TO14·CPS 먼저. 이해한 이유: 실제 Stop 훅 파이썬(3.14)이 stdin 을 cp949 로 읽어 한글 본문이 깨져 「사장님 하실 일」 관문이 통과했다(soloimg 는 ec33982dc 커밋 뒤 보류)",
    "actor": "정비",
    "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-27 15:55:06",
+   "bid": "followup",
+   "code": "",
+   "title": "",
+   "owner": "이과장(작업 세션)",
+   "what": "A4-02 풍수해보험 검색설명 정정 끝: 이부장 15:53 지시대로 aside repl 로 직접 주입(에디터 본문 7914자 로드 확인 → 기존 79자 비우고 0자 확인 → 100자 입력 exact=true → 업데이트) · curl 라이브 description·og:description 둘 다 새 문구(「최대 92%」 0건) · seodesc set 후 scan state ok·mismatch 없음 · 대기열 1127155111697_A4-02_기타 drop · DB desc 커밋 ac65c43c0",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-11-27 15:56:16",
+   "bid": "maint1127stopenc",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "✅ 05b1129a4 (origin/main 포함 · syncorigin 푸시) — STE-1 C:/Python314 파이프 재현: stdin cp949 인데 바이트→UTF-8 로 「사장님 하실 일」 줄 정상 판독 · 3.14 서브프로세스 시험이 check()=「결재함 카드로 올려라」 · STE-2 거부했·permission denied·「해소 안 됨」·머리줄 아래 목록 = 잡음, 「해소됨」·머리줄 뒤 문단 = 안 잡음 · STE-3 CPS 예외 → TICK_SCAN_FAIL CPSERVE · 시험 1150 OK(skip1) · 3.14 로도 17 OK · enginemap 🔴0 · validate FAIL 0",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-27 15:56:28",
+   "bid": "maint1127soloimg",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "✅ ec33982dc (origin/main 포함) — threadimg.solo_reuse: solo 첨부를 지난 모든 thread_*·thread_solo_*(자기 id 제외)와 가운데 dHash 비교, ≤8 이면 asidequeue preclear ⑥·threadsdraft --solo 가 거부 · 감귤 20261127-1↔20261002-2 거리 2 차단, gamgyul1105 최근접 15 통과 · 기게시 solo 소급 없음 · 판정 실패 fail-closed · 전체 시험 1150 OK · validate FAIL 0",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-27 15:57:43",
+   "bid": "maint1127stopenc",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "⏸ 대기 — 이부장 검수(16:10 무렵) 통지를 기다린다 · ✅ 면 stopenc·soloimg mark",
+   "actor": "정비",
+   "sid": "330b96b0",
+   "req": "rd54692"
+  },
+  {
+   "ts": "2026-11-27 16:00:27",
+   "bid": "maint1127soloimg",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack r2db0e7 — verify ✅ 15:59 통지(거리 2 차단·시험 7 OK) — mark 지시",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r2db0e7"
+  },
+  {
+   "ts": "2026-11-27 16:00:54",
+   "bid": "maint1127stopenc",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack rd54692 — verify ✅ 15:59 통지 — stopenc·soloimg mark 하라",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "rd54692"
+  },
+  {
+   "ts": "2026-11-27 16:01:22",
+   "bid": "maint1127holes",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "📋 복창: HOL-1(오늘 17:00) 과거 assistant 답변의 「사장님 하실 일」 블록을 옛 판정(머리줄만)과 새 판정(목록 줄 포함)으로 재생 → 새로 잡히는 건수·예시 3 → 오탐이면 규칙 좁힘+시험 · HOL-2~4 는 11-28. 하지 않을 것: 게시·라이브. 관제탑 ID 를 명령에 못 쓰므로(towerguard) 전 세션 기록을 재생한다(상위집합)",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-11-27 16:01:41",
+   "bid": "followup",
+   "code": "",
+   "title": "",
+   "owner": "이과장(작업 세션)",
+   "what": "이부장 15:57 순서 처리: ② D3-16 에너지효율개선사업 — aside repl 로 서치콘솔 URL 검사(요청 전 「발견됨 - 현재 색인이 생성되지 않음」) → 색인 생성 요청 → 「색인 생성 요청됨」 대화상자 확인 · gsc_log add D3-16 · 대기열 1127021824164_D3-16_기타 drop. ③ F4-35 함평 겨울빛축제 — 브랜드커넥트 핫팩 검색에서 추천1 카드(히트템 포유 90g 30개입·할인가 12,900·리뷰 2,485)는 이미 「링크 복사」 상태(발급됨) → 복사 https://naver.me/5kPG38Uj (curl 307 → brandconnect channelProductNo=9669145840) · affiliate add F4-35 brand 등록(1/2) · 🙋 이부장 요청: 네이버 글 https://blog.naver.com/magsori8975/224488546823 삽입 문구 = affiliate block --code F4-35 --channel naver 출력(맨 앞 대가성 문구 + 상품명 + 링크 한 줄) — 네이버 글 수정 실행 주체 지정 부탁드립니다. ※ docs/affiliate_data.json 은 남의 미커밋 변경이 섞여 있어 커밋하지 않음(PC 파일 기준 반영됨)",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-11-27 16:02:47",
+   "bid": "fuel1030",
+   "code": "D3-16",
+   "title": "",
+   "owner": "3.",
+   "what": "16:25 이부장 16:00 지시 후 추가 탐색 제외 표: ⑥ 2027 설 승차권 — 코레일 공지 없음(11-25 실측, 수치 못 씀) ⑦ 서울 윈터페스타 — 공식 자료끼리 개막 12/4 vs 12/11 어긋남·운영시간 없음 → 보류 ⑧ 자격증 불법대여 단속(D·고용노동부, 원문 hwpx 읽음) — 기한 11-30·12-01 은 1차 확정, 그러나 '얼마'(과태료·벌금 산정) 원문에 없음·실검색 0 → 조건부 미충족 제외 ⑨ 희귀질환 77개 — 산정특례 10→7% 는 C1-12·C1-19 기발행 중복, 77 명단 원문 미확보(WebSearch·질병청 목록 미발견) → 제외 ⑩ 에너지바우처 12-31 마감 — A2-02·기발행 겹침 ⑪ 2027 정시 원서접수 — D1-27 기발행 겹침 ⑫ 기준시가 — B4-33 기발행 ⑬ 독감 — 12월 변경 없음. 남은 후보 방향: 연말 해외 항공 규정·우리동네 날짜형(남산 하늘숲길 원문은 2025 기준이라 약함). 24:00 최종 · 20:00 중간 보고.",
+   "actor": "3.",
+   "sid": "88de804b"
   }
  ],
- "updated": "2026-12-11 15:52:17"
+ "updated": "2026-12-11 16:03:02"
 }

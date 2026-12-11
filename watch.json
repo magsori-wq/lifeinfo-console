@@ -51341,8 +51341,10 @@
    "due": "2026-12-11",
    "cmd": "python studio/blogger.py crosslink --code H1-56",
    "owner": "claude",
-   "state": "todo",
-   "by": "naver-link"
+   "state": "done",
+   "by": "naver-link",
+   "done_at": "2026-12-11",
+   "result": "블로그 교차링크 라이브 확인(네이버 글에는 블로그 링크만)"
   },
   {
    "id": "fix-b516-counsel-1211",
@@ -51360,6 +51362,16 @@
    "what": "청년미래적금 기발행 글에 3차 일정 미정 문구가 남았는지 확인(금융위 12-03: 2027년 1분기 진행 예정)",
    "due": "2026-12-12",
    "cmd": "grep -l '3차' posts/*_글_HTML.txt",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "b516-publish-after-midnight-1212",
+   "added": "2026-12-11",
+   "what": "B5-16 청년 재무상담: ⑥ 승인 도장이 있으면 00:00 직후 발행 트리거(17:00 안에 4채널 후속까지 못 끝냄)",
+   "due": "2026-12-12",
+   "cmd": "python -m studio.pubready --code B5-16",
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
