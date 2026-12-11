@@ -24595,7 +24595,8 @@
     {
      "code": "D1-35",
      "title": "군 경력증명서 8종, 12월 11일부터 정부24에서 발급 (라이브 발행)",
-     "state": "todo"
+     "state": "todo",
+     "live": "done"
     }
    ],
    "owner": "이과장",
@@ -24603,17 +24604,22 @@
    "order_at": "2026-12-12 05:49:53"
   }
  },
- "updated": "2026-12-12 05:58:53",
+ "updated": "2026-12-12 06:05:10",
  "current": {
   "batch": "pub1212a134",
   "code": "",
   "title": "",
-  "step": 4,
-  "what": "네이버 게시·기록 완료 A1-34 https://blog.naver.com/magsori8975/224513155701 (curl 200·제목 일치, 태그 5개 일치). 다음 인스타→쓰레드. 🙋 이부장 요청 없음",
+  "step": 1,
+  "what": "instagram 게시·기록 완료 — https://www.instagram.com/p/Dg0pYbpE28r/ (naver-link 가 자동 보고) · 남음: 쓰레드",
   "since": "05:24",
   "since_at": "2026-12-12 05:24:44"
  },
  "log": [
+  {
+   "t": "06:05:10",
+   "text": "▶   — 1/7단계 · instagram 게시·기록 완료 — https://www.instagram.com/p/Dg0pYbpE28r/ (naver-link 가 자동 보고) · 남음: 쓰레드",
+   "actor": "이과장"
+  },
   {
    "t": "05:58:53",
    "text": "▶   — 4/7단계 · 네이버 게시·기록 완료 A1-34 https://blog.naver.com/magsori8975/224513155701 (curl 200·제목 일치, 태그 5개 일치). 다음 인스타→쓰레드. 🙋 이부장 요청 없음",
@@ -24807,11 +24813,6 @@
   {
    "t": "05:04:36",
    "text": "📄 maint1212 지시서 덧붙임(2026-12-12 05:04:36)",
-   "actor": "이부장"
-  },
-  {
-   "t": "05:02:07",
-   "text": "▶   — 1/7단계 · ✅ C4-22 글감 승인됨 — 초안 작성 차례",
    "actor": "이부장"
   }
  ],
@@ -29950,8 +29951,8 @@
    "batch": "pub1212a134",
    "code": "",
    "title": "",
-   "step": 4,
-   "what": "네이버 게시·기록 완료 A1-34 https://blog.naver.com/magsori8975/224513155701 (curl 200·제목 일치, 태그 5개 일치). 다음 인스타→쓰레드. 🙋 이부장 요청 없음",
+   "step": 1,
+   "what": "instagram 게시·기록 완료 — https://www.instagram.com/p/Dg0pYbpE28r/ (naver-link 가 자동 보고) · 남음: 쓰레드",
    "since": "05:24",
    "since_at": "2026-12-12 05:24:44"
   }
@@ -30007,37 +30008,6 @@
   }
  ],
  "now_log": [
-  {
-   "ts": "2026-11-28 06:00:18",
-   "bid": "aroma",
-   "code": "",
-   "title": "",
-   "owner": "이대리",
-   "what": "PE-023 재검 V0 PASS 93(필수 0) → 미리보기 첨부 결재 카드 aroma-am-pe-023-1128 상정(승인 시 17시 전 게시)",
-   "actor": "이대리",
-   "sid": "de614107"
-  },
-  {
-   "ts": "2026-11-28 06:03:03",
-   "bid": "d215upd1128",
-   "code": "D2-15",
-   "title": "유류세 인하 연장 — 네이버 정정",
-   "owner": "이과장",
-   "what": "⏸ 🙋 이부장 요청: D2-15 네이버 정정 게시 대기 — 결재 카드 approve-d215upd1128 본문(watch.json)에 「네이버」 낱말 0회, 범위 = 블로그스팟 본문·제목 정정만. 다른 D2-15 네이버 결재 카드도 없음(watch 검색). 또 naverwrite 에 기존 글 본문 맨 위 삽입 모드가 없다(--fix=새 게시, --fix-tags=태그만). 풀리는 조건: ① 사장님 결재 카드 「D2-15 네이버 224437977554 본문 맨 위 정정 문구 삽입(docs/aside_drafts/D2-15_네이버정정.txt)」 ② 삽입 방법 결정(정비 도구 또는 이과장 repl 일회 스크립트). 그때까지 대기",
-   "actor": "이과장",
-   "sid": "c36eea8e",
-   "req": "r1de790"
-  },
-  {
-   "ts": "2026-11-28 06:03:43",
-   "bid": "maint1128nohand",
-   "code": "",
-   "title": "",
-   "owner": "정비",
-   "what": "🟧정비 06:05 MT1128-NH 완료 보고(mark 대기) 4fd7472bb push — 누가: 정비 · 어디: studio/topicquota.py(신규)·batchboard mark·routinebeat·towertick·falsepos·설계도 마디 NE · 무엇: 루틴 2·4·6 한 회차(보고 시각 앞 12시간, 루틴6 자정 넘김 대응) rec·alt 수를 topicprop.json src 로 셈 — ① mark routinelog done·skip 미달 거절(사본 routinelog_refused.jsonl), blocked 는 note 에 「부족분」+「경로·막힌」 있을 때만 받고 fuel1030 에 「🙋 이부장: 부족분 N편」 자동 now ② routinebeat 미달이면 exit 2 ③ towertick NO_EMPTY_TOPIC(회차당 1번, data/topicquota_seen.json) ④ falsepos _r_topic_routine_no_empty_1128 · 실측: 지금 판정 topics 추천1·후보1 ✅ / travel-prep 0·0 🔴 / daily-publish 2·0 🔴 · routinebeat lifeinfo-travel-prep → exit 2 확인 · 시험 13 OK·전체 OK·enginemap 🔴0·validate FAIL 0 · 사고: 통합 시험 1회가 webapp/session_state.json routinelog last_report·last_what 를 가짜 문구로 덮어 HEAD 값으로 되돌림(05:59→05:38:09) · 재발방지: 코드 관문 3곳+회귀 규칙 · 남은 구멍: mark·beat 둘 다 안 하고 끝난 회차는 ③도 못 봄(readycheck 미실행 몫) · 채운 글감의 질은 안 봄(② 선별 몫) · 첫 towertick 에서 travel-prep 11-27 21:11 회차·daily-publish 11-28 회차 미달 경보가 1번씩 울릴 수 있음",
-   "actor": "정비",
-   "sid": "330b96b0"
-  },
   {
    "ts": "2026-11-28 06:05:36",
    "bid": "draft1128a238",
@@ -74892,6 +74862,16 @@
    "title": "",
    "owner": "이과장",
    "what": "네이버 게시·기록 완료 A1-34 https://blog.naver.com/magsori8975/224513155701 (curl 200·제목 일치, 태그 5개 일치). 다음 인스타→쓰레드. 🙋 이부장 요청 없음",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-12-12 06:05:10",
+   "bid": "pub1212a134",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "instagram 게시·기록 완료 — https://www.instagram.com/p/Dg0pYbpE28r/ (naver-link 가 자동 보고) · 남음: 쓰레드",
    "actor": "이과장",
    "sid": "c36eea8e"
   }
