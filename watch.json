@@ -50895,6 +50895,36 @@
    "by": "towertick 자동(권한 거부 보고)",
    "done_at": "2026-12-11",
    "result": "운영콘솔 전자결재함에서 사장님 승인"
+  },
+  {
+   "id": "merge-after-f447-1211",
+   "added": "2026-12-11",
+   "what": "F4-47 run 끝난 뒤 승인된 원격 병합(git merge origin/main --no-commit 1회) 이과장에게 지시, 로컬 변경은 버리지 않기",
+   "due": "2026-12-11",
+   "cmd": "gh run view 48706163319 -R magsori-wq/lifeinfo-source",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "rootcause-gate-order-1211",
+   "added": "2026-12-11",
+   "what": "정비 재발방지: 설계도에 관문(계열 2회 이상=원천 겨냥+회귀 규칙+재발 확인) 먼저 넣고 정비 지시서(첫 대상 가족 C, 착수는 17:00 후속 뒤)",
+   "due": "2026-12-11",
+   "cmd": "docs/rootcause_maint_20261211.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "sync-full-steps-1211",
+   "added": "2026-12-11",
+   "what": "PC 저장소 동기 전체 승인 — 12:31 승인(병합만)으로는 겹치는 파일 때문에 병합이 거부됨",
+   "due": "2026-12-11",
+   "cmd": "【권고】승인(17:00 전 후속 기록에 필요) 【실행】① 겹치는 PC 자동 생성 파일 15개를 백업 폴더에 복사한 뒤 되돌림 ② git merge origin/main --no-commit ③ 충돌 파일 osmu_files.json·progress.html·reindex.json 을 양쪽 기록 살려 합침 ④ 해당 파일만 커밋·push · 발행·게시 없음 【근거】12:36 실측 겹침 15+3 【위험】되돌린 PC 값은 백업에만 남고 화면 파일은 다시 구워야 함",
+   "owner": "user",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
