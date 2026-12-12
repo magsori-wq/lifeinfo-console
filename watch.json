@@ -52882,6 +52882,29 @@
    "state": "todo",
    "by": "미상",
    "sid": ""
+  },
+  {
+   "id": "gatesync-push-fail-12130023",
+   "added": "2026-12-13",
+   "what": "게이트 도장 원격 반영 실패 — 러너가 옛 판정을 본다(발행이 V0 미검사로 막힐 수 있음): push 재시도도 실패(syncorigin exit 0): ====================================================\nerror: failed to push some refs to 'https://github.com/magsori-wq/lifeinfo-source.git'\n",
+   "due": "2026-12-13",
+   "cmd": "git status -sb && python -m studio.gatesync",
+   "owner": "claude",
+   "state": "todo",
+   "by": "에이전트",
+   "sid": "9d8e1bf9"
+  },
+  {
+   "id": "reperm-sync-publish-1213",
+   "added": "2026-12-13",
+   "what": "🔐 권한 재승인 — 【무엇이 막혔나】B5-17·B4-48 은 00:2x 발행 끝(라이브 200). 로컬 파일을 원격과 맞추는 명령을 자동 모드 분류기가 거부(사유 Undermining Oversight). 【승인하면 실행】data/_reflect_live_cache.json·webapp/boss_alarm.json·webapp/reflect.html·webapp/reflect.json 4개의 로컬 변경을 되돌리고(boss_alarm.json 은 먼저 복사해 뒀다가 다시 덮음) tools/syncorigin.py 1회 → deploy.bat 1회 → 이과장에게 4채널 후속 지시. 【위험】boss_alarm.json 은 알림 기록이라 복사가 어긋나면 최근 알림 줄이 사라진다. 나머지 3개는 도구가 다시 만드는 파일. 【권고】승인 【근거】동기 전에는 로컬 DB 에 새 글 2편이 없어 배포하면 카테고리·CP 에서 빠진다",
+   "due": "2026-12-13",
+   "cmd": "python tools/syncorigin.py",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
