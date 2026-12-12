@@ -52732,8 +52732,10 @@
    "due": "2026-12-13",
    "cmd": "python -m studio.affiliate show --code B4-48",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-13",
+   "result": "이부장 판단: 세금 제도 글이라 맞는 상품 없음, 네이버 게시글 수정 안 함(게시가 검색보다 먼저 됨)"
   },
   {
    "id": "maint1212-merge-1213",
@@ -52957,6 +52959,17 @@
    "what": "정비 커밋 89ea813ed 검증=조건부: 결함 D(제안함에 옛 코드 dropped 줄이 있으면 recode 이어받기 거부, 오늘 해당 글감 0건) + 시험의 서브커맨드 연결 판정이 증거가 안 됨 + 설계도 문구 1. 급하지 않음 — 주간 한도 초기화(12-17) 뒤 정비 지시. 근거 docs/검증_maint1212후속_페이블_20261213.md",
    "due": "2026-12-17",
    "cmd": "python -X utf8 -m unittest tests.test_recode_1212",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "maint-gsc-rerequest-date-1213",
+   "added": "2026-12-13",
+   "what": "색인 재요청 날짜를 남길 방법이 없다: 이미 요청 기록이 있는 URL 은 gsc_log add 가 '신규 0건'이라 날짜가 안 바뀜(C2-33, 12-12 15:41 재요청). 급하지 않음 — 한도 초기화 뒤 정비 지시",
+   "due": "2026-12-17",
+   "cmd": "python studio/gsc_log.py --help",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
