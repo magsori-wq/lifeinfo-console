@@ -53003,7 +53003,7 @@
   {
    "id": "raise-limit-card-1213",
    "added": "2026-12-13",
-   "what": "11:37 결재 카드 올리기(approve-limit-1213): 루틴 5·9 일시중지(12-16까지)+루틴8 계속 끔 — 주간 사용 63%(05:20, 초기화 12-17 01:00, 추가 결제 꺼짐). 12-05 approve-limit-1205 와 같은 꼴",
+   "what": "11:37 결재 카드 2장 올리기: ①approve-limit-1213 루틴 5·9 일시중지(12-16까지)+루틴8 계속 끔(주간 사용 63%, 초기화 12-17 01:00) ②C3-12 색인 요청 재실행 허용 여부(05:36 postlock 차단 '판정할 수 없어 막았다' — 파일 만들기+실행을 한 명령에 넣은 것이 원인 추정). postlock 오탐은 12-17 뒤 정비",
    "due": "2026-12-13",
    "cmd": "python -m studio.routinehealth",
    "owner": "claude",
@@ -53020,6 +53020,17 @@
    "owner": "claude",
    "state": "todo",
    "by": "threads-link",
+   "sid": "c36eea8e"
+  },
+  {
+   "id": "xlink-c312",
+   "added": "2026-12-13",
+   "what": "🔗 C3-12 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C3-12",
+   "due": "2026-12-13",
+   "cmd": "python studio/blogger.py crosslink --code C3-12",
+   "owner": "claude",
+   "state": "todo",
+   "by": "naver-link",
    "sid": "c36eea8e"
   }
  ]
