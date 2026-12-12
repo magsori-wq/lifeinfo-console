@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12 23:44:55",
+ "at": "2026-12-12 23:45:41",
  "errors": [],
  "rows": [
   {
@@ -20,18 +20,26 @@
    "no_preview": false
   },
   {
+   "code": "AM-PE-035",
+   "approvals": [
+    {
+     "id": "aroma-am-pe-035-approve-1212",
+     "state": "todo",
+     "kind": "approve",
+     "at": "2026-12-12"
+    }
+   ],
+   "title": "캣츠내한세종티켓오픈",
+   "last_file_at": "2026-12-12 23:42",
+   "stage": "boss_wait",
+   "label": "결재 대기",
+   "detail": "aroma-am-pe-035-approve-1212",
+   "no_preview": false
+  },
+  {
    "code": "AM-DG-035",
    "approvals": [],
    "title": "더스크블러드스위치2한정판",
-   "last_file_at": "2026-12-12 23:42",
-   "stage": "draft",
-   "label": "초안",
-   "detail": "1개 파일"
-  },
-  {
-   "code": "AM-PE-035",
-   "approvals": [],
-   "title": "캣츠내한세종티켓오픈",
    "last_file_at": "2026-12-12 23:42",
    "stage": "draft",
    "label": "초안",
@@ -374,7 +382,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-12 23:44:54",
+   "last_at": "2026-12-12 23:45:24",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -437,7 +445,7 @@
   {
    "name": "aromapv 자동 동기",
    "node": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사)",
-   "last_at": "2026-12-12 23:44",
+   "last_at": "2026-12-12 23:45",
    "src": "webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다)",
    "today_n": null,
    "note": "복사된 미리보기 152개",
@@ -448,7 +456,7 @@
   "who": "이대리",
   "state": "대기(보고 완료·다음 지시 기다림)",
   "jobs": 0,
-  "last_min": 283,
+  "last_min": 284,
   "cur": "이부장 ack r5cc2f3 — 결재 커밋 전달 뒤 게시 완료",
   "lvl": "ok"
  },
@@ -458,13 +466,7 @@
    {
     "code": "AM-DG-035",
     "title": "더스크블러드스위치2한정판",
-    "min": 2,
-    "lvl": "ok"
-   },
-   {
-    "code": "AM-PE-035",
-    "title": "캣츠내한세종티켓오픈",
-    "min": 2,
+    "min": 3,
     "lvl": "ok"
    }
   ],
@@ -473,7 +475,13 @@
    {
     "code": "AM-BO-029",
     "title": "SBS연기대상MC일시",
-    "min": 2,
+    "min": 3,
+    "lvl": "ok"
+   },
+   {
+    "code": "AM-PE-035",
+    "title": "캣츠내한세종티켓오픈",
+    "min": 3,
     "lvl": "ok"
    }
   ],
@@ -1226,7 +1234,7 @@
   "today": "2026-12-12",
   "done_today": 5,
   "published_today": 5,
-  "boss_wait": 1,
+  "boss_wait": 2,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1242,7 +1250,7 @@
   "state": "미확인(aroma 발행챗 상태는 이 방이 읽는 길이 없다)"
  },
  "tower": {
-  "age_min": 0,
+  "age_min": 1,
   "lvl": "ok"
  },
  "units": [
@@ -1250,7 +1258,7 @@
    "who": "이대리",
    "state": "대기(보고 완료·다음 지시 기다림)",
    "jobs": 0,
-   "last_min": 283,
+   "last_min": 284,
    "cur": "이부장 ack r5cc2f3 — 결재 커밋 전달 뒤 게시 완료",
    "lvl": "ok"
   },
@@ -1265,7 +1273,7 @@
    "who": "이대리",
    "state": "대기(보고 완료·다음 지시 기다림)",
    "jobs": 0,
-   "last_min": 283,
+   "last_min": 284,
    "cur": "이부장 ack r5cc2f3 — 결재 커밋 전달 뒤 게시 완료",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1286,7 +1294,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 1건"
+   "state": "결재 대기 2건"
   }
  ],
  "suppliers": [
@@ -1333,14 +1341,27 @@
    "what": "【권고】AM-BO-029 2026 SBS 연기대상 MC 신동엽, 닷새 전엔 KBS 연예대상 승인 【근거】SBS·KBS 공식 페이지, 자동완성 「",
    "by": "이대리",
    "waited": ""
+  },
+  {
+   "kind": "aroma",
+   "id": "aroma-am-pe-035-approve-1212",
+   "what": "【권고】AM-PE-035 캣츠 세종 내한공연 티켓오픈 12월 16일, VIP 18만원 승인 【근거】NOL 티켓 상품 안내, 자동완성 「캣츠 세종",
+   "by": "이대리",
+   "waited": ""
   }
  ],
  "edits": [],
  "today_events": [
   {
-   "code": "AM-SP-041",
+   "code": "AM-DG-035",
    "stage": "proc",
-   "at": "2026-12-12 18:17:43",
+   "at": "2026-12-12 23:42:06",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-BO-028",
+   "stage": "proc",
+   "at": "2026-12-12 02:41:56",
    "src": "파일 수정 시각"
   },
   {
@@ -1350,15 +1371,15 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-SP-030",
+   "code": "AM-PE-034",
    "stage": "proc",
-   "at": "2026-12-12 23:35:08",
+   "at": "2026-12-12 02:28:35",
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-PE-035",
+   "code": "AM-SP-030",
    "stage": "proc",
-   "at": "2026-12-12 23:42:05",
+   "at": "2026-12-12 23:35:08",
    "src": "파일 수정 시각"
   },
   {
@@ -1374,21 +1395,15 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-PE-034",
+   "code": "AM-SP-041",
    "stage": "proc",
-   "at": "2026-12-12 02:28:35",
+   "at": "2026-12-12 18:17:43",
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-DG-035",
+   "code": "AM-PE-035",
    "stage": "proc",
-   "at": "2026-12-12 23:42:06",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-BO-028",
-   "stage": "proc",
-   "at": "2026-12-12 02:41:56",
+   "at": "2026-12-12 23:42:05",
    "src": "파일 수정 시각"
   },
   {
@@ -1491,7 +1506,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-12 23:44:54",
+     "chip": "2026-12-12 23:45:24",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1533,7 +1548,7 @@
     {
      "head": "aromapv 자동 동기",
      "lvl": "ok",
-     "chip": "2026-12-12 23:44",
+     "chip": "2026-12-12 23:45",
      "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 152개"
     }
    ]
