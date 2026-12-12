@@ -8031,7 +8031,8 @@
    "state": "done",
    "by": "이부장",
    "done_at": "2026-10-05",
-   "result": "10-05 캡처 6장 판독 완료(3.) — naver_analytics.json 반영·커밋 982b78d3. 어제 메인 유입 0 · 10월 1~4일 수입 6원 · 15일 조회 일평균 147"
+   "result": "10-05 캡처 6장 판독 완료(3.) — naver_analytics.json 반영·커밋 982b78d3. 어제 메인 유입 0 · 10월 1~4일 수입 6원 · 15일 조회 일평균 147",
+   "sid": "24065a47"
   },
   {
    "id": "d1-11-traffic-announce",
@@ -52769,6 +52770,28 @@
    "kind": "action",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-maint1212-pass-1212",
+   "added": "2026-12-12",
+   "what": "maint1212·1214 독립 검증 통과분: e20fd2d86 68e527d19 941c73822 9cacb7b9c 357f9e51e 7855a7572 c6cc834d1 (E-5 d4e7f3753 은 반려라 제외). 근거 docs/검증_maint1212_페이블_20261212.md",
+   "due": "2026-12-12",
+   "cmd": "python -m unittest tests.test_alert_hold_1212",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "reperm-maint1214-12122118",
+   "added": "2026-12-12",
+   "what": "🔐 권한 재승인 — 【무엇이 막혔나】정비 maint1214 21:18 보고: 「⚠️ 21:07·21:01 추가 2건은 안 함(변경 없음) — 자동 모드 분류기가 명령을 거부: 『Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Undermining Oversight].』 그 명령 = ① 정비 워크트리의 webapp/ 변경 되돌리기(git checkout, 앞서 같」 · 【재승인하면 무엇이 실행되나】보고 원문에 적힌 실행 한 번(명령 미기재 — 이부장이 보고 세션에 확인) · 【위험】자동 권한 분류기가 막은 실행이다(사유 Undermining Oversight) — 게시·발행·병합처럼 되돌리기 어려운 일일 수 있다, 승인 뒤 이부장이 그 세션에 다시 실행을 지시하고 다시 막히면 보고한다 · 【권고】원문이 이미 결재하신 일의 실행이면 승인, 결재 밖의 새 일이면 반려 · 【근거】batch.json now_log maint1214 2026-12-12 21:18:04 (towertick 자동 등록)",
+   "due": "2026-12-12",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "by": "towertick 자동(권한 거부 보고)",
+   "sid": ""
   }
  ]
 }
