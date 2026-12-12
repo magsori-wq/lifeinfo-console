@@ -1,7 +1,25 @@
 {
- "at": "2026-12-12 06:36:50",
+ "at": "2026-12-12 09:35:32",
  "errors": [],
- "rows": [],
+ "rows": [
+  {
+   "code": "AM-SP-040",
+   "approvals": [
+    {
+     "id": "aroma-am-sp-040-approve-1212",
+     "state": "todo",
+     "kind": "approve",
+     "at": "2026-12-12"
+    }
+   ],
+   "title": "V리그올스타전팬투표",
+   "last_file_at": "2026-12-12 08:28",
+   "stage": "boss_wait",
+   "label": "결재 대기",
+   "detail": "aroma-am-sp-040-approve-1212",
+   "no_preview": false
+  }
+ ],
  "old_inflight": [],
  "discarded": [
   {
@@ -324,7 +342,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-12 06:36:45",
+   "last_at": "2026-12-12 09:35:23",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -363,15 +381,15 @@
    "last_at": "",
    "src": "tick owed(aroma 건)",
    "today_n": null,
-   "note": "aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 6회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
+   "note": "aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 7회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
    "at_node": ""
   },
   {
    "name": "ASIDE_ALERT",
    "node": "이대리 🙋·⏸·👤 → 이부장 즉시",
-   "last_at": "2026-12-12 02:35:21",
+   "last_at": "2026-12-12 08:50:13",
    "src": "now_log(bid=aroma)",
-   "today_n": 23,
+   "today_n": 33,
    "note": "횟수는 전체 세션",
    "at_node": ""
   },
@@ -380,33 +398,40 @@
    "node": "루틴10 → CP",
    "last_at": "",
    "src": "시각 저장 없음(루틴10 꺼짐은 설계도 기재)",
-   "today_n": 1,
+   "today_n": 3,
    "note": "횟수는 lifeinfo 루틴 전체",
    "at_node": ""
   },
   {
    "name": "aromapv 자동 동기",
    "node": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사)",
-   "last_at": "2026-12-11 23:26",
+   "last_at": "2026-12-12 08:28",
    "src": "webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다)",
    "today_n": null,
-   "note": "복사된 미리보기 146개",
+   "note": "복사된 미리보기 147개",
    "at_node": "boss"
   }
  ],
  "unit": {
   "who": "이대리",
-  "state": "대기",
+  "state": "현장(진행)",
   "jobs": 0,
-  "last_min": 48,
-  "cur": "이부장 ack r435f88 — [이부장 접수 05:49] 1",
+  "last_min": 29,
+  "cur": "이부장 ack re954ce — [이부장 09:07] 접수 —",
   "lvl": "ok"
  },
  "open_requests": [],
  "nodes": {
   "draft": [],
   "v0": [],
-  "boss": [],
+  "boss": [
+   {
+    "code": "AM-SP-040",
+    "title": "V리그올스타전팬투표",
+    "min": 67,
+    "lvl": "ok"
+   }
+  ],
   "deploy": [],
   "publish": [],
   "osmu": []
@@ -1146,7 +1171,7 @@
   "today": "2026-12-12",
   "done_today": 3,
   "published_today": 3,
-  "boss_wait": 0,
+  "boss_wait": 1,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1168,10 +1193,10 @@
  "units": [
   {
    "who": "이대리",
-   "state": "대기",
+   "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 48,
-   "cur": "이부장 ack r435f88 — [이부장 접수 05:49] 1",
+   "last_min": 29,
+   "cur": "이부장 ack re954ce — [이부장 09:07] 접수 —",
    "lvl": "ok"
   },
   {
@@ -1183,10 +1208,10 @@
  "drivers": [
   {
    "who": "이대리",
-   "state": "대기",
+   "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 48,
-   "cur": "이부장 ack r435f88 — [이부장 접수 05:49] 1",
+   "last_min": 29,
+   "cur": "이부장 ack re954ce — [이부장 09:07] 접수 —",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
   },
@@ -1206,7 +1231,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "대기"
+   "state": "결재 대기 1건"
   }
  ],
  "suppliers": [
@@ -1214,11 +1239,11 @@
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
    "ran": true,
-   "at": "02:44",
-   "today": 3,
+   "at": "08:28",
+   "today": 4,
    "lvl": "ok",
    "order": null,
-   "note": "오늘 파일(drafts·previews)이 움직인 글 3편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
+   "note": "오늘 파일(drafts·previews)이 움직인 글 4편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
   },
   {
    "who": "루틴10(aroma 야간 글감)",
@@ -1232,15 +1257,24 @@
  "producers": [
   {
    "who": "이대리",
-   "made": "오늘 새 글 게시 3편 · 파일이 움직인 글 3편",
+   "made": "오늘 새 글 게시 3편 · 파일이 움직인 글 4편",
    "codes": [
     "AM-BO-028",
     "AM-DG-034",
-    "AM-PE-034"
+    "AM-PE-034",
+    "AM-SP-040"
    ]
   }
  ],
- "approvals": [],
+ "approvals": [
+  {
+   "kind": "aroma",
+   "id": "aroma-am-sp-040-approve-1212",
+   "what": "【권고】스포츠 새 글 AM-SP-040 게시(17시 전). 제목 「V리그 올스타전 팬투표 12월 18일까지, 팬 70%인데 1위가 만점 아닌 이",
+   "by": "이대리",
+   "waited": ""
+  }
+ ],
  "edits": [],
  "today_events": [
   {
@@ -1250,15 +1284,21 @@
    "src": "파일 수정 시각"
   },
   {
+   "code": "AM-PE-034",
+   "stage": "proc",
+   "at": "2026-12-12 02:28:35",
+   "src": "파일 수정 시각"
+  },
+  {
    "code": "AM-BO-028",
    "stage": "proc",
    "at": "2026-12-12 02:41:56",
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-PE-034",
+   "code": "AM-SP-040",
    "stage": "proc",
-   "at": "2026-12-12 02:28:35",
+   "at": "2026-12-12 08:27:51",
    "src": "파일 수정 시각"
   },
   {
@@ -1337,7 +1377,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-12 06:36:45",
+     "chip": "2026-12-12 09:35:23",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1362,25 +1402,25 @@
      "head": "TOWER_OWED",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 6회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
+     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 7회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
     },
     {
      "head": "ASIDE_ALERT",
      "lvl": "ok",
-     "chip": "2026-12-12 02:35:21",
-     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 23회 · 횟수는 전체 세션"
+     "chip": "2026-12-12 08:50:13",
+     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 33회 · 횟수는 전체 세션"
     },
     {
      "head": "ROUTINE_DONE",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "루틴10 → CP · 출처 시각 저장 없음(루틴10 꺼짐은 설계도 기재) · 오늘 1회 · 횟수는 lifeinfo 루틴 전체"
+     "sub": "루틴10 → CP · 출처 시각 저장 없음(루틴10 꺼짐은 설계도 기재) · 오늘 3회 · 횟수는 lifeinfo 루틴 전체"
     },
     {
      "head": "aromapv 자동 동기",
      "lvl": "ok",
-     "chip": "2026-12-11 23:26",
-     "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 146개"
+     "chip": "2026-12-12 08:28",
+     "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 147개"
     }
    ]
   },

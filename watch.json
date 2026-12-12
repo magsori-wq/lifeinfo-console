@@ -52191,8 +52191,10 @@
    "due": "2026-12-13",
    "cmd": "python -m studio.searchconsole inspect",
    "owner": "claude",
-   "state": "wait",
-   "by": "이과장"
+   "state": "done",
+   "by": "이과장",
+   "done_at": "2026-12-12",
+   "result": "접수 확인: 색인 생성 요청됨 — URL이 우선순위 크롤링 대기열에 추가(Aside 화면 문구)"
   },
   {
    "id": "gatesync-push-fail-12120627",
@@ -52213,6 +52215,143 @@
    "owner": "claude",
    "state": "todo",
    "by": "naver-link"
+  },
+  {
+   "id": "xlink-c422",
+   "added": "2026-12-12",
+   "what": "🔗 C4-22 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C4-22",
+   "due": "2026-12-12",
+   "cmd": "python studio/blogger.py crosslink --code C4-22",
+   "owner": "claude",
+   "state": "todo",
+   "by": "naver-link"
+  },
+  {
+   "id": "approve-photo-c422-d135-1212",
+   "added": "2026-12-12",
+   "what": "C4-22 「GMO 완전표시제 12월 31일 시행 — 간장·물엿·식용유」 인스타·쓰레드용 사진 2장을 내려받을까요 — 위키미디어: ①간장 병 세로 3453×5180(CC BY 2.0·Paul Sableman, 인스타 표지) ②식용유 병 1944×2592(CC BY-SA 2.0·Adam Engelhart, 쓰레드). D1-35 「군 경력증명서 8종」은 서류 소재 사진이 없어 한국 육군 사진 2장(CC BY-SA 2.0)을 참고 사진으로 쓸지 별도 판단",
+   "due": "2026-12-12",
+   "cmd": "【권고】C4-22 는 2장 내려받아 사용(사진 설명에 「참고 사진 · 저작자/라이선스」 표기). D1-35 는 군 소재가 서류 글과 거리가 있으니 인스타·쓰레드 사진을 한국 육군 실사진(CC BY-SA 2.0) 참고 사진으로 쓰거나, 이 글만 인스타·쓰레드를 보류할지 사장님이 고르세요(권고: 참고 사진 사용, 캡션에 「이 글의 서류 사진이 아닙니다」 명시). 【근거】C4-22 간장·식용유 병 소재 일치(조사 에이전트·이과장이 메타데이터 확인, 눈 확인은 내려받은 뒤 미리보기에서 이부장이 합니다). 후보 docs/aside_drafts/사진후보_조사_D1-35_C4-22_20261212.md · D1-35_C4-22_사진후보.txt. 【위험】CC BY·BY-SA 는 저작자 표기 필수, CC BY-SA 는 카드 이미지도 같은 조건. 병 라벨 브랜드가 보이면 특정 제품 광고로 보일 수 있어 눈 확인 후 쓰며, 부적합하면 쓰지 않고 지웁니다. D1-35 승인 안 하시면 이 두 채널은 사진 없이 보류됩니다.",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "by": "이부장"
+  },
+  {
+   "id": "f448-source-1212",
+   "added": "2026-12-12",
+   "what": "F4-48 인제·상주 공식 안내 source 확보 — 도착 확인 후 초안 지시 or 보류",
+   "due": "2026-12-12",
+   "cmd": "ls docs/source_F4-48_인제상주_공식안내_20261212.md",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-12",
+   "result": "source 에이전트 도착: docs/source_F4-48_인제상주_공식안내_20261212.md (절반 확보 — 함창 무료 4곳·운영시간·연락처, 하추리 개인요금·가는 법 못 찾음)"
+  },
+  {
+   "id": "verify-maint1212-1212",
+   "added": "2026-12-12",
+   "what": "recode 보완 3건: 감사기록 순서(쓰기 실패 시 오기록)·이어받기 충돌검사 생략·연결검사 거짓통과(tp.main SystemExit) + batchboard._save 원자성 확인",
+   "due": "2026-12-14",
+   "cmd": "python -m unittest tests.test_recode_1212",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "f448-draft-1212",
+   "added": "2026-12-12",
+   "what": "F4-48 인제 하추리·상주 함창 방문 가이드 초안 — 이과장 착수 지시(조건부) 후 초안 도착 확인 → V0",
+   "due": "2026-12-12",
+   "cmd": "python -m studio.pubqueue list",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "v0-f448-fix-1212",
+   "added": "2026-12-12",
+   "what": "F4-48 V0 🟡 지적 3건 fixer 반영 → verify → v0check pass → 사진 결재 → 결재 상정",
+   "due": "2026-12-12",
+   "cmd": "python -m studio.v0check gate --code F4-48",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "f448-photo-1212",
+   "added": "2026-12-12",
+   "what": "F4-48 썸네일 사진(인제읍·함창읍 전경, 공공누리1) 내려받기 승인은 별도 카드가 큐 중복 게이트로 막힘 → 사장님 채팅 말씀(「F4-48 사진 승인」)으로 받는다. 받으면 이과장이 내려받아 썸네일 646 제작·deploy.bat 후 pubready",
+   "due": "2026-12-12",
+   "cmd": "python -m studio.pubready --code F4-48",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
+  },
+  {
+   "id": "aroma-am-sp-040-approve-1212",
+   "added": "2026-12-12",
+   "what": "【권고】스포츠 새 글 AM-SP-040 게시(17시 전). 제목 「V리그 올스타전 팬투표 12월 18일까지, 팬 70%인데 1위가 만점 아닌 이유」(44자, 유형 검색형). 후보 ②「…팬 70% 선수·미디어 30% 계산」 ③「…12월 18일 마감, 팬 70%·선수 15%·미디어 15%」. 【근거】KOVO 보도자료(12/03)를 12/12 직접 읽음: 팬투표 12/12 14시~12/18, 팬70·선수15·미디어15, 올스타전 2027-01-17 제천체육관. 자동완성 「v리그 올스타전」 맨 앞. 뉴스에 없는 것: 70/15/15 시뮬레이션(선수·미디어 만점 후보가 팬 1위를 뒤집는 기준선 57.1% — 환산 방식 가정 명시, 제 계산). 관련 검색어 반영: 투표·제천·예매 중 글이 답하는 것만. crossdup 🟢 0.14/0.10. 제휴: 망토 담요(naver.me/G5k49a8D, 8,190원·평점 4.95/리뷰 92, SP-039 에서 확인, 관련: 겨울 체육관 관람·실내 시청 방한, 검색어 거실 무릎담요) 이미지+이미지 링크·대가성 문구 맨 앞. 임베드 없음 — KOVO 공식 영상 못 찾음. 썸네일: 자체 그래픽, 사진 없음(새 사진 다운로드 허락 필요라 안 받음). V0 93점 PASS(필수 0건, drafts/_v0_AM-SP-040_20261212.md). 【위험】투표 방법·마감 시각이 공식 「추후 안내」라 못 씀(확인 못 함 명시). 환산 방식은 가정. 게시 직전 투표 공지·상품 가격 재확인.",
+   "due": "2026-12-12",
+   "cmd": "승인: aroma-am-sp-040-approve-1212",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "이대리",
+   "preview": "aromapv_AM-SP-040.html"
+  },
+  {
+   "id": "topics-b-shortfall-1212",
+   "added": "2026-12-12",
+   "what": "루틴2 B칸 후보 1편 부족 — 3.(fuel1030) 24:00 전 보충",
+   "due": "2026-12-12",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "b4-48-law-status-1220",
+   "added": "2026-12-12",
+   "what": "B4-48 세법개정안 2027 중과완화·인적용역 2%·월세 1,400: 재경위 의결(11.30)만 확인, 본회의·공포 미확인. 법제처 현행 소득세법 미반영",
+   "due": "2026-12-20",
+   "cmd": "python tools/aside_read.py \"https://www.law.go.kr/법령/소득세법\" --frames --wait 8 --max 6000",
+   "owner": "claude",
+   "state": "wait",
+   "by": "세션:52b8987a"
+  },
+  {
+   "id": "v0-a253-1212",
+   "added": "2026-12-12",
+   "what": "A2-53(참전명예수당 인상 2027 월 59만 원) V0 검사 진행 — 결과 받으면 v0check pass/fail·결재 상정",
+   "due": "2026-12-12",
+   "cmd": "python -m studio.v0check gate --code A2-53",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-12",
+   "result": "V0 🟡 판정(4건 지적) — 후속 watch v0-a253-1212b"
+  },
+  {
+   "id": "v0-a253-1212b",
+   "added": "2026-12-12",
+   "what": "A2-53 V0 🟡 지적 fixer 반영 → verify → v0check pass → 결재 상정",
+   "due": "2026-12-12",
+   "cmd": "python -m studio.v0check gate --code A2-53",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장"
+  },
+  {
+   "id": "deploy-thumb-647",
+   "added": "2026-12-12",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(647_veteran_allowance.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-12",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상"
   }
  ]
 }
