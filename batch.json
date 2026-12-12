@@ -25420,7 +25420,7 @@
    ]
   }
  },
- "updated": "2026-12-12 23:45:08",
+ "updated": "2026-12-12 23:45:57",
  "current": {
   "batch": "chkmon",
   "code": "",
@@ -25431,6 +25431,11 @@
   "since_at": "2026-12-01 14:39:13"
  },
  "log": [
+  {
+   "t": "23:45:57",
+   "text": "✔ 이부장 ack rdc340c",
+   "actor": "이부장"
+  },
   {
    "t": "23:45:08",
    "text": "▶   — 1/7단계 · 🙋 이부장 요청: [점검모니터] 🔴3 🔵7 🟡7 — 즉시: 막힌 항목 routinelog/lifeinfo-daily-topics-1211 · lifeinfo-daily-topics (B) — 사유: 큐 중복 · 불법사금융 온라인신청=B5-; 막힌 항목 routinelog/lifeinfo-daily-publish-1212 · lifeinfo-daily-publish (F) — 사유: · D칸 D5-30. 막힌 경로: g; 막힌 항목 routinelog/lifeinfo-travel-prep-1212 · lifeinfo-travel-p…",
@@ -25625,11 +25630,6 @@
    "t": "21:16:13",
    "text": "▶   — 25/7단계 · 🙋 이부장: 루틴4 부족분 — F·G·H 추천1+후보1 미충족 (동백카드 양산선 환승 부산교통공사 공식 공지, 2026-12 방송 편성 1차 출처 필요) · 근거 docs/source_travel_20261212.md",
    "actor": "미상:24065a47"
-  },
-  {
-   "t": "21:14:33",
-   "text": "▶   — 4/7단계 · 🙋 이부장 요청(병합 판단): maint/maint1214e5 6dc85b242 (main 과 병합 충돌 없음·미푸시·라이브 무변경). ① 이미 울린 코드도 재개 뒤 PUBLISH_STALL 다시 울림 — 붙든 동안 tick 이 없었어도 재개 뒤 24시간 안 첫 tick 에 1회(지금 등록 publish-after-midnight-1213 은 12-14 00:07 전에 병합하면 적용) ② resume-at 과거·24시간 초과 거절(읽을 때도 무시)·holds 는 글 코드와 owner=user watch id 만 ③ 못 읽는 잠금 파일 = 사용 중. 🟡 TO16 에 하위 에이전트 범위 명시함, E-3 우회 모양은 안 고침. 라이브 watch.json 의 holds 사용 1건(B5-17·B4-48, 00:07)은 새 규칙에 맞음·--holds 안내 문구는 설계도와 watch.py 뿐. 시험: test_alert_hold_1212+test_clipturn_1212 Ran 32 OK · 전체 Ran 1898 failures=1 errors=2(test_asideprofile 2건=기존, test_mf8 1건=검증 문서 때문이며 main 65069c5d1 에서 이미 수정) · enginemap 빨강 0. 재발방지: falsepos _r_alert_hold_1212·_r_clipboard_turn_1212 확장, 설계도 TO16·CB. 남은 구멍: 돌고 있는 감시가 재시작 없이 새 코드를 읽는지 확인 못 함 · E-3 우회 모양",
-   "actor": "정비"
   }
  ],
  "currents": {
@@ -74631,6 +74631,17 @@
    "actor": "사람",
    "sid": "",
    "req": "rdc340c"
+  },
+  {
+   "ts": "2026-12-12 23:45:57",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack rdc340c — 새 항목은 aroma 승인 카드 2건(사장님 몫, 미리보기 있음)·글감 카드 2건. 막힘 3건은 글감 부족 진행 중",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "rdc340c"
   }
  ]
 }
