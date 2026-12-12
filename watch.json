@@ -52001,8 +52001,10 @@
    "due": "2026-12-12",
    "cmd": "python -m studio.topicprop table",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-12",
+   "result": "C4-25→C2-37 은 앞서 처리, D5-30→D1-36 은 사장님 채팅 승인 14:27 후 recode --yes 적용"
   },
   {
    "id": "dayclock-c424-false-1212",
@@ -52497,12 +52499,22 @@
   {
    "id": "xlink-f448",
    "added": "2026-12-12",
-   "what": "🔗 F4-48 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code F4-48",
+   "what": "🔗 F4-48 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code F4-48",
    "due": "2026-12-12",
    "cmd": "python studio/blogger.py crosslink --code F4-48",
    "owner": "claude",
    "state": "todo",
    "by": "naver-link"
+  },
+  {
+   "id": "xnaver-f448",
+   "added": "2026-12-12",
+   "what": "🔗 F4-48 네이버 글에 「다른 채널에서도 보기」(쓰레드·인스타) 넣기 — 결재 카드(naverxlink) 뒤 그 글을 수정(naverwrite --fix 는 새 글이 올라가므로 쓰지 않는다)",
+   "due": "2026-12-12",
+   "cmd": "python -m studio.osmu_manifest table --code F4-48",
+   "owner": "claude",
+   "state": "todo",
+   "by": "threads-link"
   }
  ]
 }
