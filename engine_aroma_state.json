@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13 04:43:11",
+ "at": "2026-12-13 04:47:33",
  "errors": [],
  "rows": [
   {
@@ -30,9 +30,9 @@
    ],
    "title": "더스크블러드스위치2한정판",
    "last_file_at": "2026-12-12 23:42",
-   "stage": "approved_unverified",
-   "label": "승인 확인 중",
-   "detail": "watch done 이나 [사장님]/회수 커밋 못 찾음(미확인)"
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 440cfc70c"
   },
   {
    "code": "AM-PE-035",
@@ -46,9 +46,9 @@
    ],
    "title": "캣츠내한세종티켓오픈",
    "last_file_at": "2026-12-12 23:42",
-   "stage": "approved_unverified",
-   "label": "승인 확인 중",
-   "detail": "watch done 이나 [사장님]/회수 커밋 못 찾음(미확인)"
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 d633abc1b"
   }
  ],
  "old_inflight": [],
@@ -387,7 +387,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-13 04:42:37",
+   "last_at": "2026-12-13 04:43:36",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -426,7 +426,7 @@
    "last_at": "",
    "src": "tick owed(aroma 건)",
    "today_n": null,
-   "note": "aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 0분째 (15분 넘으면 경보) · 오늘 1회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
+   "note": "aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 4분째 (15분 넘으면 경보) · 오늘 1회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
    "at_node": ""
   },
   {
@@ -434,7 +434,7 @@
    "node": "이대리 🙋·⏸·👤 → 이부장 즉시",
    "last_at": "2026-12-13 04:43:02",
    "src": "now_log(bid=aroma)",
-   "today_n": 5,
+   "today_n": 6,
    "note": "횟수는 전체 세션",
    "at_node": ""
   },
@@ -459,10 +459,10 @@
  ],
  "unit": {
   "who": "이대리",
-  "state": "대기",
+  "state": "⏸ 대기(남의 차례)",
   "jobs": 0,
-  "last_min": 244,
-  "cur": "[이부장 접수 00:38] 이부장 접수 00:4x — 보고 확",
+  "last_min": 4,
+  "cur": "⏸ 대기 — BO-029·PE-035(·DG-035) 결재함은",
   "lvl": "ok"
  },
  "open_requests": [],
@@ -475,20 +475,20 @@
    {
     "code": "AM-BO-029",
     "title": "SBS연기대상MC일시",
-    "min": 0,
+    "min": 4,
     "lvl": "ok"
    },
    {
     "code": "AM-DG-035",
-    "title": "더스크블러드스위치2한정판 · ⚠️ 승인 시각 미상(커밋·처음 본 시각 없음 — 지연 판정 불가)",
-    "min": null,
-    "lvl": "amber"
+    "title": "더스크블러드스위치2한정판",
+    "min": 3,
+    "lvl": "ok"
    },
    {
     "code": "AM-PE-035",
-    "title": "캣츠내한세종티켓오픈 · ⚠️ 승인 시각 미상(커밋·처음 본 시각 없음 — 지연 판정 불가)",
-    "min": null,
-    "lvl": "amber"
+    "title": "캣츠내한세종티켓오픈",
+    "min": 4,
+    "lvl": "ok"
    }
   ],
   "osmu": []
@@ -1270,10 +1270,10 @@
  "units": [
   {
    "who": "이대리",
-   "state": "대기",
+   "state": "⏸ 대기(남의 차례)",
    "jobs": 0,
-   "last_min": 244,
-   "cur": "[이부장 접수 00:38] 이부장 접수 00:4x — 보고 확",
+   "last_min": 4,
+   "cur": "⏸ 대기 — BO-029·PE-035(·DG-035) 결재함은",
    "lvl": "ok"
   },
   {
@@ -1285,10 +1285,10 @@
  "drivers": [
   {
    "who": "이대리",
-   "state": "대기",
+   "state": "⏸ 대기(남의 차례)",
    "jobs": 0,
-   "last_min": 244,
-   "cur": "[이부장 접수 00:38] 이부장 접수 00:4x — 보고 확",
+   "last_min": 4,
+   "cur": "⏸ 대기 — BO-029·PE-035(·DG-035) 결재함은",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
   },
@@ -1350,20 +1350,20 @@
   {
    "code": "AM-PE-035",
    "stage": "boss",
-   "at": "",
-   "src": "watch done_at(날짜뿐)"
+   "at": "2026-12-13 04:43:26",
+   "src": "결재 커밋 시각"
   },
   {
    "code": "AM-DG-035",
    "stage": "boss",
-   "at": "",
-   "src": "watch done_at(날짜뿐)"
+   "at": "2026-12-13 04:44:31",
+   "src": "결재 커밋 시각"
   },
   {
    "code": "aroma-am-sp-030u5-approve-1212",
    "stage": "boss",
-   "at": "",
-   "src": "watch done_at(날짜뿐)"
+   "at": "2026-12-13 04:45:23",
+   "src": "결재 커밋 시각"
   }
  ],
  "incidents": [],
@@ -1399,7 +1399,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-13 04:42:37",
+     "chip": "2026-12-13 04:43:36",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1424,13 +1424,13 @@
      "head": "TOWER_OWED",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 0분째 (15분 넘으면 경보) · 오늘 1회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
+     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 4분째 (15분 넘으면 경보) · 오늘 1회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
     },
     {
      "head": "ASIDE_ALERT",
      "lvl": "ok",
      "chip": "2026-12-13 04:43:02",
-     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 5회 · 횟수는 전체 세션"
+     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 6회 · 횟수는 전체 세션"
     },
     {
      "head": "ROUTINE_DONE",
