@@ -1,8 +1,8 @@
 {
- "checked_at": "2026-12-12T04:56:31",
+ "checked_at": "2026-12-12T14:39:45",
  "light": "yellow",
- "pass": 14,
- "warn": 4,
+ "pass": 16,
+ "warn": 3,
  "fail": 0,
  "checks": [
   {
@@ -23,11 +23,15 @@
   },
   {
    "level": "PASS",
-   "msg": "OSMU URL 유효·중복 통과 (1968개 확산링크)"
+   "msg": "OSMU URL 유효·중복 통과 (1980개 확산링크)"
   },
   {
    "level": "PASS",
    "msg": "대분류 9개 (7±2 이내)"
+  },
+  {
+   "level": "PASS",
+   "msg": "OSMU 교차링크 연계 통과: 661개 코드 모두 DB.osmu 일치"
   },
   {
    "level": "PASS",
@@ -51,7 +55,11 @@
   },
   {
    "level": "PASS",
-   "msg": "초안 코드 1:1 통과: 535종"
+   "msg": "채널정합 통과: 보드 note 의 게시 URL 이 모두 DB.osmu 에 반영돼 있음"
+  },
+  {
+   "level": "PASS",
+   "msg": "초안 코드 1:1 통과: 537종"
   },
   {
    "level": "PASS",
@@ -59,7 +67,7 @@
   },
   {
    "level": "PASS",
-   "msg": "소스 구문 통과: 1180개 .py"
+   "msg": "소스 구문 통과: 1192개 .py"
   },
   {
    "level": "WARN",
@@ -67,15 +75,11 @@
   },
   {
    "level": "WARN",
-   "msg": "미사용 썸네일 391개: 100n_esta.png, 118n_lotteworld.png, 12n_bank.png, 12n_moim_naver.png, 134_ev_subsidy.png, 136_maternity_voucher.png, 137_housing_benefit.png, 138_disability_activity.png …"
+   "msg": "미사용 썸네일 417개: 100n_esta.png, 118n_lotteworld.png, 12n_bank.png, 12n_moim_naver.png, 134_ev_subsidy.png, 136_maternity_voucher.png, 137_housing_benefit.png, 138_disability_activity.png …"
   },
   {
    "level": "WARN",
    "msg": "중분류 29/35개가 6~7편 초과 — 분가 검토(규칙 §5): H1 50편, F4 40편, G3 39편, B4 38편, A2 34편, C2 30편, A1 30편, D1 28편, B2 26편, A5 26편, F1 23편, D3 20편, D2 20편, C1 20편, G1 19편, E4 18편, C4 18편, G4 17편, F2 17편, E2 17편, D4 16편, A3 16편, F3 15편, B1 13편, D5 11편, C3 9편, B5 9편, A4 9편, B3 8편"
-  },
-  {
-   "level": "WARN",
-   "msg": "채널정합: C4-22 threads 게시 URL 이 보드 note(pub1212c422)에는 있는데 DB.osmu 에 없음 → 중복게시 가드가 눈이 먼다. 기록: python -m studio.pipeline threads-link --code C4-22 --url https://www.threads.com/@magsori8975/post/Dg1VM-pAVVu"
   }
  ]
 }
