@@ -1,15 +1,23 @@
 {
- "at": "2026-12-12 18:13:37",
+ "at": "2026-12-12 18:17:54",
  "errors": [],
  "rows": [
   {
    "code": "AM-SP-041",
-   "approvals": [],
+   "approvals": [
+    {
+     "id": "aroma-am-sp-041-approve-1212",
+     "state": "todo",
+     "kind": "approve",
+     "at": "2026-12-12"
+    }
+   ],
    "title": "최하빈주니어그랑프리파이널결과",
-   "last_file_at": "2026-12-12 18:12",
-   "stage": "draft",
-   "label": "초안",
-   "detail": "1개 파일"
+   "last_file_at": "2026-12-12 18:17",
+   "stage": "boss_wait",
+   "label": "결재 대기",
+   "detail": "aroma-am-sp-041-approve-1212",
+   "no_preview": false
   }
  ],
  "old_inflight": [],
@@ -341,7 +349,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-12 18:13:10",
+   "last_at": "2026-12-12 18:17:41",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -404,7 +412,7 @@
   {
    "name": "aromapv 자동 동기",
    "node": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사)",
-   "last_at": "2026-12-12 18:12",
+   "last_at": "2026-12-12 18:17",
    "src": "webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다)",
    "today_n": null,
    "note": "복사된 미리보기 148개",
@@ -415,22 +423,22 @@
   "who": "이대리",
   "state": "현장(진행)",
   "jobs": 0,
-  "last_min": 3,
+  "last_min": 7,
   "cur": "최하빈 프리 결과 확정(ISU 공식): 총점 4위 209.75",
   "lvl": "ok"
  },
  "open_requests": [],
  "nodes": {
-  "draft": [
+  "draft": [],
+  "v0": [],
+  "boss": [
    {
     "code": "AM-SP-041",
     "title": "최하빈주니어그랑프리파이널결과",
-    "min": 1,
+    "min": 0,
     "lvl": "ok"
    }
   ],
-  "v0": [],
-  "boss": [],
   "deploy": [],
   "publish": [],
   "osmu": []
@@ -1175,7 +1183,7 @@
   "today": "2026-12-12",
   "done_today": 4,
   "published_today": 4,
-  "boss_wait": 0,
+  "boss_wait": 1,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1191,7 +1199,7 @@
   "state": "미확인(aroma 발행챗 상태는 이 방이 읽는 길이 없다)"
  },
  "tower": {
-  "age_min": 1,
+  "age_min": 0,
   "lvl": "ok"
  },
  "units": [
@@ -1199,7 +1207,7 @@
    "who": "이대리",
    "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 3,
+   "last_min": 7,
    "cur": "최하빈 프리 결과 확정(ISU 공식): 총점 4위 209.75",
    "lvl": "ok"
   },
@@ -1214,7 +1222,7 @@
    "who": "이대리",
    "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 3,
+   "last_min": 7,
    "cur": "최하빈 프리 결과 확정(ISU 공식): 총점 4위 209.75",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1235,7 +1243,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "대기"
+   "state": "결재 대기 1건"
   }
  ],
  "suppliers": [
@@ -1243,7 +1251,7 @@
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
    "ran": true,
-   "at": "18:12",
+   "at": "18:17",
    "today": 5,
    "lvl": "ok",
    "order": null,
@@ -1271,25 +1279,27 @@
    ]
   }
  ],
- "approvals": [],
+ "approvals": [
+  {
+   "kind": "aroma",
+   "id": "aroma-am-sp-041-approve-1212",
+   "what": "【권고】AM-SP-041(스포츠·홈판형) 「최하빈 그랑프리 파이널 4위, 프리는 3위인데 동메달과 7.60점」 게시. 【근거】ISU 공식 결과(",
+   "by": "이대리",
+   "waited": ""
+  }
+ ],
  "edits": [],
  "today_events": [
   {
    "code": "AM-SP-041",
    "stage": "proc",
-   "at": "2026-12-12 18:12:41",
+   "at": "2026-12-12 18:17:27",
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-DG-034",
+   "code": "AM-SP-040",
    "stage": "proc",
-   "at": "2026-12-12 02:44:35",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-PE-034",
-   "stage": "proc",
-   "at": "2026-12-12 02:28:35",
+   "at": "2026-12-12 08:27:51",
    "src": "파일 수정 시각"
   },
   {
@@ -1299,9 +1309,15 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-SP-040",
+   "code": "AM-PE-034",
    "stage": "proc",
-   "at": "2026-12-12 08:27:51",
+   "at": "2026-12-12 02:28:35",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-DG-034",
+   "stage": "proc",
+   "at": "2026-12-12 02:44:35",
    "src": "파일 수정 시각"
   },
   {
@@ -1392,7 +1408,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-12 18:13:10",
+     "chip": "2026-12-12 18:17:41",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1434,7 +1450,7 @@
     {
      "head": "aromapv 자동 동기",
      "lvl": "ok",
-     "chip": "2026-12-12 18:12",
+     "chip": "2026-12-12 18:17",
      "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 148개"
     }
    ]
