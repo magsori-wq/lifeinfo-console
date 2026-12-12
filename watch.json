@@ -52583,6 +52583,36 @@
    "by": "미상",
    "done_at": "2026-12-12",
    "result": "deploy.bat 16:04 실행 — thumbs/649_newlywed_home_b517.png·rv_B5-17 모두 200"
+  },
+  {
+   "id": "b448-promulgation-recheck",
+   "added": "2026-12-12",
+   "what": "B4-48 소득세법(의안 2223414)·조특법(의안 2223419) 공포일·법률번호 미확인. 12-12 조회: 의안정보시스템 상세 화면 공포 칸 빈칸(정부이송 12-11), 법제처 현행 소득세법·조특법 화면에 시행예정 표시 없음. 관보와 법제처 최신공포 목록은 안 봄",
+   "due": "2026-12-28",
+   "cmd": "python tools/aside_read.py https://likms.assembly.go.kr/bill/bi/billDetailPage.do?billId=PRC_947B313C51A749D7A6E736ABB483DD 로 공포 칸 확인 후 법제처 소득세법 시행예정(2027-01-01) 법률번호를 docs/source_B4-48_확정_1212.md 에 반영",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장"
+  },
+  {
+   "id": "deploy-thumb-650",
+   "added": "2026-12-12",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(650_tax_change_2027.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-12",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상"
+  },
+  {
+   "id": "b422-link-b448-1212",
+   "added": "2026-12-12",
+   "what": "B4-48 발행 뒤 B4-22(월세 1천만 원 글)에 2027년 1,400만 원 링크 붙일지 검토 · B4-48 발행 당일 「공포」 여부 재확인",
+   "due": "2026-12-13",
+   "cmd": "python -m studio.pubqueue list",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장"
   }
  ]
 }
