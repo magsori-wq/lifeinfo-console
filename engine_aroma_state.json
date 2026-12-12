@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13 04:41:19",
+ "at": "2026-12-13 04:43:11",
  "errors": [],
  "rows": [
   {
@@ -7,51 +7,48 @@
    "approvals": [
     {
      "id": "aroma-am-bo-029-approve-1212",
-     "state": "todo",
+     "state": "done",
      "kind": "approve",
-     "at": "2026-12-12"
+     "at": "2026-12-13"
     }
    ],
    "title": "SBS연기대상MC일시",
    "last_file_at": "2026-12-12 23:42",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-bo-029-approve-1212",
-   "no_preview": false
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 fdd88c02f"
   },
   {
    "code": "AM-DG-035",
    "approvals": [
     {
      "id": "aroma-am-dg-035-approve-1212",
-     "state": "todo",
+     "state": "done",
      "kind": "approve",
-     "at": "2026-12-12"
+     "at": "2026-12-13"
     }
    ],
    "title": "더스크블러드스위치2한정판",
    "last_file_at": "2026-12-12 23:42",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-dg-035-approve-1212",
-   "no_preview": false
+   "stage": "approved_unverified",
+   "label": "승인 확인 중",
+   "detail": "watch done 이나 [사장님]/회수 커밋 못 찾음(미확인)"
   },
   {
    "code": "AM-PE-035",
    "approvals": [
     {
      "id": "aroma-am-pe-035-approve-1212",
-     "state": "todo",
+     "state": "done",
      "kind": "approve",
-     "at": "2026-12-12"
+     "at": "2026-12-13"
     }
    ],
    "title": "캣츠내한세종티켓오픈",
    "last_file_at": "2026-12-12 23:42",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-pe-035-approve-1212",
-   "no_preview": false
+   "stage": "approved_unverified",
+   "label": "승인 확인 중",
+   "detail": "watch done 이나 [사장님]/회수 커밋 못 찾음(미확인)"
   }
  ],
  "old_inflight": [],
@@ -390,7 +387,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-13 04:41:05",
+   "last_at": "2026-12-13 04:42:37",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -429,13 +426,13 @@
    "last_at": "",
    "src": "tick owed(aroma 건)",
    "today_n": null,
-   "note": "aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 1회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
+   "note": "aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 0분째 (15분 넘으면 경보) · 오늘 1회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
    "at_node": ""
   },
   {
    "name": "ASIDE_ALERT",
    "node": "이대리 🙋·⏸·👤 → 이부장 즉시",
-   "last_at": "2026-12-12 23:47:28",
+   "last_at": "2026-12-13 04:43:02",
    "src": "now_log(bid=aroma)",
    "today_n": 5,
    "note": "횟수는 전체 세션",
@@ -464,7 +461,7 @@
   "who": "이대리",
   "state": "대기",
   "jobs": 0,
-  "last_min": 243,
+  "last_min": 244,
   "cur": "[이부장 접수 00:38] 이부장 접수 00:4x — 보고 확",
   "lvl": "ok"
  },
@@ -472,28 +469,28 @@
  "nodes": {
   "draft": [],
   "v0": [],
-  "boss": [
+  "boss": [],
+  "deploy": [],
+  "publish": [
    {
     "code": "AM-BO-029",
     "title": "SBS연기대상MC일시",
-    "min": 299,
+    "min": 0,
     "lvl": "ok"
    },
    {
     "code": "AM-DG-035",
-    "title": "더스크블러드스위치2한정판",
-    "min": 299,
-    "lvl": "ok"
+    "title": "더스크블러드스위치2한정판 · ⚠️ 승인 시각 미상(커밋·처음 본 시각 없음 — 지연 판정 불가)",
+    "min": null,
+    "lvl": "amber"
    },
    {
     "code": "AM-PE-035",
-    "title": "캣츠내한세종티켓오픈",
-    "min": 299,
-    "lvl": "ok"
+    "title": "캣츠내한세종티켓오픈 · ⚠️ 승인 시각 미상(커밋·처음 본 시각 없음 — 지연 판정 불가)",
+    "min": null,
+    "lvl": "amber"
    }
   ],
-  "deploy": [],
-  "publish": [],
   "osmu": []
  },
  "channels": {
@@ -1227,7 +1224,17 @@
      "url": "https://blog.naver.com/aroma-mag/224454765191"
     }
    ],
-   "wait": []
+   "wait": [
+    {
+     "code": "AM-BO-029"
+    },
+    {
+     "code": "AM-DG-035"
+    },
+    {
+     "code": "AM-PE-035"
+    }
+   ]
   }
  },
  "topics": [],
@@ -1241,7 +1248,7 @@
   "today": "2026-12-13",
   "done_today": 0,
   "published_today": 0,
-  "boss_wait": 4,
+  "boss_wait": 0,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1265,7 +1272,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 243,
+   "last_min": 244,
    "cur": "[이부장 접수 00:38] 이부장 접수 00:4x — 보고 확",
    "lvl": "ok"
   },
@@ -1280,7 +1287,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 243,
+   "last_min": 244,
    "cur": "[이부장 접수 00:38] 이부장 접수 00:4x — 보고 확",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1301,7 +1308,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 4건"
+   "state": "대기"
   }
  ],
  "suppliers": [
@@ -1331,38 +1338,34 @@
    "codes": []
   }
  ],
- "approvals": [
+ "approvals": [],
+ "edits": [],
+ "today_events": [
   {
-   "kind": "aroma",
-   "id": "aroma-am-bo-029-approve-1212",
-   "what": "【권고】AM-BO-029 2026 SBS 연기대상 MC 신동엽, 닷새 전엔 KBS 연예대상 승인 【근거】SBS·KBS 공식 페이지, 자동완성 「",
-   "by": "이대리",
-   "waited": ""
+   "code": "AM-BO-029",
+   "stage": "boss",
+   "at": "2026-12-13 04:42:51",
+   "src": "결재 커밋 시각"
   },
   {
-   "kind": "aroma",
-   "id": "aroma-am-pe-035-approve-1212",
-   "what": "【권고】AM-PE-035 캣츠 세종 내한공연 티켓오픈 12월 16일, VIP 18만원 승인 【근거】NOL 티켓 상품 안내, 자동완성 「캣츠 세종",
-   "by": "이대리",
-   "waited": ""
+   "code": "AM-PE-035",
+   "stage": "boss",
+   "at": "",
+   "src": "watch done_at(날짜뿐)"
   },
   {
-   "kind": "aroma",
-   "id": "aroma-am-dg-035-approve-1212",
-   "what": "【권고】AM-DG-035 더스크블러드 스위치2 한정판 778,000원, 게임은 별매 승인 【근거】한국닌텐도 12/11 보도자료·스토어, 자동완성",
-   "by": "이대리",
-   "waited": ""
+   "code": "AM-DG-035",
+   "stage": "boss",
+   "at": "",
+   "src": "watch done_at(날짜뿐)"
   },
   {
-   "kind": "aroma",
-   "id": "aroma-am-sp-030u5-approve-1212",
-   "what": "【권고】AM-SP-030u5 [업데이트] 게시글 AM-SP-030 에 승강PO 결과(광주 잔류) 박스 추가 승인 【근거】K리그 매치센터·광주FC",
-   "by": "이대리",
-   "waited": ""
+   "code": "aroma-am-sp-030u5-approve-1212",
+   "stage": "boss",
+   "at": "",
+   "src": "watch done_at(날짜뿐)"
   }
  ],
- "edits": [],
- "today_events": [],
  "incidents": [],
  "stage_of": {},
  "design_signals": [],
@@ -1396,7 +1399,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-13 04:41:05",
+     "chip": "2026-12-13 04:42:37",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1421,12 +1424,12 @@
      "head": "TOWER_OWED",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 1회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
+     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 0분째 (15분 넘으면 경보) · 오늘 1회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
     },
     {
      "head": "ASIDE_ALERT",
      "lvl": "ok",
-     "chip": "2026-12-12 23:47:28",
+     "chip": "2026-12-13 04:43:02",
      "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 5회 · 횟수는 전체 세션"
     },
     {
