@@ -8031,7 +8031,8 @@
    "state": "done",
    "by": "이부장",
    "done_at": "2026-10-05",
-   "result": "10-05 캡처 6장 판독 완료(3.) — naver_analytics.json 반영·커밋 982b78d3. 어제 메인 유입 0 · 10월 1~4일 수입 6원 · 15일 조회 일평균 147"
+   "result": "10-05 캡처 6장 판독 완료(3.) — naver_analytics.json 반영·커밋 982b78d3. 어제 메인 유입 0 · 10월 1~4일 수입 6원 · 15일 조회 일평균 147",
+   "sid": "24065a47"
   },
   {
    "id": "d1-11-traffic-announce",
@@ -52735,6 +52736,127 @@
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
+  },
+  {
+   "id": "skill-package-recheck-1221",
+   "added": "2026-12-12",
+   "what": "maint1214: 스킬 패키지(.skill/.zip)를 다시 만들었고 selfcheck 9c 가 일치인지 확인",
+   "due": "2026-12-21",
+   "cmd": "python studio/selfcheck.py",
+   "owner": "claude",
+   "state": "todo",
+   "by": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "id": "verify-maint1212-e5-1213",
+   "added": "2026-12-12",
+   "what": "maint1212 E-5 알림 억제 불합격(재개 뒤 재알림 없음·상한 없음) — 정비 수정 뒤 재검증. 근거 docs/검증_maint1212_페이블_20261212.md",
+   "due": "2026-12-13",
+   "cmd": "python -m unittest tests.test_alert_hold_1212",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-12",
+   "result": "6dc85b242 재검증 조건부 통과(docs/검증_maint1214e5_페이블_20261212.md), 병합 17e882fee 뒤 시험 900 OK(전체 1902 중 병합 중 생긴 1건 재실행 통과) — 반려였던 d4e7f3753 은 이 수정으로 해소"
+  },
+  {
+   "id": "skill-package-desktop-1214",
+   "added": "2026-12-12",
+   "what": "【급하지 않음】Claude 앱 설정의 스킬 화면에서 lifeinfo-blog 을 새 파일 C:\\lifeinfo\\lifeinfo-blog.skill 로 교체. 【권고】여유 있을 때 1분. 【근거】11-10 원본 1줄 정정이 묶음 파일에 빠져 있어 12-12 20:50 다시 만듦(검사 통과). 【위험】안 바꾸면 앱의 스킬에 옛 1줄이 남음, 블로그에는 영향 없음",
+   "due": "2026-12-14",
+   "cmd": "explorer /select,C:\\lifeinfo\\lifeinfo-blog.skill",
+   "owner": "user",
+   "state": "todo",
+   "kind": "action",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-maint1212-pass-1212",
+   "added": "2026-12-12",
+   "what": "maint1212·1214 독립 검증 통과분: e20fd2d86 68e527d19 941c73822 9cacb7b9c 357f9e51e 7855a7572 c6cc834d1 (E-5 d4e7f3753 은 반려라 제외). 근거 docs/검증_maint1212_페이블_20261212.md",
+   "due": "2026-12-12",
+   "cmd": "python -m unittest tests.test_alert_hold_1212",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "reperm-maint1214-12122118",
+   "added": "2026-12-12",
+   "what": "🔐 권한 재승인 — 【무엇이 막혔나】정비 maint1214 21:18 보고: 「⚠️ 21:07·21:01 추가 2건은 안 함(변경 없음) — 자동 모드 분류기가 명령을 거부: 『Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Undermining Oversight].』 그 명령 = ① 정비 워크트리의 webapp/ 변경 되돌리기(git checkout, 앞서 같」 · 【재승인하면 무엇이 실행되나】보고 원문에 적힌 실행 한 번(명령 미기재 — 이부장이 보고 세션에 확인) · 【위험】자동 권한 분류기가 막은 실행이다(사유 Undermining Oversight) — 게시·발행·병합처럼 되돌리기 어려운 일일 수 있다, 승인 뒤 이부장이 그 세션에 다시 실행을 지시하고 다시 막히면 보고한다 · 【권고】원문이 이미 결재하신 일의 실행이면 승인, 결재 밖의 새 일이면 반려 · 【근거】batch.json now_log maint1214 2026-12-12 21:18:04 (towertick 자동 등록)",
+   "due": "2026-12-12",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "by": "towertick 자동(권한 거부 보고)",
+   "sid": ""
+  },
+  {
+   "id": "falsepos-dupcheck-datetime-1213",
+   "added": "2026-12-12",
+   "what": "falsepos 회귀 규칙이 없는 이름(dupcheck.datetime)을 불러 🔴 오탐이 남음. 12-12 21시 권한 거부된 정비 묶음에 들었던 항목이라, 다시 지시하기 전에 사장님께 알리고 확인",
+   "due": "2026-12-13",
+   "cmd": "python -m studio.falsepos",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "aroma-am-bo-029-approve-1212",
+   "added": "2026-12-12",
+   "what": "【권고】AM-BO-029 2026 SBS 연기대상 MC 신동엽, 닷새 전엔 KBS 연예대상 승인 【근거】SBS·KBS 공식 페이지, 자동완성 「2026 sbs 연기대상」, V0 87점, crossdup 0.35(AM-BO-028) · 사진: TV 리모컨 퍼블릭 도메인(Dmitry G, Commons) 재사용 · 제휴: JBL 사운드바(기발급) · 임베드: SBS 공식 티저 【위험】방송 시각 미공개(확인 못 함으로 표기)",
+   "due": "2026-12-13",
+   "cmd": "start \"\" \"C:\\naver-blog\\aroma-mag\\drafts\\AM-BO-029_SBS연기대상MC일시.html\"",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "세션:cd6cfbd8",
+   "sid": "cd6cfbd8",
+   "preview": "aromapv_AM-BO-029.html"
+  },
+  {
+   "id": "aroma-am-pe-035-approve-1212",
+   "added": "2026-12-12",
+   "what": "【권고】AM-PE-035 캣츠 세종 내한공연 티켓오픈 12월 16일, VIP 18만원 승인 【근거】NOL 티켓 상품 안내, 자동완성 「캣츠 세종」, V0 92점, crossdup 0.20(D4-01) · 사진: 극장 건물 퍼블릭 도메인(John K Thorne) 재사용 · 제휴: 오페라글라스(기발급) · 임베드 없음(공식 채널 확인 못 함) 【위험】12/16 14시 예매 오픈 전에 게시해야 함",
+   "due": "2026-12-13",
+   "cmd": "start \"\" \"C:\\naver-blog\\aroma-mag\\drafts\\AM-PE-035_캣츠내한세종티켓오픈.html\"",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "세션:cd6cfbd8",
+   "sid": "cd6cfbd8",
+   "preview": "aromapv_AM-PE-035.html"
+  },
+  {
+   "id": "aroma-am-dg-035-approve-1212",
+   "added": "2026-12-12",
+   "what": "【권고】AM-DG-035 더스크블러드 스위치2 한정판 778,000원, 게임은 별매 승인 【근거】한국닌텐도 12/11 보도자료·스토어, 자동완성 「더스크블러드」, V0 92점, crossdup 0.32(AM-DG-014) · 사진: Switch 2 본체 CC BY-SA 4.0(Crisco 1492) 재사용 · 제휴: 삼성 microSD Express(기발급) · 임베드: 한국닌텐도 공식 【위험】12/11 발표라 늦을수록 화제성 감소",
+   "due": "2026-12-13",
+   "cmd": "start \"\" \"C:\\naver-blog\\aroma-mag\\drafts\\AM-DG-035_더스크블러드스위치2한정판.html\"",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "세션:cd6cfbd8",
+   "sid": "cd6cfbd8",
+   "preview": "aromapv_AM-DG-035.html"
+  },
+  {
+   "id": "aroma-am-sp-030u5-approve-1212",
+   "added": "2026-12-12",
+   "what": "【권고】AM-SP-030u5 [업데이트] 게시글 AM-SP-030 에 승강PO 결과(광주 잔류) 박스 추가 승인 【근거】K리그 매치센터·광주FC 공식 리뷰, V0 92점, crossdup 0.12 · 새 사진 없음·썸네일 교체 없음 · 새 제휴 없음(원글 것 유지) · 임베드: K LEAGUE 공식 【위험】새 글이 아니라 라이브 글 수정(수정 전 본문 백업 필요), 경기 당일 결과라 시의성",
+   "due": "2026-12-13",
+   "cmd": "start \"\" \"C:\\naver-blog\\aroma-mag\\drafts\\AM-SP-030u5_삽입후모습_20261212.html\"",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "세션:cd6cfbd8",
+   "sid": "cd6cfbd8",
+   "preview": "aromapv_AM-SP-030u5.html"
   }
  ]
 }
