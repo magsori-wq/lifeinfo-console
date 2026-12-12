@@ -52219,7 +52219,7 @@
   {
    "id": "xlink-c422",
    "added": "2026-12-12",
-   "what": "🔗 C4-22 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C4-22",
+   "what": "🔗 C4-22 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C4-22",
    "due": "2026-12-12",
    "cmd": "python studio/blogger.py crosslink --code C4-22",
    "owner": "claude",
@@ -52415,6 +52415,37 @@
    "owner": "claude",
    "state": "todo",
    "by": "naver-link"
+  },
+  {
+   "id": "xnaver-c422",
+   "added": "2026-12-12",
+   "what": "🔗 C4-22 네이버 글에 「다른 채널에서도 보기」(쓰레드·인스타) 넣기 — 결재 카드(naverxlink) 뒤 그 글을 수정(naverwrite --fix 는 새 글이 올라가므로 쓰지 않는다)",
+   "due": "2026-12-12",
+   "cmd": "python -m studio.osmu_manifest table --code C4-22",
+   "owner": "claude",
+   "state": "todo",
+   "by": "threads-link"
+  },
+  {
+   "id": "gsc-retry-c422-1212",
+   "added": "2026-12-12",
+   "what": "C4-22 GSC 색인 생성 요청 — 제출 중 오류(할당량 아님) · 2시간 뒤 docs/aside_drafts/C4-22_gsc.js 재실행",
+   "due": "2026-12-12",
+   "cmd": "aside repl 로 docs/aside_drafts/C4-22_gsc.js 실행 후 RESULT REQUESTED 면 python -m studio.gsc_log add C4-22",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이과장"
+  },
+  {
+   "id": "approve-photo-a253-1212",
+   "added": "2026-12-12",
+   "what": "A2-53 (참전명예수당 인상 2027 월 59만 원, 무공·4·19수당은 얼마) 인스타 표지·쓰레드 첨부 사진 내려받기 승인 — 위키미디어 서울현충원 묘역 전경(4917×1773 CC BY-SA 2.0, 카드 비율 크롭)과 현충원 추모 조형물(3840×5760 CC BY-SA 2.0), 수당 인상과 무관한 참고 사진·출처 명기. 【권고】승인 — 17시 안에 인스타·쓰레드 마감. 【근거】소재(참전·보훈)와 눈 확인 일치·인물 얼굴 노출 사진은 제외, 후보 docs/aside_drafts/A2-53_사진후보.txt. 【위험】CC BY-SA 출처·라이선스 표기 누락 시 위반 — 캡션에 넣음",
+   "due": "2026-12-12",
+   "cmd": "python -m studio.watch done --id approve-photo-a253-1212 --result 사장님승인",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "by": "이부장"
   }
  ]
 }
