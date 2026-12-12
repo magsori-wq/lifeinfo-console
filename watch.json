@@ -53120,6 +53120,17 @@
    "sid": "",
    "done_at": "2026-12-13",
    "result": "06:41 deploy.bat 완료, thumbs/654 200 확인·카톡 보고"
+  },
+  {
+   "id": "publish-race-origin-ahead-1213",
+   "added": "2026-12-13",
+   "what": "발행 run 이 같은 이유로 7일에 5번 실패(12-07·12-10·12-11 2회·12-13 04:43, 「체크아웃과 origin/main 이 다르다」) — 발행 시작과 PC 쪽 push 가 겹침. 재시도는 되지만 반복이라 원인 조치 필요(이부장·정비)",
+   "due": "2026-12-14",
+   "cmd": "gh run list -R magsori-wq/lifeinfo-source --workflow publish.yml --status failure -L 10",
+   "owner": "claude",
+   "state": "todo",
+   "by": "세션:7753f4e4",
+   "sid": "7753f4e4"
   }
  ]
 }
