@@ -53552,9 +53552,11 @@
    "due": "2026-12-14",
    "cmd": "python -m studio.pubready --code B2-32",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-13",
+   "result": "사장님 승인 12-13 18:23(도장). 남은 것 = 12-14 09:00 뒤 현행조건 대조(b2-32-kinfa-terms-live) → 트리거"
   },
   {
    "id": "verify-merge-1213b",
@@ -53624,6 +53626,17 @@
    "state": "todo",
    "by": "이과장",
    "sid": "c36eea8e"
+  },
+  {
+   "id": "wake-maint-band-1214",
+   "added": "2026-12-13",
+   "what": "B2-32 발행이 끝난 뒤 정비를 깨워 maint1213band(컨텍스트 띠 % 기준 수정) 반영",
+   "due": "2026-12-14",
+   "cmd": "python -m studio.batchboard order --id maint1213band",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
