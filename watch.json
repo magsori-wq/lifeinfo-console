@@ -52653,7 +52653,7 @@
    "id": "agent-omitclaudemd-1213",
    "added": "2026-12-12",
    "what": "verify·measure 에 omitClaudeMd 적용(12-12) — 새 세션에서 agentcheck 통과·verify 1회 호출 토큰이 줄었는지·규칙 위반 없는지 확인",
-   "due": "2026-12-13",
+   "due": "2026-12-17",
    "cmd": "python -m studio.agentcheck",
    "owner": "claude",
    "state": "todo",
@@ -53635,6 +53635,48 @@
    "cmd": "python -m studio.batchboard order --id maint1213band",
    "owner": "claude",
    "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "hold-pub-a255-1214",
+   "added": "2026-12-13",
+   "what": "A2-55·B2-32 발행 대기는 예약된 것 — 재개 시각까지 미발행 알림을 붙든다(사용량 절약)",
+   "due": "2026-12-14",
+   "cmd": "python -m studio.pubready --code A2-55",
+   "owner": "claude",
+   "state": "wait",
+   "resume_at": "2026-12-14 00:20",
+   "holds": [
+    "A2-55"
+   ],
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "hold-pub-b232-1214",
+   "added": "2026-12-13",
+   "what": "B2-32 발행은 09:07 조건 재대조 뒤 — 그때까지 미발행 알림을 붙든다(사용량 절약)",
+   "due": "2026-12-14",
+   "cmd": "python -m studio.pubready --code B2-32",
+   "owner": "claude",
+   "state": "wait",
+   "resume_at": "2026-12-14 09:30",
+   "holds": [
+    "B2-32"
+   ],
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "approve-claude-trim-1213",
+   "added": "2026-12-13",
+   "what": "【권고】승인: 지침(CLAUDE.md) 긴 절차 6덩어리를 문서·스킬로 옮기고 제목·한 줄만 남기기(12-14 발행 뒤 실행)",
+   "due": "2026-12-16",
+   "cmd": "【권고】승인 — 12-14 발행 2건 뒤에 이부장이 옮긴다 【근거】대상 6덩어리 11,227자 / 전체 60,384자(19%), 제목·한 줄을 남기므로 실제 감량은 그보다 작다 【위험】모델이 옮긴 문서를 안 읽으면 게시 절차를 놓칠 수 있다(되돌리기 = git)",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
    "by": "이부장",
    "sid": "a7dca46f"
   }
