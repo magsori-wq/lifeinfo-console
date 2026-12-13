@@ -51032,8 +51032,10 @@
    "due": "2026-12-17",
    "cmd": "python -m studio.routinehealth",
    "owner": "claude",
-   "state": "wait",
-   "by": "이부장"
+   "state": "done",
+   "by": "이부장",
+   "done_at": "2026-12-13",
+   "result": "approve-limit-1213 승인(계속 끔) — routines-resume-1217 로 합침"
   },
   {
    "id": "routine5-run-check-1212",
@@ -53173,9 +53175,11 @@
    "due": "2026-12-14",
    "cmd": "python -m studio.batchboard show",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-13",
+   "result": "12:17 재승인 — pub1213h157 지시서 ②로 이과장에게 지시"
   },
   {
    "id": "reperm-pub1213c312-12131140",
@@ -53191,6 +53195,28 @@
    "sid": "a7dca46f",
    "done_at": "2026-12-13",
    "result": "운영콘솔 전자결재함에서 사장님 승인"
+  },
+  {
+   "id": "routines-resume-1217",
+   "added": "2026-12-13",
+   "what": "루틴 5·8·9 다시 켜기 — 12-17 01:00 주간 한도 초기화 뒤(approve-limit-1213). 장부 data/routine_paused.json 전체 대조",
+   "due": "2026-12-17",
+   "cmd": "python -m studio.routinehealth",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "aroma-profile-reopen-1213",
+   "added": "2026-12-13",
+   "what": "Aside 의 aroma 프로필 창 다시 열기 — AM-SP-042 게시가 막힘(15:00 전 권고) · 권고: 창 열기",
+   "due": "2026-12-13",
+   "cmd": "Aside 에서 aroma 프로필 창 열기(안 되면 Aside 재시작) 【권고】15:00 전에 열어 주시면 이대리가 10분 예약으로 게시합니다 【근거】이대리 보고 12:37 브라우저 프로필 연결 끊김, 게시 승인은 12:19 완료 【위험】남복 결승(15:50 무렵)을 넘기면 시의성이 떨어지고, 상품 가격은 09시 확인값입니다",
+   "owner": "user",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
