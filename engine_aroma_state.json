@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13 18:24:16",
+ "at": "2026-12-13 18:26:03",
  "errors": [],
  "rows": [],
  "old_inflight": [],
@@ -338,7 +338,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-13 18:24:08",
+   "last_at": "2026-12-13 18:25:38",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -385,7 +385,7 @@
    "node": "이대리 🙋·⏸·👤 → 이부장 즉시",
    "last_at": "2026-12-13 13:50:17",
    "src": "now_log(bid=aroma)",
-   "today_n": 36,
+   "today_n": 37,
    "note": "횟수는 전체 세션",
    "at_node": ""
   },
@@ -412,7 +412,7 @@
   "who": "이대리",
   "state": "대기",
   "jobs": 0,
-  "last_min": 272,
+  "last_min": 274,
   "cur": "이부장 ack rc1952a — 확인: 결재함 대기 중(사장님",
   "lvl": "ok"
  },
@@ -1190,7 +1190,7 @@
   "today": "2026-12-13",
   "done_today": 4,
   "published_today": 4,
-  "boss_wait": 1,
+  "boss_wait": 0,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1214,7 +1214,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 272,
+   "last_min": 274,
    "cur": "이부장 ack rc1952a — 확인: 결재함 대기 중(사장님",
    "lvl": "ok"
   },
@@ -1229,7 +1229,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 272,
+   "last_min": 274,
    "cur": "이부장 ack rc1952a — 확인: 결재함 대기 중(사장님",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1250,7 +1250,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 1건"
+   "state": "대기"
   }
  ],
  "suppliers": [
@@ -1286,17 +1286,15 @@
    ]
   }
  ],
- "approvals": [
-  {
-   "kind": "aroma",
-   "id": "aroma-sp033u-result-1213",
-   "what": "【권고】안세영 일정 글(12/5 게시, SP-033) 맨 위에 「12/13 결과 업데이트: 조별리그 탈락」 박스 1개 추가를 승인해 주세요. 제",
-   "by": "이대리",
-   "waited": ""
-  }
- ],
+ "approvals": [],
  "edits": [],
  "today_events": [
+  {
+   "code": "AM-PE-035",
+   "stage": "proc",
+   "at": "2026-12-13 04:56:42",
+   "src": "파일 수정 시각"
+  },
   {
    "code": "AM-SP-042",
    "stage": "proc",
@@ -1310,21 +1308,15 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-DG-035",
-   "stage": "proc",
-   "at": "2026-12-13 05:02:49",
-   "src": "파일 수정 시각"
-  },
-  {
    "code": "AM-SP-033",
    "stage": "proc",
    "at": "2026-12-13 13:28:13",
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-PE-035",
+   "code": "AM-DG-035",
    "stage": "proc",
-   "at": "2026-12-13 04:56:42",
+   "at": "2026-12-13 05:02:49",
    "src": "파일 수정 시각"
   },
   {
@@ -1356,6 +1348,12 @@
    "stage": "boss",
    "at": "2026-12-13 12:19:25",
    "src": "결재 커밋 시각"
+  },
+  {
+   "code": "aroma-sp033u-result-1213",
+   "stage": "boss",
+   "at": "",
+   "src": "watch done_at(날짜뿐)"
   },
   {
    "code": "AM-BO-029",
@@ -1415,7 +1413,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-13 18:24:08",
+     "chip": "2026-12-13 18:25:38",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1446,7 +1444,7 @@
      "head": "ASIDE_ALERT",
      "lvl": "ok",
      "chip": "2026-12-13 13:50:17",
-     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 36회 · 횟수는 전체 세션"
+     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 37회 · 횟수는 전체 세션"
     },
     {
      "head": "ROUTINE_DONE",
