@@ -1581,6 +1581,18 @@
      "run_at": "2026-12-14 00:12",
      "at": "2026-12-14 00:12",
      "actor": "미상:684fcecb"
+    },
+    {
+     "code": "daily-email-briefing-1214",
+     "title": "daily-email-briefing (A)",
+     "state": "done",
+     "note": "12-14 08시 메일(12-13 23:08 뒤 확인): 🟢 새로 생긴 사장님 할 일 없음 · 남은 본인 확인 2건(기등록, 새로 올리지 않음)\n① sec-muse-oauth-1213(기한 12-13 지남) — 구글 「일부 Google 계정 데이터에 대한 Muse의 액세스를 허용하셨습니다」(12-13 15:36~15:38, magsori·magsori8975·aroma8975) · Meta 「누군가 방금 회원님의 Meta 계정에 로그인했습니다」(15:35, 수원 근처·Muse, Android). 본인이 아니면: 그 앱의 데이터 접근·Meta 로그인이 유지됨. 방법: 직접 연결했으면 조치 없음, 아니면 myaccount.google.com/connections 를 3계정 각각 열어 Muse 삭제 → Meta 알림의 「내가 아닙니다」. 구글 https://mail.google.com/mail/?authuser=magsori@gmail.com#all/thread-f:1884441864361425630 · Meta https://mail.google.com/mail/?authuser=magsori@gmail.com#all/thread-f:1884441791677076967\n② sec-pickle-oauth-1207(기한 12-07 지남) — 「일부 Google 계정 데이터에 대한 Pickle의 액세스를 허용하셨습니다」. 직접 허용했으면 그대로, 아니면 myaccount.google.com/connections 에서 Pickle 삭제(안 지우면 접근 유지). https://mail.google.com/mail/?authuser=magsori@gmail.com#all/thread-f:1883840514306314500\n‖ 애드센스: 계정 READY · 사이트 NEEDS_ATTENTION(조치 필요) · RESULT PENDING(08시 adsense.py status), adsense-noreply·구글 커뮤니티 메일 2일 검색 0건\n‖ 새로 본 것 🟡이부장 참고: 콘솔 Pages 배포 실패 2건 — 05:20 push ec4bfb4(run 49158974303)·05:30 push 476dfa3(run 49159994771), 「Deployment failed, try again later」(연속push 취소가 아니라 배포 실패형, 기존 watch pages-deploy-timeout-1107 유형). 05:38 push 부터 성공, github.io 200. 08:03 push run 49176328900 은 확인 때 아직 진행 중\n‖ 이어받음(기보고): 12-13 04:43 발행 실패(원격 선행 게이트, watch publish-race-origin-ahead-1213) — 이후 발행 run 모두 success(마지막 04:28) · GSC 7일 새 통지 없음(12-09 유효성 검사 결과 메일 아직 없음) · Figma 약관 안내\n‖ 점검: 커넥터 조회 · 8975 전달 정상(구글뉴스) · aroma8975 는 Muse 알림뿐 · Anthropic 자동 계정 메일 1통은 커넥터가 제외해 못 읽음 · 리더 중지(12-04 결정) · 카톡 생략(새 🔴 없음)",
+     "auto_daily": true,
+     "base_code": "daily-email-briefing",
+     "date": "2026-12-14",
+     "run_at": "2026-12-14 08:09",
+     "at": "2026-12-14 08:09",
+     "actor": "미상:b3734e1c"
     }
    ],
    "order": "🔴 14:31 이부장 — [이부장 12-04 14:32 → 루틴9(15:00)] 14:21 덧붙임의 보고 경로 정정 — issueprod 배치는 없습니다. 나머지 내용은 그대로입니다.\n■ 보고 경로: python -m studio.batchboard now --batch routinelog --step 1 --what \"<20261203-2 게시 결과>\"\n■ 막히면: 같은 명령에 「🙋 이부장 요청: <무엇>」. 우회하지 않습니다. =====\n🔴 14:20 이부장 — [이부장 12-04 14:21 → 루틴9(15:00)] 오늘 쓰레드 단독 상품글은 20261203-2 (쟈니베어 군인핫팩 10개) 1건\n■ 카드 준비됨(14:18 이과장): insta/thread/thread_solo_20261203-2_hotpack.png · threadsdraft --solo 통과(표시·승인·첨부 ✅). 결재 solo-20261203-2 승인됨.\n■ 게시 조건·방법은 루틴9 SKILL.md 그대로(하루 1건 · 기게시 아님 · 대가성 문구 맨 앞 · 게시 뒤 og:image 가 profile_pic 이면 완료 처리 금지). 오늘 이미 단독글이 나갔으면 올리지 않습니다.\n■ 다른 미게시 승인분(소갈비탕·감자탕·크리스마스 트리)은 오늘 올리지 않습니다.\n■ 보고 경로: python -m studio.batchboard now --batch issueprod --step 1 --what \"<결과>\"\n■ 막히면: 같은 명령에 「🙋 이부장 요청: <무엇>」. 우회하지 않습니다. =====\n🔴 00:01 이부장 — [이부장 12-04 00:0x → 루틴6(lifeinfo-daily-publish, C·D·E)]\n■ 근거: 점검 모니터 「LANE_IDLE C·D·E 마지막 제안 2026-11-30, 3일째 0건」. 12-03 04:51 루틴6 보고의 막힌 경로 2개를 아래처럼 풉니다.\n■ 무엇·어떻게 (이번 회차: 추천 1 + C·D·E 칸 후보 1건씩)\n - 발행대기 큐에 이미 있는 글(C1-25 등)은 추천으로 치지 않습니다. 새 글감으로 추천을 냅니다.\n - 코드가 3.의 보류 줄(D5-17)과 겹치면 포기하지 말고 같은 중분류의 비어 있는 다음 번호를 씁니다(lifeinfo_db·topicprop 에서 확인).\n - 원문은 docs/출입처_건강방송_20261110.md · docs/출입처_경제디지털_20261110.md 에서 직접 조회하고, curl 이 막히면 Aside 읽기 → deepread 순으로 갑니다. 못 닿은 칸은 막힌 경로를 적습니다.\n - 확인 못 한 수치는 넣지 않습니다. 24:00 전에 topicprop add.\n■ 보고 경로: python -m studio.batchboard mark --id routinelog --code lifeinfo-daily-publish --state done --note \"<칸별 코드 / 못 채운 칸과 이유>\"\n■ 막히면: --state blocked 로 mark 하고 「🙋 이부장 요청: <무엇>」. =====\n🔴 21:27 이부장 — [이부장 21:2x] 막힌 경로 해소 — korea.kr 정책뉴스·보도자료 JS 목록·nhis·kdca·mfds·mohw 목록은 이제 python -m studio.govlist --src korea_press|korea_policy|mohw|mfds|nhis|kdca --days 3 로 읽힌다(이부장 21:2x 6개 출처 전부 실측 목록 반환). 글감 루틴 2·4·6 은 다음 회차부터 목록 단계에서 govlist 를 먼저 쓰고, 원문이 안 열릴 때만 Aside→deepread. 11-28~30 미달분(F·엔터·G·H·C·D·E 칸)은 3.(fuel1030)이 오늘 24:00 전 메우는 중 — D3-16·H1-49·D3-19 등록됨. =====\n🔴 05:30 이부장 — [이부장 05:35 · 👤 사장님 직접 지시 「루틴2 재조사 시켜! 분명 빈손보고 없다고 했을 텐데!」] 루틴2(lifeinfo-daily-topics) 지금 재실행. 11-27 회차는 추천 1(A2-36)·후보 0(탈락 4)으로 끝났는데, 재고가 하한(3) 밑이라 후보를 비워 두면 안 된다(CLAUDE.md 「재고 하한 밑이면 빈손 금지」). 이번 회차: A·B 레인에서 추천+후보 최소 2편 topicprop add(근거 3중 2·1차 출처·dupcheck). 새 공지가 없으면 넓힌다: 12월 시행·마감 확정(연말정산 간소화·12-1 시행 제도·난방비·근로장려금 등)·기존 인기 글 후속. 3.(fuel1030)도 같은 시각에 조사 중이니 topicprop table 로 겹치는지 먼저 본다. 못 채우면 버린 이유를 표로 보고. =====\n📮 routinelog — 예약 루틴 1~9 공통 지시서 (이부장 10-18 갱신)\n\n━━━ 무엇을 ━━━\n  각 루틴은 자기 SKILL.md 대로 실행하고, 끝나면 이 배치에 보고한다(batchboard mark --id routinelog ...). 빈손도 한 줄 보고.\n\n━━━ 어떻게 (10-18 루틴 재점검 반영 — docs/루틴재점검_20261018.md) ━━━\n  ① 시작 전 「🧠 직전 회차 읽기」: 자기 루틴 최근 3회 note · python -m studio.watch list --all 의 done(사장님이 이미 결정한 것) · dupcheck/DB 제목 grep 을 대조한다. 같은 후보·같은 알림을 다시 올리지 않는다.\n  ② 글감·상품 루틴(2·4·6·8·9)은 「🔎 발굴 출발점」부터: korea.kr 정책뉴스·보도자료 목록(curl) · 담당 기관 공지 · python -m studio.kwgap.\n  ③ 1차 출처 '시도' = 웹검색 1번이 아니다. 공식 도메인을 직접 조회(메인→메뉴 따라가기)하고, 그래도 안 되면 source 에이전트에 맡긴다. 「1회 실패면 멈춤」은 본문 수치 규칙이지 글감 발굴을 접는 규칙이 아니다.\n  ④ 추천은 관심 근거(실검색어·유입검색어·지금 찾을 이유) 셋 중 둘 이상일 때만. 할당은 없다 — 다 재고도 없으면 무엇을 재서 왜 버렸는지 적고 빈손.\n\n━━━ 보고 경로 ━━━\n  끝냄: python -m studio.batchboard mark --id routinelog --code <루틴폴더명-MMDD> --state done --note \"<실측 한 줄>\"\n  문제: python -m studio.batchboard now --batch routinelog --step 1 --what \"<무엇이 왜 막혔나>\"\n\n━━━ 막히면 ━━━\n  사장님 손이 필요하면 python -m studio.watch add --id <id> --owner user --due <날짜> --what \"<무엇>\" --cmd \"<명령>\" 로 결재함에 올리고 끝낸다. 라이브 본문은 손대지 않는다(보고까지).",
@@ -26019,17 +26031,27 @@
    "order_at": "2026-12-14 04:22:18"
   }
  },
- "updated": "2026-12-14 07:47:29",
+ "updated": "2026-12-14 08:20:23",
  "current": {
-  "batch": "draft1214e424",
+  "batch": "aroma",
   "code": "",
   "title": "",
   "step": 1,
-  "what": "⛔ 막힘 — PDF 내려받기 결재 카드 등록 거부(원문: 「⛔ 결재함에 올릴 수 없다 — 사장님이 결정하실 수 있는 상태가 아니다 · 🔴 E4-24 초안이 없다」, --force 안 씀). 절차가 PDF 에만 있어 초안을 먼저 쓸 수 없음. 🙋 이부장: ① PDF(KISA 공지 3812 첨부 4MB) 내려받기 승인을 받아 주시거나 ② E4-24 보류 중 택일 부탁. kwgap 판독 29일 경과도 있음",
-  "since": "05:17",
-  "since_at": "2026-12-14 05:17:11"
+  "what": "08:20 자가점검 — 12-14 게시 4편 쓰레드 판정 비해당 기록. 결재 대기 0건",
+  "since": "14:53",
+  "since_at": "2026-10-29 14:53:41"
  },
  "log": [
+  {
+   "t": "08:20:23",
+   "text": "▶   — 1/7단계 · 08:20 자가점검 — 12-14 게시 4편 쓰레드 판정 비해당 기록. 결재 대기 0건",
+   "actor": "이대리"
+  },
+  {
+   "t": "08:09:10",
+   "text": "✅ daily-email-briefing-1214 완료 — daily-email-briefing (A)",
+   "actor": "미상:b3734e1c"
+  },
   {
    "t": "07:47:29",
    "text": "🏁 draft1214d533 이부장 확인 — 끝남",
@@ -26218,16 +26240,6 @@
   {
    "t": "05:03:08",
    "text": "▶   — 1/7단계 · naver 게시·기록 완료 — https://blog.naver.com/magsori8975/224515062921 (naver-link 가 자동 보고) · 남음: 쓰레드, 인스타",
-   "actor": "이과장"
-  },
-  {
-   "t": "04:59:07",
-   "text": "✔ 이부장 ack r736a7b",
-   "actor": "이부장"
-  },
-  {
-   "t": "04:57:07",
-   "text": "▶   — 1/7단계 · 🙋 이부장 요청: F4-49 네이버 게시 끝(224515060910). 인스타·쓰레드는 안 쓴 사진이 없어 대기 — 후보 6장(docs/photo_F4-49_candidates.md: 표지1~3 KTX, 쓰레드1~3 스마트폰) 내려받기 결재 카드 부탁. 권고 표지2+쓰레드2 (2장)",
    "actor": "이과장"
   }
  ],
@@ -26516,7 +26528,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "12-14 04:51 승인 5건 처리 완료 — 새 글 4편(BO-030·PE-036·SP-043·DG-036) 게시+SP-042 결승 박스, 공개 검증 OK",
+   "what": "08:20 자가점검 — 12-14 게시 4편 쓰레드 판정 비해당 기록. 결재 대기 0건",
    "since": "14:53",
    "since_at": "2026-10-29 14:53:41"
   },
@@ -31747,88 +31759,6 @@
   }
  ],
  "now_log": [
-  {
-   "ts": "2026-11-30 07:14:25",
-   "bid": "routinelog",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "[이부장 접수 07:14] 루틴8 11-30 후보 한일의료기 전기요 펭귄과 곰 — 판정: 탈락. 같은 브랜드 전기요(20261015-1 한일의료기 카본 전기요)가 이미 쓰레드 단독 게시됨 → 같은 소재 재게시. tacaItemId 확인 불필요 · 다음 확인 15:00",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-11-30 07:20:16",
-   "bid": "fuel1030",
-   "code": "D3-16",
-   "title": "",
-   "owner": "3.",
-   "what": "4차(07:2x, 칸 확대): 후보 0편(추천 0 · C 0 · D 0 · E 0). ① 연말정산 미리보기(10.28~12.18) 국세청 1차 미검색 → 탈락 ② 에너지바우처 동절기 사용기간은 energyv.or.kr 1차 확인, 신청마감 12/31·금액 70만원은 홈에 없어 미확보 → 보류(하위 신청안내 Aside 읽기 다음) ③ 12/1 시행 제도 미발견 → 탈락 ③법제처 12월 · 기존 인기 글 후속은 미시도(다음 순서). 막힌 경로 docs/source_routine6_부족분_20261130.md 4차 절. 관문 미낮춤.",
-   "actor": "3.",
-   "sid": "88de804b"
-  },
-  {
-   "ts": "2026-11-30 07:36:37",
-   "bid": "fuel1030",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "[이부장 접수 07:36] 3. 4차 후보 0편 — ② 에너지바우처 하위 신청안내 Aside 읽기·법제처 12월·기존 인기 글 후속(미시도분)을 이어서 진행. 검토 불필요(지시서 그대로) · 다음 확인 09:00",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-11-30 07:38:33",
-   "bid": "fuel1030",
-   "code": "D3-16",
-   "title": "",
-   "owner": "3.",
-   "what": "5차(07:4x) 미시도분: ② 에너지바우처 1차 확보(신청 12/31·금액 1인 29.5만~4인 이상 70.1만) → 주제 중복(A2-02·A2-31 발행, 11-28 판정 중복) 탈락 · 갱신 재료만 이부장 판단 요청 ③ 법제처 12/3 시행 후보 생명안전기본법·어린이제품 안전 특별법·유아교육법 확인, 조문 미읽음 → 보류(다음 deepread) ④ 기존 글 후속은 A2-02 갱신안만. 후보 0편. 관문 미낮춤. 막힌 경로 docs/source_routine6_부족분_20261130.md 5차 절.",
-   "actor": "3.",
-   "sid": "88de804b"
-  },
-  {
-   "ts": "2026-11-30 08:06:57",
-   "bid": "fuel1030",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "[이부장 접수 08:06] 3. 5차 후보 0 — 판단: ② A2-02 에너지바우처 갱신은 재고 연료가 아니라 기존 글 수정(라이브 수정=사장님 go 절차)이라 오늘 보류, 재료 파일만 유지 ③ 12/3 시행 3법(생명안전기본법·어린이제품 안전 특별법·유아교육법) deepread 지금 착수 — 조문 확인되면 topicprop add · 다음 확인 09:00",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-11-30 08:09:24",
-   "bid": "routinelog",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "[이부장 접수 08:09] 루틴1 11-30 메일 브리핑 — 사장님 할 일 없음. 새 메일 1건: GSC 「적절한 표준 태그가 포함된 대체 페이지」 새 사유 → 11-20 실측 23 URL 과 같은 ?m=1 계열 추정, 이부장 확인 watch 등록",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-11-30 08:17:04",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "🙋 이부장 요청: [점검모니터] 🔴5 🔵0 🟡1 — 즉시: 반영 어긋남 · 화면 생성물 신선도; 막힌 항목 routinelog/lifeinfo-travel-prep-1128 · lifeinfo-travel-prep (D) — 사유: 이라 A레인), WebSearch 연말 축제; 막힌 항목 routinelog/lifeinfo-daily-publish-1129 · lifeinfo-daily-publish (F) — 사유: curl 로 목록 안 읽힘) · nh; 막힌 항목 routinelog/lifeinfo-travel-prep-112…",
-   "actor": "사람",
-   "sid": "",
-   "req": "rb24d4f"
-  },
-  {
-   "ts": "2026-11-30 08:18:07",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "이부장 ack rb24d4f — 막힌 4건 = 루틴4·6 후보0 회차(1128·1129·1130) — 부족분은 3. fuel1030 5차까지 진행·12/3 시행 3법 deepread 중(09:00 확인), 연료 사건 동일 묶음. 반영 어긋남은 이미 완료",
-   "actor": "이부장",
-   "sid": "a7dca46f",
-   "ack": "rb24d4f"
-  },
   {
    "ts": "2026-11-30 09:01:04",
    "bid": "chkmon",
@@ -75263,6 +75193,16 @@
    "actor": "이부장",
    "sid": "a7dca46f",
    "ack": "recd662"
+  },
+  {
+   "ts": "2026-12-14 08:20:23",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "이대리",
+   "what": "08:20 자가점검 — 12-14 게시 4편 쓰레드 판정 비해당 기록. 결재 대기 0건",
+   "actor": "이대리",
+   "sid": "de614107"
   }
  ]
 }
