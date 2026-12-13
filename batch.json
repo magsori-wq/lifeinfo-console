@@ -25748,17 +25748,22 @@
    ]
   }
  },
- "updated": "2026-12-13 13:58:40",
+ "updated": "2026-12-13 14:02:45",
  "current": {
-  "batch": "maint1211root",
+  "batch": "pub1213d531",
   "code": "",
   "title": "",
-  "step": 2,
-  "what": "🙋 이부장 요청: ①정비 브랜치 2개 병합 ②now_log_history.json 의 시험 가짜 줄(zz_receipt_test) 52건 삭제/보존 결정 — 정비→이부장 13:57 「막힘 재발」(사장님 직접 지시) 보고.\n원인(11-28~12-13 권한 재승인 카드 17장 분류): 발행·게시 관문(사람 승인이라 설계상 유지, 안 고침) · 정비 작업본에서 추적 파일 되돌리기 거부(시험·점검이 추적 파일을 새로 써서 생김 → 고침) · 지시서 등록과 마감의 기준이 달라 마감에서 멈춤(M1214-1 → 고침) · 나머지(aroma 수정·testblog·chkmon 중복 카드 등)는 이번 묶음 밖.\n조치: maint/maint1213block becbfe400·f90c6bd26 (재발 관문 등록=마감 같은 기준, 시험 줄이 진짜 이력에 섞이던 것 차단, 시험·점검의 추적 파일 쓰기 차단). maint/maint1213nw 04cf69147 (H1-57 사진 실패 원인 단서 — 붙여넣기 자체는 안 고침, 관련 5모듈만 시험). 병합 확인 = origin/main 대비 두 브랜치·합본 모두 충돌 없음.\n확인: 전체 시험 Ran 1906 실패 0 오류 2(test_asideprofile — git 에 없는 data/_gsc_req2.py 를 읽음, 기존 구멍) · 추적 파일 변화 없음 · 후속 커밋 뒤 관련 Ran 27 OK · falsepos 전체 실행 후 파일 변화 없음, 🔴7건은 origin/main 에도 있는 것.\nH1-57: 13:39 게시됨 — 13:36 Aside 정상 복구 뒤 성공해 13:29 의 「Aside 불안정」 추정과 맞음(클립보드 덮임은 증거 없음, 배제는 못 함).\n순서: 병합 먼저, 지시서 마감은 그 뒤(병합 전 마감하면 관문이 막음). 회귀규칙: _r_recur_lines_same_at_entry_1213, _r_board_history_follows_board_1213 · 재발확인: blockage-recur-1220 2026-12-20.\n남은 구멍: 잠금 확인 없는 클립보드 쓰기(threadsdraft·insta_post·pipeline·blogtree·wake·set_clip_image·_clip_img_g406) · Aside 채팅·사람 복사는 잠금 밖 · data/_reflect_live_cache.json 미분류(동기 막힘 원인인지 확인 못 함) · 생성 파일이 git 추적이라 동기 충돌(추적 해제는 되돌리기 어려워 계획만).",
-  "since": "17:08",
-  "since_at": "2026-12-11 17:08:01"
+  "step": 1,
+  "what": "naver 게시·기록 완료 — https://blog.naver.com/magsori8975/224514384570 (naver-link 가 자동 보고) · 남음: 쓰레드, 인스타",
+  "since": "14:02",
+  "since_at": "2026-12-13 14:02:45"
  },
  "log": [
+  {
+   "t": "14:02:45",
+   "text": "▶   — 1/7단계 · naver 게시·기록 완료 — https://blog.naver.com/magsori8975/224514384570 (naver-link 가 자동 보고) · 남음: 쓰레드, 인스타",
+   "actor": "이과장"
+  },
   {
    "t": "13:58:40",
    "text": "✅ H1-57 완료 — 석유 최고가격제 13차 60원 인하, 휘발유 공급가 1724원",
@@ -25952,11 +25957,6 @@
   {
    "t": "13:06:28",
    "text": "▶   — 1/7단계 · ⏸ B2-32 초안 대기 — 순서(발행 후속→A2-55→B2-32)상 Aside 재시작 뒤 4채널 후속이 먼저. 🙋 이부장: 대기 중 A2-55 선착수 여부 한 줄 부탁",
-   "actor": "이과장"
-  },
-  {
-   "t": "13:05:08",
-   "text": "▶   — 1/7단계 · ⏸ Aside 재시작 대기(aside-restart-1213). 네이버 원고 3편(H1-57·D5-31·E4-23) 준비 완료. 🙋 이부장: 사진 6장 내려받기 결재 — docs/사진후보_H157_D531_E423_20261213.md (권장 H3+H4 · D1+D3 · E1+E4, 약 29MB)",
    "actor": "이과장"
   }
  ],
@@ -31315,6 +31315,15 @@
    "what": "⏸ B2-32 초안 대기 — 순서(발행 후속→A2-55→B2-32)상 Aside 재시작 뒤 4채널 후속이 먼저. 🙋 이부장: 대기 중 A2-55 선착수 여부 한 줄 부탁",
    "since": "13:06",
    "since_at": "2026-12-13 13:06:28"
+  },
+  "pub1213d531": {
+   "batch": "pub1213d531",
+   "code": "",
+   "title": "",
+   "step": 1,
+   "what": "naver 게시·기록 완료 — https://blog.naver.com/magsori8975/224514384570 (naver-link 가 자동 보고) · 남음: 쓰레드, 인스타",
+   "since": "14:02",
+   "since_at": "2026-12-13 14:02:45"
   }
  },
  "report_log": [
@@ -31368,49 +31377,6 @@
   }
  ],
  "now_log": [
-  {
-   "ts": "2026-11-29 14:00:03",
-   "bid": "aroma",
-   "code": "",
-   "title": "",
-   "owner": "이대리",
-   "what": "⏸ 막힘 — aroma-disc-fix-1129 승인(watch done+커밋 278e8d4f0) 확인, 드라이런 6/8 CHECK true(BC-001·002 위치 수정 중)였으나 라이브 반영 실행이 Claude Code 권한 분류기에서 거부됨 → 사장님 허용 필요, 라이브 8편 무변경",
-   "actor": "이대리",
-   "sid": "de614107",
-   "req": "r7ed434"
-  },
-  {
-   "ts": "2026-11-29 14:01:17",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "🙋 이부장 요청: [점검모니터] 🔴2 🔵1 🟡2 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1128 · lifeinfo-travel-prep (D) — 사유: 이라 A레인), WebSearch 연말 축제; 막힌 항목 routinelog/lifeinfo-daily-publish-1129 · lifeinfo-daily-publish (F) — 사유: curl 로 목록 안 읽힘) · nh; 사장님 🙋승인 🔐 권한 재승인 — 【무엇이 막혔나】이대리 aroma 14:00 보고: · 묶음: 사건×1 반영 …",
-   "actor": "사람",
-   "sid": "",
-   "req": "rb88f9d"
-  },
-  {
-   "ts": "2026-11-29 14:02:05",
-   "bid": "pub1129a241",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "[이부장 접수 14:02] A2-41 네이버·인스타·완료 보고 — 네이버 검수 ✅, 4채널 verify 검수 중 · 다음 확인 14:20",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-11-29 14:02:22",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "이부장 ack rb88f9d — 권한 재승인 카드 대기 · 막힘 2건 재지시 유지 · A2-41 검수 중",
-   "actor": "이부장",
-   "sid": "a7dca46f",
-   "ack": "rb88f9d"
-  },
   {
    "ts": "2026-11-29 14:07:03",
    "bid": "pub1129c233",
@@ -75255,6 +75221,16 @@
    "actor": "이부장",
    "sid": "a7dca46f",
    "ack": "r30290a"
+  },
+  {
+   "ts": "2026-12-13 14:02:45",
+   "bid": "pub1213d531",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "naver 게시·기록 완료 — https://blog.naver.com/magsori8975/224514384570 (naver-link 가 자동 보고) · 남음: 쓰레드, 인스타",
+   "actor": "이과장",
+   "sid": "c36eea8e"
   }
  ]
 }
