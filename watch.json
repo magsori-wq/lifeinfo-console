@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "items": [
   {
    "id": "intro-numbers",
@@ -8022,8 +8022,8 @@
   {
    "id": "naver-capture-refresh",
    "added": "2026-10-05",
-   "what": "📸 네이버 화면 캡처 — 유입 검색어 판독이 **28일째**입니다(마지막 2026-11-15). 이 데이터가 낡으면 글감 선별(kwgap)·보강 우선순위가 전부 낡은 근거로 돕니다. 【찍을 화면】 ①애드포스트 수입 ②Creator Advisor 유입분석(유입경로·유입검색어) ③통합데이터 방문분석 ④홈 실시간 조회순위. 저장은 평소 폴더면 이부장이 읽습니다.",
-   "due": "2026-12-13",
+   "what": "📸 네이버 화면 캡처 — 유입 검색어 판독이 **29일째**입니다(마지막 2026-11-15). 이 데이터가 낡으면 글감 선별(kwgap)·보강 우선순위가 전부 낡은 근거로 돕니다. 【찍을 화면】 ①애드포스트 수입 ②Creator Advisor 유입분석(유입경로·유입검색어) ③통합데이터 방문분석 ④홈 실시간 조회순위. 저장은 평소 폴더면 이부장이 읽습니다.",
+   "due": "2026-12-14",
    "cmd": "start https://creator-advisor.naver.com/naver_blog/main",
    "owner": "user",
    "verify": "python -m studio.kwgap",
@@ -8032,7 +8032,7 @@
    "by": "이부장",
    "done_at": "2026-10-05",
    "result": "10-05 캡처 6장 판독 완료(3.) — naver_analytics.json 반영·커밋 982b78d3. 어제 메인 유입 0 · 10월 1~4일 수입 6원 · 15일 조회 일평균 147",
-   "sid": "a7dca46f"
+   "sid": "684fcecb"
   },
   {
    "id": "d1-11-traffic-announce",
@@ -52653,7 +52653,7 @@
    "id": "agent-omitclaudemd-1213",
    "added": "2026-12-12",
    "what": "verify·measure 에 omitClaudeMd 적용(12-12) — 새 세션에서 agentcheck 통과·verify 1회 호출 토큰이 줄었는지·규칙 위반 없는지 확인",
-   "due": "2026-12-13",
+   "due": "2026-12-17",
    "cmd": "python -m studio.agentcheck",
    "owner": "claude",
    "state": "todo",
@@ -53552,9 +53552,11 @@
    "due": "2026-12-14",
    "cmd": "python -m studio.pubready --code B2-32",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-13",
+   "result": "사장님 승인 12-13 18:23(도장). 남은 것 = 12-14 09:00 뒤 현행조건 대조(b2-32-kinfa-terms-live) → 트리거"
   },
   {
    "id": "verify-merge-1213b",
@@ -53624,6 +53626,157 @@
    "state": "todo",
    "by": "이과장",
    "sid": "c36eea8e"
+  },
+  {
+   "id": "wake-maint-band-1214",
+   "added": "2026-12-13",
+   "what": "B2-32 발행이 끝난 뒤 정비를 깨워 maint1213band(컨텍스트 띠 % 기준 수정) 반영",
+   "due": "2026-12-14",
+   "cmd": "python -m studio.batchboard order --id maint1213band",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "hold-pub-a255-1214",
+   "added": "2026-12-13",
+   "what": "A2-55·B2-32 발행 대기는 예약된 것 — 재개 시각까지 미발행 알림을 붙든다(사용량 절약)",
+   "due": "2026-12-14",
+   "cmd": "python -m studio.pubready --code A2-55",
+   "owner": "claude",
+   "state": "wait",
+   "resume_at": "2026-12-14 00:20",
+   "holds": [
+    "A2-55"
+   ],
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "hold-pub-b232-1214",
+   "added": "2026-12-13",
+   "what": "B2-32 발행은 09:07 조건 재대조 뒤 — 그때까지 미발행 알림을 붙든다(사용량 절약)",
+   "due": "2026-12-14",
+   "cmd": "python -m studio.pubready --code B2-32",
+   "owner": "claude",
+   "state": "wait",
+   "resume_at": "2026-12-14 09:30",
+   "holds": [
+    "B2-32"
+   ],
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "approve-claude-trim-1213",
+   "added": "2026-12-13",
+   "what": "【권고】승인: 지침(CLAUDE.md) 긴 절차 6덩어리를 문서·스킬로 옮기고 제목·한 줄만 남기기(12-14 발행 뒤 실행)",
+   "due": "2026-12-16",
+   "cmd": "【권고】승인 — 12-14 발행 2건 뒤에 이부장이 옮긴다 【근거】대상 6덩어리 11,227자 / 전체 60,384자(19%), 제목·한 줄을 남기므로 실제 감량은 그보다 작다 【위험】모델이 옮긴 문서를 안 읽으면 게시 절차를 놓칠 수 있다(되돌리기 = git)",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "report-usage-mail-1217",
+   "added": "2026-12-13",
+   "what": "알림 감축 효과·에이전트 토큰 측정 결과(못 쟀어도) → 사장님께 카톡 알림 + 정리 메일",
+   "due": "2026-12-17",
+   "cmd": "python -m studio.watch done --id report-usage-mail-1217 --result \"카톡·메일 발송 확인\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "aroma-sp042u-final-1213",
+   "added": "2026-12-13",
+   "what": "【권고】오늘 게시한 안세영 탈락 글(224514352263)에 「결승 결과: 김원호·서승재 남자복식 우승」 박스 1개 추가를 승인해 주세요. 제목·본문·사진·영상은 그대로입니다. 【근거】글에 「결승 경기 전 기록」으로 남아 있는데 결승이 끝났습니다. BWF 공식 결과: 2-0(21-17, 21-8). 뉴스에 없는 것: 안세영 탈락 해설과 같은 글에서, 안세영을 이긴 왕즈이의 여자단식 우승까지 이어 보기. 유형 검색형 갱신, 새 사진·임베드 없음. 독립 V0 96점 PASS·필수 0건. 【위험】본문의 상대전적 7승 0패 등은 결승 전 수치로 남고 박스에 「결승 전 기준」이라고 적었습니다. 게시 직전 BWF 결과를 다시 확인합니다.",
+   "due": "2026-12-14",
+   "cmd": "승인: aroma-sp042u-final-1213",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "이대리",
+   "sid": "de614107",
+   "preview": "aromapv_AM-SP-042u.html"
+  },
+  {
+   "id": "cards-1214",
+   "added": "2026-12-13",
+   "what": "글감 후보 카드(F4-50 외 3.이 채운 엔터·G·H 후보) 결재함 상정 + 루틴4 끝난 세션 보관",
+   "due": "2026-12-14",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "deploy-thumb-657",
+   "added": "2026-12-13",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(657_modu_ai_ktx.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-13",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상",
+   "sid": ""
+  },
+  {
+   "id": "aroma-bo030-approve-1213",
+   "added": "2026-12-13",
+   "what": "【권고】AM-BO-030 「에밀리 파리에 가다 시즌6, 12월 24일 마지막 시즌」 승인 【근거】Netflix Tudum·작품 페이지 대조, V0 89. 자동완성 상위 시즌6, crossdup 0.23. 뉴스에 없는 것=시즌5 결말 3갈래와 볼 것 표. 검색형. 사진 Netflix iPhone(stockcatalog, CC BY 2.0, 참고 사진), 예고편 임베드, JBL 사운드바 제휴 【위험】24일 공개 전이 유효. 한국어 음성 없음은 기존 시즌 안내 기준",
+   "due": "2026-12-14",
+   "cmd": "start \"\" \"C:\\naver-blog\\aroma-mag\\drafts\\AM-BO-030_에밀리파리에가다시즌6.html\"",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "세션:b4365425",
+   "sid": "b4365425",
+   "preview": "aromapv_AM-BO-030.html"
+  },
+  {
+   "id": "aroma-pe036-approve-1213",
+   "added": "2026-12-13",
+   "what": "【권고】AM-PE-036 「뮤지컬 시카고 3차 티켓오픈 12월 16일, VIP 17만원」 승인 【근거】NOL 티켓 대조, V0 91. 자동완성 3차·캐스팅, crossdup 0.39(낱말 겹침). 뉴스에 없는 것=2월 예외 시간표 4일. 검색형(직전과 같음: 홈판 후보 골든디스크는 기게시 소재). 사진 공연장 관객(Shixart1985, CC BY 2.0, 앞선 글 재사용·시카고 사진 아님), 신시컴퍼니 영상, 오페라글라스 제휴 【위험】12/16 14시 전에 게시해야 의미. 배역·가격은 바뀔 수 있음",
+   "due": "2026-12-14",
+   "cmd": "start \"\" \"C:\\naver-blog\\aroma-mag\\drafts\\AM-PE-036_뮤지컬시카고3차티켓오픈.html\"",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "세션:b4365425",
+   "sid": "b4365425",
+   "preview": "aromapv_AM-PE-036.html"
+  },
+  {
+   "id": "aroma-sp043-approve-1213",
+   "added": "2026-12-13",
+   "what": "【권고】AM-SP-043 「2027 여자 월드컵 한국 E조, 첫 경기 6월 28일 오전 9시」 승인 【근거】FIFA 조추첨 기사·경기 일정 대조, V0 89. 자동완성 2027 여자 월드컵, crossdup 0.20. 뉴스에 없는 것=16강 순위별 날짜·3차전 동시 경기. 홈판형. 사진 광주 구장 서포터즈(Haena96, CC0, 앞선 글 재사용·여자대표팀 사진 아님), 임베드 없음(FIFA·KFA 최신 영상에 조추첨 없음), 망토 담요 제휴 【위험】조추첨 화제라 빠른 게시 권장. 일정은 바뀔 수 있음. 겨울 담요라 6~7월 대회와 계절이 어긋남",
+   "due": "2026-12-14",
+   "cmd": "start \"\" \"C:\\naver-blog\\aroma-mag\\drafts\\AM-SP-043_2027여자월드컵한국E조.html\"",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "세션:b4365425",
+   "sid": "b4365425",
+   "preview": "aromapv_AM-SP-043.html"
+  },
+  {
+   "id": "aroma-dg036-approve-1213",
+   "added": "2026-12-13",
+   "what": "【권고】AM-DG-036 「에픽게임즈 할인 1월 8일 새벽 1시까지, 최대 75%」 승인 【근거】Epic Games Store 가이드 2건 대조, V0 86. 자동완성 에픽게임즈 할인, crossdup aroma 0.33(AM-DG-034 무료배포와 각도 다름). 뉴스에 없는 것=무료게임과 세일 마감 구분·보너스 조건표. 검색형. 사진 게이밍 책상(Shixart1985, CC BY 2.0, 앞선 글 재사용), Epic 영상, 로지텍 헤드셋 제휴 【위험】작품별 가격·할인율은 본문에 없음. 상품은 DG-034와 같은 헤드셋",
+   "due": "2026-12-14",
+   "cmd": "start \"\" \"C:\\naver-blog\\aroma-mag\\drafts\\AM-DG-036_에픽게임즈홀리데이세일.html\"",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "세션:b4365425",
+   "sid": "b4365425",
+   "preview": "aromapv_AM-DG-036.html"
   }
  ]
 }
