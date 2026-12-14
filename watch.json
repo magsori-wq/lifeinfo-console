@@ -54273,6 +54273,61 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "block-recur-01-2026w51",
+   "added": "2026-12-14",
+   "what": "[막힘 재발] 자물쇠가 검색설명·색인을 막음 — 7일 안 4번째(직전 12-14 05:05 F4-49) · 이번 F4-50 · 건별 처치 말고 원인 수정 지시",
+   "due": "2026-12-14",
+   "cmd": "python -m studio.blockrecur report --show \"자물쇠가 검색설명·색인을 막음\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "towertick 자동(막힘 재발)",
+   "sid": ""
+  },
+  {
+   "id": "v0md-by-line-1214",
+   "added": "2026-12-14",
+   "what": "v0 에이전트 설명서(.claude/agents/v0.md 55~56행)의 v0check 명령에 --by 누락 — 설정 파일이라 사장님 확인 뒤 수정",
+   "due": "2026-12-15",
+   "cmd": "python -m studio.ordercheck",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "fable-check-blockfix-1214",
+   "added": "2026-12-14",
+   "what": "막힘 수리 코드(blockrecur 배선·집계, 2차 원인 수정) 페이블 독립 검증 — 2차 병합 뒤 한 번에",
+   "due": "2026-12-14",
+   "cmd": "git log --oneline 99e31b3af~7..HEAD -- studio",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "asiderun-first-real-run-1216",
+   "added": "2026-12-14",
+   "what": "검색설명·색인 표준 명령(studio.asiderun) 첫 실전 성공 확인 — 브라우저 실행은 아직 한 번도 안 해 봤다. 검색설명은 seodesc scan 에 mismatch 없어야 함",
+   "due": "2026-12-16",
+   "cmd": "python -m studio.seodesc list",
+   "owner": "claude",
+   "state": "todo",
+   "by": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "id": "verify-2ndfix-1214",
+   "added": "2026-12-14",
+   "what": "자물쇠 수리 2차 검수 불합격(안전 중단 4개 소실 등) — 되돌림 79eaae7f4, 재제출 검수 통과 뒤에만 병합",
+   "due": "2026-12-14",
+   "cmd": "git log --oneline -3 maint/maint1213band",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
