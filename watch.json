@@ -54531,10 +54531,12 @@
    "cmd": "승인: lee-daily-1214",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이과장",
    "sid": "c36eea8e",
-   "preview": "daily_lee_1214.html"
+   "preview": "daily_lee_1214.html",
+   "done_at": "2026-12-14",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
   },
   {
    "id": "block-recur-05-2026w51",
@@ -54553,6 +54555,28 @@
    "what": "Aside 막힘 반복 원인 수정 뒤 7일 재발 확인",
    "due": "2026-12-21",
    "cmd": "python -m studio.batchboard now --help",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "publish-e4-24-after-midnight-1215",
+   "added": "2026-12-14",
+   "what": "E4-24 광고 수신거부 — 승인 완료(12-14 18:49), 17시 마감으로 보류. 12-15 0시 이후 pubready 통과 확인 뒤 발행, 이어서 4채널",
+   "due": "2026-12-15",
+   "cmd": "python -m studio.pubready --code E4-24",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "id": "publish-e4-24-1215",
+   "added": "2026-12-14",
+   "what": "승인 끝난 광고 수신거부 글 발행 트리거(00:05, 17시 완료선 때문에 미룸) 뒤 라이브 200·og:image 확인, 이과장에게 후속 지시",
+   "due": "2026-12-15",
+   "cmd": "python -m studio.pubready --code E4-24",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
