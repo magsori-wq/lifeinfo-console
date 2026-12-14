@@ -54865,6 +54865,28 @@
    "sid": "a7dca46f",
    "done_at": "2026-12-15",
    "result": "운영콘솔 전자결재함에서 사장님 승인"
+  },
+  {
+   "id": "gsc-m1-fullcheck-1215",
+   "added": "2026-12-15",
+   "what": "서치콘솔 ?m=1 전수 검사(12-15 01:4x 시작, 백그라운드) 결과 확인 — 모바일 주소 색인 수 보고",
+   "due": "2026-12-15",
+   "cmd": "python -c \"import json;d=json.load(open('webapp/index_status.json',encoding='utf-8'));print(d['checked_at'],d['total'],d['indexed'],d['indexed_m1'])\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "gsc-reindex-pilot-1217",
+   "added": "2026-12-15",
+   "what": "절약 모드 해제(12-17 01:00) 뒤: 색인 재요청 미요청분 하루 10건 지시(+C4-01 1건 — 수정 11-12, 마지막 크롤 09-01) + 크롤됨-미색인 보강 시범 10편. 애드센스 개편 6편 중 D2-01·D2-02·D2-03·C1-10·G2-01 은 12-20 재측정(m1-recrawl-5-1220) 전 본문 수정 금지",
+   "due": "2026-12-17",
+   "cmd": "python -m studio.reindex --help",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
