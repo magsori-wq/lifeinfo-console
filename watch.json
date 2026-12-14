@@ -54591,11 +54591,13 @@
    "due": "2026-12-15",
    "cmd": "start http://127.0.0.1:8000/photopv_D534_D535_1215.html",
    "owner": "user",
-   "state": "wait",
+   "state": "done",
    "kind": "approve",
    "by": "이부장",
    "sid": "a7dca46f",
-   "req_by": "이과장"
+   "req_by": "이과장",
+   "done_at": "2026-12-14",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
   },
   {
    "id": "maint-alert-intentional-wait-1217",
@@ -54628,6 +54630,17 @@
    "owner": "user",
    "state": "todo",
    "kind": "approve",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "limit-recheck-1215",
+   "added": "2026-12-14",
+   "what": "12-15 정오 주간 사용량 재측정 — 소진 예정이 초기화(12-17 01시)보다 앞이면 추가 중단안",
+   "due": "2026-12-15",
+   "cmd": "python -m studio.usageweek",
+   "owner": "claude",
+   "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
   }
