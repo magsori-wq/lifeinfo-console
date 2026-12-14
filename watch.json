@@ -54235,10 +54235,12 @@
    "due": "2026-12-14",
    "cmd": "python -m studio.batchboard order --id maint1213band",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "kind": "action",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-14",
+   "result": "2차까지 병합(59d0d89c2)·본체 46건 통과. 남은 같은 습관 막힘은 정비 20:00 마감"
   },
   {
    "id": "xlink-d534",
@@ -54300,7 +54302,7 @@
    "id": "fable-check-blockfix-1214",
    "added": "2026-12-14",
    "what": "막힘 수리 코드(blockrecur 배선·집계, 2차 원인 수정) 페이블 독립 검증 — 2차 병합 뒤 한 번에",
-   "due": "2026-12-14",
+   "due": "2026-12-17",
    "cmd": "git log --oneline 99e31b3af~7..HEAD -- studio",
    "owner": "claude",
    "state": "todo",
@@ -54325,9 +54327,11 @@
    "due": "2026-12-14",
    "cmd": "git log --oneline -3 maint/maint1213band",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-14",
+   "result": "eb4110525 검수 통과 → main 병합 59d0d89c2"
   },
   {
    "id": "approve-hwpx-mma-1214",
@@ -54340,6 +54344,41 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "a257-title-1214",
+   "added": "2026-12-14",
+   "what": "A2-57 카드 승인되면 초안 지시에 제목 수정 조건 덧붙이기 — 「신청 없이」는 자가진단표·지원 필요성 인정 절차를 빼고 읽힘(3. 15:44)",
+   "due": "2026-12-15",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "asiderun-first-run-report-1214",
+   "added": "2026-12-14",
+   "what": "다음 검색설명·색인요청은 studio.asiderun(스킬 안내)으로, 첫 실전 결과(성공·ABORT)를 batchboard now 로 보고",
+   "due": "2026-12-15",
+   "cmd": "python -m studio.asiderun --help",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "id": "blockfix-rest-1214",
+   "added": "2026-12-14",
+   "what": "남은 같은 습관 막힘(인스타 주소 조회·쓰레드 build.py) 20:00 제출 확인 → verify 검수 뒤 병합",
+   "due": "2026-12-14",
+   "cmd": "git log --oneline -3 maint/maint1213band",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-14",
+   "result": "cd8c77ea8 검수 통과 → 병합·push (실브라우저 실행 미확인)"
   }
  ]
 }
