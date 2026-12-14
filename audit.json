@@ -2,54 +2,6 @@
  "version": 1,
  "items": [
   {
-   "at": "2026-11-08T19:22:21",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "a519-v0-1108",
-   "detail": "V0 1차 🟡→수정→재검사 🟢→도장·deploy·결재함",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-08T19:22:23",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "a519-v0fix-1108",
-   "detail": "재검사 🟢 도장 19:19",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-08T19:22:25",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "deploy-after-f431-1108",
-   "detail": "19:20 deploy.bat 로 묶음 배포(F4-31·A5-19)",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-08T22:09:41",
-   "actor": "세션(CLI)",
-   "action": "pubqueue.go",
-   "target": "A5-19",
-   "detail": "",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-08T22:17:53",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "adsense-thread-476921963",
-   "detail": "11-08 17:05 PE 붉은여우: 고객센터 아님·지원팀 안내 링크뿐, 구체 지적 없음(Gmail 확인)",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-08T22:17:56",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "adsense-thread-blogger-476922584",
-   "detail": "11-08 21:59 PE Abel D.: 일반 품질 개선 권고·AdSense 커뮤니티로 안내, 구체 지적 없음(Gmail 확인)",
-   "via": "cli"
-  },
-  {
    "at": "2026-11-08T22:28:47",
    "actor": "세션(CLI)",
    "action": "watch.done",
@@ -15999,6 +15951,54 @@
    "action": "topicprop.approve",
    "target": "E4-24",
    "detail": "",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-14T05:30:00",
+   "actor": "v0 에이전트",
+   "action": "v0check.fail",
+   "target": "D5-33",
+   "detail": "2,354건은 장판+난로 합산인데 제목·썸네일이 전기장판 화재로 표기. 제목·썸네일·큐 제목을 '장판·난로'로 고치면 통과(L107·L130 모수 보완 권장)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-14T05:36:38",
+   "actor": "v0 에이전트",
+   "action": "v0check.pass",
+   "target": "D5-33",
+   "detail": "장판·난로 원인 대비(판단형 비교)와 비율 모수·자동차단·플러그 함정, 가상 사례 표시 있음. 2,354건 합산 표기를 제목·썸네일·큐에 반영, 원문 수치 일치(재검 PASS)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-14T05:37:12",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "v0reject-d5-33",
+   "detail": "V0 통과로 해소 — 검사자 v0 에이전트 · 장판·난로 원인 대비(판단형 비교)와 비율 모수·자동차단·플러그 함정, 가상 사례 표시 있음. 2,354건 합산 표기를 제목·썸네일·큐에 반영, 원문 수치 일치(재검 PASS)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-14T05:37:22",
+   "actor": "v0 에이전트",
+   "action": "v0check.pass",
+   "target": "F4-50",
+   "detail": "판단형 비교(가상 3가족 판정)·함정(멕시코·네팔 주 단위, 해제≠안전, 위약금 단정 금지). 외교부 ATC0000000048694 대조 일치. 검사관 권고 4문장은 fixer 반영",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-14T09:18:42",
+   "actor": "세션(CLI)",
+   "action": "topicprop.drop",
+   "target": "B2-33",
+   "detail": "재등록(유형 --type 누락 보정)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-14T09:18:52",
+   "actor": "세션(CLI)",
+   "action": "topicprop.drop",
+   "target": "A2-56",
+   "detail": "재등록(유형 보정) — B5-17 무주택 인정과 겹쳐 후보 자리 재검토",
    "via": "cli"
   }
  ]
