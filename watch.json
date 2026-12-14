@@ -54194,9 +54194,11 @@
    "due": "2026-12-14",
    "cmd": "python -m studio.affiliate",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
    "by": "이과장",
-   "sid": "c36eea8e"
+   "sid": "c36eea8e",
+   "done_at": "2026-12-14",
+   "result": "이부장 지시로 D5-35 affiliate none 기록"
   },
   {
    "id": "v0reject-d5-34",
@@ -54210,7 +54212,19 @@
    "by": "이부장",
    "sid": "a7dca46f",
    "done_at": "2026-12-14",
-   "result": "운영콘솔 전자결재함에서 사장님 승인"
+   "result": "V0 통과로 해소 — 검사자 v0 · 함정(긴급허가 인천공항·불가 가능, 1.4 09시 전 업무 없음)·탈락 사유·가상 사례. 단정 수정 확인, 신청처는 병무청 안내와 일치"
+  },
+  {
+   "id": "blockage-fix-check-1215",
+   "added": "2026-12-14",
+   "what": "정비 maint1213band 반복 막힘 수리: 읽음·①재집계·⑤자동감지 보고 확인 (사장님 12-14 재지적) — 14:30 읽음 0이면 다시 깨우기",
+   "due": "2026-12-15",
+   "cmd": "python -m studio.batchboard order --id maint1213band",
+   "owner": "claude",
+   "state": "todo",
+   "kind": "action",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
