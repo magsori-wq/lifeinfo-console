@@ -38990,7 +38990,48 @@
    "actor": "이부장",
    "sid": "a7dca46f",
    "ack": "r812178"
+  },
+  {
+   "ts": "2026-12-01 00:28:57",
+   "bid": "maint1130fillgate",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "⚠️ 문제(이부장 판단): lifeinfo-daily-publish-1130 은 추천(rec) 1편이 비어 있다 — 추천은 루틴 몫이라 3. 이 --for 로도 못 채운다(설계도 NE) → 지금 규칙으로는 영영 못 닫힌다. 다른 4줄도 3. 이 안 메우면 계속 blocked. 지난 회차를 만료·skip 으로 닫을지는 이부장 결정 — 정비는 탈출구를 만들지 않았다",
+   "actor": "정비",
+   "sid": "330b96b0",
+   "req": "r04ccfd"
+  },
+  {
+   "ts": "2026-12-01 00:29:29",
+   "bid": "maint1130fillgate",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🤝 3.에게 전달: 지난 회차 빈 칸은 칸마다 1편씩 python -m studio.topicprop add --src 3. --rank alt --for <줄> --code <코드> --title \"<제목>\" … 로 채우면 그 줄에 센다 · 빈 칸: travel-prep-1128 F·엔터·G·H / daily-publish-1129 C·D·E / travel-prep-1129 엔터·G·H / daily-publish-1130 C·D·E(+추천 1은 루틴 몫) / travel-prep-1130 H · 줄 이름은 lifeinfo-<루틴>-MMDD 그대로",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-01 00:33:36",
+   "bid": "maint1201recfill",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "📋 복창: 설계도 NE FILL_FOR 에 추천 충당 먼저 → topicquota for_problem 이 rec 를 그 줄 rec 부족·담당 칸일 때 1편 허용 · shortfall 이 3. --for rec 를 그 회차 rec 로 셈 → 시험·enginemap 🔴0 · 경로 커밋 / 하지 않을 것: 라이브 topicprop·batch 직접 수정·가짜 done·게이트 우회 / 남길 것: 커밋·시험 건수·5줄 재판정 mark",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-01 00:34:03",
+   "bid": "fuel1030",
+   "code": "D3-16",
+   "title": "",
+   "owner": "3.",
+   "what": "00:3x 덧붙임 4 실측: topicquota shortfall — travel-prep 후보 H 1편 미달(F1·엔터1·G1 충원) · daily-publish 추천 1편 미달(추천은 maint1201recfill 뒤) · daily-topics 추천·A·B 후보 미달(덧붙임 4 목록 밖). H 칸: 이번 govlist korea_policy 6건(마약 제로·증안펀드 기제외·골목형상점가·혜택알리미·함양창녕 개통·카드포인트 D3-19)에 H 후보 원문 없음 → 막힌 경로: 경제·이슈 날짜형 1차(금융위 증안펀드 조건 등 기제외 사유 재확인) 필요. 후보 H 1편은 아직 못 채움",
+   "actor": "3.",
+   "sid": "88de804b"
   }
  ],
- "updated": "2026-12-15 00:28:53"
+ "updated": "2026-12-15 00:34:09"
 }
