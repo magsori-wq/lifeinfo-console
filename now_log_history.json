@@ -36237,7 +36237,280 @@
    "what": "⚠️ 이과장 실수 12:52: aside CLI 확인하려고 'aside status' 를 쳤더니 Aside 에이전트 작업(세션 5HpIOXEInrjR8uVs)이 새로 생겼다 — 20초 timeout 으로 끊음, 쓰기·버튼 없음. 남아 있으면 이부장 확인 필요 · 이어서 GSC openTab 이 110초 넘게 응답 없음",
    "actor": "이과장",
    "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-11-30 12:59:31",
+   "bid": "rootcause1130",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "⏸ 막힘 13:02 — Aside 브라우저 CDP 가 탭 전체에서 응답 없음: repl 단순 실행·listBrowserTabs 는 OK, 그러나 attachBrowserTab 3개(GSC 2·adpost 1) 모두 'CDP command timeout: Page.enable'(30초), openTab(GSC 수동조치) 2회 110초 무응답 → 화면 0장 · 원인 후보: 12:52 내 실수로 생긴 Aside 에이전트 세션 5HpIOXEInrjR8uVs 가 브라우저를 잡고 있을 가능성(미확인). 재시도 중단 · 풀리는 조건 = Aside 브라우저 응답 회복(이부장 판단: 세션 정리 또는 Aside 재시작은 사장님 손)",
+   "actor": "이과장",
+   "sid": "c36eea8e",
+   "req": "r881af6"
+  },
+  {
+   "ts": "2026-11-30 13:01:40",
+   "bid": "rootcause1130",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 13:01] 13:03 ⏸ Aside CDP 무응답(Page.enable timeout) 접수 — 재시도 중단 유지, GSC 탭 2개는 회복 뒤 closeTab. 원인 후보: 12:52 aside status 로 생긴 Aside 작업 세션 · PC 커밋 메모리 31.5/33.3GB · 다음 확인 14:00",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-30 13:04:46",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴6 🔵3 🟡2 — 즉시: 반영 어긋남 · 화면 생성물 신선도; 막힌 항목 routinelog/lifeinfo-travel-prep-1128 · lifeinfo-travel-prep (D) — 사유: 이라 A레인), WebSearch 연말 축제; 막힌 항목 routinelog/lifeinfo-daily-publish-1129 · lifeinfo-daily-publish (F) — 사유: curl 로 목록 안 읽힘) · nh; 막힌 항목 routinelog/lifeinfo-travel-prep-112…",
+   "actor": "사람",
+   "sid": "",
+   "req": "r9d199b"
+  },
+  {
+   "ts": "2026-11-30 13:10:40",
+   "bid": "rootcause1130",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "🙋 이부장: 사장님 12:41 「782편 색인0·8차 반려=규칙·환경 원인규명」 조사 산출물 4건 인계 — docs/규칙대조표_20261130.md · docs/대조군_사이트단위비교_20261130.md · docs/사이트변경_시간표_0701_0715_20261130.md · 애드센스_정책_원문.md 10)절(331행, 미커밋 — 418행 10)절과 별개, 합치지 말 것). 【확인함】index_status 11-30 09:30 = 595편 색인0(리디렉션344·크롤됨미색인124·발견88·미상39). 【미확정】근본원인 확정 못 함. 앞서 '교차링크 1순위'는 철회 — 대조군 차이 4개(자기채널링크·교차링크·YMYL비중·외부링크수)는 개설부터 상수라 07-13 17:15~07-15 색인 계단 원인 불가, 애드센스 쪽 후보로만. 남은 값싼 확인 순: ①수동조치·보안 화면(이 지시서 Aside 읽기로 진행중) ②법적 삭제(Lumen·GSC 삭제패널) ③이미지 출처표기(30편 중 29편 없음·대조군 미측정). 782 = 파일 어디에도 없음(가장 가까운 기록 11-16 GSC 페이지보고서 731 URL) → 12:57 추가지시 화면 읽기로 판정. 정정: 메모리 indexing-not-a-technical-problem 의 '07-07 21편'(git 첫등장, 피드는 2편) · eunzzing 최다월 587편(642 아님) · 대조표 L-05 '408/408'은 옛 문서 기준·시작일은 06-18~21. 커밋은 이부장 판단(루틴1 세션)",
+   "actor": "미상:971794fb",
+   "sid": "971794fb",
+   "req": "r769636"
+  },
+  {
+   "ts": "2026-11-30 13:11:54",
+   "bid": "cadaily",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack rd78903 — 12:38 접수 — 16:00 재시도(watch cadaily-ca-retry-1130)",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "rd78903"
+  },
+  {
+   "ts": "2026-11-30 13:12:14",
+   "bid": "followup",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack r212252 — 12:46 지시서 rootcause1130 발급·규칙대조표/환경실측/규칙실측 에이전트 3갈래 진행",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r212252"
+  },
+  {
+   "ts": "2026-11-30 13:12:31",
+   "bid": "rootcause1130",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack r881af6 — 13:03 접수 — Aside 재시작 결재함(aside-browser-restart-1130), 재시도 중단 유지",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r881af6"
+  },
+  {
+   "ts": "2026-11-30 13:12:44",
+   "bid": "rootcause1130",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack r769636 — 13:12 접수 — 산출물 4건 15:00 종합 보고에 합친다(이부장 종합 에이전트)",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r769636"
+  },
+  {
+   "ts": "2026-11-30 13:13:23",
+   "bid": "fuel1030",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 13:13] 12:31 판정 보고 접수 — C2-07·C4-09 보류 인정, 다음 B4-15·D4-06·루틴2 부족분(A·B) · Aside 다운이라 curl/deepread · 다음 확인 14:00",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-30 13:13:38",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack r9d199b — 즉시 9: 결재 3건 사장님 대기·루틴 부족분 fuel1030 으로·Aside 재시작 결재함",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r9d199b"
+  },
+  {
+   "ts": "2026-11-30 13:14:34",
+   "bid": "fuel1030",
+   "code": "D3-16",
+   "title": "",
+   "owner": "3.",
+   "what": "B4-15 판정: 1차 확보(국세청 cntntsId=7674, curl 200) — 분납세액 납부기한 2027.2.1(월)·분납고지 2027년 1월 초·1천만원 초과 조건 확인(docs/source_B4-15_중간예납분납_20261130.md). 그러나 새 글 후보로는 탈락 — dupcheck 원글 B4-15 1.00(같은 주제). 기발행 글 갱신 재료로만 이부장 판단 요청. 다음: D4-06.",
+   "actor": "3.",
+   "sid": "88de804b"
+  },
+  {
+   "ts": "2026-11-30 13:15:02",
+   "bid": "fuel1030",
+   "code": "D3-16",
+   "title": "",
+   "owner": "3.",
+   "what": "D4-06 판정: 탈락 — 개인통관고유부호 2027 갱신(본인 생일 만료) 은 기발행 원글 D4-06 과 주제가 같다(dupcheck 원글 1.00). 새 글 후보 불가 → 원글 갱신 재료로만 이부장 판단. 1차 원문 확보는 시도하지 않았다(중복으로 판정이 먼저 끝남). 루틴2 부족분 A·B 칸 재확인: 기존 판정(docs/source_AB칸_korea_국세청_20261130.md) 그대로 0편 — 우선드림긴급복지 실검색 신호 0 보류, 세제개편안 월세 한도 국회 통과 전 보류. 추가 topicprop add 0건. 재고 1/하한 3. 다음 보고 14:00.",
+   "actor": "3.",
+   "sid": "88de804b"
+  },
+  {
+   "ts": "2026-11-30 13:15:22",
+   "bid": "fuel1030",
+   "code": "D3-16",
+   "title": "",
+   "owner": "3.",
+   "what": "정정(D4-06): 앞 줄의 「dupcheck 원글 1.00」은 후속 목록 메모를 옮긴 것이다. 지금 재측정은 최유사 D2-02 0.50 + 「같은 제도명 기존글 D4-06 — 같은 주제인지 눈으로 확인」. 눈으로 보면 2027 생일 만료 문구는 원글 D4-06 본문에 이미 있다(목록 메모) → 새 글 각도가 없어 탈락 판정은 유지, 다만 근거는 「원글 본문에 이미 있음」이다.",
+   "actor": "3.",
+   "sid": "88de804b"
+  },
+  {
+   "ts": "2026-11-30 13:17:00",
+   "bid": "fuel1030",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 13:17] B4-15 1차 출처 확보(국세청 cntntsId=7674) 보고 · 다음 확인 14:00",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-30 13:32:12",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "이대리",
+   "what": "⏸ 대기 — aroma-sp028-disc-1130: watch.json done(사장님 승인) 확인, lifeinfo git 결재 커밋 아직 없음 → 커밋 확인 즉시 반영(드라이런 CHECK true 준비 완료, 30분 자가점검이 감시, 17시 전)",
+   "actor": "이대리",
+   "sid": "de614107",
+   "req": "r2fe603"
+  },
+  {
+   "ts": "2026-11-30 13:32:41",
+   "bid": "followup",
+   "code": "A5-25",
+   "title": "",
+   "owner": "이과장(작업 세션)",
+   "what": "🔄 13:31 A5-25 발행 트리거 — pubready 전부 ✅ · run 46353847675 진행 중",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-11-30 13:39:46",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴6 🔵1 🟡1 — 즉시: 반영 어긋남 · 설계도↔흐름도; 반영 어긋남 · 로컬↔github.io; 막힌 항목 routinelog/lifeinfo-travel-prep-1128 · lifeinfo-travel-prep (D) — 사유: 이라 A레인), WebSearch 연말 축제; 막힌 항목 routinelog/lifeinfo-daily-publish-1129 · lifeinfo-daily-publish (F) — 사유: curl 로 목록 안 읽힘) · nh 외 3 · 묶음: 사건×1 (상세 pyt…",
+   "actor": "사람",
+   "sid": "",
+   "req": "r996b89"
+  },
+  {
+   "ts": "2026-11-30 13:40:19",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴7 🔵1 🟡1 — 즉시: 반영 어긋남 · 설계도↔흐름도; 반영 어긋남 · 로컬↔github.io; 막힌 항목 routinelog/lifeinfo-travel-prep-1128 · lifeinfo-travel-prep (D) — 사유: 이라 A레인), WebSearch 연말 축제; 막힌 항목 routinelog/lifeinfo-daily-publish-1129 · lifeinfo-daily-publish (F) — 사유: curl 로 목록 안 읽힘) · nh 외 4 · 묶음: 사건×1 (상세 pyt…",
+   "actor": "사람",
+   "sid": "",
+   "req": "rc17d25"
+  },
+  {
+   "ts": "2026-11-30 13:41:17",
+   "bid": "followup",
+   "code": "A5-25",
+   "title": "",
+   "owner": "이과장(작업 세션)",
+   "what": "✅ 13:40 A5-25 라이브 발행 — run 46354109032 성공(첫 run 46353847675 은 결재 커밋과 겹쳐 원격앞섬 검사에서 실패·발행 없음) · https://lifeinfo8975.blogspot.com/2026/11/250-3.html 200 · og:title 일치 · og:image blogger 프록시 · 썸네일 200 · 다음 = 네이버 원고(Aside CDP 막힘이라 게시는 회복 뒤)",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-11-30 13:42:36",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack r996b89 — 13:42 처리: 새 즉시 1건(루틴2 막힘)=fuel1030 지시 중 · 재고 0=3. 진행",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r996b89"
+  },
+  {
+   "ts": "2026-11-30 13:42:50",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack rc17d25 — 13:42 처리: 새 즉시 1건(루틴2 막힘)=fuel1030 지시 중 · 재고 0=3. 진행",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "rc17d25"
+  },
+  {
+   "ts": "2026-11-30 13:44:57",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 13:44] aroma-sp028-disc-1130 사장님 승인 확인 — 결재 커밋 7ebe58724(13:31) origin/main 에 있음(이부장 확인), 반영 진행 가능 · 다음 확인 17:00",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-30 13:45:13",
+   "bid": "followup",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 13:45] A5-25 발행 트리거 보고 — run 46354109032 성공·라이브 200 확인(이부장), 4채널 후속 지시서 pub1130a525 · 다음 확인 15:00",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-11-30 13:48:30",
+   "bid": "pub1130a525",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "🔄 A5-25 네이버 원고 완성(osmu/네이버용_육아휴직급여계산첫3개월250만원.txt · naver-draft 표준 통과·클립보드 OK) · 네이버 전용 썸네일 581n 생성 중 · 다음 = Aside 네이버 게시",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-11-30 13:50:33",
+   "bid": "pub1130a525",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "🔄 A5-25 네이버 게시 실행 중 — naverwrite --publish(asidequeue gate 통과 도장 · 썸네일 581n · 카테고리 달라지는 제도·지원금)",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-11-30 13:53:46",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "이대리",
+   "what": "✅ SP-028 하단 대가성 문구 반영(승인 7ebe58724) — 백업 후 CHECK true, 공개 DISC 2→3·깨짐 0·사진·영상·링크 불변. 함께 발견: 11-29 태그 입력 오류로 섞인 태그 1개(삼성화재현대SOOP배구캐피탈)→SOOP배구 정정, RSS 11개 확인",
+   "actor": "이대리",
+   "sid": "de614107"
   }
  ],
- "updated": "2026-12-14 12:55:51"
+ "updated": "2026-12-14 13:53:55"
 }
