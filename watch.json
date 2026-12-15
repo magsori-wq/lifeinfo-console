@@ -55281,9 +55281,11 @@
    "due": "2026-12-15",
    "cmd": "python -m studio.searchconsole inspect",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-15",
+   "result": "D4-18 실제 URL 테스트 13:45 성공, 스크린샷 첫 화면(제목·날짜·대표이미지) 렌더 확인"
   },
   {
    "id": "testblog-judge-1229",
@@ -55292,6 +55294,42 @@
    "due": "2026-12-29",
    "cmd": "python -m studio.batchboard order --id testblog1215",
    "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-15",
+   "result": "중복 — 이과장이 등록한 testblog1215-judge-1229 로 추적"
+  },
+  {
+   "id": "testblog1215-judge-1229",
+   "added": "2026-12-15",
+   "what": "시험 블로그(saenghwal-memo-4827) 글 3편+홈 색인 상태 판정 — 리디렉션 오류가 블로거 공통인지 (docs/시험블로그_1215.md)",
+   "due": "2026-12-29",
+   "cmd": "서치콘솔 saenghwal-memo-4827 속성에서 URL 4건 검사·페이지 보고서 확인",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "id": "index-recheck-1222",
+   "added": "2026-12-15",
+   "what": "12-10 뒤 크롤됨-미색인 43편 상태 재추적(12-29 한 번 더) — docs/색인원인_조사지도_20261215.md",
+   "due": "2026-12-22",
+   "cmd": "python -m studio.searchconsole inspect",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "index-exit-plan-1215",
+   "added": "2026-12-15",
+   "what": "색인 0건 탈출 선택안 — 12-29 판정까지는 돈·이전 없이 기다리기(권고)",
+   "due": "2026-12-15",
+   "cmd": "【권고】승인 = 12-29 시험 블로그 판정까지 도메인·이전 없이 대기(중간 12-20, 색인요청 결과 12-24). 【근거】677편 ?m=1 전환 이상 0 · 실제 URL 테스트 성공 · 같은 302 블로그 28곳이 검색에 노출 · 07-15 색인 급락 때 리디렉션 오류 0. 원인은 미확정. 【위험】2주 지연, 시험 블로그가 12-29까지 크롤 안 되면 판단 불가. 【판정】시험 3편 색인되면 우리 블로그 자체 문제 → 새 주소 검토 / 리디렉션 오류면 블로거 경로 문제 → 도메인+Cloudflare 또는 이전 검토 / 미크롤이면 1회 연장 뒤 결정. 【다른 선택】지금 도메인+Cloudflare 중계(효과 미증명, 11-08 추가 투자 안 함과 충돌) · 지금 블로그스팟 밖 이전(옛 주소 301 불가, 작업 큼)",
+   "owner": "user",
+   "kind": "approve",
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
