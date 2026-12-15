@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16 03:59:07",
+ "at": "2026-12-16 04:14:08",
  "errors": [],
  "rows": [
   {
@@ -347,7 +347,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-16 03:59:05",
+   "last_at": "2026-12-16 04:14:05",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -386,7 +386,7 @@
    "last_at": "",
    "src": "tick owed(aroma 건)",
    "today_n": null,
-   "note": "aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 8회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
+   "note": "aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 9회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
    "at_node": ""
   },
   {
@@ -421,7 +421,7 @@
   "who": "이대리",
   "state": "대기",
   "jobs": 0,
-  "last_min": 190,
+  "last_min": 205,
   "cur": "[이부장 접수 00:48] 이부장 접수 00:49 — 이대리 ",
   "lvl": "ok"
  },
@@ -431,13 +431,13 @@
    {
     "code": "AM-DG-038",
     "title": "스위치2예약작가격",
-    "min": 246,
+    "min": 261,
     "lvl": "ok"
    },
    {
     "code": "AM-PE-038",
     "title": "아가사뮤지컬3차티켓오픈",
-    "min": 246,
+    "min": 261,
     "lvl": "ok"
    }
   ],
@@ -1258,7 +1258,7 @@
   "today": "2026-12-16",
   "done_today": 0,
   "published_today": 0,
-  "boss_wait": 2,
+  "boss_wait": 1,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1282,7 +1282,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 190,
+   "last_min": 205,
    "cur": "[이부장 접수 00:48] 이부장 접수 00:49 — 이대리 ",
    "lvl": "ok"
   },
@@ -1297,7 +1297,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 190,
+   "last_min": 205,
    "cur": "[이부장 접수 00:48] 이부장 접수 00:49 — 이대리 ",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1318,7 +1318,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 2건"
+   "state": "결재 대기 1건"
   }
  ],
  "suppliers": [
@@ -1351,13 +1351,6 @@
  "approvals": [
   {
    "kind": "aroma",
-   "id": "aroma-pe038-approve-1215",
-   "what": "【권고】AM-PE-038 아가사 뮤지컬 예매 12/18 11시, 안내문 날짜가 서로 다르다 승인 【근거】NOL 상품화면 12/15 확인·검색형·",
-   "by": "이대리",
-   "waited": ""
-  },
-  {
-   "kind": "aroma",
    "id": "aroma-dg038-approve-1215",
    "what": "【권고】AM-DG-038 닌텐도 스위치2 가격, 커비 98,000원·젤다무쌍 83,000원 승인 【근거】닌텐도 공식 사이트·스토어 12/15 확",
    "by": "이대리",
@@ -1365,7 +1358,14 @@
   }
  ],
  "edits": [],
- "today_events": [],
+ "today_events": [
+  {
+   "code": "aroma-pe038-approve-1215",
+   "stage": "boss",
+   "at": "",
+   "src": "watch done_at(날짜뿐)"
+  }
+ ],
  "incidents": [],
  "stage_of": {},
  "design_signals": [],
@@ -1399,7 +1399,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-16 03:59:05",
+     "chip": "2026-12-16 04:14:05",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1424,7 +1424,7 @@
      "head": "TOWER_OWED",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 8회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
+     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 9회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
     },
     {
      "head": "ASIDE_ALERT",
