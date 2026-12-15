@@ -55102,9 +55102,11 @@
    "due": "2026-12-15",
    "cmd": "python -m studio.batchboard order --id gscreq1215",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이과장",
-   "sid": "c36eea8e"
+   "sid": "c36eea8e",
+   "done_at": "2026-12-15",
+   "result": "12-15 재발행 6편 포함 10건 요청 완료, 대체 불필요"
   },
   {
    "id": "fix1215-D2-01",
@@ -55201,6 +55203,63 @@
    "preview": "https://magsori-wq.github.io/lifeinfo-console/pv_fix1215_C1-10.html",
    "done_at": "2026-12-15",
    "result": "운영콘솔 전자결재함에서 사장님 승인"
+  },
+  {
+   "id": "gscreq-daily-1216",
+   "added": "2026-12-15",
+   "what": "색인 재요청 다음 10편 지시(이과장) — reindex.json 대상 중 미요청분. 매일 반복, 끝낼 때까지 다음 날짜로 다시 건다",
+   "due": "2026-12-16",
+   "cmd": "python -m studio.reindex --help",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "gscreq1216",
+   "added": "2026-12-15",
+   "what": "색인 재요청 하루 10건: python -m studio.reindex 목록에서 미요청 순(새 발행분 요청과 합쳐 10건)",
+   "due": "2026-12-16",
+   "cmd": "python -m studio.reindex",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "id": "reindex-effect-1224",
+   "added": "2026-12-15",
+   "what": "색인 재요청 효과 판정 — 12-15 요청 10편(A1-18·20·21·22, D2-01·02·03, G2-01, C4-01, C1-10)의 색인·재크롤 여부를 사장님께 보고. 색인 0편이면 매일 재요청 중단을 권고",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.searchconsole inspect",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "index-cause-map-1215",
+   "added": "2026-12-15",
+   "what": "색인 0 원인 조사 결과 보고(docs/색인원인_조사지도_20261215.md · 색인원인_외부조사_20261215.md) — 가설 소거·다음 시험 제안까지",
+   "due": "2026-12-15",
+   "cmd": "python -m studio.searchconsole inspect",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "testblog-split-1215",
+   "added": "2026-12-15",
+   "what": "[시험 블로그 승인] 리디렉션 오류가 블로거 공통인지 우리 블로그만인지 가르는 시험 — 빈 블로그스팟 1개(기본 테마)를 만들어 새 글 3편을 올리고 서치콘솔에 색인 요청, 12-29 판정. 【권고】 승인 【근거】 밖에서 따라가면 넘김 1번·정상이라 원인을 못 잡음. 새 블로그도 오류면 블로거 자체 문제(떠나야 풀림), 정상이면 우리 블로그 문제 【위험】 무료·삭제 가능. 새 블로그는 크롤이 늦어 12-29 까지 판정 못 할 수 있음. 애드센스는 연결하지 않음",
+   "due": "2026-12-15",
+   "cmd": "이부장이 지시서 발급(Aside: 블로그 생성·글 3편·서치콘솔 등록·색인 요청)",
+   "owner": "user",
+   "verify": "python -m studio.watch due",
+   "kind": "approve",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
