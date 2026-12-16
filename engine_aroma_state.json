@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16 13:53:53",
+ "at": "2026-12-16 14:12:59",
  "errors": [],
  "rows": [],
  "old_inflight": [],
@@ -111,8 +111,8 @@
     "cards": [
      {
       "id": "aroma-threads-bo032-1216",
-      "state": "todo",
-      "done_at": "",
+      "state": "done",
+      "done_at": "2026-12-16",
       "slot": "",
       "today": true,
       "off": true,
@@ -330,7 +330,7 @@
    {
     "code": "AM-BO-032",
     "slot": "슬롯 시각을 못 읽음",
-    "state": "todo",
+    "state": "done",
     "posted": false,
     "posted_at": "",
     "tz": "",
@@ -359,7 +359,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-16 13:53:51",
+   "last_at": "2026-12-16 14:12:52",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -398,7 +398,7 @@
    "last_at": "",
    "src": "tick owed(aroma 건)",
    "today_n": null,
-   "note": "aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 37회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
+   "note": "aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 39회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
    "at_node": ""
   },
   {
@@ -433,7 +433,7 @@
   "who": "이대리",
   "state": "대기",
   "jobs": 0,
-  "last_min": 51,
+  "last_min": 70,
   "cur": "[이부장 접수 13:02] 이부장 접수 13:02 — 결재 대",
   "lvl": "ok"
  },
@@ -506,9 +506,14 @@
      "at": ""
     }
    ],
-   "wait": [],
-   "state": "active",
-   "label": "가동"
+   "wait": [
+    {
+     "code": "AM-BO-032",
+     "title": "AM-BO-032 쓰레드 원고 (결재 대기 aroma-threads-bo032-1216)"
+    }
+   ],
+   "state": "waiting",
+   "label": "대기(승인·게시 전)"
   },
   "naver": {
    "done": [
@@ -1277,7 +1282,7 @@
   "today": "2026-12-16",
   "done_today": 4,
   "published_today": 4,
-  "boss_wait": 3,
+  "boss_wait": 0,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1301,7 +1306,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 51,
+   "last_min": 70,
    "cur": "[이부장 접수 13:02] 이부장 접수 13:02 — 결재 대",
    "lvl": "ok"
   },
@@ -1316,7 +1321,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 51,
+   "last_min": 70,
    "cur": "[이부장 접수 13:02] 이부장 접수 13:02 — 결재 대",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1337,7 +1342,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 3건"
+   "state": "대기"
   }
  ],
  "suppliers": [
@@ -1372,29 +1377,7 @@
    ]
   }
  ],
- "approvals": [
-  {
-   "kind": "aroma",
-   "id": "aroma-bo032u-approve-1216",
-   "what": "【권고】AM-BO-032 게시 글(https://blog.naver.com/aroma-mag/224518681957)에 본문 사진 1장 추가 +",
-   "by": "이대리",
-   "waited": ""
-  },
-  {
-   "kind": "aroma",
-   "id": "aroma-sp045u-approve-1216",
-   "what": "【권고】AM-SP-045 게시 글(https://blog.naver.com/aroma-mag/224518673672)에 본문 사진 1장 추가 +",
-   "by": "이대리",
-   "waited": ""
-  },
-  {
-   "kind": "aroma",
-   "id": "aroma-threads-bo032-1216",
-   "what": "【권고】AM-BO-032(천천히 강렬하게 넷플릭스 첫 주 순위) 글을 @magsori8975 쓰레드에 공유. 원고는 미리보기(이미지 없음, 링크",
-   "by": "이대리",
-   "waited": ""
-  }
- ],
+ "approvals": [],
  "edits": [],
  "today_events": [
   {
@@ -1404,9 +1387,9 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-BO-032",
+   "code": "AM-DG-038",
    "stage": "proc",
-   "at": "2026-12-16 08:40:55",
+   "at": "2026-12-16 04:25:41",
    "src": "파일 수정 시각"
   },
   {
@@ -1416,9 +1399,9 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-DG-038",
+   "code": "AM-BO-032",
    "stage": "proc",
-   "at": "2026-12-16 04:25:41",
+   "at": "2026-12-16 08:40:55",
    "src": "파일 수정 시각"
   },
   {
@@ -1450,6 +1433,24 @@
    "stage": "boss",
    "at": "2026-12-16 12:01:25",
    "src": "결재 커밋 시각"
+  },
+  {
+   "code": "aroma-bo032u-approve-1216",
+   "stage": "boss",
+   "at": "",
+   "src": "watch done_at(날짜뿐)"
+  },
+  {
+   "code": "aroma-sp045u-approve-1216",
+   "stage": "boss",
+   "at": "",
+   "src": "watch done_at(날짜뿐)"
+  },
+  {
+   "code": "쓰레드 공유 AM-BO-032",
+   "stage": "boss",
+   "at": "",
+   "src": "watch done_at(날짜뿐)"
   },
   {
    "code": "AM-PE-038",
@@ -1509,7 +1510,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-16 13:53:51",
+     "chip": "2026-12-16 14:12:52",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1534,7 +1535,7 @@
      "head": "TOWER_OWED",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 37회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
+     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 39회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
     },
     {
      "head": "ASIDE_ALERT",
@@ -1570,13 +1571,13 @@
      "head": "② 오늘 슬롯",
      "chip": "1건",
      "lvl": "amber",
-     "sub": "AM-BO-032 서식 밖 — 사람이 확인(원문: 【권고】AM-BO-032(천천히 강렬하게 넷플릭스 첫 주 순위) 글을 @magsori8975 쓰레드에 공유. 원고는 미리보기(이미지 없음, 링크 1개) 【근거】송혜교·공유 신작의 첫 주 순위 발표 직후, 생활정보 쓰) · 읽은 값 슬롯 시각을 못 읽음(결재 대기)"
+     "sub": "AM-BO-032 서식 밖 — 사람이 확인(원문: 【권고】AM-BO-032(천천히 강렬하게 넷플릭스 첫 주 순위) 글을 @magsori8975 쓰레드에 공유. 원고는 미리보기(이미지 없음, 링크 1개) 【근거】송혜교·공유 신작의 첫 주 순위 발표 직후, 생활정보 쓰) · 읽은 값 슬롯 시각을 못 읽음(승인됨)"
     },
     {
      "head": "③ AM-BO-032",
-     "chip": "결재 대기",
+     "chip": "승인됨·게시 대기",
      "lvl": "amber",
-     "sub": "결재 카드 대기 중 · 원고 12-16 12:21 · 카드 aroma-threads-bo032-1216(todo)"
+     "sub": "승인됨 — 게시 기록 아직 없음 · 원고 12-16 12:21 · 카드 aroma-threads-bo032-1216(done 12-16)"
     },
     {
      "head": "③ AM-DG-037",
