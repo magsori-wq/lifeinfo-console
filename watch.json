@@ -55666,9 +55666,11 @@
    "due": "2026-12-17",
    "cmd": "https://commons.wikimedia.org/wiki/File:Busan_Cinema_Center.jpg",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-17",
+   "result": "결재함 카드 g419-photo-ok-1217 로 대체(02:21)"
   },
   {
    "id": "maint1213band-commit-1217",
@@ -55785,6 +55787,39 @@
    "kind": "approve",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "b417-crypto-tax-fix-1217",
+   "added": "2026-12-17",
+   "what": "발행글 B4-17 의 「가상자산 과세 2027년 1월 시행 확정」 서술이 2029년 유예(B4-49 초안)와 어긋남 — 유예 공포 확인 뒤 정정 지시(V0 검사관 지적)",
+   "due": "2026-12-18",
+   "cmd": "python -m studio.watch due",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "b4-51-source-gap",
+   "added": "2026-12-17",
+   "what": "B4-51 배당 분리과세: 2026-12-02 의결 조특법(의안 2223419, 12-11 정부이송) 공포 미확인. 12-17 확인: 의안정보시스템 공포란 빈칸, law.go.kr 예정법령 목록에 없음. 의안원문 104조의27 검색 4건 중 2건만 봄. Aside 는 postlock 훅에 막혀 중단. 근거 docs/source_B4-51_20261217.md",
+   "due": "2026-12-28",
+   "cmd": "law.go.kr 조세특례제한법에서 2026년 12월 공포 여부와 부칙 시행일 2027-01-01 확인 (docs/source_B4-51_20261217.md 2절 갱신)",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "id": "deploy-thumb-667",
+   "added": "2026-12-17",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(667_dividend_separate.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-17",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상",
+   "sid": ""
   }
  ]
 }
