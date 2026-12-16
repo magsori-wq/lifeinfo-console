@@ -1,7 +1,23 @@
 {
- "at": "2026-12-17 02:05:38",
+ "at": "2026-12-17 02:06:58",
  "errors": [],
  "rows": [
+  {
+   "code": "AM-DG-039",
+   "approvals": [
+    {
+     "id": "aroma-am-dg-039-approve-1216",
+     "state": "done",
+     "kind": "approve",
+     "at": "2026-12-17"
+    }
+   ],
+   "title": "메이플셀렉션쇼케이스선물",
+   "last_file_at": "2026-12-16 23:35",
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 fd1878c22"
+  },
   {
    "code": "AM-PE-039",
    "approvals": [
@@ -14,9 +30,9 @@
    ],
    "title": "슬립노모어서울티켓오픈",
    "last_file_at": "2026-12-16 23:35",
-   "stage": "approved_unverified",
-   "label": "승인 확인 중",
-   "detail": "watch done 이나 [사장님]/회수 커밋 못 찾음(미확인)"
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 d5dadd00c"
   },
   {
    "code": "AM-SP-046",
@@ -49,23 +65,6 @@
    "stage": "boss_wait",
    "label": "결재 대기",
    "detail": "aroma-am-bo-033-approve-1216",
-   "no_preview": false
-  },
-  {
-   "code": "AM-DG-039",
-   "approvals": [
-    {
-     "id": "aroma-am-dg-039-approve-1216",
-     "state": "todo",
-     "kind": "approve",
-     "at": "2026-12-16"
-    }
-   ],
-   "title": "메이플셀렉션쇼케이스선물",
-   "last_file_at": "2026-12-16 23:35",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-dg-039-approve-1216",
    "no_preview": false
   }
  ],
@@ -494,7 +493,7 @@
   "who": "이대리",
   "state": "대기",
   "jobs": 0,
-  "last_min": 94,
+  "last_min": 96,
   "cur": "[이부장 접수 00:30] 00:17 루틴10 점검 PASS ",
   "lvl": "ok"
  },
@@ -506,12 +505,6 @@
    {
     "code": "AM-BO-033",
     "title": "KBS연기대상방청",
-    "min": 149,
-    "lvl": "ok"
-   },
-   {
-    "code": "AM-DG-039",
-    "title": "메이플셀렉션쇼케이스선물",
     "min": 150,
     "lvl": "ok"
    }
@@ -519,15 +512,21 @@
   "deploy": [],
   "publish": [
    {
+    "code": "AM-DG-039",
+    "title": "메이플셀렉션쇼케이스선물",
+    "min": 0,
+    "lvl": "ok"
+   },
+   {
     "code": "AM-PE-039",
-    "title": "슬립노모어서울티켓오픈 · ⚠️ 승인 시각 미상(커밋·처음 본 시각 없음 — 지연 판정 불가)",
-    "min": null,
-    "lvl": "amber"
+    "title": "슬립노모어서울티켓오픈",
+    "min": 0,
+    "lvl": "ok"
    },
    {
     "code": "AM-SP-046",
     "title": "이강인아틀레티코경기일정",
-    "min": 1,
+    "min": 2,
     "lvl": "ok"
    }
   ],
@@ -1358,6 +1357,9 @@
    ],
    "wait": [
     {
+     "code": "AM-DG-039"
+    },
+    {
      "code": "AM-PE-039"
     },
     {
@@ -1377,7 +1379,7 @@
   "today": "2026-12-17",
   "done_today": 0,
   "published_today": 0,
-  "boss_wait": 2,
+  "boss_wait": 1,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1401,7 +1403,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 94,
+   "last_min": 96,
    "cur": "[이부장 접수 00:30] 00:17 루틴10 점검 PASS ",
    "lvl": "ok"
   },
@@ -1416,7 +1418,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 94,
+   "last_min": 96,
    "cur": "[이부장 접수 00:30] 00:17 루틴10 점검 PASS ",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1437,7 +1439,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 2건"
+   "state": "결재 대기 1건"
   }
  ],
  "suppliers": [
@@ -1470,13 +1472,6 @@
  "approvals": [
   {
    "kind": "aroma",
-   "id": "aroma-am-dg-039-approve-1216",
-   "what": "【권고】AM-DG-039 「메이플 쇼케이스 보상, 17일 점검 뒤 5가지와 31일 새벽 2시 만료」 승인 【근거】자동완성 「메이플 쇼케이스 보상",
-   "by": "이대리",
-   "waited": ""
-  },
-  {
-   "kind": "aroma",
    "id": "aroma-am-bo-033-approve-1216",
    "what": "【권고】AM-BO-033 「2026 KBS 연기대상 방청 신청, 12월 24일까지 받는 법」 승인 【근거】자동완성 「kbs 연기대상 방청」, K",
    "by": "이대리",
@@ -1494,8 +1489,14 @@
   {
    "code": "AM-PE-039",
    "stage": "boss",
-   "at": "",
-   "src": "watch done_at(날짜뿐)"
+   "at": "2026-12-17 02:06:03",
+   "src": "결재 커밋 시각"
+  },
+  {
+   "code": "AM-DG-039",
+   "stage": "boss",
+   "at": "2026-12-17 02:06:35",
+   "src": "결재 커밋 시각"
   }
  ],
  "incidents": [],
