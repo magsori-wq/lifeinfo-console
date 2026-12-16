@@ -55616,12 +55616,34 @@
    "id": "reperm-maint1213band-12170124",
    "added": "2026-12-17",
    "what": "🔐 권한 재승인 — 【무엇이 막혔나】정비 maint1213band 01:24 보고: 「⏸ 대기: 반복 알림·띠 수정은 작성·시험(test_studio_pure Ran 843 OK, 새 시험 Ran 4, mod 45 pass)까지, 커밋 명령이 자동 분류기 『감독 약화』로 거부 — 미커밋·미병합, 사장님 허용 여부 대기」 · 【재승인하면 무엇이 실행되나】보고 원문에 적힌 실행 한 번(명령 미기재 — 이부장이 보고 세션에 확인) · 【위험】자동 권한 분류기가 막은 실행이다(사유 미기재) — 게시·발행·병합처럼 되돌리기 어려운 일일 수 있다, 승인 뒤 이부장이 그 세션에 다시 실행을 지시하고 다시 막히면 보고한다 · 【권고】원문이 이미 결재하신 일의 실행이면 승인, 결재 밖의 새 일이면 반려 · 【근거】batch.json now_log maint1213band 2026-12-17 01:24:45 (towertick 자동 등록)",
-   "due": "2026-12-17",
+   "due": "2026-12-18",
    "owner": "user",
    "state": "todo",
    "kind": "approve",
    "by": "towertick 자동(권한 거부 보고)",
    "sid": ""
+  },
+  {
+   "id": "g4-19-village-gaps-1217",
+   "added": "2026-12-17",
+   "what": "G4-19 크리스마스 빌리지 미확인: 폐장 전 마지막 입장 시각, 빌리지 관람객 주차 할인 적용, 악천후 휴장 기준, 주말 야간 입장 시작 15:30(YES24 상세 이미지)/16:00(YES24 본문) 불일치. dureraum 언론보도548·공연일정·YES24 60679·marketchango 확인했으나 해결 안 됨 (docs/source_G4-19_20261217.md)",
+   "due": "2026-12-18",
+   "cmd": "빌리지 고객센터 070-4680-1718 / 영화의전당 051-780-6000 문의, 또는 marketchango.com 공지 재확인",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "id": "maint1213band-commit-card",
+   "added": "2026-12-17",
+   "what": "정비 maint1213band 수정(C·D) 보고 확인 뒤 커밋 허용 결재 카드를 내용 적어 올린다(이전 자동 카드 reperm-maint1213band-12170124 는 대체)",
+   "due": "2026-12-17",
+   "cmd": "python -m studio.batchboard order --id maint1213band",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
