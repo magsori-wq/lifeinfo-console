@@ -46337,7 +46337,67 @@
    "what": "⚠️ 원인 확인 06:0x · 04:53 이과장 창 syncorigin 의 git merge 가 중간에 죽음(「commit your changes … unable to unlink webapp/batch.json … read-tree failed」) → git 이 미커밋 파일을 HEAD 로 되돌리다 죽어 임시 보관본을 다시 못 씀. 잃은 원본이 audit.json 만이 아님(watch.json·affiliate_data 등 24파일 대상). 전부 보관본 5b70f867d 에 있음(refs/rescue/maint1203-lost 로 고정함). audit 아직 빠진 항목 16건 — 사장님 pubqueue.go B3-09(04:30)·H1-54(04:31) 포함. 🙋 이부장: audit 16건·watch.json 줄을 합쳐 되살릴지 판단 요청(합치기만, 지금 값 안 덮음). 되살리기 전엔 라이브 원본을 손대지 않음. 재발 차단(재현 시험→설계도→코드) 계속",
    "actor": "정비",
    "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-03 06:25:46",
+   "bid": "maint1203audit",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "복구 끝(06:24): audit 1469→1485(+16, 중복 0)·watch +1(nightly-redirect-1203) · 커밋 6897ddcfe push(origin/main 포함 확인) · _go_at(B3-09)=2026-12-03T04:30:50 · _go_at(H1-54)=2026-12-03T04:31:08 | audit 시험 실패 수리: TestAuditDurable+test_sync_failed_merge Ran 12 OK(06:24), 실제 audit.json 중복 0. 코드(audit.py·syncorigin.py·설계도·새 시험)는 미커밋 — 전체 검증 뒤 07:00 | 🙋 이부장: 적용 안 한 목록(확인 뒤 적용) ①naver_analytics.json 항목 57(12-02 크리에이터 어드바이저 판독) ②session_names.json 12-01 등록 되돌려짐(이부장 ref 3d3c58→7c2e15) ③index_status.json 11-29 판(재측정하면 갱신) ④crawl_watch.json 10-10 판 ⑤data/naver_src.json 3건 ⑥now_log_history·trends·session_state·batch.json 로그 줄. affiliate_data·queue 는 이후 재기록·발행 소멸이라 복구 불요(대조)",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-03 06:26:35",
+   "bid": "maint1203audit",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 06:26] 복구 보고 06:24 접수(검수 verify 맡김) · 미적용 빠짐 목록 판단은 검수 뒤 · 다음 확인 06:45",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-03 06:26:56",
+   "bid": "qa1202",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "14편 미리보기·dry-run 갱신 완료: http://127.0.0.1:8000/qa14preview_1203.html (200·폰폭 상자 14·끊긴 링크 0) · 커밋 75d08d46b(푸시됨, github.io 는 deploy 전). 14편 라이브==_before, dry-run 21건 exit 0, 막힌 편 0. 정정 7편은 ①삽입만/②정정 포함 선택(권고②). 실행 명령 docs/qa_enrich/dryrun14_20261203.md(②용 줄 추가). 별건(C1-09 3년·D2-03 1일 2회 등)은 ②에서도 남음. 다음: 4채널 게시(지금) · 필요한 도움: 이부장 qa14-golive-card-1203 상정",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-12-03 06:27:47",
+   "bid": "routinelog",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 06:27] 루틴6(12-03) 막힘 판단: C1-25 큐 등재분을 그 회차 추천으로 인정 · 남은 후보 칸(C·D·E)과 루틴4 부족분은 fuel1030(3.)로 넘김 — 채워지면 원본 항목을 닫는다 · 다음 확인 12:00",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-03 06:31:31",
+   "bid": "maint1203audit",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 06:31] 원인 보고(⚠️)·복구 보고 접수 — 검수 끝(잃은 것 없음), 남은 목록 판단은 06:30 지시서 덧붙임 · 다음 확인 07:00",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-03 06:31:49",
+   "bid": "pub1203b309",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 06:31] 대기 보고 접수 — 06:25 지시서 덧붙임으로 해제, 인스타·쓰레드 진행 · 다음 확인 08:00",
+   "actor": "이부장",
+   "sid": "a7dca46f"
   }
  ],
- "updated": "2026-12-17 06:16:01"
+ "updated": "2026-12-17 06:33:58"
 }
