@@ -1,12 +1,29 @@
 {
- "at": "2026-12-16 23:34:57",
+ "at": "2026-12-16 23:35:19",
  "errors": [],
  "rows": [
+  {
+   "code": "AM-SP-046",
+   "approvals": [
+    {
+     "id": "aroma-am-sp-046-approve-1216",
+     "state": "todo",
+     "kind": "approve",
+     "at": "2026-12-16"
+    }
+   ],
+   "title": "이강인아틀레티코경기일정",
+   "last_file_at": "2026-12-16 23:35",
+   "stage": "boss_wait",
+   "label": "결재 대기",
+   "detail": "aroma-am-sp-046-approve-1216",
+   "no_preview": false
+  },
   {
    "code": "AM-BO-033",
    "approvals": [],
    "title": "KBS연기대상방청",
-   "last_file_at": "2026-12-16 23:33",
+   "last_file_at": "2026-12-16 23:35",
    "stage": "draft",
    "label": "초안",
    "detail": "1개 파일"
@@ -15,7 +32,7 @@
    "code": "AM-DG-039",
    "approvals": [],
    "title": "메이플셀렉션쇼케이스선물",
-   "last_file_at": "2026-12-16 23:33",
+   "last_file_at": "2026-12-16 23:35",
    "stage": "draft",
    "label": "초안",
    "detail": "1개 파일"
@@ -24,16 +41,7 @@
    "code": "AM-PE-039",
    "approvals": [],
    "title": "슬립노모어서울티켓오픈",
-   "last_file_at": "2026-12-16 23:33",
-   "stage": "draft",
-   "label": "초안",
-   "detail": "1개 파일"
-  },
-  {
-   "code": "AM-SP-046",
-   "approvals": [],
-   "title": "이강인아틀레티코경기일정",
-   "last_file_at": "2026-12-16 23:33",
+   "last_file_at": "2026-12-16 23:35",
    "stage": "draft",
    "label": "초안",
    "detail": "1개 파일"
@@ -390,7 +398,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-16 23:34:38",
+   "last_at": "2026-12-16 23:35:08",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -453,10 +461,10 @@
   {
    "name": "aromapv 자동 동기",
    "node": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사)",
-   "last_at": "2026-12-16 18:00",
+   "last_at": "2026-12-16 23:35",
    "src": "webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다)",
    "today_n": null,
-   "note": "복사된 미리보기 174개",
+   "note": "복사된 미리보기 175개",
    "at_node": "boss"
   }
  ],
@@ -474,30 +482,31 @@
    {
     "code": "AM-BO-033",
     "title": "KBS연기대상방청",
-    "min": 1,
+    "min": 0,
     "lvl": "ok"
    },
    {
     "code": "AM-DG-039",
     "title": "메이플셀렉션쇼케이스선물",
-    "min": 1,
+    "min": 0,
     "lvl": "ok"
    },
    {
     "code": "AM-PE-039",
     "title": "슬립노모어서울티켓오픈",
-    "min": 1,
-    "lvl": "ok"
-   },
-   {
-    "code": "AM-SP-046",
-    "title": "이강인아틀레티코경기일정",
-    "min": 1,
+    "min": 0,
     "lvl": "ok"
    }
   ],
   "v0": [],
-  "boss": [],
+  "boss": [
+   {
+    "code": "AM-SP-046",
+    "title": "이강인아틀레티코경기일정",
+    "min": 0,
+    "lvl": "ok"
+   }
+  ],
   "deploy": [],
   "publish": [],
   "osmu": []
@@ -1339,7 +1348,7 @@
   "today": "2026-12-16",
   "done_today": 4,
   "published_today": 4,
-  "boss_wait": 0,
+  "boss_wait": 1,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1355,7 +1364,7 @@
   "state": "미확인(aroma 발행챗 상태는 이 방이 읽는 길이 없다)"
  },
  "tower": {
-  "age_min": 0,
+  "age_min": 1,
   "lvl": "ok"
  },
  "units": [
@@ -1399,7 +1408,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "대기"
+   "state": "결재 대기 1건"
   }
  ],
  "suppliers": [
@@ -1407,7 +1416,7 @@
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
    "ran": true,
-   "at": "23:33",
+   "at": "23:35",
    "today": 8,
    "lvl": "ok",
    "order": null,
@@ -1438,9 +1447,29 @@
    ]
   }
  ],
- "approvals": [],
+ "approvals": [
+  {
+   "kind": "aroma",
+   "id": "aroma-am-sp-046-approve-1216",
+   "what": "【권고】⏰17일 05:00 전 게시 — AM-SP-046 「이강인 경기일정 한국시간, 17일 새벽 5시부터 1월까지」 승인 【근거】자동완성 「이",
+   "by": "이대리",
+   "waited": ""
+  }
+ ],
  "edits": [],
  "today_events": [
+  {
+   "code": "AM-PE-038",
+   "stage": "proc",
+   "at": "2026-12-16 04:16:39",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-SP-046",
+   "stage": "proc",
+   "at": "2026-12-16 23:35:03",
+   "src": "파일 수정 시각"
+  },
   {
    "code": "AM-BO-032",
    "stage": "proc",
@@ -1448,15 +1477,15 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-SP-045",
+   "code": "AM-DG-039",
    "stage": "proc",
-   "at": "2026-12-16 08:35:01",
+   "at": "2026-12-16 23:35:04",
    "src": "파일 수정 시각"
   },
   {
    "code": "AM-BO-033",
    "stage": "proc",
-   "at": "2026-12-16 23:33:18",
+   "at": "2026-12-16 23:35:03",
    "src": "파일 수정 시각"
   },
   {
@@ -1466,27 +1495,15 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-PE-038",
+   "code": "AM-SP-045",
    "stage": "proc",
-   "at": "2026-12-16 04:16:39",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-DG-039",
-   "stage": "proc",
-   "at": "2026-12-16 23:33:19",
+   "at": "2026-12-16 08:35:01",
    "src": "파일 수정 시각"
   },
   {
    "code": "AM-PE-039",
    "stage": "proc",
-   "at": "2026-12-16 23:33:18",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-SP-046",
-   "stage": "proc",
-   "at": "2026-12-16 23:33:19",
+   "at": "2026-12-16 23:35:03",
    "src": "파일 수정 시각"
   },
   {
@@ -1601,7 +1618,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-16 23:34:38",
+     "chip": "2026-12-16 23:35:08",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1643,8 +1660,8 @@
     {
      "head": "aromapv 자동 동기",
      "lvl": "ok",
-     "chip": "2026-12-16 18:00",
-     "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 174개"
+     "chip": "2026-12-16 23:35",
+     "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 175개"
     }
    ]
   },
