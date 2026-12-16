@@ -757,80 +757,6 @@
      "at": "2026-09-12 20:14"
     },
     {
-     "code": "lifeinfo-daily-publish-1202",
-     "title": "lifeinfo-daily-publish (F)",
-     "state": "skip",
-     "note": "[조사장부] 목록 3 · 원문 0 · 후보 1 · 탈락 0 · 검색어 0 · 유입 0 | 부족분: 추천 1편 · 후보 C칸(건강·의료) 1편 · D칸(생활·행정) 1편 · E칸(디지털·통신) 1편 | 막힌 경로: E칸 후보 통신 최적요금제 고지(12-03 시행) — msit.go.kr 보도 목록 404, Aside 읽기 '찾을 수 없음', 키워드 0건 → 1차 출처 미확인이라 미제안. C·D칸은 korea.kr 정책뉴스 200 이나 제목 파싱 실패, msafer.or.kr 200\n▸ 05:10 이부장 05:1x: 부족분·막힌 칸은 지시서 fuel1030 로 넘김(05:02·05:06 덧붙임) — 이 항목은 닫는다",
-     "auto_daily": true,
-     "base_code": "lifeinfo-daily-publish",
-     "date": "2026-12-02",
-     "run_at": "2026-12-02 00:10",
-     "at": "2026-12-03 05:10",
-     "actor": "이부장"
-    },
-    {
-     "code": "8-lifeinfo-issue-product-1202",
-     "title": "8-lifeinfo-issue-product (H)",
-     "state": "skip",
-     "note": "[막힘 12-02 07:1x] 토스 인기순위 조회 실패 — API 는 SHARELINK_OPENAPI_PARTNER_NOT_AUTHORIZED(11-26 결재함 등록 그대로). 대체 경로 tools/aside_read.py 로 sharelink 열었더니 Aside 토스 비즈니스 로그인 화면으로 떨어짐(쉐어링크 로그인 세션 풀림, 읽기 불가). 캐시 풀(12-01 수집 3012건)로 search: 김장 0건·온수매트 0건·패딩 0건, 전기요(한일의료기 118·4.5 등)는 시즌 맞으나 순위 급등·리뷰 집중을 확인 못 해 후보 미선정. 사장님 조치: 토스 쉐어링크 Aside 재로그인 필요 여부 확인\n▸ 03:25 03:26 이부장 이관: 막힘 원인(토스 쉐어링크 Aside 로그인 풀림)은 watch toss-sharelink-login-1203(사장님 조치·12시 이후)로 추적 — 루틴 8 12-02 회차 자체는 후보 미선정으로 종료",
-     "auto_daily": true,
-     "base_code": "8-lifeinfo-issue-product",
-     "date": "2026-12-02",
-     "run_at": "2026-12-02 07:12",
-     "at": "2026-12-03 03:25",
-     "actor": "이부장"
-    },
-    {
-     "code": "daily-email-briefing-1202",
-     "title": "daily-email-briefing (A)",
-     "state": "done",
-     "note": "12-02 08시 메일 브리핑: 🟢 사장님 할 일 없음. 애드센스 계정 READY·사이트 NEEDS_ATTENTION(adsense.py status 실측, 11-15 재요청 후 변화 없음·새 통지 메일 0). 새 메일: GSC 11-29 「적절한 표준 태그가 포함된 대체 페이지」 새 사유(기보고성·URL 총계 아님·사장님 조치 없음). 구글 커뮤니티 답변 0건. GitHub: 정합성 검사 연속 실패 = 기등록 watch console-check-aromapv-sp024-1201(SP030_URL 자리표시, 이대리 몫)·글 발행 12-01 20:10Z 실패 1건 = D5-18 초안 파일이 러너(origin)에 없어 실패(「본문 파일이 없다」) 후 20:36Z 재시도 성공 — 푸시 전 실행 반복 주의. 점검: gmailread.py 스캔은 cc-plugin-privacy 훅이 거부해 못 돌림(커넥터 조회로 대체: magsori8975 전달 3건·aroma8975 0건)\n▸ 08:07 12-02 08시 메일 브리핑: 🟢 사장님 할 일 없음. 애드센스 계정 READY·사이트 NEEDS_ATTENTION(adsense.py status 실측, 새 통지 메일 0). 새 메일: GSC 11-29 새 사유 「적절한 표준 태그가 포함된 대체 페이지」(사장님 조치 없음). 구글 커뮤니티 답변 0건. GitHub: 정합성 검사 연속 실패 = 기등록 watch console-check-aromapv-sp024-1201(이대리 몫); 글 발행 12-01 20:10Z 실패 1건 = D5-18 초안이 origin에 없어 실패 후 20:36Z 재시도 성공. 점검: gmailread.py 는 cc-plugin-privacy 훅 거부로 못 돌려 커넥터로 대체(magsori8975 전달 3건·aroma8975 0건)\n▸ 08:08 12-02 08시 메일 브리핑: 사장님 할 일 없음. 애드센스 READY/사이트 NEEDS_ATTENTION, 새 통지 0. GSC 11-29 새 사유(표준 태그 대체 페이지) 조치 없음. 정합성 검사 실패=기등록 watch(이대리 몫). D5-18 발행 12-01 20:10Z 실패는 origin 미푸시 초안 때문, 20:36Z 재시도 성공. gmailread.py 는 privacy 훅 거부로 커넥터 대체\n▸ 11:06 12-02 11시 메일 브리핑: 🟢 사장님 할 일 없음. 애드센스 계정 READY · 사이트 NEEDS_ATTENTION(조치 필요, 조회 12-02). [이부장 확인 1] D5-18 발행 run 46734604045 12-02 05:10 KST 실패 — 원고 '생명안전기본법시행2026_글_HTML.txt' 가 원격에 없음(발행 동기화 지연, 결재함 publish-reapprove-d518-1202 가 이미 떠 있음). [기보고] 콘솔 정합성 검사 연속 실패 18건 — watch console-check-batchhtml-1201 추적 중, Pages 배포는 success. [참고] GSC 11-29 '적절한 표준 태그가 포함된 대체 페이지' 새 사유(기보고·URL 총계). Claude Dispatch 12-07 종료 공지(루틴·원격제어는 영향 없다고 명시). GCP 12-01 결제 7,136원. 8975 전달 3건(뉴스 브리핑·Play) · aroma8975 0건(평소).\n▸ 11:06 12-02 11시 메일 브리핑: 🟢 사장님 할 일 없음. 애드센스 계정 READY · 사이트 NEEDS_ATTENTION(조치 필요, 12-02 조회). [이부장 확인] D5-18 발행 run 46734604045 12-02 05:10 KST 실패 — 원고 파일이 원격에 없음(결재함 publish-reapprove-d518-1202 가 이미 떠 있음). [기보고] 콘솔 정합성 검사 연속 실패 18건 — watch console-check-batchhtml-1201 추적 중, Pages 배포는 success. [참고] GSC 11-29 새 사유 '적절한 표준 태그가 포함된 대체 페이지'(URL 총계 기준) · Claude Dispatch 12-07 종료 공지(원격제어 영향 없음) · GCP 12-01 결제 7,136원. 8975 전달 3건(뉴스·Play) · aroma8975 0건(평소).\n▸ 14:06 12-02 14시 메일 브리핑(커넥터 magsori만 · 리더 gmailread 는 개인정보 훅이 막아 못 돌림): 🟢 사장님 할 일 없음. 애드센스 계정 READY · 사이트 NEEDS_ATTENTION(adsense.py status 실측). 새 중요 메일: 없음(애드센스·구글 커뮤니티 메일 0). GitHub: ①console 정합성 검사 38회 연속 실패(12-01 20:54Z~) = 이미 추적 중 watch console-check-aromapv-sp024-1201 (원인 aromapv_AM-SP-024u 미치환 [[SP030_URL]], 이대리 몫) ②publish 실패 2건(12-01 20:10Z·12-02 04:37Z) 사유 동일 「본문 파일이 없다: 생명안전기본법시행2026_글_HTML.txt」(로그 직접 확인) = 초안이 원격 push 전에 트리거된 동기화 지연, 지금은 origin/main 에 파일 있고 D5-18 DB 에 라이브 URL 있음(복구됨). GSC 11-29 「표준 태그 대체 페이지」 신규 사유 = 기보고. 8975 전달 3건(구글뉴스·플레이 공지, 무해) · aroma8975 0건 평소.\n▸ 17:06 12-02 17시 메일브리핑: 애드센스 사이트 NEEDS_ATTENTION(adsense.py status 실측). 새 항목 1건=🟡 12-02 16:30KST 'Pickle' 앱이 3계정(메인·8975·aroma) 구글 계정 접근 허용 보안알림 3통(90초 간격) — 프로젝트 내 Pickle 언급 0, 사장님 본인 승인 여부 미확인. GitHub 콘솔 정합성 검사 실패 메일 약 28통(12-02 08:04Z까지)=기존 watch console-check-aromapv-sp024-1201 원인(aromapv_AM-SP-024u_1201.html 의 [[SP030_URL]] 미치환)과 동일 추정, 이어받음. GSC 11-29 '대체 페이지(표준 태그)' 신규 사유 통지 기보고성. gmailread scan 은 플러그인 거부로 미실행(커넥터로 대체). 구글클라우드 결제 ₩7,136(12-01) 정상.",
-     "auto_daily": true,
-     "base_code": "daily-email-briefing",
-     "date": "2026-12-02",
-     "run_at": "2026-12-02 08:07",
-     "at": "2026-12-02 17:06",
-     "actor": "미상:e7156c10"
-    },
-    {
-     "code": "lifeinfo-publish-1202",
-     "title": "lifeinfo-publish (C)",
-     "state": "done",
-     "note": "루틴3 발행구 실측: 큐 3편(D3-21·E1-06·C1-27) V0 🟢·초안 원격 일치·썸네일 원격 있음·17시 안 — 그러나 ⑦ 승인 도장 없음 → 발행 트리거 안 함(3-0 조건 불충족). 결재함에 이미 사장님 결재 대기로 떠 있음(중복 등록 안 함). 진행 중 run 없음.",
-     "auto_daily": true,
-     "base_code": "lifeinfo-publish",
-     "date": "2026-12-02",
-     "run_at": "2026-12-02 09:04",
-     "at": "2026-12-02 09:04",
-     "actor": "미상:68e75b51"
-    },
-    {
-     "code": "lifeinfo-daily-topics-1202",
-     "title": "lifeinfo-daily-topics (B)",
-     "state": "skip",
-     "note": "못 채움: 후보 B칸(세금·금융) 1편 — 미충족 종료(이부장 12-05 14:35) — 그날 부족분을 못 채움. 3. 14:30 회신 「새로 메운 것 없음·열린 배치 없음」. 이후 부족분은 fuel1030 에서\n[조사장부] 목록 4 · 원문 2 · 후보 1 · 탈락 5 · 검색어 2 · 추천 A3-21(원문: korea.kr 보건복지부 2026.09.04, docs/source_A3-21_20261202.md). 부족분: 후보 A칸(정부지원·복지) 1편 · 후보 B칸(세금·금융) 1편. 막힌 경로: A칸 후보 A6-08·A2-13·A3-06·A2-35 기발행 중복, busan.go.kr 는 2026 사업 페이지만 열림(2027 공고 미확인) · B칸 불법사채(금감원 2026.01 게시물뿐, 12월 자료 미확인)·연말정산(2026 공제 한도 원문 미확인)\n▸ 09:19 [조사장부] 목록 4 · 원문 2 · 후보 1 · 탈락 5 · 검색어 2 · 추천 A3-21(원문: korea.kr 보건복지부 2026.09.04, docs/source_A3-21_20261202.md). 부족분: 후보 A칸(정부지원·복지) 1편 · 후보 B칸(세금·금융) 1편. 막힌 경로: A칸 A6-08·A2-13·A3-06·A2-35 기발행 중복, busan.go.kr 는 2026 사업 페이지만 열림 · B칸 불법사채(금감원 2026.01 게시물뿐)·연말정산(원문 미확인)",
-     "auto_daily": true,
-     "base_code": "lifeinfo-daily-topics",
-     "date": "2026-12-02",
-     "run_at": "2026-12-02 09:18",
-     "at": "2026-12-05 14:32",
-     "actor": "이부장",
-     "expired_unfilled": "후보 B칸(세금·금융) 1편",
-     "expired_to": "fuel1030"
-    },
-    {
-     "code": "9-lifeinfo-issue-product-pm-1202",
-     "title": "9-lifeinfo-issue-product-pm (I)",
-     "state": "done",
-     "note": "🛒 후보: 대구축산농협 팔공참한우 1++ 특미 모둠구이, 삼각살 300g · 27,360원 · 리뷰 467·평점 4.7 · 왜 지금: 연말 선물(크리스마스 D-23) — 네이버 실검색어 '크리스마스 선물'·'선물 추천' 확인. 결재함 afflink-9-issue-1202 등록. 토스 collect 는 PARTNER_NOT_AUTHORIZED 로 막혀 Aside 읽기(tools/aside_read.py)로 인기순위 확인. 김장 계열은 20년 장인김치 기게시(20261003-1)라 제외.",
-     "auto_daily": true,
-     "base_code": "9-lifeinfo-issue-product-pm",
-     "date": "2026-12-02",
-     "run_at": "2026-12-02 15:12",
-     "at": "2026-12-02 15:12",
-     "actor": "미상:ff493e74"
-    },
-    {
      "code": "lifeinfo-travel-prep-1203",
      "title": "lifeinfo-travel-prep (D)",
      "state": "skip",
@@ -1577,6 +1503,18 @@
      "run_at": "2026-12-16 21:15",
      "at": "2026-12-16 21:17",
      "actor": "미상:a320a14d"
+    },
+    {
+     "code": "lifeinfo-daily-publish-1217",
+     "title": "lifeinfo-daily-publish (F)",
+     "state": "blocked",
+     "note": "[조사장부] 목록 1 · 원문 2 · 후보 2 · 탈락 2 · 검색어 1 — 후보 D5-37 「교통법규 여러 번 위반하면 과태료가 더 오른다 — 2027년 6월부터」(검색형, 법제처 법률 제21728호 개정이유 1차 확인 · 시행 2027.6.3 법령정보센터 표기 · 가중 조문·횟수·상한 미확인). 탈락: E2-20 해외직구 국내대리인(E4-20 2026/12 기발행), E1-06 최적요금제(기발행). 부족분: 추천 1편 · 후보 C칸(건강·의료) 1편 · E칸 후보 0편 · D칸 홈판형 0편. 막힌 경로: korea.kr 정책뉴스 목록 1곳만 연결(목록 바닥 3 미달) · naverkw 해외직구 국내대리인 자동완성 없음 · C칸 출입처(질병관리청·식약처 보도자료) 이번 회차 미조회.",
+     "auto_daily": true,
+     "base_code": "lifeinfo-daily-publish",
+     "date": "2026-12-17",
+     "run_at": "2026-12-17 00:11",
+     "at": "2026-12-17 00:11",
+     "actor": "미상:1a14cfcc"
     }
    ],
    "order": "🔴 18:18 이부장 — [이부장 12-14 18:19] 루틴1(메일 점검): 구글 Search Console·AdSense 메일은 새 것이 있으면 제목·판정 결과 한 줄을 보고에 반드시 넣고, 없으면 「0건」이라 적는다. (4. 제안) =====\n🔴 14:31 이부장 — [이부장 12-04 14:32 → 루틴9(15:00)] 14:21 덧붙임의 보고 경로 정정 — issueprod 배치는 없습니다. 나머지 내용은 그대로입니다.\n■ 보고 경로: python -m studio.batchboard now --batch routinelog --step 1 --what \"<20261203-2 게시 결과>\"\n■ 막히면: 같은 명령에 「🙋 이부장 요청: <무엇>」. 우회하지 않습니다. =====\n🔴 14:20 이부장 — [이부장 12-04 14:21 → 루틴9(15:00)] 오늘 쓰레드 단독 상품글은 20261203-2 (쟈니베어 군인핫팩 10개) 1건\n■ 카드 준비됨(14:18 이과장): insta/thread/thread_solo_20261203-2_hotpack.png · threadsdraft --solo 통과(표시·승인·첨부 ✅). 결재 solo-20261203-2 승인됨.\n■ 게시 조건·방법은 루틴9 SKILL.md 그대로(하루 1건 · 기게시 아님 · 대가성 문구 맨 앞 · 게시 뒤 og:image 가 profile_pic 이면 완료 처리 금지). 오늘 이미 단독글이 나갔으면 올리지 않습니다.\n■ 다른 미게시 승인분(소갈비탕·감자탕·크리스마스 트리)은 오늘 올리지 않습니다.\n■ 보고 경로: python -m studio.batchboard now --batch issueprod --step 1 --what \"<결과>\"\n■ 막히면: 같은 명령에 「🙋 이부장 요청: <무엇>」. 우회하지 않습니다. =====\n🔴 00:01 이부장 — [이부장 12-04 00:0x → 루틴6(lifeinfo-daily-publish, C·D·E)]\n■ 근거: 점검 모니터 「LANE_IDLE C·D·E 마지막 제안 2026-11-30, 3일째 0건」. 12-03 04:51 루틴6 보고의 막힌 경로 2개를 아래처럼 풉니다.\n■ 무엇·어떻게 (이번 회차: 추천 1 + C·D·E 칸 후보 1건씩)\n - 발행대기 큐에 이미 있는 글(C1-25 등)은 추천으로 치지 않습니다. 새 글감으로 추천을 냅니다.\n - 코드가 3.의 보류 줄(D5-17)과 겹치면 포기하지 말고 같은 중분류의 비어 있는 다음 번호를 씁니다(lifeinfo_db·topicprop 에서 확인).\n - 원문은 docs/출입처_건강방송_20261110.md · docs/출입처_경제디지털_20261110.md 에서 직접 조회하고, curl 이 막히면 Aside 읽기 → deepread 순으로 갑니다. 못 닿은 칸은 막힌 경로를 적습니다.\n - 확인 못 한 수치는 넣지 않습니다. 24:00 전에 topicprop add.\n■ 보고 경로: python -m studio.batchboard mark --id routinelog --code lifeinfo-daily-publish --state done --note \"<칸별 코드 / 못 채운 칸과 이유>\"\n■ 막히면: --state blocked 로 mark 하고 「🙋 이부장 요청: <무엇>」. =====\n🔴 21:27 이부장 — [이부장 21:2x] 막힌 경로 해소 — korea.kr 정책뉴스·보도자료 JS 목록·nhis·kdca·mfds·mohw 목록은 이제 python -m studio.govlist --src korea_press|korea_policy|mohw|mfds|nhis|kdca --days 3 로 읽힌다(이부장 21:2x 6개 출처 전부 실측 목록 반환). 글감 루틴 2·4·6 은 다음 회차부터 목록 단계에서 govlist 를 먼저 쓰고, 원문이 안 열릴 때만 Aside→deepread. 11-28~30 미달분(F·엔터·G·H·C·D·E 칸)은 3.(fuel1030)이 오늘 24:00 전 메우는 중 — D3-16·H1-49·D3-19 등록됨. =====\n🔴 05:30 이부장 — [이부장 05:35 · 👤 사장님 직접 지시 「루틴2 재조사 시켜! 분명 빈손보고 없다고 했을 텐데!」] 루틴2(lifeinfo-daily-topics) 지금 재실행. 11-27 회차는 추천 1(A2-36)·후보 0(탈락 4)으로 끝났는데, 재고가 하한(3) 밑이라 후보를 비워 두면 안 된다(CLAUDE.md 「재고 하한 밑이면 빈손 금지」). 이번 회차: A·B 레인에서 추천+후보 최소 2편 topicprop add(근거 3중 2·1차 출처·dupcheck). 새 공지가 없으면 넓힌다: 12월 시행·마감 확정(연말정산 간소화·12-1 시행 제도·난방비·근로장려금 등)·기존 인기 글 후속. 3.(fuel1030)도 같은 시각에 조사 중이니 topicprop table 로 겹치는지 먼저 본다. 못 채우면 버린 이유를 표로 보고. =====\n📮 routinelog — 예약 루틴 1~9 공통 지시서 (이부장 10-18 갱신)\n\n━━━ 무엇을 ━━━\n  각 루틴은 자기 SKILL.md 대로 실행하고, 끝나면 이 배치에 보고한다(batchboard mark --id routinelog ...). 빈손도 한 줄 보고.\n\n━━━ 어떻게 (10-18 루틴 재점검 반영 — docs/루틴재점검_20261018.md) ━━━\n  ① 시작 전 「🧠 직전 회차 읽기」: 자기 루틴 최근 3회 note · python -m studio.watch list --all 의 done(사장님이 이미 결정한 것) · dupcheck/DB 제목 grep 을 대조한다. 같은 후보·같은 알림을 다시 올리지 않는다.\n  ② 글감·상품 루틴(2·4·6·8·9)은 「🔎 발굴 출발점」부터: korea.kr 정책뉴스·보도자료 목록(curl) · 담당 기관 공지 · python -m studio.kwgap.\n  ③ 1차 출처 '시도' = 웹검색 1번이 아니다. 공식 도메인을 직접 조회(메인→메뉴 따라가기)하고, 그래도 안 되면 source 에이전트에 맡긴다. 「1회 실패면 멈춤」은 본문 수치 규칙이지 글감 발굴을 접는 규칙이 아니다.\n  ④ 추천은 관심 근거(실검색어·유입검색어·지금 찾을 이유) 셋 중 둘 이상일 때만. 할당은 없다 — 다 재고도 없으면 무엇을 재서 왜 버렸는지 적고 빈손.\n\n━━━ 보고 경로 ━━━\n  끝냄: python -m studio.batchboard mark --id routinelog --code <루틴폴더명-MMDD> --state done --note \"<실측 한 줄>\"\n  문제: python -m studio.batchboard now --batch routinelog --step 1 --what \"<무엇이 왜 막혔나>\"\n\n━━━ 막히면 ━━━\n  사장님 손이 필요하면 python -m studio.watch add --id <id> --owner user --due <날짜> --what \"<무엇>\" --cmd \"<명령>\" 로 결재함에 올리고 끝낸다. 라이브 본문은 손대지 않는다(보고까지).",
@@ -26639,17 +26577,47 @@
    ]
   }
  },
- "updated": "2026-12-16 23:39:44",
+ "updated": "2026-12-17 00:30:48",
  "current": {
   "batch": "aroma",
   "code": "",
   "title": "",
   "step": 1,
-  "what": "야간 글감 4/4 마무리: 결재 대기 4건(aroma-am-*-approve-1216) · 미리보기 github.io 4건 200(23:38) · ⏰AM-SP-046 은 12/17 05:00 전 게시 · 조사강화 §4 판단: 3후보×4칸은 채웠으나 2~3번째 후보 근거가 얇음 → 7일 일정 달력을 낮에 만들면 보강, 영상은 채널 RSS 경로 동작(아틀레티코·메이플)",
+  "what": "루틴10 점검 PASS 4/4",
   "since": "14:53",
   "since_at": "2026-10-29 14:53:41"
  },
  "log": [
+  {
+   "t": "00:30:48",
+   "text": "✔ 이부장 접수 aroma",
+   "actor": "이부장"
+  },
+  {
+   "t": "00:17:07",
+   "text": "▶   — 1/7단계 · 루틴10 점검 PASS 4/4",
+   "actor": "이대리"
+  },
+  {
+   "t": "00:12:50",
+   "text": "▶   — 1/7단계 · 01:00 뒤 추가: 루틴6 12-17 미달(추천 1·C칸 후보 1, E칸·D 홈판형) 3.에 지시, 루틴6 세션 보관",
+   "actor": "이부장"
+  },
+  {
+   "t": "00:12:18",
+   "text": "✔ 이부장 접수 fuel1030",
+   "actor": "이부장"
+  },
+  {
+   "t": "00:11:12",
+   "text": "⛔ lifeinfo-daily-publish-1217 차단 — lifeinfo-daily-publish (F)",
+   "actor": "미상:1a14cfcc"
+  },
+  {
+   "t": "00:10:58",
+   "text": "▶   — 1/7단계 · 🙋 이부장: 루틴6 부족분 — E칸 후보 0편 · D칸 홈판형 0편 (12-17 00:xx). 막힌 경로: 목록 3곳 바닥 미달(korea.kr 정책뉴스 1곳만 연결). 요청: 3.(fuel1030) 가 E·D 출입처 원문 읽기 후 topicprop add --for lifeinfo-daily-publish-1217",
+   "actor": "미상:1a14cfcc"
+  },
   {
    "t": "23:39:44",
    "text": "✔ 이부장 접수 aroma",
@@ -26819,36 +26787,6 @@
    "t": "16:03:55",
    "text": "▶   — 1/7단계 · 보류 12-17 01:00 이후: fuel1030 부족분 지시 · 루틴 막힘 3건 · 루틴 스냅샷(36시간 한계 12-17 03:49)",
    "actor": "이부장"
-  },
-  {
-   "t": "14:34:45",
-   "text": "✔ 이부장 접수 aroma",
-   "actor": "이부장"
-  },
-  {
-   "t": "14:30:45",
-   "text": "▶   — 1/7단계 · ⏸ 사장님 결재 대기 1건: aroma-editortab-close-1215(기한 지남, Aside 태연 글 편집 탭 「나가기」). 그 외 할 일 0건",
-   "actor": "이대리"
-  },
-  {
-   "t": "14:30:37",
-   "text": "✔ 이부장 접수 aroma",
-   "actor": "이부장"
-  },
-  {
-   "t": "14:30:06",
-   "text": "▶   — 1/7단계 · ✅ BO-032·SP-045 사진 추가·썸네일 교체 반영(결재 1770eb987·114a70539, 공개 확인: 새 이미지·CC BY 링크·깨짐 0) · BO-032 쓰레드 게시 https://www.threads.com/@magsori8975/post/Dg_2rwbgZ8l · 남은 대기: editortab-close-1215",
-   "actor": "이대리"
-  },
-  {
-   "t": "14:14:09",
-   "text": "✔ 이부장 접수 aroma",
-   "actor": "이부장"
-  },
-  {
-   "t": "14:08:37",
-   "text": "✅ daily-email-briefing-1216 완료 — daily-email-briefing (A)",
-   "actor": "미상:6556624a"
   }
  ],
  "currents": {
@@ -27136,7 +27074,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "야간 글감 4/4 마무리: 결재 대기 4건(aroma-am-*-approve-1216) · 미리보기 github.io 4건 200(23:38) · ⏰AM-SP-046 은 12/17 05:00 전 게시 · 조사강화 §4 판단: 3후보×4칸은 채웠으나 2~3번째 후보 근거가 얇음 → 7일 일정 달력을 낮에 만들면 보강, 영상은 채널 RSS 경로 동작(아틀레티코·메이플)",
+   "what": "루틴10 점검 PASS 4/4",
    "since": "14:53",
    "since_at": "2026-10-29 14:53:41"
   },
@@ -27199,7 +27137,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "🙋 이부장: 루틴4 부족분 — 엔터칸·H칸 후보 0 (근거 미달·기발행 중복). 엔터: 손태진 2027 서울 예매(NOL, 2027.1.9~10) 근거 1개뿐 → 보강 필요 · H: 정책뉴스 오늘 목록에 H 후보 없음 → 3.이 H 레인 원문 1편을 docs/source_H*_20261216.md 로",
+   "what": "🙋 이부장: 루틴6 부족분 — E칸 후보 0편 · D칸 홈판형 0편 (12-17 00:xx). 막힌 경로: 목록 3곳 바닥 미달(korea.kr 정책뉴스 1곳만 연결). 요청: 3.(fuel1030) 가 E·D 출입처 원문 읽기 후 topicprop add --for lifeinfo-daily-publish-1217",
    "since": "14:37",
    "since_at": "2026-12-01 14:37:53"
   },
@@ -32446,7 +32384,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "12-17 01:00 뒤 추가: 루틴4 12-16 미달(F·엔터·H 후보 각 1) 3.에 지시, G4-19·G4-20 선별, 루틴 세션 보관",
+   "what": "01:00 뒤 추가: 루틴6 12-17 미달(추천 1·C칸 후보 1, E칸·D 홈판형) 3.에 지시, 루틴6 세션 보관",
    "since": "12:14",
    "since_at": "2026-12-16 12:14:47"
   }
@@ -32502,17 +32440,6 @@
   }
  ],
  "now_log": [
-  {
-   "ts": "2026-12-03 00:15:55",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "🙋 이부장 요청: [점검모니터] 🔴5 🔵0 🟡6 — 즉시: 결재 뒤 미발행 A2-44 농식품바우처 신청 12월 11일 마감, 12/12~20; 막힌 항목 routinelog/lifeinfo-travel-prep-1201 · lifeinfo-travel-prep (D) — 사유: a.kr 목록 열었으나 칸별 원문 미확보).; 막힌 항목 routinelog/lifeinfo-daily-publish-1202 · lifeinfo-daily-publish (F) — 사유: 1차 출처 미확인이라 미제안. C·D; 막힌 항목 routinelo…",
-   "actor": "사람",
-   "sid": "",
-   "req": "ra93c13"
-  },
   {
    "ts": "2026-12-03 01:13:41",
    "bid": "qa1202",
@@ -71109,6 +71036,57 @@
    "title": "",
    "owner": "",
    "what": "[이부장 접수 23:39] 23:36 야간 글감 4/4·결재 카드 4건 접수 — 폰 미리보기 확인, 05:00 건 카톡 알림",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-17 00:10:58",
+   "bid": "fuel1030",
+   "code": "",
+   "title": "",
+   "owner": "3.",
+   "what": "🙋 이부장: 루틴6 부족분 — E칸 후보 0편 · D칸 홈판형 0편 (12-17 00:xx). 막힌 경로: 목록 3곳 바닥 미달(korea.kr 정책뉴스 1곳만 연결). 요청: 3.(fuel1030) 가 E·D 출입처 원문 읽기 후 topicprop add --for lifeinfo-daily-publish-1217",
+   "actor": "미상:1a14cfcc",
+   "sid": "1a14cfcc",
+   "req": "r0bca51"
+  },
+  {
+   "ts": "2026-12-17 00:12:18",
+   "bid": "fuel1030",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 00:12] 00:10 루틴6 부족분(E칸·D 홈판형) 접수 — 01:00 뒤 3.에 함께 지시",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-17 00:12:50",
+   "bid": "tower1216",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "01:00 뒤 추가: 루틴6 12-17 미달(추천 1·C칸 후보 1, E칸·D 홈판형) 3.에 지시, 루틴6 세션 보관",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-17 00:17:07",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "이대리",
+   "what": "루틴10 점검 PASS 4/4",
+   "actor": "이대리",
+   "sid": "de614107"
+  },
+  {
+   "ts": "2026-12-17 00:30:48",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 00:30] 00:17 루틴10 점검 PASS 4/4 보고 접수 — 새 요청 없음",
    "actor": "이부장",
    "sid": "a7dca46f"
   }
