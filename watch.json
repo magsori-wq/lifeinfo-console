@@ -44445,7 +44445,7 @@
    "id": "toss-sharelink-login-1203",
    "added": "2026-12-03",
    "what": "토스 상품정보 API 권한 대기(SHARELINK_OPENAPI_PARTNER_NOT_AUTHORIZED, 12-03 15:34 재측정 · 인증 요청 메일 발송됨, 토스 회신 대기). Aside 쉐어링크 로그인은 사장님 확인 12-03 15:46 「쉐어링크 로그인 되어 있어」 — 이 부분은 끝.",
-   "due": "2026-12-04",
+   "due": "2026-12-24",
    "cmd": "python -m studio.tosslink best 1",
    "owner": "claude",
    "state": "wait",
@@ -55971,9 +55971,11 @@
    "due": "2026-12-17",
    "cmd": "python -m studio.pubqueue list",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-17",
+   "result": "07:05 초안 확인 후 photo-f451-1217 결재함 등록"
   },
   {
    "id": "f449-stale-check-1217",
@@ -55994,6 +55996,18 @@
    "owner": "user",
    "state": "todo",
    "kind": "approve",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "toss-aside-login-1217",
+   "added": "2026-12-17",
+   "what": "토스 비즈니스 로그인 풀림 — Aside 에서 다시 로그인해 주십시오(sharelink.toss.im) · 【권고】15:00 루틴9 전에 로그인 · 【근거】12-17 07:14 확인: 쉐어링크 화면이 business.toss.im 로그인 화면으로 넘어감. 상품 정보 API 는 거래처 인증 거부(SHARELINK_OPENAPI_PARTNER_NOT_AUTHORIZED)가 계속이라 화면 조회가 유일한 대체 경로 · 【위험】안 하시면 이슈 상품 루틴(8·9)이 새 인기상품을 못 고름(글 작업에는 영향 없음)",
+   "due": "2026-12-17",
+   "owner": "user",
+   "state": "todo",
+   "verify": "python -m studio.productprop collect",
+   "kind": "action",
    "by": "이부장",
    "sid": "a7dca46f"
   }
