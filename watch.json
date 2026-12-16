@@ -55641,9 +55641,11 @@
    "due": "2026-12-17",
    "cmd": "python -m studio.batchboard order --id maint1213band",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-17",
+   "result": "커밋 허용 카드 maint1213band-commit-1217 올림"
   },
   {
    "id": "g419-photo-chat-1217",
@@ -55665,6 +55667,17 @@
    "owner": "user",
    "state": "todo",
    "kind": "approve",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "g419-phone-push-1217",
+   "added": "2026-12-17",
+   "what": "G4-19 원고 보기·결재 화면의 github.io 배포 — pushapproval 이 자동 권한 분류기에 거부됨(01:5x). 우회 금지, 사장님 채팅 허용 대기",
+   "due": "2026-12-17",
+   "cmd": "python -m studio.pushapproval --force",
+   "owner": "claude",
+   "state": "wait",
    "by": "이부장",
    "sid": "a7dca46f"
   }
