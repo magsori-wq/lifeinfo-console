@@ -2,22 +2,6 @@
  "version": 1,
  "items": [
   {
-   "at": "2026-11-10T03:16:31",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "hanpa-period-recheck-1113",
-   "detail": "cmd 오류(11-2026 오타·대책 낱말 과다매칭) — 아래 새 항목으로 대체",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-10T03:17:37",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "deepread-hanpa-1110",
-   "detail": "올해 대책기간 원문 없음 — 보류, 재판정 hanpa-period-recheck-1113b",
-   "via": "cli"
-  },
-  {
    "at": "2026-11-10T10:00:05",
    "actor": "세션(CLI)",
    "action": "watch.done",
@@ -15999,6 +15983,22 @@
    "action": "v0check.pass",
    "target": "C2-40",
    "detail": "접종일+14일 날짜 표와 2회 접종 가상 사례(1개월 간격 2차 1월 17일·1차 마감 3월 30일, 4주면 4월 2일) 계산, 금기·연기·계란 안내 추가. 1차 반려 3건 반영을 diff 로 확인(menuCd=1112 내용은 재조회 없이 source §7·1차 검사 열람분과 대조)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-17T02:11:16",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "v0reject-c2-40",
+   "detail": "V0 통과로 해소 — 검사자 V0검사관 · 접종일+14일 날짜 표와 2회 접종 가상 사례(1개월 간격 2차 1월 17일·1차 마감 3월 30일, 4주면 4월 2일) 계산, 금기·연기·계란 안내 추가. 1차 반려 3건 반영을 diff 로 확인(menuCd=11",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-17T02:20:33",
+   "actor": "v0",
+   "action": "v0check.pass",
+   "target": "B4-49",
+   "detail": "가상 사례 계산 2건(L103-106 취득가 기준일 165/605만, L113-116 결손금 이월 55/165만)+해외금융계좌 신고 함정(L122-123)·2027~28 손실 이월 제외(L118), 금액·기한은 source_B4-49_20261217 대조 일치. 🟡 조건: 발행 전 공포",
    "via": "cli"
   }
  ]
