@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18 00:55",
+ "generated": "2026-12-18 07:15",
  "routines": [
   {
    "num": 1,
@@ -272,12 +272,17 @@
    "name": "8-Lifeinfo issue product",
    "id": "8-lifeinfo-issue-product",
    "on": true,
-   "last": "12/17 07:10",
-   "next": "12/18 07:00",
+   "last": "12/18 07:10",
+   "next": "12/19 07:00",
    "model": "haiku-5-5",
-   "report_day": "1217",
-   "report": "[조사장부] 목록 1 · 원문 0 · 후보 0 · 탈락 0 · 검색어 0 — 막힘: 토스 상품 API SHARELINK_OPENAPI_PARTNER_NOT_AUTHORIZED(collect 실패) · Aside 대체 경로는 토스 비즈니스 로그인 화면으로 넘어감(로그인 필요, 사장님 몫) · 로컬 캐시 webapp/productprop.json 은 12-03 갱신분이라 오늘 인기순위 판정 불가. 전기장판 검색 결과(한일의료기 탄소매트 122리뷰)는 시즌성만 있고 급등·리뷰 집중 근거가 없어 후보로 올리지 않음. 필요: 토스 쉐어링크 로그인(사장님) 또는 sharelink-biz 권한 승인\n▸ 07:13 테스트\n▸ 07:14 [조사장부] 목록 1 · 원문 0 · 후보 0 · 탈락 0 · 검색어 0 — 막힘: 토스 상품 API SHARELINK_OPENAPI_PARTNER_NOT_AUTHORIZED(collect 실패) · Aside 대체 경로는 토스 비즈니스 로그인 화면으로 넘어감(로그인 필요, 사장님 몫) · 로컬 캐시 webapp/productprop.json 은 12-03 갱신분이라 오늘 인기순위 판정 불가. 전기장판 검색(한일의료기 탄소매트 122리뷰)은 시즌성만 있고 급등·리뷰 집중 근거가 없어 후보로 올리지 않음. 필요: 토스 쉐어링크 로그인(사장님) 또는 sharelink-biz 권한 승인\n▸ 07:53 [이부장 07:5x] 이번 회차 후보 0건으로 종료 — 막힘은 안 풀림: 사장님 조치 카드 toss-aside-login-1217(토스 Aside 로그인)로 넘김. 상품 API 거래처 인증 거부도 그대로(07:14 확인). 루틴9 15:00 이 재시도",
+   "report_day": "1218",
+   "report": "이슈상품 회차 막힘 — 토스 상품정보 API 거부(SHARELINK_OPENAPI_PARTNER_NOT_AUTHORIZED) · Aside 대체 경로(sharelink 페이지)는 로그인 화면으로 리다이렉트돼 읽기 실패(로그인은 사장님 몫) · productprop search 캐시는 토스 인기목록에 해당 시즌어 없음(난방·연말정산·핫팩·전기장판·가습기 전부 0건). 후보 0 · 링크 발급·게시 없음\n▸ 07:13 정정: 앞 보고의 '0건' 은 틀렸다 — 확인 방법이 잘못됐다(헤더 줄만 보고 판정). 전체 출력 재확인: 핫팩 1위 핫앤핫 12,870원·리뷰 818 · 전기장판 1위 한일의료기 30,900원·리뷰 122 · 가습기 1위 오퓨리엠 13,900원·리뷰 415 · 난방 검색은 결과 없음. 막힘: 토스 상품정보 API 거부(SHARELINK_OPENAPI_PARTNER_NOT_AUTHORIZED, 결재함 toss-openapi-unauthorized-1126 미해결) + Aside 대체 경로는 로그인 화면으로 떨어져 읽기 실패(로그인은 사장님 몫). 판단: 위 상품들은 리뷰 수는 쌓였으나 급등·이슈 신호(순위 상승·시즌 기한)를 이 도구 출력으로 확인하지 못했다 → 이슈로 올리지 않음, 후보 0, 링크 발급·게시 없음.",
    "runs": [
+    {
+     "at": "12/18 07:14",
+     "link": "claude://claude.ai/epitaxy/local_e0a4ee92-12cc-429e-8bdc-995027956c12",
+     "archived": false
+    },
     {
      "at": "12/17 07:15",
      "link": "claude://claude.ai/epitaxy/local_2eb546ae-b0de-45cb-a32d-915660510639",
@@ -296,11 +301,6 @@
     {
      "at": "12/03 07:21",
      "link": "claude://claude.ai/epitaxy/local_13db0a2e-91df-4ec9-b5ca-3102f2a8037f",
-     "archived": true
-    },
-    {
-     "at": "12/02 07:16",
-     "link": "claude://claude.ai/epitaxy/local_3d8bb15a-47e8-4a22-b994-9a8897ecc69c",
      "archived": true
     }
    ]
