@@ -1513,6 +1513,18 @@
      "run_at": "2026-12-18 07:11",
      "at": "2026-12-18 07:13",
      "actor": "미상:6e56aa90"
+    },
+    {
+     "code": "daily-email-briefing-1218",
+     "title": "daily-email-briefing (A)",
+     "state": "done",
+     "note": "12-18 08시 메일: 🟢 사장님 할 일 없음. 새로 본 것=GSC 속성 lifeinfo-memo.blogspot.com 통지 2통(12-17 03:01 「색인 안 됨 새 사유: 적절한 표준 태그가 포함된 대체 페이지」·03:28 「12-15부터 검색 노출 수집 시작」) — 이 주소는 docs·DB 어디에도 기록이 없음(시험블로그 saenghwal-memo-4827 와 다른 주소로 보임, 정체는 확인 못 함). 애드센스 계정 READY·사이트 NEEDS_ATTENTION(변화 없음). 8975: 기아 통합계정 2027-02-25 종료 안내(무관 광고성)·구글뉴스. aroma8975 0건. 리더 중지(12-04 결정)로 커넥터만 조회.",
+     "auto_daily": true,
+     "base_code": "daily-email-briefing",
+     "date": "2026-12-18",
+     "run_at": "2026-12-18 08:06",
+     "at": "2026-12-18 08:06",
+     "actor": "미상:e6ecc74f"
     }
    ],
    "order": "🔴 07:53 이부장 — [이부장 07:55] 8-lifeinfo-issue-product-1218 막힘 30분 경과 → 지시서로 넘김: 풀리는 조건 = 사장님 토스 비즈니스 Aside 재로그인(watch toss-aside-login-1217)+토스 OPENAPI 권한(결재 toss-openapi-unauthorized-1126). 그 전까지 루틴 8·9 는 후보 0·게시 없음으로 보고만(우회 금지). 로그인 뒤 다음 회차(루틴9 15:00)에서 재개. =====\n🔴 18:18 이부장 — [이부장 12-14 18:19] 루틴1(메일 점검): 구글 Search Console·AdSense 메일은 새 것이 있으면 제목·판정 결과 한 줄을 보고에 반드시 넣고, 없으면 「0건」이라 적는다. (4. 제안) =====\n🔴 14:31 이부장 — [이부장 12-04 14:32 → 루틴9(15:00)] 14:21 덧붙임의 보고 경로 정정 — issueprod 배치는 없습니다. 나머지 내용은 그대로입니다.\n■ 보고 경로: python -m studio.batchboard now --batch routinelog --step 1 --what \"<20261203-2 게시 결과>\"\n■ 막히면: 같은 명령에 「🙋 이부장 요청: <무엇>」. 우회하지 않습니다. =====\n🔴 14:20 이부장 — [이부장 12-04 14:21 → 루틴9(15:00)] 오늘 쓰레드 단독 상품글은 20261203-2 (쟈니베어 군인핫팩 10개) 1건\n■ 카드 준비됨(14:18 이과장): insta/thread/thread_solo_20261203-2_hotpack.png · threadsdraft --solo 통과(표시·승인·첨부 ✅). 결재 solo-20261203-2 승인됨.\n■ 게시 조건·방법은 루틴9 SKILL.md 그대로(하루 1건 · 기게시 아님 · 대가성 문구 맨 앞 · 게시 뒤 og:image 가 profile_pic 이면 완료 처리 금지). 오늘 이미 단독글이 나갔으면 올리지 않습니다.\n■ 다른 미게시 승인분(소갈비탕·감자탕·크리스마스 트리)은 오늘 올리지 않습니다.\n■ 보고 경로: python -m studio.batchboard now --batch issueprod --step 1 --what \"<결과>\"\n■ 막히면: 같은 명령에 「🙋 이부장 요청: <무엇>」. 우회하지 않습니다. =====\n🔴 00:01 이부장 — [이부장 12-04 00:0x → 루틴6(lifeinfo-daily-publish, C·D·E)]\n■ 근거: 점검 모니터 「LANE_IDLE C·D·E 마지막 제안 2026-11-30, 3일째 0건」. 12-03 04:51 루틴6 보고의 막힌 경로 2개를 아래처럼 풉니다.\n■ 무엇·어떻게 (이번 회차: 추천 1 + C·D·E 칸 후보 1건씩)\n - 발행대기 큐에 이미 있는 글(C1-25 등)은 추천으로 치지 않습니다. 새 글감으로 추천을 냅니다.\n - 코드가 3.의 보류 줄(D5-17)과 겹치면 포기하지 말고 같은 중분류의 비어 있는 다음 번호를 씁니다(lifeinfo_db·topicprop 에서 확인).\n - 원문은 docs/출입처_건강방송_20261110.md · docs/출입처_경제디지털_20261110.md 에서 직접 조회하고, curl 이 막히면 Aside 읽기 → deepread 순으로 갑니다. 못 닿은 칸은 막힌 경로를 적습니다.\n - 확인 못 한 수치는 넣지 않습니다. 24:00 전에 topicprop add.\n■ 보고 경로: python -m studio.batchboard mark --id routinelog --code lifeinfo-daily-publish --state done --note \"<칸별 코드 / 못 채운 칸과 이유>\"\n■ 막히면: --state blocked 로 mark 하고 「🙋 이부장 요청: <무엇>」. =====\n🔴 21:27 이부장 — [이부장 21:2x] 막힌 경로 해소 — korea.kr 정책뉴스·보도자료 JS 목록·nhis·kdca·mfds·mohw 목록은 이제 python -m studio.govlist --src korea_press|korea_policy|mohw|mfds|nhis|kdca --days 3 로 읽힌다(이부장 21:2x 6개 출처 전부 실측 목록 반환). 글감 루틴 2·4·6 은 다음 회차부터 목록 단계에서 govlist 를 먼저 쓰고, 원문이 안 열릴 때만 Aside→deepread. 11-28~30 미달분(F·엔터·G·H·C·D·E 칸)은 3.(fuel1030)이 오늘 24:00 전 메우는 중 — D3-16·H1-49·D3-19 등록됨. =====\n🔴 05:30 이부장 — [이부장 05:35 · 👤 사장님 직접 지시 「루틴2 재조사 시켜! 분명 빈손보고 없다고 했을 텐데!」] 루틴2(lifeinfo-daily-topics) 지금 재실행. 11-27 회차는 추천 1(A2-36)·후보 0(탈락 4)으로 끝났는데, 재고가 하한(3) 밑이라 후보를 비워 두면 안 된다(CLAUDE.md 「재고 하한 밑이면 빈손 금지」). 이번 회차: A·B 레인에서 추천+후보 최소 2편 topicprop add(근거 3중 2·1차 출처·dupcheck). 새 공지가 없으면 넓힌다: 12월 시행·마감 확정(연말정산 간소화·12-1 시행 제도·난방비·근로장려금 등)·기존 인기 글 후속. 3.(fuel1030)도 같은 시각에 조사 중이니 topicprop table 로 겹치는지 먼저 본다. 못 채우면 버린 이유를 표로 보고. =====\n📮 routinelog — 예약 루틴 1~9 공통 지시서 (이부장 10-18 갱신)\n\n━━━ 무엇을 ━━━\n  각 루틴은 자기 SKILL.md 대로 실행하고, 끝나면 이 배치에 보고한다(batchboard mark --id routinelog ...). 빈손도 한 줄 보고.\n\n━━━ 어떻게 (10-18 루틴 재점검 반영 — docs/루틴재점검_20261018.md) ━━━\n  ① 시작 전 「🧠 직전 회차 읽기」: 자기 루틴 최근 3회 note · python -m studio.watch list --all 의 done(사장님이 이미 결정한 것) · dupcheck/DB 제목 grep 을 대조한다. 같은 후보·같은 알림을 다시 올리지 않는다.\n  ② 글감·상품 루틴(2·4·6·8·9)은 「🔎 발굴 출발점」부터: korea.kr 정책뉴스·보도자료 목록(curl) · 담당 기관 공지 · python -m studio.kwgap.\n  ③ 1차 출처 '시도' = 웹검색 1번이 아니다. 공식 도메인을 직접 조회(메인→메뉴 따라가기)하고, 그래도 안 되면 source 에이전트에 맡긴다. 「1회 실패면 멈춤」은 본문 수치 규칙이지 글감 발굴을 접는 규칙이 아니다.\n  ④ 추천은 관심 근거(실검색어·유입검색어·지금 찾을 이유) 셋 중 둘 이상일 때만. 할당은 없다 — 다 재고도 없으면 무엇을 재서 왜 버렸는지 적고 빈손.\n\n━━━ 보고 경로 ━━━\n  끝냄: python -m studio.batchboard mark --id routinelog --code <루틴폴더명-MMDD> --state done --note \"<실측 한 줄>\"\n  문제: python -m studio.batchboard now --batch routinelog --step 1 --what \"<무엇이 왜 막혔나>\"\n\n━━━ 막히면 ━━━\n  사장님 손이 필요하면 python -m studio.watch add --id <id> --owner user --due <날짜> --what \"<무엇>\" --cmd \"<명령>\" 로 결재함에 올리고 끝낸다. 라이브 본문은 손대지 않는다(보고까지).",
@@ -27553,17 +27565,47 @@
    ]
   }
  },
- "updated": "2026-12-18 07:55:29",
+ "updated": "2026-12-18 08:24:32",
  "current": {
-  "batch": "pub1217b449",
+  "batch": "aroma",
   "code": "",
   "title": "",
   "step": 1,
-  "what": "instagram 게시·기록 완료 — https://www.instagram.com/p/DhES3DlkQq1/ (naver-link 가 자동 보고) · 남음: 쓰레드",
-  "since": "06:07",
-  "since_at": "2026-12-17 06:07:58"
+  "what": "12-18 08:2x 자가점검 ▶4(방송·공연·스포츠·디지털 오늘 새 글 0편) 처리: 칸별 서브에이전트 4개 백그라운드 가동(BO-034 가요대축제·PE-040·SP-047·DG-040, 초안→V0→미리보기→결재카드까지, 게시 없음). 목표 15시 전 카드 상정, 17시 발행 마감. 기존 09:07 단발 크론은 중복이라 삭제. 승인 대기: editortab-close.",
+  "since": "14:53",
+  "since_at": "2026-10-29 14:53:41"
  },
  "log": [
+  {
+   "t": "08:24:32",
+   "text": "✔ 이부장 접수 followup",
+   "actor": "이부장"
+  },
+  {
+   "t": "08:21:20",
+   "text": "▶   — 1/7단계 · 12-18 08:2x 자가점검 ▶4(방송·공연·스포츠·디지털 오늘 새 글 0편) 처리: 칸별 서브에이전트 4개 백그라운드 가동(BO-034 가요대축제·PE-040·SP-047·DG-040, 초안→V0→미리보기→결재카드까지, 게시 없음). 목표 15시 전 카드 상정, 17시 발행 마감. 기존 09:07 단발 크론은 중복이라 삭제. 승인 대기: editortab-close.",
+   "actor": "이대리"
+  },
+  {
+   "t": "08:07:46",
+   "text": "✔ 이부장 접수 pub1217b449",
+   "actor": "이부장"
+  },
+  {
+   "t": "08:06:54",
+   "text": "✅ daily-email-briefing-1218 완료 — daily-email-briefing (A)",
+   "actor": "미상:e6ecc74f"
+  },
+  {
+   "t": "08:03:49",
+   "text": "▶ D5-17  — 1/7단계 · ✅ 4채널 후속 4편 완료 실측: G4-19 쓰레드 DhEO2cvkgzq · B4-51 인스타 DhEP-m7Edjk·쓰레드 DhEQYwXErl8 · C2-40 인스타 DhERefUkRNz·쓰레드 DhER6ESgacf · B4-49 인스타 DhES3DlkQq1·쓰레드 DhETT5vAarn — 전부 curl 200·링크 기록·교차링크 ✅·색인요청 REQUESTED+gsc_log. 커밋 0260f5e61·204cbf537·927a7d7e3·65d28de27. 🙋 이부장 요청: confirm 확인 부탁",
+   "actor": "이과장"
+  },
+  {
+   "t": "07:59:12",
+   "text": "▶   — 1/7단계 · threads 게시·기록 완료 — https://www.threads.com/@magsori8975/post/DhETT5vAarn (naver-link 가 자동 보고) · 남음: 채널은 다 찼다(항목 done 은 다시 찍지 않는다)",
+   "actor": "이과장"
+  },
   {
    "t": "07:55:29",
    "text": "▶   — 1/7단계 · instagram 게시·기록 완료 — https://www.instagram.com/p/DhES3DlkQq1/ (naver-link 가 자동 보고) · 남음: 쓰레드",
@@ -27733,36 +27775,6 @@
    "t": "04:20:04",
    "text": "✅ A2-58 완료 — 아동수당 소급, 60일 넘겼다면 심의가 갈림길 (2026) (",
    "actor": "이과장"
-  },
-  {
-   "t": "04:18:27",
-   "text": "📄 pub1217a258 지시서 덧붙임(2026-12-18 04:18:27)",
-   "actor": "이부장"
-  },
-  {
-   "t": "04:16:26",
-   "text": "🏁 pub1217a258 이부장 확인 — 끝남",
-   "actor": "사람"
-  },
-  {
-   "t": "04:14:40",
-   "text": "✅ A2-58 완료 — 아동수당 소급, 60일 넘겼다면 심의가 갈림길 (2026) (",
-   "actor": "이과장"
-  },
-  {
-   "t": "04:10:56",
-   "text": "▶   — 1/7단계 · instagram 게시·기록 완료 — https://www.instagram.com/p/DhD5I9YEzzu/ (naver-link 가 자동 보고) · 남음: 쓰레드",
-   "actor": "이과장"
-  },
-  {
-   "t": "04:04:47",
-   "text": "✅ G3-44 완료 — 부산 제야의 종 2026 용두산공원 12월 31일, 지난해는 ",
-   "actor": "이과장"
-  },
-  {
-   "t": "04:00:40",
-   "text": "🏁 pub1217g344 이부장 확인 — 끝남",
-   "actor": "이부장"
   }
  ],
  "currents": {
@@ -28050,7 +28062,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "12-18 04:1x aroma-sp044u-1217 게시 완료: AM-SP-044(224516371796) 본문 교체. 승인 watch done+이부장 회수 d4fdcba7f 확인. 게시 직전 WKBL 공식 결과 03:50 재집계(승인본 12-17 19:52 → 20위 박소희 9,340·21위 이명관 9,323 17표 차, 1위 노구치 21,140, 남은 횟수 19·20일)로 표·문장·썸네일 갱신. 이미지3·영상1 유지, 깨짐 0, 챗 본문 일치. 남은 결재: editortab-close.",
+   "what": "12-18 08:2x 자가점검 ▶4(방송·공연·스포츠·디지털 오늘 새 글 0편) 처리: 칸별 서브에이전트 4개 백그라운드 가동(BO-034 가요대축제·PE-040·SP-047·DG-040, 초안→V0→미리보기→결재카드까지, 게시 없음). 목표 15시 전 카드 상정, 17시 발행 마감. 기존 09:07 단발 크론은 중복이라 삭제. 승인 대기: editortab-close.",
    "since": "14:53",
    "since_at": "2026-10-29 14:53:41"
   },
@@ -31884,7 +31896,7 @@
    "code": "D5-17",
    "title": "",
    "step": 1,
-   "what": "00:43 검수 회신(C2-33 색인 재요청): 실제로 요청함 — 12-12 15:41(KST) Aside 결과 'RESULT .../2026/11/2027-50-2040.html REQUESTED'(이과장 세션 기록). 날짜가 11-29 로 남은 이유: _gsc_requested.txt 에 같은 URL 이 이미 있어 gsc_log add 가 신규 0건(재요청 날짜를 남기는 옵션 없음). 로그는 손으로 고치지 않음",
+   "what": "✅ 4채널 후속 4편 완료 실측: G4-19 쓰레드 DhEO2cvkgzq · B4-51 인스타 DhEP-m7Edjk·쓰레드 DhEQYwXErl8 · C2-40 인스타 DhERefUkRNz·쓰레드 DhER6ESgacf · B4-49 인스타 DhES3DlkQq1·쓰레드 DhETT5vAarn — 전부 curl 200·링크 기록·교차링크 ✅·색인요청 REQUESTED+gsc_log. 커밋 0260f5e61·204cbf537·927a7d7e3·65d28de27. 🙋 이부장 요청: confirm 확인 부탁",
    "since": "01:55",
    "since_at": "2026-12-07 01:55:15"
   },
@@ -33414,7 +33426,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "instagram 게시·기록 완료 — https://www.instagram.com/p/DhES3DlkQq1/ (naver-link 가 자동 보고) · 남음: 쓰레드",
+   "what": "threads 게시·기록 완료 — https://www.threads.com/@magsori8975/post/DhETT5vAarn (naver-link 가 자동 보고) · 남음: 채널은 다 찼다(항목 done 은 다시 찍지 않는다)",
    "since": "06:07",
    "since_at": "2026-12-17 06:07:58"
   },
@@ -33650,157 +33662,6 @@
   }
  ],
  "now_log": [
-  {
-   "ts": "2026-12-04 07:57:08",
-   "bid": "draft1204f443",
-   "code": "F4-43",
-   "title": "",
-   "owner": "이과장",
-   "what": "F4-43 브랜드커넥트 조사 결과 파일: docs/brandconnect_F4-43_20261204.md — 방한 담요 검색 상품 2개(화면 확인), 핫팩 목록은 표기 불일치로 확정 못 함, 방한 용품 검색은 미실행, 링크 발급·게시 안 함",
-   "actor": "3.",
-   "sid": "88de804b"
-  },
-  {
-   "ts": "2026-12-04 07:57:40",
-   "bid": "draft1204e420",
-   "code": "",
-   "title": "",
-   "owner": "이과장",
-   "what": "📋 복창: E4-20 초안·썸네일·pubqueue add 한 편(F4-43 은 V0 반려 수정 중이라 이부장 지시로 E4-20 먼저, F4-43 원고·출처 파일은 안 만짐) · 하지 않는 것: 글감 승인·go 도장·V0·topicprop add·과태료 금액·특정 몰 단정 · 끝나면 원고·큐·실측 note",
-   "actor": "이과장",
-   "sid": "c36eea8e"
-  },
-  {
-   "ts": "2026-12-04 07:58:25",
-   "bid": "draft1204f443",
-   "code": "F4-43",
-   "title": "",
-   "owner": "이과장",
-   "what": "단독글 20261203-2 카드: 로컬 insta/_src 에 안 쓴 핫팩·겨울 야외 사진 없음(핫팩 상품컷은 지시상 제외) · 🙋 이부장 요청: 사진 내려받기 승인(아직 안 받음·눈으로 확인 전) ① 30k Hike, ROK, US Marines trek through snow 150206-M-TF269-003.jpg · 4096x2731 · 771KB · Public domain · https://commons.wikimedia.org/wiki/File:30k_Hike,_ROK,_US_Marines_trek_through_snow_150206-M-TF269-003.jpg ② 같은 시리즈 -005 · 1426KB · Public domain (URL 끝번호만 005) · 주의: 인물(장병) 식별 가능성 있음 · 카드 기한 17:00",
-   "actor": "이과장",
-   "sid": "c36eea8e"
-  },
-  {
-   "ts": "2026-12-04 08:01:18",
-   "bid": "draft1204f443",
-   "code": "F4-43",
-   "title": "",
-   "owner": "이과장",
-   "what": "⏸ F4-43 V0 반려 — fixer 수정 중, 원고·출처 파일 손대지 않음 · 발행보드 7~8단계·초안 done 마킹 보류(이부장 07:5x 지시로 E4-20 먼저)",
-   "actor": "이과장",
-   "sid": "c36eea8e",
-   "req": "rdfe8d0"
-  },
-  {
-   "ts": "2026-12-04 08:01:53",
-   "bid": "draft1204e420",
-   "code": "",
-   "title": "",
-   "owner": "이과장",
-   "what": "🤝 이부장에게 요청: E4-20 네이버용 브랜드커넥트 검색(해외직구 독자가 다음에 살 것) — 결과 받은 뒤 affiliate block/none 결정, 지금은 기록 안 함",
-   "actor": "이과장",
-   "sid": "c36eea8e"
-  },
-  {
-   "ts": "2026-12-04 08:02:10",
-   "bid": "draft1204f443",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "[이부장 접수 08:02] 이과장 사진 요청(군 사진 2장 미사용·대안 후보 12:00)·3. 브랜드커넥트 조사(무릎담요 1개 채택) · 다음 확인 12:00",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-04 08:03:00",
-   "bid": "draft1204e420",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "[이부장 접수 08:03] E4-20 네이버 상품 검색 요청 — 검색 없이 「붙일 것 없음」 결정(지시서 덧붙임) · 다음 확인 12:00",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-04 08:04:23",
-   "bid": "fuel1030",
-   "code": "",
-   "title": "",
-   "owner": "3.",
-   "what": "fuel1030 중간 보고 08:0x(12:00 최종 보고 예정): 추천 E4-20 2027.1.21 국내대리인 — 시행령 제25조의4 기준 보강 완료(docs/source_해외쇼핑몰국내대리인_20261204.md). 후보 C1-23·E2-21 등록 상태. 실측: topicprop table 에서 E4-20 상태 「추천함」(이부장 07:45 선별 문구와 표가 다름 — 확인 요청). 재고 1편 / 하한 3편 미달 유지. 추가 추천 없음 — 12:00 까지 확보 시도 중(담당 칸 밖·기한형 탐색)",
-   "actor": "3.",
-   "sid": "88de804b"
-  },
-  {
-   "ts": "2026-12-04 08:05:07",
-   "bid": "fuel1030",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "[이부장 접수 08:05] 3. 중간 보고(E4-20 선별 상태는 picked·초안 이과장 작성 중) · 다음 확인 12:00",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-04 08:15:07",
-   "bid": "fuel1030",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "[이부장 접수 08:15] 3. 08:04 중간 보고 접수 — E4-20 은 파일상 state=picked·rank=rec 확인. C1-23·E2-21 글감 카드는 결재함에 올림. 새 지시 불필요 · 다음 확인 12:00",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-04 08:15:51",
-   "bid": "draft1204e420",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "[이부장 접수 08:15] 이과장 08:15 E4-20 원고 4곳 정정(f2b9652b7) 보고 접수 — V0 에 새 판 전달, 검수 중. 새 지시 불필요 · 다음 확인 08:40",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-04 08:17:24",
-   "bid": "draft1204e420",
-   "code": "",
-   "title": "",
-   "owner": "이과장",
-   "what": "[검수] E4-20 f2b9652b7 ✅ 합격 — origin/main 포함·F4-43 파일 미포함·작업본=커밋(diff 0)·출처 4곳 일치(가상표 평균 105/95 산수 확인)·bodydup 0.042 🟢·xlinkcheck 🔴0 🟡0",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-04 08:18:25",
-   "bid": "draft1204e420",
-   "code": "",
-   "title": "",
-   "owner": "이과장",
-   "what": "[검수] E4-20 f2b9652b7 ✅ 합격 — origin/main 포함·F4-43 파일 미포함·작업본=커밋(diff 0)·출처 4곳 일치(가상표 평균 105/95 산수 확인)·bodydup 0.042 🟢·xlinkcheck 🔴0 🟡0",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-04 08:21:28",
-   "bid": "draft1204f443",
-   "code": "F4-43",
-   "title": "",
-   "owner": "이과장",
-   "what": "🛒 단독글 20261203-2 사진 후보 2장(내려받지 않음·Commons API 글자 확인만): ① 추천 File:A quiet path through winter forest in Czechia (55149344034).jpg · 1600x2231 · 739KB · CC0 · https://commons.wikimedia.org/wiki/File:A_quiet_path_through_winter_forest_in_Czechia_(55149344034).jpg ② File:Sand Point beach covered with a swirl of snow and pink sand. (14c821c6-37d6-432e-9300-fbaa29f03f28).JPG · 3024x4032 · 4049KB · Public domain(NPS) · https://commons.wikimedia.org/wiki/File:Sand_Point_beach_covered_with_a_swirl_of_snow_and_pink_sand._(14c821c6-37d6-432e-9300-fbaa29f03f28).JPG | 설명·분류에 인물 표시 없음, 눈으로는 미확인(Aside 화면 확인 2회 미완) — 승인 후 받으면 먼저 열어 보고 사람이 있으면 쓰지 않겠습니다. 🙋 이부장 요청: 위 1~2장 내려받기 승인 결재함 상정(카드 17:00)",
-   "actor": "이과장",
-   "sid": "c36eea8e"
-  },
-  {
-   "ts": "2026-12-04 08:23:59",
-   "bid": "draft1204e420",
-   "code": "",
-   "title": "",
-   "owner": "이과장",
-   "what": "[fixer] E4-20 원고 2곳 반영·커밋 5b8c05bed 푸시 완료(정리 박스 아래 시행 전 할 일 1문단, 확인 못 한 목록에서 제재 수준 삭제). heading OK·bodydup --live 신규 0.038·validate FAIL 0. V0 재검 필요(다른 에이전트)",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
   {
    "ts": "2026-12-04 08:24:55",
    "bid": "draft1204f443",
@@ -70829,6 +70690,56 @@
    "what": "instagram 게시·기록 완료 — https://www.instagram.com/p/DhES3DlkQq1/ (naver-link 가 자동 보고) · 남음: 쓰레드",
    "actor": "이과장",
    "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-12-18 07:59:12",
+   "bid": "pub1217b449",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "threads 게시·기록 완료 — https://www.threads.com/@magsori8975/post/DhETT5vAarn (naver-link 가 자동 보고) · 남음: 채널은 다 찼다(항목 done 은 다시 찍지 않는다)",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-12-18 08:03:49",
+   "bid": "followup",
+   "code": "D5-17",
+   "title": "",
+   "owner": "이과장(작업 세션)",
+   "what": "✅ 4채널 후속 4편 완료 실측: G4-19 쓰레드 DhEO2cvkgzq · B4-51 인스타 DhEP-m7Edjk·쓰레드 DhEQYwXErl8 · C2-40 인스타 DhERefUkRNz·쓰레드 DhER6ESgacf · B4-49 인스타 DhES3DlkQq1·쓰레드 DhETT5vAarn — 전부 curl 200·링크 기록·교차링크 ✅·색인요청 REQUESTED+gsc_log. 커밋 0260f5e61·204cbf537·927a7d7e3·65d28de27. 🙋 이부장 요청: confirm 확인 부탁",
+   "actor": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "ts": "2026-12-18 08:07:46",
+   "bid": "pub1217b449",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 08:07] B4-49 인스타·쓰레드 게시·기록 접수 — table 3채널 ✅·URL 200 2건·threadimg ✅·setgate 4채널 미완 없음 실측 · 다음 확인 12:00",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-18 08:21:20",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "이대리",
+   "what": "12-18 08:2x 자가점검 ▶4(방송·공연·스포츠·디지털 오늘 새 글 0편) 처리: 칸별 서브에이전트 4개 백그라운드 가동(BO-034 가요대축제·PE-040·SP-047·DG-040, 초안→V0→미리보기→결재카드까지, 게시 없음). 목표 15시 전 카드 상정, 17시 발행 마감. 기존 09:07 단발 크론은 중복이라 삭제. 승인 대기: editortab-close.",
+   "actor": "이대리",
+   "sid": "de614107"
+  },
+  {
+   "ts": "2026-12-18 08:24:32",
+   "bid": "followup",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 08:24] 4채널 후속 4편 완료 보고 접수 — G4-19·B4-51·C2-40·B4-49 URL 7건 curl 200·table 3채널 ✅·setgate 미완 없음 직접 확인(07:41~08:08) · 다음 확인 12:00",
+   "actor": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
