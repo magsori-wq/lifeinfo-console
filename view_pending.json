@@ -1,6 +1,6 @@
 {
- "computed_at": "2026-12-17 17:51:59",
- "source_head": "13d555007cb9",
+ "computed_at": "2026-12-17 17:58:36",
+ "source_head": "bf0d0be9f388",
  "ids": [
   "A2-58",
   "B2-35",
@@ -21,7 +21,8 @@
   "sec-netflix-device-1214",
   "sec-pickle-oauth-1207",
   "skill-package-desktop-1214",
-  "toss-aside-login-1217"
+  "toss-aside-login-1217",
+  "tower-daily-1217"
  ],
  "posts": [
   {
@@ -55,10 +56,16 @@
        "label": "쓰레드 캡션",
        "path": "osmu/쓰레드용_구직촉진수당65만원.txt",
        "img": false,
-       "exists": false
+       "exists": true
+      },
+      {
+       "label": "실사진",
+       "path": "insta/thread/thread_H1-58_youth_allowance.png",
+       "img": true,
+       "exists": true
       }
      ],
-     "light": "todo"
+     "light": "ready"
     },
     "instagram": {
      "url": null,
@@ -67,10 +74,10 @@
        "label": "인스타 캡션",
        "path": "insta/캡션_구직촉진수당65만원.txt",
        "img": false,
-       "exists": false
+       "exists": true
       }
      ],
-     "light": "todo"
+     "light": "ready"
     }
    }
   },
@@ -566,6 +573,14 @@
    "what": "토스 비즈니스 로그인 풀림 — Aside 에서 다시 로그인해 주십시오(sharelink.toss.im) · 【권고】15:00 루틴9 전에 로그인 · 【근거】12-17 07:14 확인: 쉐어링크 화면이 business.toss.im 로그인 화면으로 넘어감. 상품 정보 API 는 거래처 인증 거부(SHARELINK_OPENAPI_PARTNER_NOT_AUTHORIZED)가 계속이라 화면 조회가 유일한 대체 경로 · 【위험】안 하시면 이슈 상품 루틴(8·9)이 새 인기상품을 못 고름(글 작업에는 영향 없음)",
    "due": "2026-12-17",
    "cmd": "",
+   "state": "todo",
+   "kind": "action"
+  },
+  {
+   "id": "tower-daily-1217",
+   "what": "이부장 12-17 18:00 종합보고 — 상세는 채팅·카톡. 【권고】 사진 승인이 건마다 반복되는 원인(이미 큐에 오른 코드는 사진 승인 등록이 거부됨)을 정비에 지시 【근거】 G3-44·H1-58 실측 【위험】 사진 승인 종류만 허용해 적체 방지",
+   "due": "2026-12-17",
+   "cmd": "python -m studio.approvalcount",
    "state": "todo",
    "kind": "action"
   }
