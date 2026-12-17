@@ -56083,6 +56083,62 @@
    "state": "todo",
    "by": "naver-link",
    "sid": "c36eea8e"
+  },
+  {
+   "id": "xlink-a258",
+   "added": "2026-12-17",
+   "what": "🔗 A2-58 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code A2-58",
+   "due": "2026-12-17",
+   "cmd": "python studio/blogger.py crosslink --code A2-58",
+   "owner": "claude",
+   "state": "todo",
+   "by": "naver-link",
+   "sid": "c36eea8e"
+  },
+  {
+   "id": "b2-35-minsaeng-apply-info",
+   "added": "2026-12-17",
+   "what": "B2-35 민생지킴대출 시행일·신청처·신용하위50% 판정기준 1차 출처 못 찾음. 금융위 12-03/11-03/09-01 본문·정책브리핑 열람, kinfa.or.kr 은 curl SPA 껍데기라 미열람",
+   "due": "2026-12-24",
+   "cmd": "Aside repl 로 kinfa.or.kr 불법사금융예방대출/민생지킴대출 안내와 fsc.go.kr 보도자료 재검색(민생지킴)",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "id": "g3-42-traffic-rain-src",
+   "added": "2026-12-17",
+   "what": "G3-42 눈꽃축제 교통·주차·우천 공식 안내 못 찾음. MCST 목록만 확인, 중구 문화관광 상세 503/오류, 2026 중구 공지 검색 0건",
+   "due": "2026-12-21",
+   "cmd": "python tools/aside_read.py https://www.junggu.ulsan.kr/tour/board/list.ulsan?boardId=FESTIVAL&menuCd=DOM_000002204001000000&contentsSid=2511&cpath=%2Ftour (눈꽃 상세 재시도)",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "id": "deploy-thumb-671",
+   "added": "2026-12-17",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(671_traffic_surcharge.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-17",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상",
+   "sid": ""
+  },
+  {
+   "id": "v0reject-d5-37",
+   "added": "2026-12-17",
+   "what": "🔴 V0 반려 확인 요청 — D5-37 「교통법규 상습위반 과태료 가중 — 1년 안 3회면 최대 100만원, 20」. 검사자 v0 · 2026-12-17T12:58. 반려 사유(전문): 원본가치(날짜계산·시행전위반 불산입 함정)는 있으나 사실 오류로 반려. 법제처 현행 제160조3항 직접 확인: 과태료 부과 대상은 운전자가 아니라 제56조1항 고용주등(차 사용자·관리자)이고 기본 20만원 이하, 4항2·3호로 운전자가 범칙금·처벌받거나 운전자가 밝혀지면 과태료 불가. 원고는 L60·L103·L111 등 전편을 운전자 기준으로 쓰고(가상사례1은 4항2호와 모순), L70·L126·L148에서 기본 과태료가 조문에 없다고 썼으나 3항에 20만원 이하가 있고(100만원=5배 상한), L98은 운전자 미확인 1호가 제5·13·17·27조엔 해당 안 되는데(괄호 한정) 1호처럼 서술. 넣을 것: 1)부과대상=고용주등(제56조1항) 명시하고 운전자 대신 차 사용자 시점으로 사례 수정(운전자가 밝혀지면 과태료 아닌 범칙금 경로=4항 함정 박스) 2)기본 20만원 이하→가중 상한 100만원 서술, 기본금액 미확인 문구 삭제·수정 3)L98을 호2(범칙금 통고처분 불가) 중심으로 정정 4)docs/source_D5-37_20261217.md가 아직 4조항·1년3회·100만원을 미확인으로 두고 있으니 개정문 원문(부칙1·2조)과 제160조3·4항 발췌로 갱신 5)제137조 시행 2026-12-03은 이미 지난 날이니 시행 중으로 표기. 기계검사: heading OK·bodydup 신규 0.046·dupcheck 관련주의 0.59(A3-06 장애인연금, 제목어 겹침이라 무해) (같은 내용: `python -m studio.v0check gate --code D5-37`) 고치면 이 항목은 재검사 통과 시 자동으로 닫힌다. 이 항목이 열려 있는 동안 그 글은 발행되지 않는다. 반려가 과하다고 보이면 관제탑에 말할 것 — 판정을 다시 본다. 【권고】고쳐서 재검사 — 승인하시면 관제탑이 수정 지시서를 냅니다. 【근거】반려 사유 위. 【위험】접으면 그 글 재고가 빠진다.",
+   "due": "2026-12-17",
+   "cmd": "python -m studio.v0check gate --code D5-37",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
