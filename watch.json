@@ -58330,6 +58330,29 @@
    "kind": "approve",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "maint-naveredit-recheck-1221",
+   "added": "2026-12-19",
+   "what": "maint1219naveredit — naverwrite 기존 글 수정 모드 완료·B4-07 네이버 224367943952 정정 PostView 확인",
+   "due": "2026-12-21",
+   "cmd": "python -m studio.batchboard order --id maint1219naveredit",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "approve-b407-sns-fix-1219",
+   "added": "2026-12-19",
+   "what": "B4-07 「2026 세제개편안 결혼 친화형 세제 혜택 총정리」 쓰레드·인스타 정정 게시 승인 — 【권고】 승인 — 이미 나간 쓰레드(DbnCog6AbLA)는 수정이 안 되므로 삭제·재게시 없이 정정 답글 1개를 달고, 인스타(DbnC3JyESqB)는 캡션 5·12행을 정정안으로 고칩니다. 「폐지」 확정 서술을 현행법(조특법 제92조: 2026-12-31 이전 혼인신고 1인 50만원·생애 1회)과 8월 개편안(재정지원 전환 방향)으로 갈라 씁니다. 【근거】 라이브 블로그스팟 정정본은 03:39 반영·제가 curl 확인(제목에 폐지 없음) · 정정 문구 근거 docs/source_혼인세액공제_일몰_20261218.md(제92조 현행 조문 ✅, 12.2 본회의 의결 조특법 대안 원문에 제92조 개정 없음 ✅ — 이과장 정리, 이 파일 18~26행을 제가 열어 확인) · 초안 docs/aside_drafts/B4-07_쓰레드정정답글.txt(링크 둘, 쓰레드 500자 이내 — 글자 수는 제가 세지 않았고 게시 전 threadsdraft 검사) · docs/aside_drafts/B4-07_인스타캡션정정.txt. 【위험】 ① 쓰레드 답글은 한 번 달면 15분 뒤 수정 불가 ② 인스타 캡션 수정은 이과장이 열어 두면 사장님이 「완료」를 눌러야 저장 ③ 네이버 원문(224367943952)에는 정정 전 「폐지」 서술이 아직 남아 있다 — 수정 도구가 없어 정비가 새 도구를 만드는 중(batch maint1219naveredit), 답글에 네이버 링크가 걸리므로 네이버 수정 전까지 어긋남 ④ 답글의 네이버 링크는 네이버가 고쳐지기 전엔 옛 서술로 연결 · 승인하면 이과장이 aside repl 로 게시 후 curl·og 확인하고 기록",
+   "due": "2026-12-19",
+   "cmd": "python -m studio.batchboard order --id followup",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
