@@ -599,6 +599,18 @@
    "advice": "NWE 페이블 보완 설계: 인라인 naverwrite 호출은 postlock 별도 분기(studio/·tests/ 제외)·관문을 run_edit 안으로·watch add 가 어떤 길로도 approve+done 못 만들게·프레임은 PostUpdateForm 또는 PostWriteForm+logNo(FIX_JS 선례)·1회용은 호출 전 예약(fail-closed)·출처 판정 전용 함수(_boss_go_entry 는 채팅 회수 6건 False)·fp 에 사진명·\\r 제거",
    "applied": "설계도 NWE 마디에 이번/별건(ⓖ~ⓙ) 나눠 기록, 이어서 코드",
    "skip": ""
+  },
+  {
+   "at": "2026-12-19 06:20",
+   "advice": "NWE 인라인 자물쇠: 문자열 가림이 exec(\"…run_edit\")·eval/compile·runpy·맨몸 import·파일 싣기 우회를 다시 열었다 — 대입은 오탐만 잰다 · 남은 15건 내역 13+2 는 틀림(12+3)",
+   "applied": "8꼴 막음·시험 · 설계도·정정 커밋 4d283c664 에 12+3 정정 · 대입 15건 유지",
+   "skip": ""
+  },
+  {
+   "at": "2026-12-19 06:52",
+   "advice": "NWE 완료 전: 소스를 현재 이름공간에 exec 하면 맨몸 _exec(…)·run_fix(…)·__main__ 실행이 통과 · unittest.main() 오탐 · 보고 전 validate·selfcheck·advisorlog",
+   "applied": "3꼴 막음(경로 변수 포함)·unittest.main 제외·시험 · 대입 재실행",
+   "skip": ""
   }
  ]
 }
