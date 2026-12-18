@@ -57438,9 +57438,11 @@
    "due": "2026-12-19",
    "cmd": "git log --oneline -5 maint/maint1217owed_w2",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-18",
+   "result": "20:21 verify ✅ docs/verify_maint1217owed_5_20261218.md (c9ea9747a 합동)"
   },
   {
    "id": "approve-b4-53-f1a2e6",
@@ -57825,6 +57827,83 @@
    "what": "혼인세액공제 일몰·12.2 의결 확인 중",
    "due": "2026-12-19",
    "cmd": "ls docs/source_혼인세액공제_일몰_20261218.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-honin-1218",
+   "added": "2026-12-18",
+   "what": "혼인세액공제 source 검수 중",
+   "due": "2026-12-19",
+   "cmd": "head -c 200 docs/verify_source_honin_20261218.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-maint1217owed5-1218",
+   "added": "2026-12-18",
+   "what": "정비 ②③④ 합동 검수 중",
+   "due": "2026-12-19",
+   "cmd": "head -c 200 docs/verify_maint1217owed_5_20261218.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-honin-1218b",
+   "added": "2026-12-18",
+   "what": "혼인세액공제 source 검수 ❌ 1건: 3행 취득 구간(20:02~20:12)이 본문 20:13·20:15 기록과 모순. 나머지 재지 못함",
+   "due": "2026-12-19",
+   "cmd": "head -n 3 docs/source_혼인세액공제_일몰_20261218.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-honin2-1218",
+   "added": "2026-12-18",
+   "what": "혼인세액공제 source 재검수 중",
+   "due": "2026-12-19",
+   "cmd": "head -c 200 docs/verify_source_honin_2_20261218.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "fix-b407-honin-1218",
+   "added": "2026-12-18",
+   "what": "B4-07 폐지 단정 정정안 작성 중(라이브 미수정)",
+   "due": "2026-12-19",
+   "cmd": "ls posts/결혼친화형세제혜택_글_HTML_정정안_20261218.txt docs/fix_B4-07_honin_20261218.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-fix-b407-1218",
+   "added": "2026-12-18",
+   "what": "B4-07 정정안 검수 중",
+   "due": "2026-12-19",
+   "cmd": "head -c 200 docs/verify_fix_B4-07_20261218.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "fix-b407-r2-1218",
+   "added": "2026-12-18",
+   "what": "B4-07 정정안 2차 보완 완료(시점 충돌 11곳 교체, fp=B4-07:9fe367892c01, validate PASS15/WARN4/FAIL0). 라이브 반영은 결재 뒤 이부장",
+   "due": "2026-12-19",
+   "cmd": "tail -c 400 docs/fix_B4-07_honin_20261218.md",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
