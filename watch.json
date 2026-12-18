@@ -57270,6 +57270,116 @@
    "by": "이과장",
    "sid": "c36eea8e",
    "preview": "https://magsori-wq.github.io/lifeinfo-console/b301pv_20261218.html"
+  },
+  {
+   "id": "toss-api-recheck-1218",
+   "added": "2026-12-18",
+   "what": "토스 상품 API 권한 거부(SHARELINK_OPENAPI_PARTNER_NOT_AUTHORIZED) 풀렸는지 — 풀리면 신규 이슈상품 루틴 입구 1번에 토스 복귀",
+   "due": "2026-12-25",
+   "cmd": "python -m studio.productprop collect",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "tower-wait-routine89-1218",
+   "added": "2026-12-18",
+   "what": "루틴 8·9 삭제 후 신규 이슈상품 루틴 1개 교체 — 사장님 답 대기(14:58 질의)",
+   "due": "2026-12-18",
+   "cmd": "python -m studio.routinehealth",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "routine-replace-89-1218",
+   "added": "2026-12-18",
+   "what": "루틴 8·9 삭제→신규 12-lifeinfo-issue-product 교체 확인: 첫 회차(12-19 07:00대) 실행·mark 여부 + routinehealth 가 8·9 를 ROUTINE_OFF 로 안 세는지",
+   "due": "2026-12-19",
+   "cmd": "python -m studio.routinehealth",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "routines-table-12-1218",
+   "added": "2026-12-18",
+   "what": "정비 지시 필요: studio/routines.py 번호표에 12번(12-lifeinfo-issue-product) 추가·8·9 제거, routinehealth 가 삭제된 8·9 를 안 세게(routine_paused 장부 대조) — 이부장은 코드 안 고침",
+   "due": "2026-12-19",
+   "cmd": "python -m studio.routinehealth",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "routine246-fix-1218",
+   "added": "2026-12-18",
+   "what": "루틴 2·4·6 삭제 안 함 — 공통원인 실측(docs/루틴246_공통원인_실측_20261218.md)·advisor 뒤 지침 개정 보고. 개정 기한: 루틴4 21:09 · 루틴6 23:55 회차 전, 루틴2 12-19 09:13 전",
+   "due": "2026-12-18",
+   "cmd": "python tools/routinesync.py",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "routine46-1809-check-1218",
+   "added": "2026-12-18",
+   "what": "루틴4 21:09·루틴6 23:55 회차 결과 확인 — topicprop table 에 lifeinfo-travel-prep·lifeinfo-daily-publish 의 rec+alt 가 올라왔나, 조사장부에 겹친 기발행 코드가 적혔나",
+   "due": "2026-12-19",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "boost-tier3-measure-1218",
+   "added": "2026-12-18",
+   "what": "3단계(기존 글 보강) 설계 전 실측 — 탈락 소재 중 보강감 비율(docs/보강감_실측_20261218.md). 비율 확인 뒤 정비 설계도 지시 여부 판단",
+   "due": "2026-12-19",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "boost-pilot-c312-f109-1218",
+   "added": "2026-12-18",
+   "what": "보강 시범: C3-12 장기요양(1,100원·48회 추가)·F1-09 중국 무비자(2028.12.31 연장 반영) 보강 초안 지시서(이과장) — B3-01 결과(update-post·getByPath) 확인 뒤 발급, 보강 효과(클릭·색인) 2주 뒤 판정",
+   "due": "2026-12-19",
+   "cmd": "python -m studio.batchboard order --id b301fix1218",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "loop-stale-triage-1218",
+   "added": "2026-12-18",
+   "what": "loopcheck 70건 중 낡은 「보고 후 정체」 55건·「마킹만 없음」 7건 실측 분류(실제 정체 vs 이미 끝난 일지) 후 종결·3등급 신호 설계 — 정비 설계도 초안과 함께",
+   "due": "2026-12-19",
+   "cmd": "python -m studio.loopcheck",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "maint1218net-read-1218",
+   "added": "2026-12-18",
+   "what": "정비 maint1218net 지시서 읽음·착수 확인 — 15:42 깨움, 10분 침묵 점검",
+   "due": "2026-12-18",
+   "cmd": "python -m studio.batchboard order --id maint1218net",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
