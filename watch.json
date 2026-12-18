@@ -57177,10 +57177,12 @@
    "cmd": "승인: aroma-dg040aff-1218",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이대리",
    "sid": "de614107",
-   "preview": "aromapv_AM-DG-040u.html"
+   "preview": "aromapv_AM-DG-040u.html",
+   "done_at": "2026-12-18",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
   },
   {
    "id": "b453-source-1218",
@@ -57201,10 +57203,23 @@
    "cmd": "승인: aroma-sp047aff-1218",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이대리",
    "sid": "de614107",
-   "preview": "aromapv_AM-SP-047u.html"
+   "preview": "aromapv_AM-SP-047u.html",
+   "done_at": "2026-12-18",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
+  },
+  {
+   "id": "aroma-gate-hash-1218",
+   "added": "2026-12-18",
+   "what": "aroma 게이트 잔여 구멍 2건(verify 12-18): 결재 뒤 원고를 고쳐도 통과(본문 해시 미결속)·결재 커밋 subject 문자열 매칭. tests/test_asidedirect_1214 1회차 errors=4 후 재실행 3회 OK(원인 미확인). 정비 후속 지시 검토",
+   "due": "2026-12-21",
+   "cmd": "python -m unittest tests.test_asidedirect_1214 tests.test_asidequeue_aroma_1218 2>&1 | tail -3",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
