@@ -57100,6 +57100,28 @@
    "state": "todo",
    "by": "threads-link",
    "sid": "c36eea8e"
+  },
+  {
+   "id": "aroma-gate-recheck-1221",
+   "added": "2026-12-18",
+   "what": "asidequeue gate aroma(AM-*) 쓰레드 예외가 lifeinfo 코드를 통과시키지 않는지 + aroma 승인 없는 AM-* 를 막는지 재확인",
+   "due": "2026-12-21",
+   "cmd": "python -m studio.asidequeue gate --code AM-ZZ-999 --kind threads",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "confirm-evidence-gate-1221",
+   "added": "2026-12-18",
+   "what": "완료 확인(confirm·mark done) 증거 게이트가 막는지 재확인 — 실측값 없는 confirm 시도가 거부되는가",
+   "due": "2026-12-21",
+   "cmd": "python -m studio.batchboard confirm --id __nonexistent__ --note ok",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
