@@ -57191,9 +57191,11 @@
    "due": "2026-12-19",
    "cmd": "ls docs/source_B4-53_현금영수증_20261218.md",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-18",
+   "result": "docs/source_B4-53_현금영수증_20261218.md 저장: 시행일(시행령 부칙 36129호 별표3의3 2027.1.1·국세청 12-14 보도자료)·가산세 20%(소득세법 제81조의9②3호, 제81조의13 아님)·홈택스 신고 확보. 못 얻음: 별표 3의3 표 본문(law.go.kr 빈칸), 국기법시행령 한도"
   },
   {
    "id": "aroma-sp047aff-1218",
@@ -57218,6 +57220,28 @@
    "cmd": "python -m unittest tests.test_asidedirect_1214 tests.test_asidequeue_aroma_1218 2>&1 | tail -3",
    "owner": "claude",
    "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "aroma-aff-1530-check",
+   "added": "2026-12-18",
+   "what": "이대리 aroma 제휴 블록 2건 15:30 완료 약속 — 지연·미보고 시 문의만(승인·검증 안 함)",
+   "due": "2026-12-18",
+   "cmd": "python -m studio.idaerireq list",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "b301fix-1218",
+   "added": "2026-12-18",
+   "what": "B3-01 보강 지시서(b301fix1218) 이과장 수신·초안·dry-run 미리보기 결재 카드 확인",
+   "due": "2026-12-18",
+   "cmd": "python -m studio.sessionstate 2>&1 | head -3; python -m studio.batchboard order --id b301fix1218 | head -3",
+   "owner": "claude",
+   "state": "wait",
    "by": "이부장",
    "sid": "a7dca46f"
   }
