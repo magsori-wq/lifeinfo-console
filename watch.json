@@ -58488,6 +58488,28 @@
    "sid": "a7dca46f",
    "done_at": "2026-12-19",
    "result": "06:46~06:52 deploy.bat 실행(exit 0) — 683_land_permit_extend 200·594 200 curl 확인(06:53). 카톡은 수면시간이라 11:30 이후"
+  },
+  {
+   "id": "deploy-rv-d324-1219",
+   "added": "2026-12-19",
+   "what": "D3-24 폰 원고 보기 페이지 rv_D3-24_51d52946a8c97b31.html 이 github.io 404(06:55 curl). 이과장이 경미 수정 4건을 하면 해시가 또 바뀌므로 수정 보고 뒤 deploy.bat 1회로 묶는다(사장님 기상 11:30 전까지)",
+   "due": "2026-12-19",
+   "cmd": "① 이과장 draft1219d324 수정 보고 확인 ② python -m studio.reviewpage missing 이 [] 인지 ③ gh run list -L 1 진행 중 아님 ④ PowerShell: cmd /c \"C:\\lifeinfo\\deploy.bat <nul\" ⑤ curl 로 rv_D3-24_*.html 200 확인(해시는 webapp/rv_D3-24_* 파일명)",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-nwe-fable2b-1219",
+   "added": "2026-12-19",
+   "what": "CODE_UNVERIFIED 83742d068(정비 advisor 보완: 결재 카드 해제 허용 관련, 05:25)도 verify-nwe-fable2-1219 페이블 재검증 범위에 넣는다 — 병합 뒤 한 번에",
+   "due": "2026-12-19",
+   "cmd": "verify-nwe-fable2-1219 실행 때 docs/fable_NWE2_20261219.md 에 83742d068 해시도 기재(그 커밋이 흐름도↔코드와 맞는지 포함). 병합 전에는 검증하지 않는다",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
