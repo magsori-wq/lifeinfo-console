@@ -57973,7 +57973,33 @@
    "due": "2026-12-19",
    "cmd": "head -c 200 docs/verify_fable_design_code_20261218.md",
    "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-18",
+   "result": "21:26 ❌7건 정비 전달"
+  },
+  {
+   "id": "verify-fable-to20-1218",
+   "added": "2026-12-18",
+   "what": "페이블 TO20 설계도↔코드 검증 결과 읽고 병합·푸시 판단",
+   "due": "2026-12-19",
+   "cmd": "head -c 300 docs/verify_fable_to20_20261218.md",
+   "owner": "claude",
+   "state": "wait",
+   "kind": "action",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "approve-f454-photo-1218",
+   "added": "2026-12-18",
+   "what": "F4-54 「KTX·SRT 통합 2개월 — 운임 할인·환승 혜택은 누가 받나」 썸네일 사진 선택(커먼즈 3장 중 1장 내려받기 승인). 【권고】③ 대전역 SRT·KTX 두 편성(CC BY-SA 2.0, Flickr, 8007x5338) 승인 — 통합 주제와 맞음(두 열차가 함께). 【근거】이과장이 3장을 눈으로 확인(내려받기 전): ①SRT_train_130000_Series.jpg(CC BY-SA 3.0 jmk2765, 승강장 SRT) ②KTX-Sancheon.jpg(CC BY-SA 4.0 Minseong Kim, KTX-산천 주행) ③SRT_KTX-Sancheon,_Daejeon_Station_(20240405c)_(54220767429).jpg(CC BY-SA 2.0, 대전역 SRT 두 편성). 기존 insta/_src/ktx_highspeed 는 네이버 썸네일과 같은 사진이라 게이트가 막음. 【위험】내려받은 파일은 썸네일 생성에만 쓰고 캡션에 출처·라이선스를 표기해야 함(CC BY-SA 표기 누락 시 라이선스 위반). 번호(①②③)로 답하시면 이과장이 내려받아 썸네일(블로그 680·네이버 680n)을 만들고 pubqueue 적재까지 진행. 초안 KTXSRT통합두달_글_HTML.txt 는 완성(dupcheck 🟡F2-12 0.50 경고·bodydup 신규 0.066).",
+   "due": "2026-12-19",
+   "cmd": "python -m studio.approvalcount",
+   "owner": "user",
    "state": "todo",
+   "kind": "approve",
    "by": "이부장",
    "sid": "a7dca46f"
   }
