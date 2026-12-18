@@ -58435,9 +58435,57 @@
    "due": "2026-12-19",
    "cmd": "ls docs/source_D3-24_20261219.md",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
+   "by": "이과장",
+   "sid": "c36eea8e",
+   "done_at": "2026-12-19",
+   "result": "docs/source_D3-24_20261219.md 작성: 보도참고자료·법령 원문 확보, 면적·용산 만료일은 확인 못 함"
+  },
+  {
+   "id": "src-d324-area-1219",
+   "added": "2026-12-19",
+   "what": "D3-24 서울·경기12 지정 면적(㎢)·용산정비창 연장 만료일 확인 못 함 — molit 고시공고 m_45·보도자료에 없음, 연장 공고 미게시",
+   "due": "2026-12-31",
+   "cmd": "molit.go.kr 공고(국토교통부공고 2026-12 토지거래허가구역 연장) 게시 확인 · 서울시 고시 용산정비창",
+   "owner": "claude",
+   "state": "todo",
    "by": "이과장",
    "sid": "c36eea8e"
+  },
+  {
+   "id": "bc-d324-1219",
+   "added": "2026-12-19",
+   "what": "D3-24 토지거래허가구역 연장 — 브랜드커넥트 상품 조사(Aside 검색 2회, no_fit 이면 docs/brandconnect_D3-24_20261219.md 기록). 링크 발급·게시·affiliate 기록 금지",
+   "due": "2026-12-19",
+   "cmd": "Aside 로 brandconnect 검색(키워드 2개) → docs/brandconnect_D3-24_20261219.md 확인",
+   "owner": "claude",
+   "state": "done",
+   "by": "이과장",
+   "sid": "c36eea8e",
+   "done_at": "2026-12-19",
+   "result": "브랜드커넥트 검색 2회: 프린터 복합기 3,833건(SL-J1680 본선·G2910 대안), 서류 파일 보관 0건(질의형태 가능성). 기록 docs/brandconnect_D3-24_20261219.md"
+  },
+  {
+   "id": "deploy-thumb-683",
+   "added": "2026-12-19",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(683_land_permit_extend.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-19",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상",
+   "sid": ""
+  },
+  {
+   "id": "deploy-thumb-683-1219",
+   "added": "2026-12-19",
+   "what": "D3-24 썸네일 683_land_permit_extend.png 가 github.io 404 — 발행 직전에 deploy.bat 1회(이부장 실행, 다른 썸네일과 묶음). 지금은 초안 작성 중·V0·⑥ 승인 전이고 썸네일이 미커밋(?? untracked)이라 실행하지 않는다",
+   "due": "2026-12-19",
+   "cmd": "① 이과장이 썸네일·초안 경로 지정 커밋·push ② V0 pass·사장님 ⑥ 승인(도장) ③ gh run list -L 1 이 진행 중 아님 확인 ④ PowerShell: cmd /c \"C:\\lifeinfo\\deploy.bat <nul\" ⑤ curl -s -o /dev/null -w '%{http_code}' https://magsori-wq.github.io/lifeinfo-console/thumbs/683_land_permit_extend.png 200 확인 ⑥ 카톡 한 줄(「deploy.bat 실행 — D3-24 썸네일·결과」) — 사장님 수면 시간(11:30 전)이면 카톡은 11:30 이후",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
