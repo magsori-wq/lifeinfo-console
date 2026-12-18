@@ -58424,9 +58424,11 @@
    "due": "2026-12-19",
    "cmd": "정비 병합 보고(batchboard now) 확인 → git log 에서 병합 해시 → 페이블 에이전트 재검증 → docs/fable_NWE2_20261219.md 에 45500334f·0cf0faa72·09bd3818e 해시 기재",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-19",
+   "result": "07:23 페이블 2차 결과 docs/fable_NWE2_20261219.md — 🔴3·🟡7 통과 아님, 정비에 보완 지시(addendum 07:24). 해시 10개 기재 확인"
   },
   {
    "id": "src-d324-1219",
@@ -58496,9 +58498,11 @@
    "due": "2026-12-19",
    "cmd": "① 이과장 draft1219d324 수정 보고 확인 ② python -m studio.reviewpage missing 이 [] 인지 ③ gh run list -L 1 진행 중 아님 ④ PowerShell: cmd /c \"C:\\lifeinfo\\deploy.bat <nul\" ⑤ curl 로 rv_D3-24_*.html 200 확인(해시는 webapp/rv_D3-24_* 파일명)",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-19",
+   "result": "07:05경 deploy.bat 실행(exit 0), rv_D3-24_51d52946a8c97b31.html 200 확인. verify 합격(docs/verify_D3-24_edits_20261219.md)"
   },
   {
    "id": "verify-nwe-fable2b-1219",
@@ -58506,6 +58510,17 @@
    "what": "CODE_UNVERIFIED 83742d068(정비 advisor 보완: 결재 카드 해제 허용 관련, 05:25)도 verify-nwe-fable2-1219 페이블 재검증 범위에 넣는다 — 병합 뒤 한 번에",
    "due": "2026-12-19",
    "cmd": "verify-nwe-fable2-1219 실행 때 docs/fable_NWE2_20261219.md 에 83742d068 해시도 기재(그 커밋이 흐름도↔코드와 맞는지 포함). 병합 전에는 검증하지 않는다",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-nwe-fable3-1219",
+   "added": "2026-12-19",
+   "what": "정비 NWE 보완(🔴3) 완료 후 페이블 3차 재검증 + push",
+   "due": "2026-12-19",
+   "cmd": "python -m studio.watch due",
    "owner": "claude",
    "state": "wait",
    "by": "이부장",
