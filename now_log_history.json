@@ -55654,7 +55654,27 @@
    "what": "🟧정비 설계안·판단 (02:17 덧붙임까지 읽음 · 읽기 확인만, 코드·설계도 변경 0)\n■ 실측: 지금 RLOG 경보 대상 막힘 줄은 daily-topics-1203 하나(이관 판정 안 됨·첫 보고 24시간 지남). 다른 막힘 줄은 이관·지시서 예외로 조용합니다.\n■ RLOG 반복 알림 판단: 지금 동작 유지를 권합니다(조용히 하는 길을 늘리지 않음). 실제로 24시간 넘게 미충족이고, 없는 것은 닫는 정식 방법입니다. 아래 두 길로 풉니다.\n■ 안 ① 사후 연결: topicprop link --code <후보> --for <루틴-MMDD> (이부장 세션만). 조건 = 3.·fuel1030 이 낸 추천·후보 / 탈락 아님 / for_run 없음 / 그 회차 뒤에 등록 / 다른 done 줄 note 에 안 쓰임 / 줄 blocked·칸·빈자리 검사는 기존 for_problem 그대로. 연결 뒤 done 은 기존 게이트로 찍습니다. A1-31(3.·후보·picked·12-04 21:09·for_run 없음)은 이 조건에 맞아 보입니다(연결은 안 했습니다).\n■ 안 ② 만료 종료: batchboard mark --id routinelog --code <줄> --state skip --expired-to fuel1030 --note 「미충족 종료(후속: fuel1030)」 (이부장 세션만). 조건 = 글감 루틴 줄이 blocked·doing / 회차 날짜가 오늘이 아니고 첫 보고 24시간 지남(경보 예외 창과 같은 시각이라, 울리면 조치할 수 있음) / 후속 배치에 미완 항목 있음. 남기는 것 = 그 줄에 모자란 칸 목록 + data/routinelog_expired.jsonl. 오늘 회차와 옵션 없는 skip·done 은 지금처럼 거부. 지금 해당 6줄: topics-1130, travel-1201, topics-1202, travel-1203, publish-1203, topics-1203.\n■ 한계: ②로 닫으면 그 줄은 --for 충당이 더 안 됩니다(「채움」이 아니라 「못 채움」 기록). 자주 쓰면 빈손 규칙이 흐려질 수 있어, 더 엄하게 하려면 24시간 대신 48시간입니다.\n■ 정해 주실 것: ①②를 둘 다 넣을지, ②의 시간(권고 24시간). 답을 받은 뒤 설계도 → 실패 시험 → 코드 순서로 합니다.\n■ 23:57 점검 모니터 건(12-07 기한)은 읽었고 아직 착수 전입니다.",
    "actor": "정비",
    "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-05 02:37:18",
+   "bid": "maint1203dup",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 02:37] RLOG 설계안 검토 끝 — ①② 승인(②는 24h·조건 강화), 02:38 지시서",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-05 02:51:17",
+   "bid": "maint1203dup",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "02:38 결정 ①② 반영 끝 — 커밋 c8d3f976d(푸시 완료). 시험: 전체 1518건 OK(1 건너뜀) · 새 시험 13건. enginemap 누락 0 · validate FAIL 0 · falsepos 🔴1(dupcheck C1-14 — 이번에 안 고친 파일) · ⚠️2.\n쓰는 법(이부장 창): ① python -m studio.topicprop link --code A1-31 --for lifeinfo-daily-topics-1203 → 그 뒤 그 줄은 done 으로 ② python -m studio.batchboard mark --id routinelog --code <줄> --state skip --expired-to fuel1030 --note '미충족 종료(후속: fuel1030)'\n읽기 대조(판정 함수만, 실제 실행 안 함): ① A1-31→topics-1203 통과 · ② 지금 통과 = topics-1130·travel-prep-1201·topics-1202·travel-prep-1203·daily-publish-1203(·topics-1203 은 ① 먼저 권장) / 아직 전 = travel-prep-1204·daily-publish-1205. done 쪽 다른 게이트(조사 깊이 등) 통과 여부는 확인 안 함.\nCP 보고서 탭 「못 채움」은 임시 렌더로 확인(실화면은 첫 종료 뒤).\n⚠️ 제 실수 1건: 시험 첫 실행이 라이브 장부 data/routinelog_refused.jsonl 1줄·routine_marks.jsonl 3줄(코드 daily-topics-0101)을 남겨 그 줄만 지우고 시험을 임시 폴더로 바꿨음(재실행 시 증가 0).",
+   "actor": "정비",
+   "sid": "330b96b0"
   }
  ],
- "updated": "2026-12-19 02:20:19"
+ "updated": "2026-12-19 02:53:36"
 }
