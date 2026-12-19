@@ -58377,10 +58377,12 @@
    "what": "🔐 권한 재승인 — 【무엇이 막혔나】이과장 followup 05:02 보고: 「🙋 이부장 요청: B4-07 쓰레드 정정 답글 게시 막힘 — 직접 게시 모드(aside repl)로 정정 문안 입력(376자·링크 둘 확인)까지 됐으나 『게시』 클릭이 반영 안 되고(5회 시도, 읽기 확인 04:5x 답글 0건) 마지막 시도는 Claude Code 자동 분류기가 거부(Destructive/Unwanted). 쓰레드 DbnCog6AbLA 답글 0건 그대로(중복 게시 없음 확인)」 · 【재승인하면 무엇이 실행되나】「aside repl」 — 그 한 번만 · 【위험】자동 권한 분류기가 막은 실행이다(사유 Destructive) — 게시·발행·병합처럼 되돌리기 어려운 일일 수 있다, 승인 뒤 이부장이 그 세션에 다시 실행을 지시하고 다시 막히면 보고한다 · 【권고】원문이 이미 결재하신 일의 실행이면 승인, 결재 밖의 새 일이면 반려 · 【근거】batch.json now_log followup 2026-12-19 05:02:38 (towertick 자동 등록)",
    "due": "2026-12-19",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
    "by": "towertick 자동(권한 거부 보고)",
-   "sid": ""
+   "sid": "",
+   "done_at": "2026-12-19",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
   },
   {
    "id": "approve-b407-threads-reallow-1219",
@@ -58389,10 +58391,12 @@
    "due": "2026-12-19",
    "cmd": "이과장 창에 입력: B4-07 쓰레드 정정 답글 게시 허용 (docs/aside_drafts/B4-07_쓰레드정정답글.txt, 쓰레드 DbnCog6AbLA 에 답글 1건)",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-19",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
   },
   {
    "id": "xlink-f454",
@@ -58412,10 +58416,12 @@
    "due": "2026-12-19",
    "cmd": "이과장이 insta/_src/ 로 다운로드: https://upload.wikimedia.org/wikipedia/commons/c/ce/KTX-Cheongryong_Waiting_at_Seoul_Station.jpg 와 https://upload.wikimedia.org/wikipedia/commons/6/63/SRT_Class_120000.jpg (2장만) → python -m studio.threadimg F4-54 로 서로 다른 사진 확인",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-19",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
   },
   {
    "id": "verify-nwe-fable2-1219",
@@ -58579,9 +58585,33 @@
    "owner": "user",
    "verify": "sed -n 48p C:/lifeinfo/.claude/settings.json",
    "kind": "action",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-19",
+   "result": "12:22 사장님 채팅 지시로 settings.json 48행 Bash→Bash|PowerShell 적용(커밋 로컬, push는 발행 run 종료 후)"
+  },
+  {
+   "id": "d324-live-verify-1219",
+   "added": "2026-12-19",
+   "what": "D3-24 발행 run 50436668671 완료 후 라이브 200·og:title·og:image 확인 → 이과장 4채널 후속(네이버→인스타→쓰레드→교차링크→색인·검색설명) 17:00 안",
+   "due": "2026-12-19",
+   "cmd": "gh run view 50436668671 -R magsori-wq/lifeinfo-source --json status,conclusion",
+   "owner": "claude",
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "courts-saengge-2027-1219",
+   "added": "2026-12-19",
+   "what": "대법원 개인회생 생계비 2027 확정 공고 미확인 — courts.go.kr DNS 실패(curl·WebFetch), Aside JS_TIMEOUT; scourt.go.kr 목록 0건 (docs/source_후속후보_20261219.md)",
+   "due": "2026-12-22",
+   "cmd": "curl -sS -m 30 -o /dev/null -w '%{http_code}' https://www.courts.go.kr/",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석",
+   "sid": "88de804b"
   }
  ]
 }
