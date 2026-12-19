@@ -59571,9 +59571,11 @@
    "due": "2026-12-20",
    "cmd": "python -m studio.v0check gate --code D1-37",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-20",
+   "result": "07:29 v0 🟡→fixer 5건→verify ✅→v0check pass(v0·🟢) 완료, 발행 결재 카드 2번 올라감"
   },
   {
    "id": "deploy-thumb-688",
@@ -59594,6 +59596,17 @@
    "cmd": "python -m studio.v0check gate --code D1-37",
    "owner": "claude",
    "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "fix-d137-orig-1220",
+   "added": "2026-12-20",
+   "what": "D1-37 원고 5건 수정 반영(D-18 날짜고정·keyline 완화·독자 한 줄·열람일 정리·D1-16 함정+관련글 교체). bodydup 🟢0.082·xlinkcheck 0·heading OK·validate FAIL0. 남은 것: V0 ⑥ 소제목 낱말 변경(미지시)·v0check 도장은 이부장",
+   "due": "2026-12-21",
+   "cmd": "python -m studio.xlinkcheck --file 병역판정검사본인선택2008년생_글_HTML.txt",
+   "owner": "claude",
+   "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
   }
