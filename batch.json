@@ -28710,17 +28710,37 @@
    ]
   }
  },
- "updated": "2026-12-19 17:51:01",
+ "updated": "2026-12-19 17:55:46",
  "current": {
   "batch": "maint1219auditloss",
   "code": "",
   "title": "",
-  "step": 1,
-  "what": "🟧정비 17:50 지시서·덧붙임 읽음·착수 — ① audit.record·approve_server close·watch.done 경로 읽고 유실 재현 ② 잠금·닫힘 뒤 줄 확인 수리 ③ 시험 ④ 브랜치 maint/maint1219auditloss 커밋. 라이브 watch.json·audit.json 은 손대지 않음. 내가 이해한 이유: 결재 닫힘이 audit 에 안 남으면 naverwrite 저장 게이트가 사장님 결재를 못 보고 거부한다. 🔴 사장님 하실 일: 없음",
+  "step": 2,
+  "what": "🟧정비 18:05 원인 좁힘(재현 전): B4-07 edit3 줄은 audit.json·.git 장부·spill 어디에도 없다 → RMW 경합 유실이 아니라 record 가 아예 안 불렸다. watch.cmd_done 이 save()(안에서 _sync_phone=bake+pushapproval push) 뒤에 audit.record 를 부르고, approve_server._run 은 자식에 timeout 180 — 그 사이 자식이 죽으면 watch 는 done·audit 줄 없음. 수리: 지문 줄을 저장 전에 남기고 동기는 그 뒤, 서버 시간초과 처리. 🔴 사장님 하실 일: 없음",
   "since": "17:48",
   "since_at": "2026-12-19 17:48:24"
  },
  "log": [
+  {
+   "t": "17:55:46",
+   "text": "✔ 이부장 접수 aroma",
+   "actor": "이부장"
+  },
+  {
+   "t": "17:55:39",
+   "text": "✔ 이부장 접수 draft1219a136",
+   "actor": "이부장"
+  },
+  {
+   "t": "17:53:47",
+   "text": "✔ 이부장 접수 maint1219auditloss",
+   "actor": "이부장"
+  },
+  {
+   "t": "17:52:13",
+   "text": "▶   — 2/7단계 · 🟧정비 18:05 원인 좁힘(재현 전): B4-07 edit3 줄은 audit.json·.git 장부·spill 어디에도 없다 → RMW 경합 유실이 아니라 record 가 아예 안 불렸다. watch.cmd_done 이 save()(안에서 _sync_phone=bake+pushapproval push) 뒤에 audit.record 를 부르고, approve_server._run 은 자식에 timeout 180 — 그 사이 자식이 죽으면 watch 는 done·audit 줄 없음. 수리: 지문 줄을 저장 전에 남기고 동기는 그 뒤, 서버 시간초과 처리. 🔴 사장님 하실 일: 없음",
+   "actor": "정비"
+  },
   {
    "t": "17:51:01",
    "text": "✔ 이부장 접수 maint1219auditloss",
@@ -28900,26 +28920,6 @@
    "t": "17:12:39",
    "text": "📄 maint1219auditloss 작업 지시 등록(11061자, 2026-12-19 17:12:39)",
    "actor": "이부장"
-  },
-  {
-   "t": "17:11:29",
-   "text": "📋 배치 'audit 닫힘 줄 누락 조사' 등록 — 1항목",
-   "actor": "이부장"
-  },
-  {
-   "t": "17:09:22",
-   "text": "▶   — 5/7단계 · 🔴 17:10 B4-07 네이버 저장 거부(저장 안 됨, Aside 미호출): RESULT ok:false step:fix-approval — 「결재 카드 approve-b407-naver-edit3-1219 를 사장님이 닫은 기록(지금 카드 내용 지문 포함)이 audit 에 없다(CP 결재함·채팅 회수만 인정 — watch add --state done 으로 만든 카드·닫힌 뒤 내용이 바뀐 카드 불가)」. 지문 fp=B4-07:e0ca9f95c09a 는 일치. watch.json 상 state=done 이지만 audit 닫힘 기록이 없다고 코드가 판정. 게이트 우회(--force*)·watch 직접 수정은 하지 않음. 점검 도장은 발급(16:5x) 후 이 실행에서 소진됐을 수 있어 재실행 전 새 도장 필요. 🙋 이부장 요청: 사장님 CP 결재함에서 edit3 카드가 실제로 닫혔는지(approve_server close / audit 기록) 확인 — 필요하면 카드를 audit 에 남는 경로로 다시 닫거나 새 카드. 풀리면 알려 주세요, 그 즉시 도장 재발급→--publish 1회→PostView chrome-extension 0건 확인. 그 사이 A1-35 4채널 후속(네이버 원고부터) 진행.",
-   "actor": "이과장"
-  },
-  {
-   "t": "17:08:44",
-   "text": "▶   — 1/7단계 · 17:07 A1-35 발행 완료 확인(run ✓·라이브 200·og:title 일치) — 이과장에 4채널 후속 지시(draft1219a135 덧붙임)",
-   "actor": "이부장"
-  },
-  {
-   "t": "17:08:07",
-   "text": "✅ daily-email-briefing-1219 완료 — daily-email-briefing (A)",
-   "actor": "미상:dae58e1d"
   }
  ],
  "currents": {
@@ -34975,8 +34975,8 @@
    "batch": "maint1219auditloss",
    "code": "",
    "title": "",
-   "step": 1,
-   "what": "🟧정비 17:50 지시서·덧붙임 읽음·착수 — ① audit.record·approve_server close·watch.done 경로 읽고 유실 재현 ② 잠금·닫힘 뒤 줄 확인 수리 ③ 시험 ④ 브랜치 maint/maint1219auditloss 커밋. 라이브 watch.json·audit.json 은 손대지 않음. 내가 이해한 이유: 결재 닫힘이 audit 에 안 남으면 naverwrite 저장 게이트가 사장님 결재를 못 보고 거부한다. 🔴 사장님 하실 일: 없음",
+   "step": 2,
+   "what": "🟧정비 18:05 원인 좁힘(재현 전): B4-07 edit3 줄은 audit.json·.git 장부·spill 어디에도 없다 → RMW 경합 유실이 아니라 record 가 아예 안 불렸다. watch.cmd_done 이 save()(안에서 _sync_phone=bake+pushapproval push) 뒤에 audit.record 를 부르고, approve_server._run 은 자식에 timeout 180 — 그 사이 자식이 죽으면 watch 는 done·audit 줄 없음. 수리: 지문 줄을 저장 전에 남기고 동기는 그 뒤, 서버 시간초과 처리. 🔴 사장님 하실 일: 없음",
    "since": "17:48",
    "since_at": "2026-12-19 17:48:24"
   }
@@ -73378,6 +73378,46 @@
    "title": "",
    "owner": "",
    "what": "[이부장 접수 17:51] 17:51 정비 17:50 보고(지시서 읽음·착수: audit.record·approve_server close·watch.done 경로 조사) 접수 · 다음 확인 18:20",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-19 17:52:13",
+   "bid": "maint1219auditloss",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🟧정비 18:05 원인 좁힘(재현 전): B4-07 edit3 줄은 audit.json·.git 장부·spill 어디에도 없다 → RMW 경합 유실이 아니라 record 가 아예 안 불렸다. watch.cmd_done 이 save()(안에서 _sync_phone=bake+pushapproval push) 뒤에 audit.record 를 부르고, approve_server._run 은 자식에 timeout 180 — 그 사이 자식이 죽으면 watch 는 done·audit 줄 없음. 수리: 지문 줄을 저장 전에 남기고 동기는 그 뒤, 서버 시간초과 처리. 🔴 사장님 하실 일: 없음",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-19 17:53:47",
+   "bid": "maint1219auditloss",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 17:53] 17:54 정비 17:52 보고(원인 좁힘: record 가 아예 안 불림 — save 뒤 audit.record·자식 timeout 180 사이 사망 가설, 수리안: 지문 줄을 저장 전에 남김) 접수. 가설 단계라 재현·시험 뒤 병합 요청 기다림 · 다음 확인 18:20",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-19 17:55:39",
+   "bid": "draft1219a136",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 17:55] 17:56 이과장 17:40 A1-36 초안 완료 보고 접수 — V0 🟢·수정 검수 ✅·푸시(0bff208e2)까지 이부장 처리 완료, 사장님 발행 승인 대기 · 다음 확인 18:30",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-19 17:55:46",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 17:55] 17:56 이대리 17:4x 이상 없음 보고 접수 — 지시 아님, 별도 프로젝트 현황 파악용 · 다음 확인 20:00",
    "actor": "이부장",
    "sid": "a7dca46f"
   }
