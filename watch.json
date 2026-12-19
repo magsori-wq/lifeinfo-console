@@ -57428,8 +57428,8 @@
    "state": "done",
    "by": "이부장",
    "sid": "a7dca46f",
-   "done_at": "2026-12-18",
-   "result": "이부장 curl 18:30 실측: title 이상이면 반영(HTTP 200), DB 제목도 이상이면"
+   "done_at": "2026-12-19",
+   "result": "라이브 <title> 「이상이면」 확인 12-19 18:45, update-post fp 일치, 교차링크 복원"
   },
   {
    "id": "verify-maint1217owed-1218",
@@ -59245,6 +59245,30 @@
    "owner": "user",
    "kind": "approve",
    "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "v0num-verify-1219",
+   "added": "2026-12-19",
+   "what": "maint1219v0num 시제품 verify 합격 확인 후 병합 판단(경고 전용·게이트 미연결 유지)",
+   "due": "2026-12-20",
+   "cmd": "head -1 docs/verify_v0num_20261219.md",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-19",
+   "result": "18:48 verify 재검수 ❌ 1건=커밋 140253259 단독의 falsepos 진입점 순서 결함, 현 HEAD(fb44bf54f)에서는 22b37bdab 수리로 통과. 시험 Ran 10 OK·enginemap 🔴0·게이트 미연결 확인. 개선점: 기간 계산 줄 오탐 5건(19일·4시간 등) — 시제품 단계라 경고 전용 유지, 정비 개선 후보"
+  },
+  {
+   "id": "b307-boost-100plus-1219",
+   "added": "2026-12-19",
+   "what": "B3-07 보강 후보: 2027.1.1부터 중소기업퇴직연금기금 대상 100명 미만 확대(근로자퇴직급여보장법 부칙 제2조, 1차 파일 docs/source_A칸_2027시행_20261219.md) — 고용노동부 지원 고시(금액·신청기한) 원문 확보되면 보강 지시, 못 찾으면 보류",
+   "due": "2026-12-22",
+   "cmd": "grep -c 100명 docs/source_A칸_2027시행_20261219.md",
+   "owner": "claude",
+   "state": "wait",
    "by": "이부장",
    "sid": "a7dca46f"
   }
