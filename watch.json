@@ -58776,6 +58776,41 @@
    "state": "todo",
    "by": "threads-link",
    "sid": "c36eea8e"
+  },
+  {
+   "id": "verify-maint1219naveredit-1219",
+   "added": "2026-12-19",
+   "what": "991c68fd0 보고 시험 58 통과 ≠ 실측 (1219 모듈 54, naverwrite* 69)",
+   "due": "2026-12-19",
+   "cmd": "cd /c/lifeinfo && python -m unittest tests.test_naverwrite_edit_1219 -v 2>&1 | tail -n 3",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "govlist-wired-1220",
+   "added": "2026-12-19",
+   "what": "글감 루틴 SKILL.md 3종에 govlist 배선됐나 + 12-20 회차 routinelog 사유에서 「목록 못 읽음」 사라졌나",
+   "due": "2026-12-20",
+   "cmd": "grep -c govlist docs/루틴공통절.md && python -m studio.routinelog --help",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "approve-b407-insta-save-1219",
+   "added": "2026-12-19",
+   "what": "【권고】승인 — B4-07 인스타 캡션 정정본 저장(이미 공개된 게시물 DbnC3JyESqB 캡션 교체). 【근거】이과장이 14:44 편집창에 정정문(docs/aside_drafts/B4-07_인스타캡션정정.txt)을 붙여 글자 수 대조: 전 704자 → 후 983자, 예상 983자와 일치(match true), 저장 없이 닫아 둔 상태. 규칙(osmu/CLAUDE.md)상 사장님 「완료」 확인 뒤 저장. 【위험】공개 캡션 수정이라 되돌리려면 옛 캡션 704자로 다시 고쳐야 함 · 저장 뒤 라이브 og:description 확인은 이과장이, 확인은 제가.",
+   "due": "2026-12-19",
+   "cmd": "python data/_ig_capedit.py B4-07 DbnC3JyESqB docs/aside_drafts/B4-07_인스타캡션정정.txt --save",
+   "owner": "user",
+   "verify": "python -m studio.osmu_manifest table --code B4-07",
+   "kind": "approve",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
