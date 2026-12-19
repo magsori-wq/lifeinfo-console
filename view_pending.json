@@ -1,13 +1,12 @@
 {
- "computed_at": "2026-12-19 12:17:34",
- "source_head": "2a5395fbf94f",
+ "computed_at": "2026-12-19 12:28:05",
+ "source_head": "c1fde7ef19cc",
  "ids": [
   "B4-53",
   "D3-24",
   "F4-54",
   "aroma-editortab-close-1215",
   "naver-comment-paste-1204",
-  "ps-matcher-apply-1219",
   "sec-android-tailscale-1215",
   "sec-linux-login-8975-1215",
   "sec-muse-oauth-1213",
@@ -17,6 +16,56 @@
   "tower-daily-1218"
  ],
  "posts": [
+  {
+   "code": "D3-24",
+   "title": "토지거래허가구역 연장, 서울 전역·경기 12곳 6월 말까지(2026)",
+   "slug": "토지거래허가구역연장",
+   "eng": "land_permit_extend",
+   "ch": {
+    "naver": {
+     "url": null,
+     "files": [
+      {
+       "label": "네이버 원고",
+       "path": "osmu/네이버용_토지거래허가구역연장.txt",
+       "img": false,
+       "exists": true
+      },
+      {
+       "label": "첨부 이미지",
+       "path": "thumbs_naver/683_land_permit_extend.png",
+       "img": true,
+       "exists": true
+      }
+     ],
+     "light": "ready"
+    },
+    "threads": {
+     "url": null,
+     "files": [
+      {
+       "label": "쓰레드 캡션",
+       "path": "osmu/쓰레드용_토지거래허가구역연장.txt",
+       "img": false,
+       "exists": false
+      }
+     ],
+     "light": "todo"
+    },
+    "instagram": {
+     "url": null,
+     "files": [
+      {
+       "label": "인스타 캡션",
+       "path": "insta/캡션_토지거래허가구역연장.txt",
+       "img": false,
+       "exists": false
+      }
+     ],
+     "light": "todo"
+    }
+   }
+  },
   {
    "code": "F4-54",
    "title": "KTX SRT 통합 두 달, 공공할인 SRT 구간까지 확대",
@@ -124,35 +173,7 @@
    }
   }
  ],
- "publish": [
-  {
-   "code": "D3-24",
-   "title": "토지거래허가구역 연장, 서울 전역·경기 12곳 6월 말까지(2026)",
-   "go": true,
-   "v0": "pass",
-   "files": [
-    {
-     "label": "초안 토지거래허가구역연장_글_HTML.txt",
-     "path": "토지거래허가구역연장_글_HTML.txt",
-     "img": false,
-     "exists": true
-    },
-    {
-     "label": "썸네일",
-     "path": "thumbs/683_land_permit_extend.png",
-     "img": true,
-     "exists": true
-    },
-    {
-     "label": "썸네일(네이버)",
-     "path": "thumbs_naver/683_land_permit_extend.png",
-     "img": true,
-     "exists": true
-    }
-   ],
-   "light": "ready"
-  }
- ],
+ "publish": [],
  "actions": [
   {
    "id": "naver-comment-paste-1204",
@@ -223,14 +244,6 @@
    "what": "이부장 일일 종합보고 12-18 18:00 — 세션별 상세는 채팅 보고",
    "due": "2026-12-18",
    "cmd": "python -m studio.now",
-   "state": "todo",
-   "kind": "action"
-  },
-  {
-   "id": "ps-matcher-apply-1219",
-   "what": "【권고】적용 — .claude/settings.json 48행 \"matcher\": \"Bash\" 를 \"Bash|PowerShell\" 한 줄로 (11-12 사장님 승인분 postlock-powershell-matcher-1112 의 미적용 1곳 · 보호 파일이라 세션은 못 고친다) 【근거】페이블 4차 🟡-5: 같은 명령이 Bash 에선 막히고 PowerShell 에선 실행됨 · 실기록 PowerShell 2,725개 중 9개(0.33%) 막힘 = 정당 1·읽기 2·오탐 6 · 호출당 0.54~0.62초 · 안 문서 docs/안_PowerShell매처_ACTOR_20261219.md 【위험】3.의 PowerShell aside repl 네이버 크리에이터 어드바이저 읽기가 도장 없이 막힐 수 있음(Bash 로 하거나 asidequeue 도장) · 되돌리기 = 같은 줄을 \"Bash\" 로",
-   "due": "2026-12-19",
-   "cmd": "python -c \"import re;print(re.findall(r'\\\"matcher\\\": \\\"[^\\\"]*\\\"',open('C:/lifeinfo/.claude/settings.json',encoding='utf-8').read())[:3])\"",
    "state": "todo",
    "kind": "action"
   }
