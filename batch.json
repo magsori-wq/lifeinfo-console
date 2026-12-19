@@ -28450,8 +28450,10 @@
     {
      "code": "TW1219-4",
      "title": "[관제탑] B4-07 쓰레드 정정 답글 — 사장님 한 줄 재허용 대기(approve-b407-threads-reallow-1219)",
-     "state": "doing",
-     "note": "다른 경로로 돌리지 않음"
+     "state": "done",
+     "note": "16:36 B4-07 쓰레드 정정 답글 = 14:09 Aside 읽기로 실재 확인(docs/verify_B407_threads_reply_20261219.md · watch verify-B4-07-0519 done) — followup 05:02 요청 해소, TOWER_OWED 묵은 항목",
+     "at": "2026-12-19 16:35",
+     "actor": "이부장"
     },
     {
      "code": "TW1219-5",
@@ -28597,17 +28599,32 @@
    ]
   }
  },
- "updated": "2026-12-19 16:24:39",
+ "updated": "2026-12-19 16:35:44",
  "current": {
-  "batch": "draft1219a135",
+  "batch": "tower1026",
   "code": "",
   "title": "",
   "step": 1,
-  "what": "📋 16:25 A1-35 pubready 사전점검(직접 실행): ✅ 일일시계 17:00 안 · ✅ 미발행 · ✅ 썸네일 원격(origin/main 에 thumbs/685_local_national_univ.png) · ✅ 블로그스팟 제휴 none 기록 · ⛔ 승인 도장 없음(사장님 ⑥ 전) · ⛔ V0 미통과(수정 중, 이과장은 초안 안 건드림) · ⛔ 초안 원격 일치 — fixer 수정본이 커밋·푸시되면 풀림(내 쪽 초안은 77904f850 푸시 완료, 이후 변경 없음) · ⛔ 썸네일 공개 주소 HTTP 404(github.io, curl 직접 확인) → 🙋 이부장 요청: deploy.bat 실행 뒤 200 확인 필요 · ⛔ 진행 중 run: gh 조회 실패(gh run list 오류, 내 쪽 원인 미확인). 이과장 몫 끝. fixer 수정 커밋 알림 오면 pubready 재측정.",
-  "since": "16:22",
-  "since_at": "2026-12-19 16:22:56"
+  "what": "16:36 deploy.bat 실행(썸네일 685 404→200) · A1-35 pubready 도장 외 전부 ✅ · 결재 카드 A1-35(올린이 이과장) 대기 · 쓰레드 답글 요청 묵은 항목 닫음",
+  "since": "16:15",
+  "since_at": "2026-10-26 16:15:56"
  },
  "log": [
+  {
+   "t": "16:35:44",
+   "text": "▶   — 1/7단계 · 16:36 deploy.bat 실행(썸네일 685 404→200) · A1-35 pubready 도장 외 전부 ✅ · 결재 카드 A1-35(올린이 이과장) 대기 · 쓰레드 답글 요청 묵은 항목 닫음",
+   "actor": "이부장"
+  },
+  {
+   "t": "16:35:38",
+   "text": "✅ TW1219-4 완료 — [관제탑] B4-07 쓰레드 정정 답글 — 사장님 한 줄 재허",
+   "actor": "이부장"
+  },
+  {
+   "t": "16:35:23",
+   "text": "▶   — 9/7단계 · 🟧정비 16:36 B4-07 확장 아이콘 가드 커밋 5a8bde7e0(브랜치 maint/maint1219nwext, main 77904f850 위) — 병합 요청. 이과장이 같은 --edit 로 다시 저장하려면 이 커밋이 main 에 들어간 뒤 새 사장님 카드가 필요합니다. ② 원인: 확장 kobncfkmjelbefaoohoblamnbackjggk = 「YouTube to NotebookLM」입니다. Aside 프로필 Default·Profile 1·3 에 깔려 있고, content script 가 *://*/* 와 <all_urls> 에 붙습니다(manifest 를 제가 직접 읽었습니다). 원고 서식본 파일 osmu/_rich_B4-07.html·webapp/rich_B4-07.html 에는 0건입니다. 따라서 서식본 화면을 전체 선택해 복사할 때 확장이 끼운 요소가 함께 넘어간 것으로 추정합니다(재현은 못 했고, 편집기 쪽에서 주입됐을 가능성도 남습니다). ① 가드 3겹: 가) 새 글·수정 둘 다 복사 전 서식본 화면에서 속성에 chrome/moz-extension:// 가 든 요소를 제거합니다(결과 srcExtRemoved). 나) 붙여넣은 뒤 편집기 본문에 확장 img·data-linkdata 가 남아 있으면 저장·발행 전에 멈춥니다(단계 ext-image-in-body, 저장 전 단계라 결재 카드를 태우지 않음). 수정 쪽은 확장 이미지를 사진 수에서 빼므로, 지금 B4-07 라이브의 확장 2개 때문에 「사진 많음」으로 막히지 않습니다. 비운 뒤에도 남아 있으면 멈춥니다. 다) 저장 뒤 PostView HTML 의 확장 주소 수를 --absent 없이도 늘 검사합니다. 글자만 보던 --absent 로는 속성 속 주소를 못 잡았습니다. ③ 시험: test_naverwrite_ext_1219 Ran 8 OK. 전체 unittest discover Ran 2234 OK(skipped 13). test_naverwrite_gate 의 서식본 탭 evaluate 고정값을 2→3 으로 고쳤습니다(편집기 탭 evaluate 는 여전히 0). enginemap 🔴 없음. 재발방지·남은 구멍: 확장이 편집기 DOM 에 직접 끼우는 경우는 나)·다)가 막습니다. 다만 확장 자체가 Aside 프로필에 남아 있는 한 다른 화면 작업(인스타·쓰레드 붙여넣기)에도 끼어들 수 있습니다. 확장을 끌지는 사장님 판단입니다. 다음은 v0num 입니다. 🔴 사장님 하실 일: 없음",
+   "actor": "정비"
+  },
   {
    "t": "16:24:39",
    "text": "✔ 이부장 접수 pub1218b453",
@@ -28792,21 +28809,6 @@
    "t": "15:49:15",
    "text": "📄 pub1218b453 지시서 덧붙임(2026-12-19 15:49:15)",
    "actor": "이부장"
-  },
-  {
-   "t": "15:48:25",
-   "text": "▶   — 2/7단계 · 📸 F4-55 사진 후보 3장 눈 확인 완료(docs/사진후보_F4-55_20261219.md): ①US Permanent Resident Card 2010-05-11.JPG ②2023 green card front.jpg ③2017-us-green-card-specimen.png — 모두 「눈 확인: 일치」(그린카드 견본·SPECIMEN 표기), 퍼블릭 도메인(USCIS). ⚠️ 해상도 낮음(최대 600px) — 카드 배경 전체보다 중앙 배치 소품 구성 권장, 캡션에 「참고용 견본 이미지·USCIS 공개 자료」. 건물·창구 사진은 못 찾음(검색 과부하·불일치). 게이트 통과 현황: dupcheck 신규(0.070)·bodydup 🔴0·layout ✅·heading 정상·제목 30자 확정. 🙋 이부장 요청: 사진 선택 결재 카드(일치 3장) 올려 주세요 — 결재 뒤 내려받아 썸네일 제작. 남은 단계: 사진 결재 → 썸네일 → 제휴 결정(affiliate) → pubqueue add. 17:00 뒤 새 발행 트리거 금지라 오늘 발행은 어려울 수 있음(V0·⑥ 결재 필요). A1-35(draft1219a135)는 한 번에 한 편 규칙으로 F4-55 보고 뒤 착수.",
-   "actor": "이과장"
-  },
-  {
-   "t": "15:47:50",
-   "text": "📄 maint1219v0num 작업 지시 등록(11109자, 2026-12-19 15:47:50)",
-   "actor": "이부장"
-  },
-  {
-   "t": "15:46:21",
-   "text": "▶   — 1/7단계 · ✅ A1-35 글감 승인됨 — 초안 작성 차례",
-   "actor": "사람"
   }
  ],
  "currents": {
@@ -29076,7 +29078,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "🤝 정비·이과장에게 B4-07 네이버 본문 확장 아이콘 이미지 블록 제거 가드·재저장 준비 요청 16:12 — verify ❌(라이브 PostView 에 chrome-extension 아이콘 1개, 수정 전 0). 재저장은 새 결재 카드 뒤",
+   "what": "16:36 deploy.bat 실행(썸네일 685 404→200) · A1-35 pubready 도장 외 전부 ✅ · 결재 카드 A1-35(올린이 이과장) 대기 · 쓰레드 답글 요청 묵은 항목 닫음",
    "since": "16:15",
    "since_at": "2026-10-26 16:15:56"
   },
@@ -34763,8 +34765,8 @@
    "batch": "maint1219naveredit",
    "code": "",
    "title": "",
-   "step": 13,
-   "what": "🟧정비 15:45 6차 비우기 멈춤 대응 커밋(maint/maint1219nwslow, 055802a44=병합본 f37e8f056 위) — 병합 요청. 측정값(이과장 6차 보고, 직접 잰 것 아님): 제목 단계 통과 · 비우기 뒤 clearChars 17 · clearImgs 0 · clearTables 0. 스냅샷 153518.html 은 편집기가 아니라 보기 화면이라(se-component 3개: documentTitle·image·text), 남은 17자가 무엇인지 확인하지 못했습니다. 길이는 편집기 기본 안내문 「글감과 함께 나의 일상을 기록해보세요!」(공백 빼고 17자)와 같지만 가설입니다. 수정: ① 남은 글자를 clearLeft(80자)로 결과·why 에 싣습니다 ② 클래스에 placeholder 가 든 요소의 글자만 빼서 판정합니다(clearCharsReal ≤5 통과). 글자 내용으로는 빼지 않습니다 — 안내문이 그 클래스가 아니면 그대로 멈추고 clearLeft 로 정체가 보입니다. 사진·표가 남으면 멈추는 것은 그대로입니다. 시험(본체 HEAD f37e8f056 위에 두 파일 얹음): test_naverwrite_edit_1219 Ran 68 OK(skipped 1) · test_nwe4_1219 Ran 4 OK · test_naverwrite_gate Ran 15 OK · enginemap 🔴 없음. 병합 뒤 이과장 7차 1회: 통과하면 다음 단계, 멈추면 clearLeft·clearPh 값을 붙여 주십시오. 🔴 사장님 하실 일: 없음",
+   "step": 9,
+   "what": "🟧정비 16:36 B4-07 확장 아이콘 가드 커밋 5a8bde7e0(브랜치 maint/maint1219nwext, main 77904f850 위) — 병합 요청. 이과장이 같은 --edit 로 다시 저장하려면 이 커밋이 main 에 들어간 뒤 새 사장님 카드가 필요합니다. ② 원인: 확장 kobncfkmjelbefaoohoblamnbackjggk = 「YouTube to NotebookLM」입니다. Aside 프로필 Default·Profile 1·3 에 깔려 있고, content script 가 *://*/* 와 <all_urls> 에 붙습니다(manifest 를 제가 직접 읽었습니다). 원고 서식본 파일 osmu/_rich_B4-07.html·webapp/rich_B4-07.html 에는 0건입니다. 따라서 서식본 화면을 전체 선택해 복사할 때 확장이 끼운 요소가 함께 넘어간 것으로 추정합니다(재현은 못 했고, 편집기 쪽에서 주입됐을 가능성도 남습니다). ① 가드 3겹: 가) 새 글·수정 둘 다 복사 전 서식본 화면에서 속성에 chrome/moz-extension:// 가 든 요소를 제거합니다(결과 srcExtRemoved). 나) 붙여넣은 뒤 편집기 본문에 확장 img·data-linkdata 가 남아 있으면 저장·발행 전에 멈춥니다(단계 ext-image-in-body, 저장 전 단계라 결재 카드를 태우지 않음). 수정 쪽은 확장 이미지를 사진 수에서 빼므로, 지금 B4-07 라이브의 확장 2개 때문에 「사진 많음」으로 막히지 않습니다. 비운 뒤에도 남아 있으면 멈춥니다. 다) 저장 뒤 PostView HTML 의 확장 주소 수를 --absent 없이도 늘 검사합니다. 글자만 보던 --absent 로는 속성 속 주소를 못 잡았습니다. ③ 시험: test_naverwrite_ext_1219 Ran 8 OK. 전체 unittest discover Ran 2234 OK(skipped 13). test_naverwrite_gate 의 서식본 탭 evaluate 고정값을 2→3 으로 고쳤습니다(편집기 탭 evaluate 는 여전히 0). enginemap 🔴 없음. 재발방지·남은 구멍: 확장이 편집기 DOM 에 직접 끼우는 경우는 나)·다)가 막습니다. 다만 확장 자체가 Aside 프로필에 남아 있는 한 다른 화면 작업(인스타·쓰레드 붙여넣기)에도 끼어들 수 있습니다. 확장을 끌지는 사장님 판단입니다. 다음은 v0num 입니다. 🔴 사장님 하실 일: 없음",
    "since": "04:09",
    "since_at": "2026-12-19 04:09:26"
   },
@@ -34883,16 +34885,6 @@
   }
  ],
  "now_log": [
-  {
-   "ts": "2026-12-05 16:27:24",
-   "bid": "pub1205c415",
-   "code": "",
-   "title": "",
-   "owner": "이과장",
-   "what": "📋 복창: C4-15 라이브 발행(publish.yml) → 검색설명 → OSMU → 색인. 썸네일 623 github.io 200 확인(16:27). 발행은 17:00 안, 네이버·인스타·쓰레드 3채널은 Aside 복구 확인 전이라 17:00 안에 못 끝낼 수 있음(남으면 내일로 보고)",
-   "actor": "이과장",
-   "sid": "c36eea8e"
-  },
   {
    "ts": "2026-12-05 16:36:31",
    "bid": "chkmon",
@@ -73354,6 +73346,26 @@
    "title": "",
    "owner": "",
    "what": "[이부장 접수 16:24] 16:24 이과장 16:20 보고 접수 — 983 vs 979 = 파이썬 문자 수(979) vs JS length UTF-16(983, 이모지 2칸) 답 확인. 해당 없음 — 정정 불필요 · 다음 확인 16:40",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-19 16:35:23",
+   "bid": "maint1219naveredit",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🟧정비 16:36 B4-07 확장 아이콘 가드 커밋 5a8bde7e0(브랜치 maint/maint1219nwext, main 77904f850 위) — 병합 요청. 이과장이 같은 --edit 로 다시 저장하려면 이 커밋이 main 에 들어간 뒤 새 사장님 카드가 필요합니다. ② 원인: 확장 kobncfkmjelbefaoohoblamnbackjggk = 「YouTube to NotebookLM」입니다. Aside 프로필 Default·Profile 1·3 에 깔려 있고, content script 가 *://*/* 와 <all_urls> 에 붙습니다(manifest 를 제가 직접 읽었습니다). 원고 서식본 파일 osmu/_rich_B4-07.html·webapp/rich_B4-07.html 에는 0건입니다. 따라서 서식본 화면을 전체 선택해 복사할 때 확장이 끼운 요소가 함께 넘어간 것으로 추정합니다(재현은 못 했고, 편집기 쪽에서 주입됐을 가능성도 남습니다). ① 가드 3겹: 가) 새 글·수정 둘 다 복사 전 서식본 화면에서 속성에 chrome/moz-extension:// 가 든 요소를 제거합니다(결과 srcExtRemoved). 나) 붙여넣은 뒤 편집기 본문에 확장 img·data-linkdata 가 남아 있으면 저장·발행 전에 멈춥니다(단계 ext-image-in-body, 저장 전 단계라 결재 카드를 태우지 않음). 수정 쪽은 확장 이미지를 사진 수에서 빼므로, 지금 B4-07 라이브의 확장 2개 때문에 「사진 많음」으로 막히지 않습니다. 비운 뒤에도 남아 있으면 멈춥니다. 다) 저장 뒤 PostView HTML 의 확장 주소 수를 --absent 없이도 늘 검사합니다. 글자만 보던 --absent 로는 속성 속 주소를 못 잡았습니다. ③ 시험: test_naverwrite_ext_1219 Ran 8 OK. 전체 unittest discover Ran 2234 OK(skipped 13). test_naverwrite_gate 의 서식본 탭 evaluate 고정값을 2→3 으로 고쳤습니다(편집기 탭 evaluate 는 여전히 0). enginemap 🔴 없음. 재발방지·남은 구멍: 확장이 편집기 DOM 에 직접 끼우는 경우는 나)·다)가 막습니다. 다만 확장 자체가 Aside 프로필에 남아 있는 한 다른 화면 작업(인스타·쓰레드 붙여넣기)에도 끼어들 수 있습니다. 확장을 끌지는 사장님 판단입니다. 다음은 v0num 입니다. 🔴 사장님 하실 일: 없음",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-19 16:35:44",
+   "bid": "tower1026",
+   "code": "",
+   "title": "",
+   "owner": "이부장",
+   "what": "16:36 deploy.bat 실행(썸네일 685 404→200) · A1-35 pubready 도장 외 전부 ✅ · 결재 카드 A1-35(올린이 이과장) 대기 · 쓰레드 답글 요청 묵은 항목 닫음",
    "actor": "이부장",
    "sid": "a7dca46f"
   }
