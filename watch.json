@@ -58401,7 +58401,7 @@
   {
    "id": "xlink-f454",
    "added": "2026-12-19",
-   "what": "🔗 F4-54 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code F4-54",
+   "what": "🔗 F4-54 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code F4-54",
    "due": "2026-12-19",
    "cmd": "python studio/blogger.py crosslink --code F4-54",
    "owner": "claude",
@@ -58623,6 +58623,29 @@
    "state": "todo",
    "by": "naver-link",
    "sid": "c36eea8e"
+  },
+  {
+   "id": "xnaver-f454",
+   "added": "2026-12-19",
+   "what": "🔗 F4-54 네이버 글에 「다른 채널에서도 보기」(쓰레드·인스타) 넣기 — 결재 카드(naverxlink) 뒤 그 글을 수정(naverwrite --fix 는 새 글이 올라가므로 쓰지 않는다)",
+   "due": "2026-12-19",
+   "cmd": "python -m studio.osmu_manifest table --code F4-54",
+   "owner": "claude",
+   "state": "todo",
+   "by": "threads-link",
+   "sid": "c36eea8e"
+  },
+  {
+   "id": "approve-d324-photos-1219",
+   "added": "2026-12-19",
+   "what": "D3-24 인스타 표지·쓰레드 첨부 실사진 2장 다운로드·사용 승인 — Wikimedia Commons 자유 라이선스. 【권고】 승인 — ① 인스타 표지 = 디에이치자이 개포(CC BY-SA 4.0, 저작자 S h y numis, 4790x3193) ② 쓰레드 첨부 = 광명 아파트(Apartmentgwangmyeong.jpg, CC BY 4.0, 저작자 Kimhs5400, 4000x3000). 서로 다른 단지·촬영자·파일이다. 【근거】 이과장이 후보 3장(노원·개포·광명)을 내장 브라우저로 눈으로 확인해 소재 일치·노출 없음으로 보고(docs/사진후보_D3-24_20261219.md, 이과장 보고 — 제가 눈으로 열진 않음). 제가 Commons API 로 개포·광명의 원본 주소·라이선스·해상도를 직접 읽었다. 세 파일명 모두 기존 글 사용 기록 없음(이과장 grep 보고). 【위험】 두 장 모두 해당 구역을 특정한 사진이 아닌 참고 사진이다 — 캡션에 「참고 사진입니다. 이번 구역 사진이 아닙니다」와 「사진: <저작자>, Wikimedia Commons, 라이선스」 표기가 필요하다. 노원 파노라마(1번)는 쓰레드 4:5 크롭에 좁아 제외.",
+   "due": "2026-12-19",
+   "cmd": "이과장이 insta/_src/ 로 다운로드(2장만): https://upload.wikimedia.org/wikipedia/commons/b/b9/%EB%94%94%EC%97%90%EC%9D%B4%EC%B9%98%EC%9E%90%EC%9D%B4_%EA%B0%9C%ED%8F%AC_THE_H_Xi_Gaepo.jpg 와 https://upload.wikimedia.org/wikipedia/commons/f/fd/Apartmentgwangmyeong.jpg → python -m studio.threadimg D3-24 로 서로 다른 사진 확인 → 게시 후 batchboard mark",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
