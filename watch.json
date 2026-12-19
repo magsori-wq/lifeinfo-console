@@ -8032,7 +8032,7 @@
    "by": "이부장",
    "done_at": "2026-10-05",
    "result": "10-05 캡처 6장 판독 완료(3.) — naver_analytics.json 반영·커밋 982b78d3. 어제 메인 유입 0 · 10월 1~4일 수입 6원 · 15일 조회 일평균 147",
-   "sid": "d15602c9"
+   "sid": "14c89c42"
   },
   {
    "id": "d1-11-traffic-announce",
@@ -59232,9 +59232,11 @@
    "due": "2026-12-19",
    "cmd": "python -m studio.asiderun index --url https://lifeinfo8975.blogspot.com/2026/12/2027-1-7.html && python -m studio.gsc_log add A1-35",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
    "by": "이과장",
-   "sid": "c36eea8e"
+   "sid": "c36eea8e",
+   "done_at": "2026-12-19",
+   "result": "20:54 asiderun index REQUESTED(색인 생성 요청됨), gsc_log 기록"
   },
   {
    "id": "approve-b407-naver-edit5-1219",
@@ -59271,6 +59273,17 @@
    "state": "wait",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "g407-busan-urls-mismatch-1219",
+   "added": "2026-12-19",
+   "what": "G4-07 지정 부산 URL 3건(nbnews/1754113·privacyName/1754536·minsaeng100/sub0204) 본문은 동백전 혜택·가명처리·소상공인 수수료 지원이고 동백패스·K패스 환급 문장 0건 · 4만5천원 원문 미확인(기존 docs/source_동백패스환승_20261130.md 인용만)",
+   "due": "2026-12-20",
+   "cmd": "PYTHONIOENCODING=utf-8 python -c \"import re,urllib.request as u;t=u.urlopen(u.Request('https://www.busan.go.kr/depart/dongbaegpass001',headers={'User-Agent':'Mozilla/5.0'})).read().decode('utf-8','replace');print(len(re.findall('4만',t)),len(re.findall('K패스',t)))\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "세션:14c89c42",
+   "sid": "14c89c42"
   }
  ]
 }
