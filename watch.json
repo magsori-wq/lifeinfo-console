@@ -58525,6 +58525,28 @@
    "state": "wait",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "guk-sangan-2027-promulgation",
+   "added": "2026-12-19",
+   "what": "2027 구직급여 상한(시행령 제68조 개정안 공고 제2026-446호, 2027-01-01 시행 예정) 공포 여부 미확인 — law.go.kr 현행 36588호만 확인, moel 보도자료 제목 스캔에 국무회의 의결 없음, 연혁 탭·국민참여입법센터 못 엶",
+   "due": "2026-12-24",
+   "cmd": "python tools/aside_read.py https://www.law.go.kr/법령/고용보험법시행령 --frames --max 600000 | grep 제68조",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-jikjig-1219",
+   "added": "2026-12-19",
+   "what": "source_구직급여상한_20261219 첫 줄 판정에 입법예고 시행령 산식을 확정으로 표기(재작성 필요)",
+   "due": "2026-12-19",
+   "cmd": "grep -n '확정' docs/source_구직급여상한_20261219.md | head -3",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
