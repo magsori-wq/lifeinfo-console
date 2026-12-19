@@ -59219,6 +59219,31 @@
    "due": "2026-12-19",
    "cmd": "python -m studio.osmu_manifest table --code A1-35",
    "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-19",
+   "result": "18:31 이부장 재판독: ❌3건 모두 검수 기준 쪽 문제. ①캡션 「Knuoia·Gunarta」는 사진 결재 카드·docs/사진후보_A1-35_20261219.md 저작자 표기 그대로(검수 지시문의 「Knuoia 단독」이 틀렸다) ②osmu_manifest table 18:29 쓰레드 ✅ 게시완료(DhH_zqkAeub)로 DB 와 일치(검수 때 🟡는 기록 직전 상태) ③insta_post --list 는 미게시 목록이라 게시된 A1-35 행이 없는 게 정상. 남은 실결함 없음(라이브 이미지 픽셀 대조는 로그인 벽으로 못 잼)"
+  },
+  {
+   "id": "gsc-a135-retry-1219",
+   "added": "2026-12-19",
+   "what": "A1-35 GSC 색인요청 재시도(18:30·18:38 결과 확인 못 함)",
+   "due": "2026-12-19",
+   "cmd": "python -m studio.asiderun index --url https://lifeinfo8975.blogspot.com/2026/12/2027-1-7.html && python -m studio.gsc_log add A1-35",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "id": "approve-b407-naver-edit5-1219",
+   "added": "2026-12-19",
+   "what": "【권고】승인 — B4-07 네이버 정정 글 재저장 5차(내용은 같음). 4차는 저장 전 편집기 검사에서 사진 수 오판(body-photos-unsupported)으로 거부돼 라이브는 그대로입니다. 【근거】정비가 사진 수 계산을 확장 아이콘 제외 방식으로 고쳐 병합(fb44bf54f)했고 verify 가 코드·시험(11건·9건 OK)·설계도 정합을 합격시켰습니다. 다만 거부의 실제 원인이 이 수리로 풀렸는지는 아직 확인되지 않았습니다(편집기 라이브 화면에서만 재현). 이번 시도는 거부돼도 결과 전체와 사진 주소가 진단 파일로 남아 원인이 확정됩니다. 제목 혼인세액공제 연말까지? 2026 결혼 세제 혜택 정리·대표사진 thumbs_naver/151_marriage_tax2026.png·이부장 dry-run 18:38 fp 가 4차와 같음. 【위험】공개된 글을 다시 수정(되돌리려면 백업 docs/백업_네이버_B4-07_정정전_20261219.txt) · 이번에도 거부될 수 있고 그러면 저장 전 중단이라 라이브는 안 바뀌지만 카드는 소진될 수 있음 · 저장 직후 카테고리·확장 이미지 확인",
+   "due": "2026-12-19",
+   "cmd": "python -m studio.naverwrite --code B4-07 --edit --logno 224367943952 --title \"혼인세액공제 연말까지? 2026 결혼 세제 혜택 정리\" --image thumbs_naver/151_marriage_tax2026.png --expect \"현행\" --absent \"폐지 예정\" --absent \"chrome-extension\" --approval approve-b407-naver-edit5-1219  # fp=B4-07:e0ca9f95c09a",
+   "owner": "user",
+   "kind": "approve",
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
