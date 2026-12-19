@@ -59405,6 +59405,61 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "a136-naver-retry-0630",
+   "added": "2026-12-20",
+   "what": "A1-36 네이버 3회차 - 이대리 네이버 게시 4건 종료(추정 06:15~06:30) 뒤 재시도, 겹침 방지",
+   "due": "2026-12-20",
+   "cmd": "python -m studio.batchboard order --id pub1219a136",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "a136-naver-retry-0620",
+   "added": "2026-12-20",
+   "what": "A1-36 네이버 3회차 — 이대리 게시 종료 통지 또는 06:30 이후",
+   "due": "2026-12-20",
+   "cmd": "python -m studio.naverfind --gate A1-36",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "id": "fuel-discovery-0520",
+   "added": "2026-12-20",
+   "what": "글감 1차 출처 발굴 에이전트 결과 확인(docs/source_fuel_discovery_20261220.md)",
+   "due": "2026-12-20",
+   "cmd": "python -m studio.batchboard now --batch tower1026 --what 확인",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "xlink-a136",
+   "added": "2026-12-20",
+   "what": "🔗 A1-36 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code A1-36",
+   "due": "2026-12-20",
+   "cmd": "python studio/blogger.py crosslink --code A1-36",
+   "owner": "claude",
+   "state": "todo",
+   "by": "naver-link",
+   "sid": "c36eea8e"
+  },
+  {
+   "id": "f109-china-visa-stale-1220",
+   "added": "2026-12-20",
+   "what": "F1-09 중국 무비자 글 제목이 2026-12-31까지로 낡음 — 중국 외교부 공지(2026-12-01) 기준 2028-12-31 연장, 신규 글 vs 수정 알림 결정",
+   "due": "2026-12-21",
+   "cmd": "python -m studio.dupcheck 중국 무비자 2028",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
