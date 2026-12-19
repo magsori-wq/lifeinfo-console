@@ -58811,6 +58811,94 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-nwslow-1219",
+   "added": "2026-12-19",
+   "what": "naverwrite 느림 보완 검수",
+   "due": "2026-12-19",
+   "cmd": "python -m unittest tests.test_naverwrite_edit_1219",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "fuel-dbupdate-lane-1220",
+   "added": "2026-12-19",
+   "what": "3. DB 읽기·바뀐내용 후보 길(12-19 15:12 사장님 지시) — 24:00 결과 실측: (가)(나) 후보 건수·대조한 DB 글 수",
+   "due": "2026-12-20",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-nwdiag-1219",
+   "added": "2026-12-19",
+   "what": "ee28d4e7f 진단 커밋 검수",
+   "due": "2026-12-19",
+   "cmd": "git show --stat ee28d4e7f",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "a203-gen-2027-revision",
+   "added": "2026-12-19",
+   "what": "A2-03 생계급여 2026 선정기준(82만556원·207만8316원) → 2027(87만5533원·221만7563원, 7/28 의결 보도자료). 고시(관보) 발령 여부 미확인, A2-13 에 이미 2027 값 있음",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.dupcheck \"기초생활수급자 생계급여 조건 소득인정액 금액 신청 방법 총정리\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석",
+   "sid": "88de804b"
+  },
+  {
+   "id": "verify-update2-1219",
+   "added": "2026-12-19",
+   "what": "A1-28·A2-03 수정안 근거 검수",
+   "due": "2026-12-19",
+   "cmd": "ls docs | grep -i 장학금",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-nwfix-1219",
+   "added": "2026-12-19",
+   "what": "f88454003 naveredit 수정 검수",
+   "due": "2026-12-19",
+   "cmd": "git log --oneline -1 maint/maint1219nwslow",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-govlist-1219",
+   "added": "2026-12-19",
+   "what": "015a0f007(+6c2dc6e20) govlist 검수: 루틴공통절 d30fc29d1 되돌림(글감 루틴 2·4·6 제외 태그 소실)",
+   "due": "2026-12-19",
+   "cmd": "git diff HEAD maint/maint1219govlist -- docs/루틴공통절.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-nwcomp-1219",
+   "added": "2026-12-19",
+   "what": "055802a44 검수",
+   "due": "2026-12-19",
+   "cmd": "git log --oneline -1 maint/maint1219nwslow",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
