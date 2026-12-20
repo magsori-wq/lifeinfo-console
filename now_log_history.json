@@ -61890,7 +61890,102 @@
    "what": "🟧정비 중간보고(실측): engine_html 지연의 직접 원인 = 상황판 build 자체가 느림(프로파일 33.7s: json.load 17s 중 batch.json 34MB를 build 중 10여 회 재파싱·aroma_state 5.5s·affiliate 4.2s·서브프로세스 11회 3.3s). 입력은 입력 크기 문제+PC 부하 겹침: batch.json 34MB(batches 17.7MB)·batch_archive 14MB. 시도한 수리: enginestate 에 batch.json (mtime,size) 읽기 캐시(워크트리 studio/enginestate.py, 미커밋) → 같은 부하에서 36.0→29.7s·27.8→22.7s 뿐(약 6s) — 40s 한도 해소엔 부족, 부하 변동(같은 코드 1회 92.9s)이 더 크다. tick 로그 15:54:04~38(34s)·15:55:07~28(21s) 구간 지연은 build 와 무관한 단계(n3_0)도 동시에 늘어 PC 전체 부하 일치. PC 점검 세션과의 상관은 같은 시각 겹침만 확인(인과 미확인). 다음: 이부장 판단 대기 — (a) 캐시 수리 커밋 (b) batch.json 34MB 슬림화(문서 이관) 별도 지시. 다음 보고 16:20",
    "actor": "정비",
    "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-06 16:15:31",
+   "bid": "maint1206tick",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🟧정비 보고(16:2x): ①캐시 수리 커밋 완료 — ref maint/maint1206tick 2d8e197c4(origin/main 1d0e10694 위, studio/enginestate.py·tests/test_enginestate_bigcache.py·docs/설계안_batchjson_슬림화_20261206.md 3파일). 시험 Ran 19 OK(신규 4+기존 엔진 15, main 데이터 W). 푸시는 이부장 몫(syncorigin). ②슬림화 설계안만 작성(실행 안 함): 기존 batchboard archive 로 확인 끝난 532/627 배치 이관 가능(dry-run 실측), 위험·되돌림·읽는 코드 85파일 기재, 설계도 TK 한 줄·어드바이저 검토 대기. ③PC 점검 상관: 시각 겹침만 확인 — tick 로그 15:54·15:55 지연 구간이 점검 세션 활동 시각(15:5x)과 겹치고 16:11 CPU 73% 하락도 일치하나 인과 증거(프로세스 단위)는 조회 금지라 확인 못 함. 한계: 캐시는 약 6s 절감(부하 변동이 더 큼). 재발방지: 큰 상태파일 읽기 캐시+슬림화 설계안 · 남은 구멍: build 단독 22~30s 로 40s 한도 여유 적음, batch.json 자체 크기. 다음 보고 16:50",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-06 16:16:01",
+   "bid": "followup",
+   "code": "D5-17",
+   "title": "",
+   "owner": "이과장(작업 세션)",
+   "what": "⏸ 네이버 게시 재개(16:1x): 이번엔 다른 오류 — Aside 연결 불가(http://127.0.0.1:21420 Could not connect). 타임아웃이 아니라 Aside 앱이 꺼졌거나 포트가 닫힌 상태로 보임(미확인). 게시 안 나감, 즉시 중단·재시도 안 함. 🙋 이부장: Aside 앱 기동 상태 확인 요청. 도장 소모됨(새로 받아야 함)",
+   "actor": "이과장",
+   "sid": "c36eea8e",
+   "req": "r9c8f28"
+  },
+  {
+   "ts": "2026-12-06 16:19:14",
+   "bid": "followup",
+   "code": "D5-17",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack r9c8f28 — 16:21 풀었다: Aside 일시 단절 — 이부장 직접 측정 connected·openTab 7초, 이과장에 1회 재시도 허가",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r9c8f28"
+  },
+  {
+   "ts": "2026-12-06 16:19:50",
+   "bid": "maint1206tick",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 16:19] 정비 보고(캐시 수리 커밋 2d8e197c4·슬림화 설계안·PC점검 상관 시각겹침만) 접수 · 다음 확인 16:50",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-06 16:21:20",
+   "bid": "pccheck",
+   "code": "",
+   "title": "PC 점검 세션",
+   "owner": "",
+   "what": "✅ 12-06 16:15 임시파일 삭제 끝: %TEMP% 7일 넘은 83,551개 삭제(용량 0.01GB — 아주 작은 파일들) · 사용 중 건너뜀 0 · 7일 이내 142,598개 남음 · Windows\\Temp 0개 · C: 여유 45.5GB · 지금 CPU 81%·대기 0 · 어떤 프로그램이 하루 약 2만 개씩 만드는지 집계 중",
+   "actor": "미상:cf890880",
+   "sid": "cf890880"
+  },
+  {
+   "ts": "2026-12-06 16:22:15",
+   "bid": "followup",
+   "code": "D5-17",
+   "title": "",
+   "owner": "이과장(작업 세션)",
+   "what": "⏸ 네이버 게시 1회 재시도(16:2x, 이부장 16:21 지시): 또 Aside 연결 불가(127.0.0.1:21420). 지시대로 즉시 중단 — Aside 앱 쪽 문제로 보임(이부장 직접 확인은 16:20 정상이었으나 naverwrite 시점엔 불가, 원인 미확인). 🙋 이부장: Aside 앱·naverwrite 가 쓰는 연결 경로 점검 요청. 17:00 안 완결 불가 가능성 큼",
+   "actor": "이과장",
+   "sid": "c36eea8e",
+   "req": "r171504"
+  },
+  {
+   "ts": "2026-12-06 16:26:17",
+   "bid": "followup",
+   "code": "D5-17",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack r171504 — 16:27 풀었다: 이부장 쪽 Aside 핑 8회 연속 정상 확인, 이과장에 한 번 더 재시도·실패 시 step/out 원문 첨부 지시",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r171504"
+  },
+  {
+   "ts": "2026-12-06 16:29:10",
+   "bid": "followup",
+   "code": "D5-17",
+   "title": "",
+   "owner": "이과장(작업 세션)",
+   "what": "⏸ 네이버 게시 재시도(16:3x, 이부장 16:26 지시) 실패 — RESULT 원문: {\"ok\": false, \"step\": \"no-result\", \"out\": \"Error: Could not connect to Aside at http://127.0.0.1:21420. Check the browser and local network permissions.\"} — 지시대로 멈춤. 🙋 이부장: 이 문구로 원인 점검 요청(naverwrite 실행 순간에만 연결 불가)",
+   "actor": "이과장",
+   "sid": "c36eea8e",
+   "req": "r845ad6"
+  },
+  {
+   "ts": "2026-12-06 16:30:02",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "이대리",
+   "what": "SP-007 38R 결과 확인(대전 3:1 울산, 대전 2위 확정) — 12/6 업데이트 박스·제목 교체 결재 카드 aroma-sp007u3-1206 상정(V0 92)",
+   "actor": "이대리",
+   "sid": "de614107"
   }
  ],
- "updated": "2026-12-20 16:03:30"
+ "updated": "2026-12-20 16:30:07"
 }
