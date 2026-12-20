@@ -59802,6 +59802,17 @@
    "state": "todo",
    "by": "미상",
    "sid": ""
+  },
+  {
+   "id": "uscis-address-exempt-mismatch-1220",
+   "added": "2026-12-20",
+   "what": "USCIS 주소신고 면제 문구 불일치: 알림(less than 30 days) vs 매뉴얼 Ch.10 본문(visa waiver visitors 전면 면제) — 12-20 curl 실측",
+   "due": "2027-01-05",
+   "cmd": "curl -sL -A Mozilla/5.0 https://www.uscis.gov/policy-manual/volume-1-part-a-chapter-10 | grep -o 'except A and G visa holders[^.]*'",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석",
+   "sid": "88de804b"
   }
  ]
 }
