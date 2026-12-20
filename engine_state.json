@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20 12:54:54",
+ "at": "2026-12-20 12:58:55",
  "nodes": {
   "draft": [],
   "v0": [],
@@ -9,7 +9,7 @@
    {
     "code": "B5-43",
     "title": "삼성전자 배당 기준일 12월 31일 휴장 — 12월 2",
-    "min": 34,
+    "min": 38,
     "lvl": "red"
    }
   ],
@@ -18,20 +18,19 @@
     "code": "A3-25",
     "title": "생애 첫 연금보험료 신청, 2009년생 부모도 되나 (",
     "left": [
-     "인스타",
      "쓰레드"
     ],
     "ch": {
      "blog": true,
      "naver": true,
-     "insta": false,
+     "insta": true,
      "threads": false
     },
     "who": {
-     "naver": "lee"
+     "naver": "lee",
+     "insta": "lee"
     },
     "plan": {
-     "insta": "lee",
      "threads": "lee"
     },
     "pub": "2026-12-20",
@@ -556,7 +555,7 @@
  },
  "index": {
   "requested": 238,
-  "todo": 82,
+  "todo": 83,
   "indexed": 0
  },
  "limit": {
@@ -589,7 +588,7 @@
   {
    "p": 1,
    "what": "결재 뒤 미발행 B5-43 삼성전자 배당 기준일 12월 31일 휴장 — 12월 2",
-   "min": 34,
+   "min": 38,
    "owner": "이부장"
   },
   {
@@ -993,7 +992,7 @@
    "who": "이과장",
    "state": "현장(진행)",
    "jobs": 13,
-   "last_min": 2,
+   "last_min": 6,
    "cur": "🚀 A3-25 발행 — 생애 첫 연금보험료 신청, 2009년생",
    "lvl": "ok",
    "role": "②처리·④발행 운전"
@@ -1002,7 +1001,7 @@
    "who": "4.세션",
    "state": "대기",
    "jobs": 0,
-   "last_min": 8322,
+   "last_min": 8326,
    "cur": "",
    "lvl": "ok",
    "role": "애드센스 정비"
@@ -1043,7 +1042,7 @@
    "who": "이과장",
    "state": "현장(진행)",
    "jobs": 13,
-   "last_min": 2,
+   "last_min": 6,
    "cur": "🚀 A3-25 발행 — 생애 첫 연금보험료 신청, 2009년생",
    "lvl": "ok"
   },
@@ -1051,7 +1050,7 @@
    "who": "3.세션",
    "state": "대기(상시 업무만)",
    "jobs": 1,
-   "last_min": 40,
+   "last_min": 44,
    "cur": "⛽ 3. 글감 연료 공급 상시(재고 하한 미만 시)",
    "lvl": "ok"
   },
@@ -1059,7 +1058,7 @@
    "who": "4.세션",
    "state": "대기",
    "jobs": 0,
-   "last_min": 8322,
+   "last_min": 8326,
    "cur": "",
    "lvl": "ok"
   },
@@ -1067,7 +1066,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 149,
+   "last_min": 153,
    "cur": "[이부장 접수 10:25] 이대리 12-17 다시쓰기 3일 성",
    "lvl": "ok"
   },
@@ -1523,6 +1522,13 @@
      "who": ""
     },
     {
+     "code": "A3-25",
+     "title": "생애 첫 연금보험료 신청, 2009년생 부모도 되나 (",
+     "url": "https://www.instagram.com/magsori8975/p/DhJ_MEnJHY3/",
+     "at": "2026-12-20",
+     "who": "lee"
+    },
+    {
      "code": "A1-35",
      "title": "지방 국립대 등록금 전액, 2027 신입생 1월 7일까",
      "url": "https://www.instagram.com/magsori8975/p/DhH_BSmEdmq/",
@@ -1664,10 +1670,6 @@
     }
    ],
    "wait": [
-    {
-     "code": "A3-25",
-     "title": "생애 첫 연금보험료 신청, 2009년생 부모도 되나 ("
-    },
     {
      "code": "D1-37",
      "title": "병역판정검사 본인선택, 1월 7일 10시 2008년생 "
@@ -2032,6 +2034,13 @@
    "at": "",
    "src": "DB osmu_at(날짜뿐)",
    "who": ""
+  },
+  {
+   "code": "A3-25",
+   "stage": "insta",
+   "at": "",
+   "src": "DB osmu_at(날짜뿐)",
+   "who": "lee"
   }
  ],
  "approvals": [
@@ -2347,13 +2356,13 @@
  },
  "exec_error": "",
  "reflect": {
-  "state": "stale",
+  "state": "bad",
   "ok": 4,
-  "stale": 1,
-  "bad": 0,
-  "na": 2,
-  "at": "2026-12-20 03:50:42",
-  "age_min": 4
+  "stale": 2,
+  "bad": 1,
+  "na": 0,
+  "at": "2026-12-20 12:58:59",
+  "age_min": 0
  },
  "design_signals": [
   "ALERT_CLASS",
@@ -2468,7 +2477,7 @@
  "fired": [
   {
    "day": "2026-12-20",
-   "total": 126,
+   "total": 130,
    "kinds": [
     [
      "ASIDE_ALERT",
@@ -2487,15 +2496,15 @@
      12
     ],
     [
+     "REPORT_UNACKED",
+     8
+    ],
+    [
      "NEW_BOSS_ITEM",
      7
     ],
     [
      "CONFIRM_BACKLOG",
-     6
-    ],
-    [
-     "REPORT_UNACKED",
      6
     ],
     [
