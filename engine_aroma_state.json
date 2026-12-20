@@ -1,7 +1,24 @@
 {
- "at": "2026-12-20 23:42:00",
+ "at": "2026-12-20 23:42:45",
  "errors": [],
  "rows": [
+  {
+   "code": "AM-BO-037",
+   "approvals": [
+    {
+     "id": "aroma-am-bo-037-approve-1221",
+     "state": "todo",
+     "kind": "approve",
+     "at": "2026-12-20"
+    }
+   ],
+   "title": "seg1",
+   "last_file_at": "2026-12-20 23:39",
+   "stage": "boss_wait",
+   "label": "결재 대기",
+   "detail": "aroma-am-bo-037-approve-1221",
+   "no_preview": false
+  },
   {
    "code": "AM-DG-043",
    "approvals": [
@@ -52,15 +69,6 @@
    "label": "결재 대기",
    "detail": "aroma-am-sp-050-approve-1221",
    "no_preview": false
-  },
-  {
-   "code": "AM-BO-037",
-   "approvals": [],
-   "title": "seg1",
-   "last_file_at": "2026-12-20 23:39",
-   "stage": "draft",
-   "label": "초안",
-   "detail": "8개 파일"
   }
  ],
  "old_inflight": [],
@@ -467,7 +475,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-20 23:41:54",
+   "last_at": "2026-12-20 23:42:25",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -541,22 +549,21 @@
   "who": "이대리",
   "state": "대기",
   "jobs": 0,
-  "last_min": 318,
+  "last_min": 319,
   "cur": "[이부장 접수 18:23] 이대리 18:20 대기 보고(할 일",
   "lvl": "ok"
  },
  "open_requests": [],
  "nodes": {
-  "draft": [
+  "draft": [],
+  "v0": [],
+  "boss": [
    {
     "code": "AM-BO-037",
     "title": "seg1",
     "min": 3,
     "lvl": "ok"
-   }
-  ],
-  "v0": [],
-  "boss": [
+   },
    {
     "code": "AM-DG-043",
     "title": "카카오톡업데이트조용히",
@@ -1503,7 +1510,7 @@
   "today": "2026-12-20",
   "done_today": 4,
   "published_today": 4,
-  "boss_wait": 4,
+  "boss_wait": 5,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1527,7 +1534,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 318,
+   "last_min": 319,
    "cur": "[이부장 접수 18:23] 이대리 18:20 대기 보고(할 일",
    "lvl": "ok"
   },
@@ -1542,7 +1549,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 318,
+   "last_min": 319,
    "cur": "[이부장 접수 18:23] 이대리 18:20 대기 보고(할 일",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1563,7 +1570,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 4건"
+   "state": "결재 대기 5건"
   }
  ],
  "suppliers": [
@@ -1631,14 +1638,33 @@
    "what": "【권고】AM-PE-043 어벤져스 둠스데이 관객수 220만, 듄3 42만, 한 회당 관객은 몇 명? 승인(공연·연예·영화·홈판형) 【근거】KOB",
    "by": "이대리",
    "waited": ""
+  },
+  {
+   "kind": "aroma",
+   "id": "aroma-am-bo-037-approve-1221",
+   "what": "【권고】AM-BO-037 너의 그라운드 방영일 12월 25일, 1회 놓치면 재방송은 언제일까? 승인(방송·OTT·검색형) 【근거】MBC 프로그램",
+   "by": "이대리",
+   "waited": ""
   }
  ],
  "edits": [],
  "today_events": [
   {
+   "code": "AM-BO-037",
+   "stage": "proc",
+   "at": "2026-12-20 23:39:14",
+   "src": "파일 수정 시각"
+  },
+  {
    "code": "AM-SP-050",
    "stage": "proc",
    "at": "2026-12-20 23:35:55",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-SP-048",
+   "stage": "proc",
+   "at": "2026-12-20 04:51:14",
    "src": "파일 수정 시각"
   },
   {
@@ -1648,15 +1674,15 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-SP-049",
+   "code": "AM-PE-043",
    "stage": "proc",
-   "at": "2026-12-20 00:07:18",
+   "at": "2026-12-20 23:36:00",
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-SP-048",
+   "code": "AM-PE-042",
    "stage": "proc",
-   "at": "2026-12-20 04:51:14",
+   "at": "2026-12-20 00:09:43",
    "src": "파일 수정 시각"
   },
   {
@@ -1672,21 +1698,9 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-PE-043",
+   "code": "AM-SP-049",
    "stage": "proc",
-   "at": "2026-12-20 23:36:00",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-BO-037",
-   "stage": "proc",
-   "at": "2026-12-20 23:39:14",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-PE-042",
-   "stage": "proc",
-   "at": "2026-12-20 00:09:43",
+   "at": "2026-12-20 00:07:18",
    "src": "파일 수정 시각"
   },
   {
@@ -1777,7 +1791,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-20 23:41:54",
+     "chip": "2026-12-20 23:42:25",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
