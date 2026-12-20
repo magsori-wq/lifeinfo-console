@@ -1593,6 +1593,18 @@
      "run_at": "2026-12-20 21:14",
      "at": "2026-12-20 21:14",
      "actor": "미상:3baad53f"
+    },
+    {
+     "code": "lifeinfo-nightly-verify-1220",
+     "title": "lifeinfo-nightly-verify (E)",
+     "state": "done",
+     "note": "야간검증 12-20: B4-06 종부세 본문 읽음(200) · 공식 대조 1회 실패→미결(수치 미확정, 본문 미수정) · 보강 배치 없음→2b 건너뜀 · selfcheck 백그라운드 미완",
+     "auto_daily": true,
+     "base_code": "lifeinfo-nightly-verify",
+     "date": "2026-12-20",
+     "run_at": "2026-12-20 22:42",
+     "at": "2026-12-20 22:42",
+     "actor": "미상:86166a70"
     }
    ],
    "order": "🔴 07:53 이부장 — [이부장 07:55] 8-lifeinfo-issue-product-1218 막힘 30분 경과 → 지시서로 넘김: 풀리는 조건 = 사장님 토스 비즈니스 Aside 재로그인(watch toss-aside-login-1217)+토스 OPENAPI 권한(결재 toss-openapi-unauthorized-1126). 그 전까지 루틴 8·9 는 후보 0·게시 없음으로 보고만(우회 금지). 로그인 뒤 다음 회차(루틴9 15:00)에서 재개. =====\n🔴 18:18 이부장 — [이부장 12-14 18:19] 루틴1(메일 점검): 구글 Search Console·AdSense 메일은 새 것이 있으면 제목·판정 결과 한 줄을 보고에 반드시 넣고, 없으면 「0건」이라 적는다. (4. 제안) =====\n🔴 14:31 이부장 — [이부장 12-04 14:32 → 루틴9(15:00)] 14:21 덧붙임의 보고 경로 정정 — issueprod 배치는 없습니다. 나머지 내용은 그대로입니다.\n■ 보고 경로: python -m studio.batchboard now --batch routinelog --step 1 --what \"<20261203-2 게시 결과>\"\n■ 막히면: 같은 명령에 「🙋 이부장 요청: <무엇>」. 우회하지 않습니다. =====\n🔴 14:20 이부장 — [이부장 12-04 14:21 → 루틴9(15:00)] 오늘 쓰레드 단독 상품글은 20261203-2 (쟈니베어 군인핫팩 10개) 1건\n■ 카드 준비됨(14:18 이과장): insta/thread/thread_solo_20261203-2_hotpack.png · threadsdraft --solo 통과(표시·승인·첨부 ✅). 결재 solo-20261203-2 승인됨.\n■ 게시 조건·방법은 루틴9 SKILL.md 그대로(하루 1건 · 기게시 아님 · 대가성 문구 맨 앞 · 게시 뒤 og:image 가 profile_pic 이면 완료 처리 금지). 오늘 이미 단독글이 나갔으면 올리지 않습니다.\n■ 다른 미게시 승인분(소갈비탕·감자탕·크리스마스 트리)은 오늘 올리지 않습니다.\n■ 보고 경로: python -m studio.batchboard now --batch issueprod --step 1 --what \"<결과>\"\n■ 막히면: 같은 명령에 「🙋 이부장 요청: <무엇>」. 우회하지 않습니다. =====\n🔴 00:01 이부장 — [이부장 12-04 00:0x → 루틴6(lifeinfo-daily-publish, C·D·E)]\n■ 근거: 점검 모니터 「LANE_IDLE C·D·E 마지막 제안 2026-11-30, 3일째 0건」. 12-03 04:51 루틴6 보고의 막힌 경로 2개를 아래처럼 풉니다.\n■ 무엇·어떻게 (이번 회차: 추천 1 + C·D·E 칸 후보 1건씩)\n - 발행대기 큐에 이미 있는 글(C1-25 등)은 추천으로 치지 않습니다. 새 글감으로 추천을 냅니다.\n - 코드가 3.의 보류 줄(D5-17)과 겹치면 포기하지 말고 같은 중분류의 비어 있는 다음 번호를 씁니다(lifeinfo_db·topicprop 에서 확인).\n - 원문은 docs/출입처_건강방송_20261110.md · docs/출입처_경제디지털_20261110.md 에서 직접 조회하고, curl 이 막히면 Aside 읽기 → deepread 순으로 갑니다. 못 닿은 칸은 막힌 경로를 적습니다.\n - 확인 못 한 수치는 넣지 않습니다. 24:00 전에 topicprop add.\n■ 보고 경로: python -m studio.batchboard mark --id routinelog --code lifeinfo-daily-publish --state done --note \"<칸별 코드 / 못 채운 칸과 이유>\"\n■ 막히면: --state blocked 로 mark 하고 「🙋 이부장 요청: <무엇>」. =====\n🔴 21:27 이부장 — [이부장 21:2x] 막힌 경로 해소 — korea.kr 정책뉴스·보도자료 JS 목록·nhis·kdca·mfds·mohw 목록은 이제 python -m studio.govlist --src korea_press|korea_policy|mohw|mfds|nhis|kdca --days 3 로 읽힌다(이부장 21:2x 6개 출처 전부 실측 목록 반환). 글감 루틴 2·4·6 은 다음 회차부터 목록 단계에서 govlist 를 먼저 쓰고, 원문이 안 열릴 때만 Aside→deepread. 11-28~30 미달분(F·엔터·G·H·C·D·E 칸)은 3.(fuel1030)이 오늘 24:00 전 메우는 중 — D3-16·H1-49·D3-19 등록됨. =====\n🔴 05:30 이부장 — [이부장 05:35 · 👤 사장님 직접 지시 「루틴2 재조사 시켜! 분명 빈손보고 없다고 했을 텐데!」] 루틴2(lifeinfo-daily-topics) 지금 재실행. 11-27 회차는 추천 1(A2-36)·후보 0(탈락 4)으로 끝났는데, 재고가 하한(3) 밑이라 후보를 비워 두면 안 된다(CLAUDE.md 「재고 하한 밑이면 빈손 금지」). 이번 회차: A·B 레인에서 추천+후보 최소 2편 topicprop add(근거 3중 2·1차 출처·dupcheck). 새 공지가 없으면 넓힌다: 12월 시행·마감 확정(연말정산 간소화·12-1 시행 제도·난방비·근로장려금 등)·기존 인기 글 후속. 3.(fuel1030)도 같은 시각에 조사 중이니 topicprop table 로 겹치는지 먼저 본다. 못 채우면 버린 이유를 표로 보고. =====\n📮 routinelog — 예약 루틴 1~9 공통 지시서 (이부장 10-18 갱신)\n\n━━━ 무엇을 ━━━\n  각 루틴은 자기 SKILL.md 대로 실행하고, 끝나면 이 배치에 보고한다(batchboard mark --id routinelog ...). 빈손도 한 줄 보고.\n\n━━━ 어떻게 (10-18 루틴 재점검 반영 — docs/루틴재점검_20261018.md) ━━━\n  ① 시작 전 「🧠 직전 회차 읽기」: 자기 루틴 최근 3회 note · python -m studio.watch list --all 의 done(사장님이 이미 결정한 것) · dupcheck/DB 제목 grep 을 대조한다. 같은 후보·같은 알림을 다시 올리지 않는다.\n  ② 글감·상품 루틴(2·4·6·8·9)은 「🔎 발굴 출발점」부터: korea.kr 정책뉴스·보도자료 목록(curl) · 담당 기관 공지 · python -m studio.kwgap.\n  ③ 1차 출처 '시도' = 웹검색 1번이 아니다. 공식 도메인을 직접 조회(메인→메뉴 따라가기)하고, 그래도 안 되면 source 에이전트에 맡긴다. 「1회 실패면 멈춤」은 본문 수치 규칙이지 글감 발굴을 접는 규칙이 아니다.\n  ④ 추천은 관심 근거(실검색어·유입검색어·지금 찾을 이유) 셋 중 둘 이상일 때만. 할당은 없다 — 다 재고도 없으면 무엇을 재서 왜 버렸는지 적고 빈손.\n\n━━━ 보고 경로 ━━━\n  끝냄: python -m studio.batchboard mark --id routinelog --code <루틴폴더명-MMDD> --state done --note \"<실측 한 줄>\"\n  문제: python -m studio.batchboard now --batch routinelog --step 1 --what \"<무엇이 왜 막혔나>\"\n\n━━━ 막히면 ━━━\n  사장님 손이 필요하면 python -m studio.watch add --id <id> --owner user --due <날짜> --what \"<무엇>\" --cmd \"<명령>\" 로 결재함에 올리고 끝낸다. 라이브 본문은 손대지 않는다(보고까지).",
@@ -29415,17 +29427,37 @@
    ]
   }
  },
- "updated": "2026-12-20 21:28:23",
+ "updated": "2026-12-20 22:44:20",
  "current": {
-  "batch": "fuel1030",
+  "batch": "chkmon",
   "code": "",
   "title": "",
-  "step": 11,
-  "what": "21:15 이부장 접수 확인 — 한도절약(사장님 15:29) 중이라 새 조사 보류. 해제되면 이부장이 지시서로 보낸다는 답을 받았다(답장 불필요). 지금 열린 것: 엔터·G·H 칸 후보 0 — 부족분 요청 접수됨. 이 세션은 지시서가 올 때까지 새 발굴을 시작하지 않는다. 등록 완료 건(H1-61·G1-19·F1-25)은 이부장 선별 대기. 보류 중 막힌 경로: B2-36(조특법 예탁금 이자, 시행령 목록 미확인)은 1219 줄이 skip 이라 등록 거부.",
-  "since": "14:37",
-  "since_at": "2026-12-01 14:37:53"
+  "step": 1,
+  "what": "🙋 이부장 요청: [점검모니터] 🔴5 🔵12 🟡30 — 즉시: V0 지연 H1-60 흑백요리사 시즌3 1월 5일 공개 — 이번엔 식당 4인; 이대리 요청 정체 idle; 막힌 항목 routinelog/lifeinfo-daily-publish-1220 · lifeinfo-daily-publish (F) — 사유: 1월 이동통신·전기·가스 공식 근거를; 막힌 항목 routinelog/lifeinfo-daily-topics-1220 · lifeinfo-daily-topics (B) — 사유: 5-43_20261220.md · doc 외…",
+  "since": "14:39",
+  "since_at": "2026-12-01 14:39:13"
  },
  "log": [
+  {
+   "t": "22:44:20",
+   "text": "✔ 이부장 접수 routinelog",
+   "actor": "이부장"
+  },
+  {
+   "t": "22:42:06",
+   "text": "✅ lifeinfo-nightly-verify-1220 완료 — lifeinfo-nightly-verify (E)",
+   "actor": "미상:86166a70"
+  },
+  {
+   "t": "22:34:35",
+   "text": "✔ 이부장 ack r7890e5",
+   "actor": "이부장"
+  },
+  {
+   "t": "22:33:30",
+   "text": "▶   — 1/7단계 · 🙋 이부장 요청: [점검모니터] 🔴5 🔵12 🟡30 — 즉시: V0 지연 H1-60 흑백요리사 시즌3 1월 5일 공개 — 이번엔 식당 4인; 이대리 요청 정체 idle; 막힌 항목 routinelog/lifeinfo-daily-publish-1220 · lifeinfo-daily-publish (F) — 사유: 1월 이동통신·전기·가스 공식 근거를; 막힌 항목 routinelog/lifeinfo-daily-topics-1220 · lifeinfo-daily-topics (B) — 사유: 5-43_20261220.md · doc 외…",
+   "actor": "사람"
+  },
   {
    "t": "21:28:23",
    "text": "⚪ lifeinfo-travel-prep-1219 판정완료·해당없음 — lifeinfo-travel-prep (D)",
@@ -29605,26 +29637,6 @@
    "t": "17:09:47",
    "text": "📄 draft1220b518 지시서 덧붙임(2026-12-20 17:09:47)",
    "actor": "이부장"
-  },
-  {
-   "t": "17:08:13",
-   "text": "🔧 미결 항목 자동 생성: C1-28-seodesc",
-   "actor": "이과장"
-  },
-  {
-   "t": "17:06:43",
-   "text": "✅ daily-email-briefing-1220 완료 — daily-email-briefing (A)",
-   "actor": "미상:82d8876f"
-  },
-  {
-   "t": "17:04:50",
-   "text": "✔ 이부장 ack r676411",
-   "actor": "이부장"
-  },
-  {
-   "t": "17:04:23",
-   "text": "▶   — 1/7단계 · 🙋 이부장 요청: [점검모니터] 🔴4 🔵11 🟡35 — 즉시: V0 지연 H1-60 흑백요리사 시즌3 1월 5일 공개 — 이번엔 식당 4인; 막힌 항목 routinelog/lifeinfo-travel-prep-1219 · lifeinfo-travel-prep (D) — 사유: (여행) 1편 · 엔터칸(방송·연예) 1편 ; 막힌 항목 routinelog/lifeinfo-daily-publish-1220 · lifeinfo-daily-publish (F) — 사유: 1월 이동통신·전기·가스 공식 근거를; 막힌 항목 routinelog…",
-   "actor": "사람"
   }
  ],
  "currents": {
@@ -30083,7 +30095,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "🙋 이부장 요청: [점검모니터] 🔴6 🔵12 🟡32 — 즉시: V0 지연 H1-60 흑백요리사 시즌3 1월 5일 공개 — 이번엔 식당 4인; 반영 어긋남 · 화면 생성물 신선도; 막힌 항목 routinelog/lifeinfo-travel-prep-1219 · lifeinfo-travel-prep (D) — 사유: (여행) 1편 · 엔터칸(방송·연예) 1편 ; 막힌 항목 routinelog/lifeinfo-daily-publish-1220 · lifeinfo-daily-publish (F) — 사유: 1월 이동통신·전기·가스 공식 …",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴5 🔵12 🟡30 — 즉시: V0 지연 H1-60 흑백요리사 시즌3 1월 5일 공개 — 이번엔 식당 4인; 이대리 요청 정체 idle; 막힌 항목 routinelog/lifeinfo-daily-publish-1220 · lifeinfo-daily-publish (F) — 사유: 1월 이동통신·전기·가스 공식 근거를; 막힌 항목 routinelog/lifeinfo-daily-topics-1220 · lifeinfo-daily-topics (B) — 사유: 5-43_20261220.md · doc 외…",
    "since": "14:39",
    "since_at": "2026-12-01 14:39:13"
   },
@@ -35890,78 +35902,6 @@
   }
  ],
  "now_log": [
-  {
-   "ts": "2026-12-06 21:52:20",
-   "bid": "aroma",
-   "code": "",
-   "title": "",
-   "owner": "이대리",
-   "what": "⏸ 대기 — 이부장 문의 idaeri-1206-215130 회신·종결. 사장님 결재 2건(aroma-sp007u3-1206, aroma-sp032u3-1206) 대기, 라이브 수정 없음",
-   "actor": "이대리",
-   "sid": "de614107",
-   "req": "r6e338f"
-  },
-  {
-   "ts": "2026-12-06 22:07:36",
-   "bid": "aroma",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "[이부장 접수 22:07] 이부장 문의 idaeri-1206-215130 회신·종결 보고(결재 2건 대기, 라이브 수정 없음) · 다음 확인 결재 승인 시 이대리 게시 — 이부장은 조언만",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-06 22:09:12",
-   "bid": "maint1206tick",
-   "code": "",
-   "title": "",
-   "owner": "정비",
-   "what": "🟧정비 합본 C 3차 정정 완료 — maint/maint1206comb = beb42a736a6449b16ecd3656968f504baccfe5da (170fbffa4 위 1커밋, 4파일 +80/-13). (1) S5 공유 시작 표식(share_started·share_at 저장)을 잠금 획득 뒤 _repl 호출 직전으로 이동 → Busy 면 불변, 시험명 test_s5_busy_keeps_share_not_started(Busy 후 share_started·verdict 불변·S5/C 재시도 가능) + test_s5_marks_share_started_after_lock(repl 직전 저장 확인). (2) S6 간격 검사를 잠금 안으로, 최신 state 재로드 후 판정 — 시험 test_s6_gap_checked_with_fresh_state_inside_lock. (3) 설계안 4절 「호출당 120초→단계별 30초」→ 코드 TIMEOUT 값(S0 40·S1 60·S2 45·S3 40·S4 30·S5 45·S6 50·ST 20·C 110)으로, 명령 목록 S6 줄에 30초 간격·same 2회 연속 규칙 추가. 설계도 IG-S 도 보정. 시험 Ran 49 OK · enginemap 🔴0 rc0. verify 재검수 대기.",
-   "actor": "정비",
-   "sid": "330b96b0"
-  },
-  {
-   "ts": "2026-12-06 22:25:32",
-   "bid": "maint1206tick",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "[이부장 접수 22:25] 합본 C 3차 정정 완료 보고(beb42a736 · S5 Busy 표식·S6 간격 잠금 안·설계안 문구 · Ran 49 OK) 접수 · 다음 확인 verify 재검수 → ✅면 병합·푸시 → 이과장 S0→C(공유 없음) 시험 지시",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-06 22:34:42",
-   "bid": "followup",
-   "code": "D5-17",
-   "title": "",
-   "owner": "이과장(작업 세션)",
-   "what": "🟦 이과장 22:35 D5-17 합본 C 시험(공유 없음) 결과: verdict=stopped-before-share ✅ 끊김 없음 · 전체 78.5초(repl 한도 120초 안) · STEP 누적ms: 열기 8.0초·메뉴 60.0초(주 병목, 이전 S1 은 20초)·가져오기 60.7·첨부 61.2·다이얼로그 63.0·다음0 69.4·다음1 73.2·캡션 75.8·공유 ref 확보 75.9·종료 76.1 · 캡션 606자 일치(블로그·네이버 URL 포함) · media=4(첨부 3장인데 4 — 확인 필요, 이전 S1 의 preview 0 과 달리 이번엔 편집까지 도달) · 출력 시각은 종료 후 일괄(각 줄 [77.9s]) 이라 실시간 아님 — 끊기면 어디까지 갔는지 안 남을 수 있음 · 시험 뒤 인스타 탭 0개 · S6 = same(그리드 최상단 DgmCMQ5kUTM 불변, 게시 안 됨) · --share 안 씀 · 도장 소진. 🙋 이부장: media=4 의미 확인과 --share 실게시 지시 여부 판단 요청(실게시는 새 도장 필요)",
-   "actor": "이과장",
-   "sid": "c36eea8e"
-  },
-  {
-   "ts": "2026-12-06 22:42:02",
-   "bid": "followup",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "[이부장 접수 22:42] D5-17 합본 C 시험(공유 없음) 보고: stopped-before-share·78.5초·media=4 확인 요청 · 다음 확인 정비 media 진단·메뉴 병목 수정 → verify → 병합 → 이과장 재시험 → --share 지시",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-06 22:42:28",
-   "bid": "followup",
-   "code": "D5-17",
-   "title": "",
-   "owner": "이과장(작업 세션)",
-   "what": "⏸ 대기 — 합본 C media 진단 수정 기다림 (새 해시 지시 전까지 D5-17 인스타 시험·게시 재실행 안 함)",
-   "actor": "이과장",
-   "sid": "c36eea8e",
-   "req": "re3b3dd"
-  },
   {
    "ts": "2026-12-06 22:45:18",
    "bid": "maint1206tick",
@@ -74167,6 +74107,38 @@
    "actor": "이부장",
    "sid": "a7dca46f",
    "ack": "raa04d9"
+  },
+  {
+   "ts": "2026-12-20 22:33:29",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴5 🔵12 🟡30 — 즉시: V0 지연 H1-60 흑백요리사 시즌3 1월 5일 공개 — 이번엔 식당 4인; 이대리 요청 정체 idle; 막힌 항목 routinelog/lifeinfo-daily-publish-1220 · lifeinfo-daily-publish (F) — 사유: 1월 이동통신·전기·가스 공식 근거를; 막힌 항목 routinelog/lifeinfo-daily-topics-1220 · lifeinfo-daily-topics (B) — 사유: 5-43_20261220.md · doc 외…",
+   "actor": "사람",
+   "sid": "",
+   "req": "r7890e5"
+  },
+  {
+   "ts": "2026-12-20 22:34:35",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack r7890e5 — 22:35 cc298e6c 처리: 조치 기록 없는 신규 0건 확인(이대리 idle 항목은 18:20 대기 보고로 사유 확인·문의 보류, 나머지 기존 조치 유지: 한도절약·4. 미기동·사장님 결재 대기)",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r7890e5"
+  },
+  {
+   "ts": "2026-12-20 22:44:20",
+   "bid": "routinelog",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 22:44] lifeinfo-nightly-verify-1220 야간검증 보고(B4-06 종부세 본문 200, 공식 대조 1회 실패→수치 미확정·본문 미수정, selfcheck 백그라운드 미완) · 다음 확인 23:00",
+   "actor": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
