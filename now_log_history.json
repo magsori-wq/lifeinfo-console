@@ -63098,7 +63098,68 @@
    "actor": "이과장",
    "sid": "c36eea8e",
    "req": "re3b3dd"
+  },
+  {
+   "ts": "2026-12-06 22:45:18",
+   "bid": "maint1206tick",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🟧정비 22:41 덧붙임 반영 — 새 브랜치 maint/maint1206comb4 = 8153aec02b5d23f8897ddf90ac243df85f03031b (beb42a736=현 main 위 1커밋, 4파일 +63/-13). (1) media=4: 대화창 미디어마다 diag 줄(태그·가로x세로·alt 앞20자·src 호스트만, 주소전체 없음) + STEP C7d media-big=N expect=M(가로300 이상 고유 개수·기대=사진 수 인자) · --share 인데 N≠M 이면 ERR MEDIA_MISMATCH 로 공유 전 정지(stopped, --no-media-check 해제) · evaluate 불가 시 기존 0 규칙. ⚠️ 가로300 판정은 추측 휴리스틱 — 이과장이 먼저 공유 없이 돌려 diag·media-big 이 3 인지 확인 후 --share. (2) 메뉴 60초: 코드의 대기 상한 합 24초라 코드만으론 원인 확정 불가(탭 열기·클릭 호출 시간 혼재) → 대기별 WAIT <이름> ok|TIMEOUT <ms> 줄 + C1b·C2a 표지 추가, 다음 시험에서 가림. (3) 출력 일괄 도착: aside repl --help 에 스트림 옵션 없음(실측) → 즉시 출력 방법 없음, 불명 규칙이 안전 보장 — 설계안·설계도에 기록. 라이브 시험 없음(순수·문자열·모의만). 시험 Ran 53 OK · node --check(공유/비공유) 통과 · enginemap 🔴0 rc0. verify 대기.",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-06 22:46:31",
+   "bid": "maint1206tick",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 22:46] 합본 C 시험 결과 반영 보고(8153aec02: media 진단 줄·MEDIA_MISMATCH·WAIT 진단) · 다음 확인 verify 검수 → ✅면 병합·푸시 → 이과장 공유 없이 재시험 지시",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-06 22:54:28",
+   "bid": "followup",
+   "code": "D5-17",
+   "title": "",
+   "owner": "이과장(작업 세션)",
+   "what": "⏸ 🟦 이과장 22:56 D5-17 합본 C 재시험(8153aec02) 못 돌림 — 거부: 「S0 → ⛔ 이미 끝난 게시다(verdict=same) — 다시 시작할 수 없다. 게시 기록: python -m studio.insta_post」. 원인: 22:35 시험 뒤 S6 이 same 으로 state.json 을 끝난 게시로 닫아 S0 재시작을 막음(현 steps: S0·C·ST·S6, 도구에 reset 옵션 없음). --legacy·--force·state.json 수동수정 안 함(지시). 인스타는 게시 안 됨(그리드 불변). 🙋 이부장: 공유 없는 시험·게시 재시작이 가능하도록 S6 same(미게시) 뒤 state 를 재시작 허용 상태로 두는 수정(정비) 또는 정식 초기화 명령 지시 요청",
+   "actor": "이과장",
+   "sid": "c36eea8e",
+   "req": "r7eb30e"
+  },
+  {
+   "ts": "2026-12-06 22:58:51",
+   "bid": "followup",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 22:58] D5-17 합본 C 재시험 불가 보고(S6 same 이 STOPPED 를 덮어써 S0 영구 거부) · 다음 확인 정비 S6 덮어쓰기 수정 → verify → 병합 → 이과장 재시험",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-06 23:02:43",
+   "bid": "maint1206tick",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "[정비] 합본 C S6 덮어쓰기 버그 수정 완료 — 브랜치 maint/maint1206comb5 해시 563ba6873198767e07166f7a3fb9d863e46956be (origin/main 8153aec02 기준·LF/CRLF 유지). 설계도(IG-S)·설계안 먼저, 코드는 정지·무표식 코드의 S6 same/불명이 표식을 덮어쓰지 않고(posted 만 닫음) 「게시 안 됨 — 재시작 가능」 출력, 옛 same+끝남 상태는 공유 시작 표식 없으면 restartable 로 읽어 state.json 손편집 없이 S0·C 열림(D5-17). 시험 tests.test_igstep Ran 58 OK(신규 5: 정지→same 유지·S0/C 허용, 정지→불명 유지, 정지→posted 거부, 무표식 same 미종결, 옛 same+끝남 재시작·공유시작은 거부). 불명→same 2회 풀림 기존 시험 통과. enginemap rc 0. 다음: 이부장 verify·병합 → 이과장 D5-17 S0→C(공유 없이) 재시험.",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-06 23:13:14",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "이대리",
+   "what": "야간 글감 0/4 — 결재 상정 0건. 방송 검색형 1(BO-A 크로스 2 12/25, 공식 보도자료 확인, 수치 미사용)·공연 3·디지털 3·스포츠 2(KBO FA·KOVO 올스타 — kovo/KBO 공식 페이지가 curl 로 본문 없음 → Aside 필요). 방송 홈판 후보 탈락(두번째 시그널 magsori H1-54 겹침 🟡 0.47). 후보기록 analysis/후보기록_20261206_2310.md, 자가점검 routine10_check 통과 필요 — 🙋 이대리: 다음 회차 Aside 로 KBO FA 명단·KOVO 올스타 팬투표·MBC 가요대제전 라인업 읽기 필요(사장님 결정 아님)",
+   "actor": "미상:1d4eed98",
+   "sid": "1d4eed98"
   }
  ],
- "updated": "2026-12-20 22:44:20"
+ "updated": "2026-12-20 23:13:23"
 }
