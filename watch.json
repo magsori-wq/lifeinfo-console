@@ -59633,6 +59633,39 @@
    "state": "todo",
    "by": "미상",
    "sid": ""
+  },
+  {
+   "id": "b543-krx-holiday-source-1220",
+   "added": "2026-12-20",
+   "what": "B5-43 V0 필수 고칠 곳: KRX 12/31 휴장·1/4 개장 공식 근거 확보 → fixer 반영 → verify → v0check pass",
+   "due": "2026-12-20",
+   "cmd": "ls docs/source_B5-43_휴장일_20261220.md",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "h158-a503-refresh-1220",
+   "added": "2026-12-20",
+   "what": "구직촉진수당 월 65만 원 2027-01 시행 확정(고용노동부 12-17 보도자료 news_seq=20433, docs/source_A칸_발굴_20261220.md 2-1) — 기존 H1-58(시행일 미정)·A5-03(60만 원) 갱신 검토: dry-run→미리보기→사장님 go",
+   "due": "2026-12-22",
+   "cmd": "python -m studio.dupcheck '구직촉진수당 65만 원'",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "fix-b543v0-1220",
+   "added": "2026-12-20",
+   "what": "B5-43 초안 V0 지적 3건 반영(KRX 휴장일 직접확인 반영·출처파일 12/28 갱신·4,601원 참고계산 389,245원) + 12/24 결제일 12/29 정정. heading/layout/bodydup 통과. 남은 것: 이부장 V0 재검사·도장, 글감제안 제목 12/29 정정",
+   "due": "2026-12-21",
+   "cmd": "python -m studio.bodydup --file 삼성전자배당기준일12월31일휴장_글_HTML.txt --code B5-43 --live",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
