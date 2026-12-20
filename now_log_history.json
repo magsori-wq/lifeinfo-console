@@ -62016,7 +62016,47 @@
    "what": "🟧정비 착수(16:4x): naverwrite 'Could not connect to Aside' 원인 가르기 — naverwrite.py 본 실행 subprocess 읽기부터(게시·탭 조작 없음). 다음 보고 17:00",
    "actor": "정비",
    "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-06 16:39:47",
+   "bid": "maint1206tick",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 16:39] 정비 착수(naverwrite 연결 불가 원인 가르기) 접수 · 다음 확인 17:00",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-06 16:40:07",
+   "bid": "maint1206tick",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🟧정비 보고(16:5x): naverwrite 'Could not connect' 원인 가르기 — 확정 못 함, 후보 좁힘. [배제·실측] ①인자 크기·인용: 실제 형태 JS 20.5KB(따옴표·역슬래시·개행 포함, 실행은 if(false) 로 막음)를 인자·--file 둘 다 NW_PING_REAL 정상 · 12~31KB 패딩 정상 · 40KB 는 WinError 206(다른 오류 — 이번 증상 아님) ②핑·daemon: 16:4x 공용 잠금 하에 핑·listBrowserTabs 정상, 21420 LISTENING(netstat). ③NW_PING 은 CLI→daemon 만 쓰고 본 JS 첫 동작은 openTab(브라우저 CDP) — 실패 3회(16:16·16:2x·16:29)가 모두 본 실행에서만이라 **openTab 시점의 브라우저 쪽 연결 끊김/거부가 최유력 후보**(14시대 Page.enable CDP 타임아웃과 같은 계열). ④의심 ③(16:15 PC 점검 temp 정리)·이과장 클립보드 단계는 시간 겹침만 있고 인과 미확인. [못 한 것] 탭을 여는 실제 재현은 지시상 금지라 안 함 → 원인 확정 불가. [수리] 진단 보강만: no-result 결과에 rc·secs(걸린 시간)·jsLen·head·connectFail 추가(수초면 시작 전 연결 실패·수십초면 실행 중 끊김) — ref maint/maint1206nwdiag(origin/main 위, naverwrite.py+시험 Ran 18 OK), 푸시는 이부장 몫. 다음 실패 때 RESULT 로 시점이 가려진다. 재발방지: 진단 필드 · 남은 구멍: 원인 미확정, 자동 재시도 미도입(게시 여부 불명 위험). 다음 보고 17:30",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-06 16:43:02",
+   "bid": "maint1206tick",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 16:43] 정비 원인 가르기 보고(확정 못함·진단 보강 커밋)·병합 푸시 571364c7b · 다음 확인 17:30",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-06 16:43:28",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 16:43] 이대리 SP-007 38R 결과·박스 카드 aroma-sp007u3-1206 상정 접수(결재함에서 사장님 결정) · 다음 확인 17:30",
+   "actor": "이부장",
+   "sid": "a7dca46f"
   }
  ],
- "updated": "2026-12-20 16:36:00"
+ "updated": "2026-12-20 16:44:58"
 }
