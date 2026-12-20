@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20 23:40:35",
+ "at": "2026-12-20 23:41:18",
  "errors": [],
  "rows": [
   {
@@ -20,6 +20,23 @@
    "no_preview": false
   },
   {
+   "code": "AM-SP-050",
+   "approvals": [
+    {
+     "id": "aroma-am-sp-050-approve-1221",
+     "state": "todo",
+     "kind": "approve",
+     "at": "2026-12-20"
+    }
+   ],
+   "title": "seg1",
+   "last_file_at": "2026-12-20 23:35",
+   "stage": "boss_wait",
+   "label": "결재 대기",
+   "detail": "aroma-am-sp-050-approve-1221",
+   "no_preview": false
+  },
+  {
    "code": "AM-BO-037",
    "approvals": [],
    "title": "seg1",
@@ -36,15 +53,6 @@
    "stage": "draft",
    "label": "초안",
    "detail": "1개 파일"
-  },
-  {
-   "code": "AM-SP-050",
-   "approvals": [],
-   "title": "seg1",
-   "last_file_at": "2026-12-20 23:35",
-   "stage": "draft",
-   "label": "초안",
-   "detail": "3개 파일"
   }
  ],
  "old_inflight": [],
@@ -451,7 +459,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-20 23:40:23",
+   "last_at": "2026-12-20 23:40:53",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -535,18 +543,12 @@
    {
     "code": "AM-BO-037",
     "title": "seg1",
-    "min": 1,
+    "min": 2,
     "lvl": "ok"
    },
    {
     "code": "AM-PE-043",
     "title": "개봉4일한회당관객",
-    "min": 4,
-    "lvl": "ok"
-   },
-   {
-    "code": "AM-SP-050",
-    "title": "seg1",
     "min": 5,
     "lvl": "ok"
    }
@@ -556,7 +558,13 @@
    {
     "code": "AM-DG-043",
     "title": "카카오톡업데이트조용히",
-    "min": 5,
+    "min": 6,
+    "lvl": "ok"
+   },
+   {
+    "code": "AM-SP-050",
+    "title": "seg1",
+    "min": 6,
     "lvl": "ok"
    }
   ],
@@ -1487,7 +1495,7 @@
   "today": "2026-12-20",
   "done_today": 4,
   "published_today": 4,
-  "boss_wait": 2,
+  "boss_wait": 3,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1503,7 +1511,7 @@
   "state": "미확인(aroma 발행챗 상태는 이 방이 읽는 길이 없다)"
  },
  "tower": {
-  "age_min": 0,
+  "age_min": 1,
   "lvl": "ok"
  },
  "units": [
@@ -1547,7 +1555,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 2건"
+   "state": "결재 대기 3건"
   }
  ],
  "suppliers": [
@@ -1601,16 +1609,17 @@
    "what": "【권고】AM-DG-043 카카오톡 업데이트 프로필 끄기, 조용히 업데이트하면 친구 소식에서 사라질까 승인(디지털·홈판형·비게임) 【근거】카카오 ",
    "by": "이대리",
    "waited": ""
+  },
+  {
+   "kind": "aroma",
+   "id": "aroma-am-sp-050-approve-1221",
+   "what": "【권고】AM-SP-050 2027 프로야구 개막전, 두산·롯데·NC·한화·키움 첫 홈경기는 언제일까? 승인(스포츠·검색형) 【근거】KBO 공식 ",
+   "by": "이대리",
+   "waited": ""
   }
  ],
  "edits": [],
  "today_events": [
-  {
-   "code": "AM-PE-042",
-   "stage": "proc",
-   "at": "2026-12-20 00:09:43",
-   "src": "파일 수정 시각"
-  },
   {
    "code": "AM-SP-049",
    "stage": "proc",
@@ -1621,18 +1630,6 @@
    "code": "AM-DG-043",
    "stage": "proc",
    "at": "2026-12-20 23:35:16",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-PE-043",
-   "stage": "proc",
-   "at": "2026-12-20 23:36:00",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-BO-037",
-   "stage": "proc",
-   "at": "2026-12-20 23:39:14",
    "src": "파일 수정 시각"
   },
   {
@@ -1648,15 +1645,33 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-SP-050",
-   "stage": "proc",
-   "at": "2026-12-20 23:35:55",
-   "src": "파일 수정 시각"
-  },
-  {
    "code": "AM-DG-042",
    "stage": "proc",
    "at": "2026-12-20 00:04:38",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-BO-037",
+   "stage": "proc",
+   "at": "2026-12-20 23:39:14",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-PE-042",
+   "stage": "proc",
+   "at": "2026-12-20 00:09:43",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-PE-043",
+   "stage": "proc",
+   "at": "2026-12-20 23:36:00",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-SP-050",
+   "stage": "proc",
+   "at": "2026-12-20 23:35:55",
    "src": "파일 수정 시각"
   },
   {
@@ -1747,7 +1762,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-20 23:40:23",
+     "chip": "2026-12-20 23:40:53",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
