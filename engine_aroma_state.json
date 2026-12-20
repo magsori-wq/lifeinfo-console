@@ -1,21 +1,38 @@
 {
- "at": "2026-12-20 23:28:52",
+ "at": "2026-12-20 23:40:35",
  "errors": [],
  "rows": [
   {
    "code": "AM-DG-043",
-   "approvals": [],
+   "approvals": [
+    {
+     "id": "aroma-am-dg-043-approve-1221",
+     "state": "todo",
+     "kind": "approve",
+     "at": "2026-12-20"
+    }
+   ],
    "title": "카카오톡업데이트조용히",
-   "last_file_at": "2026-12-20 23:22",
+   "last_file_at": "2026-12-20 23:35",
+   "stage": "boss_wait",
+   "label": "결재 대기",
+   "detail": "aroma-am-dg-043-approve-1221",
+   "no_preview": false
+  },
+  {
+   "code": "AM-BO-037",
+   "approvals": [],
+   "title": "seg1",
+   "last_file_at": "2026-12-20 23:39",
    "stage": "draft",
    "label": "초안",
-   "detail": "1개 파일"
+   "detail": "8개 파일"
   },
   {
    "code": "AM-PE-043",
    "approvals": [],
    "title": "개봉4일한회당관객",
-   "last_file_at": "2026-12-20 23:24",
+   "last_file_at": "2026-12-20 23:36",
    "stage": "draft",
    "label": "초안",
    "detail": "1개 파일"
@@ -24,7 +41,7 @@
    "code": "AM-SP-050",
    "approvals": [],
    "title": "seg1",
-   "last_file_at": "2026-12-20 23:28",
+   "last_file_at": "2026-12-20 23:35",
    "stage": "draft",
    "label": "초안",
    "detail": "3개 파일"
@@ -434,7 +451,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-20 23:28:53",
+   "last_at": "2026-12-20 23:40:23",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -497,10 +514,10 @@
   {
    "name": "aromapv 자동 동기",
    "node": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사)",
-   "last_at": "2026-12-20 23:28",
+   "last_at": "2026-12-20 23:40",
    "src": "webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다)",
    "today_n": null,
-   "note": "복사된 미리보기 211개",
+   "note": "복사된 미리보기 212개",
    "at_node": "boss"
   }
  ],
@@ -508,7 +525,7 @@
   "who": "이대리",
   "state": "대기",
   "jobs": 0,
-  "last_min": 305,
+  "last_min": 317,
   "cur": "[이부장 접수 18:23] 이대리 18:20 대기 보고(할 일",
   "lvl": "ok"
  },
@@ -516,9 +533,9 @@
  "nodes": {
   "draft": [
    {
-    "code": "AM-DG-043",
-    "title": "카카오톡업데이트조용히",
-    "min": 6,
+    "code": "AM-BO-037",
+    "title": "seg1",
+    "min": 1,
     "lvl": "ok"
    },
    {
@@ -530,12 +547,19 @@
    {
     "code": "AM-SP-050",
     "title": "seg1",
-    "min": 0,
+    "min": 5,
     "lvl": "ok"
    }
   ],
   "v0": [],
-  "boss": [],
+  "boss": [
+   {
+    "code": "AM-DG-043",
+    "title": "카카오톡업데이트조용히",
+    "min": 5,
+    "lvl": "ok"
+   }
+  ],
   "deploy": [],
   "publish": [],
   "osmu": []
@@ -1463,7 +1487,7 @@
   "today": "2026-12-20",
   "done_today": 4,
   "published_today": 4,
-  "boss_wait": 1,
+  "boss_wait": 2,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1487,7 +1511,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 305,
+   "last_min": 317,
    "cur": "[이부장 접수 18:23] 이대리 18:20 대기 보고(할 일",
    "lvl": "ok"
   },
@@ -1502,7 +1526,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 305,
+   "last_min": 317,
    "cur": "[이부장 접수 18:23] 이대리 18:20 대기 보고(할 일",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1523,7 +1547,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 1건"
+   "state": "결재 대기 2건"
   }
  ],
  "suppliers": [
@@ -1531,11 +1555,11 @@
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
    "ran": true,
-   "at": "23:28",
-   "today": 8,
+   "at": "23:39",
+   "today": 9,
    "lvl": "ok",
    "order": null,
-   "note": "오늘 파일(drafts·previews)이 움직인 글 8편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
+   "note": "오늘 파일(drafts·previews)이 움직인 글 9편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
   },
   {
    "who": "루틴10(aroma 야간 글감)",
@@ -1549,9 +1573,10 @@
  "producers": [
   {
    "who": "이대리",
-   "made": "오늘 새 글 게시 4편 · 파일이 움직인 글 8편",
+   "made": "오늘 새 글 게시 4편 · 파일이 움직인 글 9편",
    "codes": [
     "AM-BO-036",
+    "AM-BO-037",
     "AM-DG-042",
     "AM-DG-043",
     "AM-PE-042",
@@ -1569,6 +1594,13 @@
    "what": "【권고】 aroma 일일보고(12-20) 확인·결재 — 발행 현황·내일 글감 추천·주요 알림. 【근거】 사장님 12-14 지시 「매일 18시 일",
    "by": "이대리",
    "waited": ""
+  },
+  {
+   "kind": "aroma",
+   "id": "aroma-am-dg-043-approve-1221",
+   "what": "【권고】AM-DG-043 카카오톡 업데이트 프로필 끄기, 조용히 업데이트하면 친구 소식에서 사라질까 승인(디지털·홈판형·비게임) 【근거】카카오 ",
+   "by": "이대리",
+   "waited": ""
   }
  ],
  "edits": [],
@@ -1580,27 +1612,27 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-PE-043",
+   "code": "AM-SP-049",
    "stage": "proc",
-   "at": "2026-12-20 23:24:44",
+   "at": "2026-12-20 00:07:18",
    "src": "파일 수정 시각"
   },
   {
    "code": "AM-DG-043",
    "stage": "proc",
-   "at": "2026-12-20 23:22:08",
+   "at": "2026-12-20 23:35:16",
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-SP-050",
+   "code": "AM-PE-043",
    "stage": "proc",
-   "at": "2026-12-20 23:28:28",
+   "at": "2026-12-20 23:36:00",
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-SP-049",
+   "code": "AM-BO-037",
    "stage": "proc",
-   "at": "2026-12-20 00:07:18",
+   "at": "2026-12-20 23:39:14",
    "src": "파일 수정 시각"
   },
   {
@@ -1613,6 +1645,12 @@
    "code": "AM-SP-048",
    "stage": "proc",
    "at": "2026-12-20 04:51:14",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-SP-050",
+   "stage": "proc",
+   "at": "2026-12-20 23:35:55",
    "src": "파일 수정 시각"
   },
   {
@@ -1709,7 +1747,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-20 23:28:53",
+     "chip": "2026-12-20 23:40:23",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1751,8 +1789,8 @@
     {
      "head": "aromapv 자동 동기",
      "lvl": "ok",
-     "chip": "2026-12-20 23:28",
-     "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 211개"
+     "chip": "2026-12-20 23:40",
+     "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 212개"
     }
    ]
   },
