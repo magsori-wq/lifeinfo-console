@@ -59954,7 +59954,7 @@
   {
    "id": "xlink-c128",
    "added": "2026-12-20",
-   "what": "🔗 C1-28 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C1-28",
+   "what": "🔗 C1-28 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C1-28",
    "due": "2026-12-20",
    "cmd": "python studio/blogger.py crosslink --code C1-28",
    "owner": "claude",
@@ -59986,6 +59986,18 @@
    "state": "todo",
    "by": "threads-link",
    "sid": "c36eea8e"
+  },
+  {
+   "id": "threads-dup-b518-delete-1220",
+   "added": "2026-12-20",
+   "what": "【쓰레드 중복 게시 삭제 결정】 B5-18 쓰레드가 같은 내용으로 2건 올라감(이과장 16:58 사고 보고: 게시 결과 확인 전에 같은 스크립트 재실행). 기록된 정본 DhKal9XgXwv · 중복본 DhKartMgQr8(둘 다 curl 200·내용 동일). 중복본 삭제를 승인해 주십시오. 【권고】 중복본 DhKartMgQr8 삭제(정본 유지). 【근거】 글×채널 1회 규칙, 프로필에 같은 글이 2개 보이면 스팸처럼 읽힐 수 있고, 정본은 이미 기록·교차링크 대상이라 중복본은 쓸 곳이 없음. 【위험】 삭제는 되돌릴 수 없고 중복본에 달린 반응(있다면)이 사라짐; 삭제 실행은 이과장이 aside repl 로 하며 삭제 전 정본 URL 이 살아 있는지 확인; 삭제하지 않으면 중복본이 그대로 공개.",
+   "due": "2026-12-20",
+   "cmd": "python -m studio.batchboard now --batch tower1220 --step 7 --what '사장님 결재: B5-18 쓰레드 중복본 DhKartMgQr8 삭제 승인 — 이과장 aside repl 로 삭제(정본 DhKal9XgXwv 유지)'",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
