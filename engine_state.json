@@ -1,12 +1,12 @@
 {
- "at": "2026-12-21 00:13:04",
+ "at": "2026-12-21 00:44:44",
  "nodes": {
   "draft": [],
   "v0": [
    {
     "code": "H1-60",
     "title": "흑백요리사 시즌3 1월 5일 공개 — 이번엔 식당 4인",
-    "min": 1453,
+    "min": 1484,
     "lvl": "red"
    }
   ],
@@ -585,7 +585,7 @@
   {
    "p": 1,
    "what": "V0 지연 H1-60 흑백요리사 시즌3 1월 5일 공개 — 이번엔 식당 4인",
-   "min": 1453,
+   "min": 1484,
    "owner": "이부장"
   },
   {
@@ -994,7 +994,7 @@
    "who": "이과장",
    "state": "지연·확인 필요",
    "jobs": 12,
-   "last_min": 347,
+   "last_min": 379,
    "cur": "✍️ H1-60 초안 — 흑백요리사 시즌3 1월 5일 공개 (",
    "lvl": "amber",
    "role": "②처리·④발행 운전"
@@ -1003,7 +1003,7 @@
    "who": "4.세션",
    "state": "대기",
    "jobs": 0,
-   "last_min": 9000,
+   "last_min": 9032,
    "cur": "",
    "lvl": "ok",
    "role": "애드센스 정비"
@@ -1039,7 +1039,7 @@
    "who": "이과장",
    "state": "지연·확인 필요",
    "jobs": 12,
-   "last_min": 347,
+   "last_min": 379,
    "cur": "✍️ H1-60 초안 — 흑백요리사 시즌3 1월 5일 공개 (",
    "lvl": "amber"
   },
@@ -1047,7 +1047,7 @@
    "who": "3.세션",
    "state": "대기(상시 업무만)",
    "jobs": 1,
-   "last_min": 175,
+   "last_min": 207,
    "cur": "⛽ 3. 글감 연료 공급 상시(재고 하한 미만 시)",
    "lvl": "ok"
   },
@@ -1055,7 +1055,7 @@
    "who": "4.세션",
    "state": "대기",
    "jobs": 0,
-   "last_min": 9000,
+   "last_min": 9032,
    "cur": "",
    "lvl": "ok"
   },
@@ -1063,8 +1063,8 @@
    "who": "이대리",
    "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 14,
-   "cur": "[이부장 접수 23:58] 이대리 23:58 보고(12-21 ",
+   "last_min": 21,
+   "cur": "[이부장 접수 00:23] 이대리 00:17 보고(루틴10 점",
    "lvl": "ok"
   },
   {
@@ -2019,13 +2019,13 @@
  },
  "exec_error": "",
  "reflect": {
-  "state": "stale",
-  "ok": 5,
+  "state": "bad",
+  "ok": 4,
   "stale": 2,
-  "bad": 0,
+  "bad": 1,
   "na": 0,
-  "at": "2026-12-21 00:09:25",
-  "age_min": 3
+  "at": "2026-12-21 00:41:56",
+  "age_min": 2
  },
  "design_signals": [
   "ALERT_CLASS",
@@ -2141,7 +2141,7 @@
  "fired": [
   {
    "day": "2026-12-21",
-   "total": 30,
+   "total": 34,
    "kinds": [
     [
      "CODE_UNVERIFIED",
@@ -2152,11 +2152,15 @@
      5
     ],
     [
+     "FUEL_HANDOFF_STALE",
+     2
+    ],
+    [
      "TOWER_CONFIRM_STALL",
      2
     ],
     [
-     "FUEL_HANDOFF_STALE",
+     "CHKMON_REPORT",
      1
     ],
     [
@@ -2164,7 +2168,11 @@
      1
     ],
     [
-     "SESSION_STALL",
+     "NO_EMPTY_TOPIC",
+     1
+    ],
+    [
+     "ROUTINE_DONE",
      1
     ]
    ]
