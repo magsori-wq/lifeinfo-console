@@ -61848,7 +61848,49 @@
    "what": "🟧정비 착수: engine_html 단계 실측(_tick_phase.log·코드 읽기, 프로세스 조회 없음). 다음 보고 16:20",
    "actor": "정비",
    "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-06 15:57:16",
+   "bid": "followup",
+   "code": "D5-17",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack rb6a37d — 15:57 풀었다: PC 부하(CPU 100%·가용메모리 1GB)가 원인 후보, 정비 tick 조사 착수·PC 점검 세션이 임시파일 정리 중. 부하 내려가면 이부장이 알림 — 그때 naverwrite 재개. 16:15 재측정",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "rb6a37d"
+  },
+  {
+   "ts": "2026-12-06 15:57:47",
+   "bid": "followup",
+   "code": "D5-17",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack r6a2914 — 15:57 풀었다: PC 부하(CPU 100%·가용메모리 1GB)가 원인 후보, 정비 tick 조사 착수·PC 점검 세션이 임시파일 정리 중. 부하 내려가면 이부장이 알림 — 그때 naverwrite 재개. 16:15 재측정",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r6a2914"
+  },
+  {
+   "ts": "2026-12-06 15:59:19",
+   "bid": "maint1206tick",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 15:59] 정비 착수 보고(engine_html 단계 실측) 접수 · 다음 확인 16:20",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-06 16:02:52",
+   "bid": "maint1206tick",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🟧정비 중간보고(실측): engine_html 지연의 직접 원인 = 상황판 build 자체가 느림(프로파일 33.7s: json.load 17s 중 batch.json 34MB를 build 중 10여 회 재파싱·aroma_state 5.5s·affiliate 4.2s·서브프로세스 11회 3.3s). 입력은 입력 크기 문제+PC 부하 겹침: batch.json 34MB(batches 17.7MB)·batch_archive 14MB. 시도한 수리: enginestate 에 batch.json (mtime,size) 읽기 캐시(워크트리 studio/enginestate.py, 미커밋) → 같은 부하에서 36.0→29.7s·27.8→22.7s 뿐(약 6s) — 40s 한도 해소엔 부족, 부하 변동(같은 코드 1회 92.9s)이 더 크다. tick 로그 15:54:04~38(34s)·15:55:07~28(21s) 구간 지연은 build 와 무관한 단계(n3_0)도 동시에 늘어 PC 전체 부하 일치. PC 점검 세션과의 상관은 같은 시각 겹침만 확인(인과 미확인). 다음: 이부장 판단 대기 — (a) 캐시 수리 커밋 (b) batch.json 34MB 슬림화(문서 이관) 별도 지시. 다음 보고 16:20",
+   "actor": "정비",
+   "sid": "330b96b0"
   }
  ],
- "updated": "2026-12-20 15:54:52"
+ "updated": "2026-12-20 16:03:30"
 }
