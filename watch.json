@@ -59494,9 +59494,11 @@
    "due": "2026-12-20",
    "cmd": "python -m studio.pushcheck",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-20",
+   "result": "09:52 deploy.bat 재실행 완료(썸네일 689·rv_B5-43 200)"
   },
   {
    "id": "b518-fsc-attach-1220",
@@ -59664,6 +59666,17 @@
    "what": "B5-43 초안 V0 지적 3건 반영(KRX 휴장일 직접확인 반영·출처파일 12/28 갱신·4,601원 참고계산 389,245원) + 12/24 결제일 12/29 정정. heading/layout/bodydup 통과. 남은 것: 이부장 V0 재검사·도장, 글감제안 제목 12/29 정정",
    "due": "2026-12-21",
    "cmd": "python -m studio.bodydup --file 삼성전자배당기준일12월31일휴장_글_HTML.txt --code B5-43 --live",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "rlog-topics1220-close-1221",
+   "added": "2026-12-20",
+   "what": "routinelog lifeinfo-daily-topics-1220 blocked(A칸 부족분) — 24h 경과 뒤 mark skip --expired-to fuel1030 로 닫기",
+   "due": "2026-12-21",
+   "cmd": "python -m studio.batchboard mark --id routinelog --code lifeinfo-daily-topics-1220 --state skip --expired-to fuel1030 --note '미충족 종료 — A칸 부족분 3.(fuel1030) 인수'",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
