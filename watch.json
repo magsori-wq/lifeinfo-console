@@ -60368,13 +60368,39 @@
   {
    "id": "xlink-b454",
    "added": "2026-12-21",
-   "what": "🔗 B4-54 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code B4-54",
+   "what": "🔗 B4-54 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code B4-54",
    "due": "2026-12-21",
    "cmd": "python studio/blogger.py crosslink --code B4-54",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "naver-link",
+   "sid": "c36eea8e",
+   "done_at": "2026-12-21",
+   "result": "14:4x 라이브 HTML https://lifeinfo8975.blogspot.com/2026/12/2026-400.html 에 네이버·쓰레드·인스타 주소 각 1건 확인"
+  },
+  {
+   "id": "xnaver-b454",
+   "added": "2026-12-21",
+   "what": "🔗 B4-54 네이버 글에 「다른 채널에서도 보기」(쓰레드·인스타) 넣기 — 결재 카드(naverxlink) 뒤 그 글을 수정(naverwrite --fix 는 새 글이 올라가므로 쓰지 않는다)",
+   "due": "2026-12-21",
+   "cmd": "python -m studio.osmu_manifest table --code B4-54",
+   "owner": "claude",
+   "state": "todo",
+   "by": "threads-link",
    "sid": "c36eea8e"
+  },
+  {
+   "id": "verify-B4-54-1221b",
+   "added": "2026-12-21",
+   "what": "B4-54 4채널 검수 불합격: 쓰레드 본문에 「참고 사진 · 이번 제도와 무관」 표기 없음(기대 1건 이상, 실측 0). 인스타 캡션·중복은 재지 못함(로그인 벽)",
+   "due": "2026-12-21",
+   "cmd": "python -c \"import html,urllib.request as u;s=html.unescape(u.urlopen(u.Request('https://www.threads.com/@magsori8975/post/DhMvF-tgSBL',headers={'User-Agent':'Mozilla/5.0'})).read().decode('utf-8','replace'));print(s.count('참고 사진'),s.count('이번 제도와 무관'))\"",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-21",
+   "result": "쓰레드 재검 ✅: 비로그인 HTML(unescape) 에 「※ 참고 사진 · 이번 제도와 무관」 2건, 블로그 https://lifeinfo8975.blogspot.com/2026/12/2026-400.html 2건, 네이버 https://blog.naver.com/magsori8975/224525051080 2건 확인"
   }
  ]
 }
