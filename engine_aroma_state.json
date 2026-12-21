@@ -1,24 +1,7 @@
 {
- "at": "2026-12-21 13:35:27",
+ "at": "2026-12-21 13:52:28",
  "errors": [],
- "rows": [
-  {
-   "code": "AM-PE-043",
-   "approvals": [
-    {
-     "id": "aroma-am-pe-043-approve-1221",
-     "state": "done",
-     "kind": "approve",
-     "at": "2026-12-21"
-    }
-   ],
-   "title": "개봉4일한회당관객",
-   "last_file_at": "2026-12-21 04:34",
-   "stage": "approved",
-   "label": "승인됨(게시 전)",
-   "detail": "watch done + 커밋 b7b940294"
-  }
- ],
+ "rows": [],
  "old_inflight": [],
  "discarded": [
   {
@@ -71,6 +54,22 @@
    "detail": "2026-12-21"
   },
   {
+   "code": "AM-PE-043",
+   "approvals": [
+    {
+     "id": "aroma-am-pe-043-approve-1221",
+     "state": "done",
+     "kind": "approve",
+     "at": "2026-12-21"
+    }
+   ],
+   "title": "어벤져스 둠스데이 관객수 278만, 듄3 55만, 한 회당 관객은 몇 명?",
+   "last_file_at": "2026-12-21 13:36",
+   "stage": "published",
+   "label": "게시됨",
+   "detail": "2026-12-21"
+  },
+  {
    "code": "AM-SP-050",
    "approvals": [
     {
@@ -117,25 +116,9 @@
    "stage": "published",
    "label": "게시됨",
    "detail": "2026-12-20"
-  },
-  {
-   "code": "AM-PE-042",
-   "approvals": [
-    {
-     "id": "aroma-am-pe-042-approve-1220",
-     "state": "done",
-     "kind": "approve",
-     "at": "2026-12-20"
-    }
-   ],
-   "title": "2027 시상식 일정, 1월에 한국에서 열리는 곳은 어디?",
-   "last_file_at": "2026-12-20 05:04",
-   "stage": "published",
-   "label": "게시됨",
-   "detail": "2026-12-20"
   }
  ],
- "published_total": 169,
+ "published_total": 170,
  "rev_wait": [],
  "cats": {
   "window": 14,
@@ -146,7 +129,7 @@
    ],
    [
     "공연·연예",
-    3
+    4
    ],
    [
     "스포츠",
@@ -157,7 +140,7 @@
     4
    ]
   ],
-  "total": 15
+  "total": 16
  },
  "share": {
   "state": "active",
@@ -437,7 +420,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-21 13:35:13",
+   "last_at": "2026-12-21 13:52:14",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -447,7 +430,7 @@
    "name": "AROMA_PUBLISH_STALL",
    "node": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖)",
    "last_at": "",
-   "src": "시각 저장 없음(진행 중 1건)",
+   "src": "시각 저장 없음(진행 중 0건)",
    "today_n": 3,
    "note": "",
    "at_node": "pub"
@@ -457,7 +440,7 @@
    "node": "승인 → 게시 해소(게시 기록이 생기면 1회)",
    "last_at": "",
    "src": "시각 저장 없음",
-   "today_n": 0,
+   "today_n": 1,
    "note": "",
    "at_node": "pub"
   },
@@ -509,10 +492,10 @@
  ],
  "unit": {
   "who": "이대리",
-  "state": "대기",
+  "state": "현장(진행)",
   "jobs": 0,
-  "last_min": 43,
-  "cur": "이부장 ack rf0cbbb — 확인: 개정판 카드는 사장님 ",
+  "last_min": 1,
+  "cur": "[이부장 접수 13:51] PE-043 개정판 게시 보고 · ",
   "lvl": "ok"
  },
  "open_requests": [],
@@ -521,14 +504,7 @@
   "v0": [],
   "boss": [],
   "deploy": [],
-  "publish": [
-   {
-    "code": "AM-PE-043",
-    "title": "개봉4일한회당관객",
-    "min": 567,
-    "lvl": "amber"
-   }
-  ],
+  "publish": [],
   "osmu": []
  },
  "channels": {
@@ -623,6 +599,11 @@
      "code": "AM-BO-037",
      "title": "너의 그라운드 방영일 12월 25일, 1회 놓치면 재방송은 언제일까?",
      "url": "https://blog.naver.com/aroma-mag/224524510409"
+    },
+    {
+     "code": "AM-PE-043",
+     "title": "어벤져스 둠스데이 관객수 278만, 듄3 55만, 한 회당 관객은 몇 명?",
+     "url": "https://blog.naver.com/aroma-mag/224525014595"
     },
     {
      "code": "AM-BO-036",
@@ -1455,11 +1436,7 @@
      "url": "https://blog.naver.com/aroma-mag/224454765191"
     }
    ],
-   "wait": [
-    {
-     "code": "AM-PE-043"
-    }
-   ]
+   "wait": []
   }
  },
  "topics": [],
@@ -1471,8 +1448,8 @@
  },
  "kpi": {
   "today": "2026-12-21",
-  "done_today": 3,
-  "published_today": 3,
+  "done_today": 4,
+  "published_today": 4,
   "boss_wait": 0,
   "incidents_by_code": {
    "0": 0,
@@ -1489,16 +1466,16 @@
   "state": "미확인(aroma 발행챗 상태는 이 방이 읽는 길이 없다)"
  },
  "tower": {
-  "age_min": 0,
+  "age_min": 1,
   "lvl": "ok"
  },
  "units": [
   {
    "who": "이대리",
-   "state": "대기",
+   "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 43,
-   "cur": "이부장 ack rf0cbbb — 확인: 개정판 카드는 사장님 ",
+   "last_min": 1,
+   "cur": "[이부장 접수 13:51] PE-043 개정판 게시 보고 · ",
    "lvl": "ok"
   },
   {
@@ -1510,10 +1487,10 @@
  "drivers": [
   {
    "who": "이대리",
-   "state": "대기",
+   "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 43,
-   "cur": "이부장 ack rf0cbbb — 확인: 개정판 카드는 사장님 ",
+   "last_min": 1,
+   "cur": "[이부장 접수 13:51] PE-043 개정판 게시 보고 · ",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
   },
@@ -1541,7 +1518,7 @@
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
    "ran": true,
-   "at": "04:34",
+   "at": "13:36",
    "today": 4,
    "lvl": "ok",
    "order": null,
@@ -1559,7 +1536,7 @@
  "producers": [
   {
    "who": "이대리",
-   "made": "오늘 새 글 게시 3편 · 파일이 움직인 글 4편",
+   "made": "오늘 새 글 게시 4편 · 파일이 움직인 글 4편",
    "codes": [
     "AM-BO-037",
     "AM-DG-043",
@@ -1572,6 +1549,12 @@
  "edits": [],
  "today_events": [
   {
+   "code": "AM-PE-043",
+   "stage": "proc",
+   "at": "2026-12-21 04:33:34",
+   "src": "파일 수정 시각"
+  },
+  {
    "code": "AM-DG-043",
    "stage": "proc",
    "at": "2026-12-21 04:21:37",
@@ -1581,12 +1564,6 @@
    "code": "AM-BO-037",
    "stage": "proc",
    "at": "2026-12-21 04:26:28",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-PE-043",
-   "stage": "proc",
-   "at": "2026-12-21 04:33:34",
    "src": "파일 수정 시각"
   },
   {
@@ -1628,8 +1605,8 @@
   {
    "code": "aroma-am-pe-043r-approve-1221",
    "stage": "boss",
-   "at": "",
-   "src": "watch done_at(날짜뿐)"
+   "at": "2026-12-21 13:36:34",
+   "src": "결재 커밋 시각"
   },
   {
    "code": "AM-SP-050",
@@ -1648,6 +1625,12 @@
    "stage": "naver",
    "at": "",
    "src": "db.json published(날짜만)"
+  },
+  {
+   "code": "AM-PE-043",
+   "stage": "naver",
+   "at": "",
+   "src": "db.json published(날짜만)"
   }
  ],
  "incidents": [],
@@ -1656,7 +1639,7 @@
  "room_extra": [
   {
    "title": "📊 카테고리 4개 · 최근 14일 게시",
-   "sub": "합계 15편 · 일률분배 몫 3.8편",
+   "sub": "합계 16편 · 일률분배 몫 4.0편",
    "rows": [
     {
      "head": "방송·OTT",
@@ -1664,7 +1647,7 @@
     },
     {
      "head": "공연·연예",
-     "chip": "3편"
+     "chip": "4편"
     },
     {
      "head": "스포츠",
@@ -1683,20 +1666,20 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-21 13:35:13",
+     "chip": "2026-12-21 13:52:14",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
      "head": "AROMA_PUBLISH_STALL",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖) · 출처 시각 저장 없음(진행 중 1건) · 오늘 3회"
+     "sub": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖) · 출처 시각 저장 없음(진행 중 0건) · 오늘 3회"
     },
     {
      "head": "AROMA_PUBLISH_RESOLVED",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "승인 → 게시 해소(게시 기록이 생기면 1회) · 출처 시각 저장 없음 · 오늘 0회"
+     "sub": "승인 → 게시 해소(게시 기록이 생기면 1회) · 출처 시각 저장 없음 · 오늘 1회"
     },
     {
      "head": "IDAERI_STALL",
@@ -1914,7 +1897,7 @@
    ]
   },
   {
-   "title": "✅ 최근 게시 · 전체 169편",
+   "title": "✅ 최근 게시 · 전체 170편",
    "empty": "게시 기록 없음",
    "rows": [
     {
@@ -1933,6 +1916,11 @@
      "sub": "너의 그라운드 방영일 12월 25일, 1회 놓치면 재방송은 언제일까?"
     },
     {
+     "head": "AM-PE-043",
+     "chip": "2026-12-21",
+     "sub": "어벤져스 둠스데이 관객수 278만, 듄3 55만, 한 회당 관객은 몇 명?"
+    },
+    {
      "head": "AM-BO-036",
      "chip": "2026-12-20",
      "sub": "문무 결방 12월 26일, 신의 구슬 재방송 편성표는 그대로일까?"
@@ -1941,11 +1929,6 @@
      "head": "AM-SP-049",
      "chip": "2026-12-20",
      "sub": "프리미어리그 박싱데이 한국시간, 26일은 1경기뿐 나머지 9경기는 27·28일"
-    },
-    {
-     "head": "AM-DG-042",
-     "chip": "2026-12-20",
-     "sub": "유튜브 프리미엄 라이트 차이, 월 6,400원 아끼면 광고는 어디서 남을까"
     }
    ]
   }
