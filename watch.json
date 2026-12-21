@@ -60282,6 +60282,39 @@
    "state": "wait",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-B4-54-1221",
+   "added": "2026-12-21",
+   "what": "B4-54 네이버 게시 태그 월세세액공제 제거안: 태그만 빼면 코드 미검출로 막힘(B4-54 를 인자/본문에 넣어야 통과)",
+   "due": "2026-12-21",
+   "cmd": "python -c \"from studio import postlock as p; s,l=p._maps(); print(p.classify({'path':None,'lang':'js','text':'x','args':['태그8개','B4-54']},s,l))\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "postlock-tag-falsepos-1221",
+   "added": "2026-12-21",
+   "what": "postlock: 네이버 태그가 다른 글 슬러그와 같으면 그 글로 오인(B4-54 태그 월세세액공제→B4-22, 12-21). 한도절약 풀리면 정비 지시: 태그 인자는 슬러그 판정에서 제외(게이트는 유지)",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.watch due",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "maint1220photoreuse2-merge-1222",
+   "added": "2026-12-21",
+   "what": "정비 브랜치 maint/maint1220photoreuse2(9739d3ee5·53043be80, 크롭 계열 사진 판정) 검수·병합 판단 — 12-21 17:00 뒤",
+   "due": "2026-12-22",
+   "cmd": "git diff --stat main...maint/maint1220photoreuse2",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
