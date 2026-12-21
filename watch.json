@@ -60405,7 +60405,7 @@
   {
    "id": "rlog-blocked-1221-hold",
    "added": "2026-12-21",
-   "what": "12-21 루틴 막힘 3건 보류(한도절약): daily-publish-1221(C·D칸 후보 부족)·daily-topics-1221(추천·A·B칸 부족)·issue-product-1221(콜라비 tacaItemId 없음). 새 조사 지시는 내지 않는다. 24시간 지난 글감 2건은 「미충족 종료」로 fuel1030 에 넘겨 닫는다(09:19 이후). 상품 1건은 루틴9 기록을 보고 판단",
+   "what": "12-21 루틴 막힘 3건 보류(한도절약). 닫는 조건(topicquota.expired_problem): ① 날짜가 바뀌고 회차 시각+24시간(topics-1221 은 12-22 09:19 뒤) ② fuel1030 지시서에 회차 이름을 적는다 ③ mark skip --expired-to fuel1030 「미충족 종료」. 콜라비(상품)는 12번 루틴 다음 회차(12-22 07:00) 기록을 보고 판단 — 15:00 상품 루틴(9번)은 12번에 통합돼 없다",
    "due": "2026-12-22",
    "cmd": "python -m studio.batchboard mark --id routinelog --code lifeinfo-daily-topics-1221 --state skip --expired-to fuel1030 --note '미충족 종료 — 추천1·후보 A·B칸 부족, 한도절약으로 새 조사 보류'",
    "owner": "claude",
