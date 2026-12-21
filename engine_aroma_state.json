@@ -1,23 +1,7 @@
 {
- "at": "2026-12-21 04:27:49",
+ "at": "2026-12-21 11:37:46",
  "errors": [],
  "rows": [
-  {
-   "code": "AM-BO-037",
-   "approvals": [
-    {
-     "id": "aroma-am-bo-037-approve-1221",
-     "state": "done",
-     "kind": "approve",
-     "at": "2026-12-21"
-    }
-   ],
-   "title": "seg1",
-   "last_file_at": "2026-12-21 04:26",
-   "stage": "approved",
-   "label": "승인됨(게시 전)",
-   "detail": "watch done + 커밋 f3a0d3d91"
-  },
   {
    "code": "AM-PE-043",
    "approvals": [
@@ -29,7 +13,7 @@
     }
    ],
    "title": "개봉4일한회당관객",
-   "last_file_at": "2026-12-20 23:52",
+   "last_file_at": "2026-12-21 04:34",
    "stage": "approved",
    "label": "승인됨(게시 전)",
    "detail": "watch done + 커밋 b7b940294"
@@ -54,6 +38,22 @@
   }
  ],
  "recent_published": [
+  {
+   "code": "AM-BO-037",
+   "approvals": [
+    {
+     "id": "aroma-am-bo-037-approve-1221",
+     "state": "done",
+     "kind": "approve",
+     "at": "2026-12-21"
+    }
+   ],
+   "title": "너의 그라운드 방영일 12월 25일, 1회 놓치면 재방송은 언제일까?",
+   "last_file_at": "2026-12-21 04:26",
+   "stage": "published",
+   "label": "게시됨",
+   "detail": "2026-12-21"
+  },
   {
    "code": "AM-DG-043",
    "approvals": [
@@ -133,32 +133,16 @@
    "stage": "published",
    "label": "게시됨",
    "detail": "2026-12-20"
-  },
-  {
-   "code": "AM-SP-049",
-   "approvals": [
-    {
-     "id": "aroma-am-sp-049-approve-1220",
-     "state": "done",
-     "kind": "approve",
-     "at": "2026-12-20"
-    }
-   ],
-   "title": "프리미어리그 박싱데이 한국시간, 26일은 1경기뿐 나머지 9경기는 27·28일",
-   "last_file_at": "2026-12-20 05:04",
-   "stage": "published",
-   "label": "게시됨",
-   "detail": "2026-12-20"
   }
  ],
- "published_total": 168,
+ "published_total": 169,
  "rev_wait": [],
  "cats": {
   "window": 14,
   "rows": [
    [
     "방송·OTT",
-    3
+    4
    ],
    [
     "공연·연예",
@@ -173,7 +157,7 @@
     4
    ]
   ],
-  "total": 14
+  "total": 15
  },
  "share": {
   "state": "active",
@@ -453,7 +437,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-21 04:06:00",
+   "last_at": "2026-12-21 11:37:40",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -463,8 +447,8 @@
    "name": "AROMA_PUBLISH_STALL",
    "node": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖)",
    "last_at": "",
-   "src": "시각 저장 없음(진행 중 3건)",
-   "today_n": 0,
+   "src": "시각 저장 없음(진행 중 1건)",
+   "today_n": 1,
    "note": "",
    "at_node": "pub"
   },
@@ -480,9 +464,9 @@
   {
    "name": "IDAERI_STALL",
    "node": "요청 → 이행(30분)·활동 공백(09~23시 중 3시간 · 열린 요청 STALL 이 없을 때만 1회)",
-   "last_at": "2026-12-20 21:20",
+   "last_at": "2026-12-21 09:00",
    "src": "idaeri_idle_at(공백 알림만)",
-   "today_n": 0,
+   "today_n": 1,
    "note": "열린 요청 0건",
    "at_node": ""
   },
@@ -492,15 +476,15 @@
    "last_at": "",
    "src": "tick owed(aroma 건)",
    "today_n": null,
-   "note": "aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음",
+   "note": "aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 4회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
    "at_node": ""
   },
   {
    "name": "ASIDE_ALERT",
    "node": "이대리 🙋·⏸·👤 → 이부장 즉시",
-   "last_at": "2026-12-21 04:05:09",
+   "last_at": "2026-12-21 09:01:18",
    "src": "now_log(bid=aroma)",
-   "today_n": 1,
+   "today_n": 4,
    "note": "횟수는 전체 세션",
    "at_node": ""
   },
@@ -509,14 +493,14 @@
    "node": "루틴10 → CP",
    "last_at": "",
    "src": "시각 저장 없음(루틴10 꺼짐은 설계도 기재)",
-   "today_n": 1,
+   "today_n": 13,
    "note": "횟수는 lifeinfo 루틴 전체",
    "at_node": ""
   },
   {
    "name": "aromapv 자동 동기",
    "node": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사)",
-   "last_at": "2026-12-20 23:57",
+   "last_at": "2026-12-21 04:33",
    "src": "webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다)",
    "today_n": null,
    "note": "복사된 미리보기 212개",
@@ -525,10 +509,10 @@
  ],
  "unit": {
   "who": "이대리",
-  "state": "현장(진행)",
+  "state": "대기",
   "jobs": 0,
-  "last_min": 4,
-  "cur": "[이부장 접수 04:23] 이대리 04:20 SP-050 네이",
+  "last_min": 63,
+  "cur": "[이부장 접수 10:34] 이대리 10:23 BO-021 후속",
   "lvl": "ok"
  },
  "open_requests": [],
@@ -539,16 +523,10 @@
   "deploy": [],
   "publish": [
    {
-    "code": "AM-BO-037",
-    "title": "seg1",
-    "min": 19,
-    "lvl": "ok"
-   },
-   {
     "code": "AM-PE-043",
     "title": "개봉4일한회당관객",
-    "min": 20,
-    "lvl": "ok"
+    "min": 450,
+    "lvl": "amber"
    }
   ],
   "osmu": []
@@ -640,6 +618,11 @@
      "code": "AM-DG-043",
      "title": "카카오톡 조용히 업데이트, 프로필 바꿔도 친구 소식에 안 뜰까",
      "url": "https://blog.naver.com/aroma-mag/224524509207"
+    },
+    {
+     "code": "AM-BO-037",
+     "title": "너의 그라운드 방영일 12월 25일, 1회 놓치면 재방송은 언제일까?",
+     "url": "https://blog.naver.com/aroma-mag/224524510409"
     },
     {
      "code": "AM-BO-036",
@@ -1474,9 +1457,6 @@
    ],
    "wait": [
     {
-     "code": "AM-BO-037"
-    },
-    {
      "code": "AM-PE-043"
     }
    ]
@@ -1491,9 +1471,9 @@
  },
  "kpi": {
   "today": "2026-12-21",
-  "done_today": 2,
-  "published_today": 2,
-  "boss_wait": 0,
+  "done_today": 3,
+  "published_today": 3,
+  "boss_wait": 1,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1515,10 +1495,10 @@
  "units": [
   {
    "who": "이대리",
-   "state": "현장(진행)",
+   "state": "대기",
    "jobs": 0,
-   "last_min": 4,
-   "cur": "[이부장 접수 04:23] 이대리 04:20 SP-050 네이",
+   "last_min": 63,
+   "cur": "[이부장 접수 10:34] 이대리 10:23 BO-021 후속",
    "lvl": "ok"
   },
   {
@@ -1530,10 +1510,10 @@
  "drivers": [
   {
    "who": "이대리",
-   "state": "현장(진행)",
+   "state": "대기",
    "jobs": 0,
-   "last_min": 4,
-   "cur": "[이부장 접수 04:23] 이대리 04:20 SP-050 네이",
+   "last_min": 63,
+   "cur": "[이부장 접수 10:34] 이대리 10:23 BO-021 후속",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
   },
@@ -1553,7 +1533,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "대기"
+   "state": "결재 대기 1건"
   }
  ],
  "suppliers": [
@@ -1561,11 +1541,11 @@
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
    "ran": true,
-   "at": "04:26",
-   "today": 3,
+   "at": "04:34",
+   "today": 4,
    "lvl": "ok",
    "order": null,
-   "note": "오늘 파일(drafts·previews)이 움직인 글 3편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
+   "note": "오늘 파일(drafts·previews)이 움직인 글 4편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
   },
   {
    "who": "루틴10(aroma 야간 글감)",
@@ -1579,23 +1559,26 @@
  "producers": [
   {
    "who": "이대리",
-   "made": "오늘 새 글 게시 2편 · 파일이 움직인 글 3편",
+   "made": "오늘 새 글 게시 3편 · 파일이 움직인 글 4편",
    "codes": [
     "AM-BO-037",
     "AM-DG-043",
+    "AM-PE-043",
     "AM-SP-050"
    ]
   }
  ],
- "approvals": [],
+ "approvals": [
+  {
+   "kind": "aroma",
+   "id": "aroma-am-pe-043r-approve-1221",
+   "what": "【권고】AM-PE-043 개정판(v2) 어벤져스 둠스데이 관객수 278만, 듄3 55만, 한 회당 관객은 몇 명? 승인(공연·연예·홈판형) 【왜",
+   "by": "이대리",
+   "waited": ""
+  }
+ ],
  "edits": [],
  "today_events": [
-  {
-   "code": "AM-SP-050",
-   "stage": "proc",
-   "at": "2026-12-21 04:12:00",
-   "src": "파일 수정 시각"
-  },
   {
    "code": "AM-BO-037",
    "stage": "proc",
@@ -1606,6 +1589,18 @@
    "code": "AM-DG-043",
    "stage": "proc",
    "at": "2026-12-21 04:21:37",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-PE-043",
+   "stage": "proc",
+   "at": "2026-12-21 04:33:34",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-SP-050",
+   "stage": "proc",
+   "at": "2026-12-21 04:12:00",
    "src": "파일 수정 시각"
   },
   {
@@ -1649,6 +1644,12 @@
    "stage": "naver",
    "at": "",
    "src": "db.json published(날짜만)"
+  },
+  {
+   "code": "AM-BO-037",
+   "stage": "naver",
+   "at": "",
+   "src": "db.json published(날짜만)"
   }
  ],
  "incidents": [],
@@ -1657,11 +1658,11 @@
  "room_extra": [
   {
    "title": "📊 카테고리 4개 · 최근 14일 게시",
-   "sub": "합계 14편 · 일률분배 몫 3.5편",
+   "sub": "합계 15편 · 일률분배 몫 3.8편",
    "rows": [
     {
      "head": "방송·OTT",
-     "chip": "3편"
+     "chip": "4편"
     },
     {
      "head": "공연·연예",
@@ -1684,14 +1685,14 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-21 04:06:00",
+     "chip": "2026-12-21 11:37:40",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
      "head": "AROMA_PUBLISH_STALL",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖) · 출처 시각 저장 없음(진행 중 3건) · 오늘 0회"
+     "sub": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖) · 출처 시각 저장 없음(진행 중 1건) · 오늘 1회"
     },
     {
      "head": "AROMA_PUBLISH_RESOLVED",
@@ -1702,31 +1703,31 @@
     {
      "head": "IDAERI_STALL",
      "lvl": "ok",
-     "chip": "2026-12-20 21:20",
-     "sub": "요청 → 이행(30분)·활동 공백(09~23시 중 3시간 · 열린 요청 STALL 이 없을 때만 1회) · 출처 idaeri_idle_at(공백 알림만) · 오늘 0회 · 열린 요청 0건"
+     "chip": "2026-12-21 09:00",
+     "sub": "요청 → 이행(30분)·활동 공백(09~23시 중 3시간 · 열린 요청 STALL 이 없을 때만 1회) · 출처 idaeri_idle_at(공백 알림만) · 오늘 1회 · 열린 요청 0건"
     },
     {
      "head": "TOWER_OWED",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음"
+     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 4회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
     },
     {
      "head": "ASIDE_ALERT",
      "lvl": "ok",
-     "chip": "2026-12-21 04:05:09",
-     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 1회 · 횟수는 전체 세션"
+     "chip": "2026-12-21 09:01:18",
+     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 4회 · 횟수는 전체 세션"
     },
     {
      "head": "ROUTINE_DONE",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "루틴10 → CP · 출처 시각 저장 없음(루틴10 꺼짐은 설계도 기재) · 오늘 1회 · 횟수는 lifeinfo 루틴 전체"
+     "sub": "루틴10 → CP · 출처 시각 저장 없음(루틴10 꺼짐은 설계도 기재) · 오늘 13회 · 횟수는 lifeinfo 루틴 전체"
     },
     {
      "head": "aromapv 자동 동기",
      "lvl": "ok",
-     "chip": "2026-12-20 23:57",
+     "chip": "2026-12-21 04:33",
      "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 212개"
     }
    ]
@@ -1915,7 +1916,7 @@
    ]
   },
   {
-   "title": "✅ 최근 게시 · 전체 168편",
+   "title": "✅ 최근 게시 · 전체 169편",
    "empty": "게시 기록 없음",
    "rows": [
     {
@@ -1927,6 +1928,11 @@
      "head": "AM-DG-043",
      "chip": "2026-12-21",
      "sub": "카카오톡 조용히 업데이트, 프로필 바꿔도 친구 소식에 안 뜰까"
+    },
+    {
+     "head": "AM-BO-037",
+     "chip": "2026-12-21",
+     "sub": "너의 그라운드 방영일 12월 25일, 1회 놓치면 재방송은 언제일까?"
     },
     {
      "head": "AM-BO-036",
@@ -1942,11 +1948,6 @@
      "head": "AM-DG-042",
      "chip": "2026-12-20",
      "sub": "유튜브 프리미엄 라이트 차이, 월 6,400원 아끼면 광고는 어디서 남을까"
-    },
-    {
-     "head": "AM-PE-042",
-     "chip": "2026-12-20",
-     "sub": "2027 시상식 일정, 1월에 한국에서 열리는 곳은 어디?"
     }
    ]
   }

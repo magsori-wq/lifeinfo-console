@@ -8022,8 +8022,8 @@
   {
    "id": "naver-capture-refresh",
    "added": "2026-10-05",
-   "what": "📸 네이버 화면 캡처 — 유입 검색어 판독이 **35일째**입니다(마지막 2026-11-15). 이 데이터가 낡으면 글감 선별(kwgap)·보강 우선순위가 전부 낡은 근거로 돕니다. 【찍을 화면】 ①애드포스트 수입 ②Creator Advisor 유입분석(유입경로·유입검색어) ③통합데이터 방문분석 ④홈 실시간 조회순위. 저장은 평소 폴더면 이부장이 읽습니다.",
-   "due": "2026-12-20",
+   "what": "📸 네이버 화면 캡처 — 유입 검색어 판독이 **36일째**입니다(마지막 2026-11-15). 이 데이터가 낡으면 글감 선별(kwgap)·보강 우선순위가 전부 낡은 근거로 돕니다. 【찍을 화면】 ①애드포스트 수입 ②Creator Advisor 유입분석(유입경로·유입검색어) ③통합데이터 방문분석 ④홈 실시간 조회순위. 저장은 평소 폴더면 이부장이 읽습니다.",
+   "due": "2026-12-21",
    "cmd": "start https://creator-advisor.naver.com/naver_blog/main",
    "owner": "user",
    "verify": "python -m studio.kwgap",
@@ -8032,7 +8032,7 @@
    "by": "이부장",
    "done_at": "2026-10-05",
    "result": "10-05 캡처 6장 판독 완료(3.) — naver_analytics.json 반영·커밋 982b78d3. 어제 메인 유입 0 · 10월 1~4일 수입 6원 · 15일 조회 일평균 147",
-   "sid": "3baad53f"
+   "sid": "8b331799"
   },
   {
    "id": "d1-11-traffic-announce",
@@ -60143,6 +60143,121 @@
    "note": 1104,
    "by": "4.",
    "sid": "eb8bf5dd"
+  },
+  {
+   "id": "v0reject-b4-54",
+   "added": "2026-12-21",
+   "what": "🔴 V0 반려 확인 요청 — B4-54 「2026 연말정산 변경 — 주말부부 월세 각각 공제, 카드 한도 최대 4」. 검사자 v0 · 2026-12-21T04:30. 반려 사유(전문): V0 REVISE(docs/v0_B4-54_20261221.md): 원본가치 요소 통과, 필수 수정 4건 — ①월세 면적 또는 관계·비도시 100㎡ 주석 ②B4-22와 모순된 총급여 17/15% 확인불가 표기 ③카드 자녀 정의 누락·B1-11 사례 재탕 ④첫 화면 12.31 기한·B4-48 월세 한도 구분 (같은 내용: `python -m studio.v0check gate --code B4-54`) 고치면 이 항목은 재검사 통과 시 자동으로 닫힌다. 이 항목이 열려 있는 동안 그 글은 발행되지 않는다. 반려가 과하다고 보이면 관제탑에 말할 것 — 판정을 다시 본다. 【권고】고쳐서 재검사 — 승인하시면 관제탑이 수정 지시서를 냅니다. 【근거】반려 사유 위. 【위험】접으면 그 글 재고가 빠진다.",
+   "due": "2026-12-21",
+   "cmd": "python -m studio.v0check gate --code B4-54",
+   "owner": "user",
+   "state": "done",
+   "kind": "approve",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-21",
+   "result": "V0 통과로 해소 — 검사자 v0 · 재검사 PASS(docs/v0_B4-54_재검사_20261221.md): 면적 또는 관계·85/100㎡ 주석 반영, 17%/15%·종소 4500/7천 B4-22 4줄 일치, 카드 자녀 정의 출처 일치·B1-11 사례"
+  },
+  {
+   "id": "aroma-am-pe-043r-approve-1221",
+   "added": "2026-12-21",
+   "what": "【권고】AM-PE-043 개정판(v2) 어벤져스 둠스데이 관객수 278만, 듄3 55만, 한 회당 관객은 몇 명? 승인(공연·연예·홈판형) 【왜 다시 올림】12-21 04:06 승인하신 12/19 기준본(제목 220만·42만)은 본문에 「12/20 값 없음」이라고 적었는데, 12-21 새벽 KOBIS 에 12/20(일) 값이 올라와(어벤져스 일 58.1만·누적 277.8만, 듄3 일 13.1만·누적 54.8만) 그 문장이 사실과 달라졌고 제목 숫자도 낡았습니다. 그래서 게시를 보류하고 12/20 기준으로 다시 만들었습니다 — 승인본은 drafts/_bak 에 보관. 【바뀐 것】제목 숫자, 개봉 5일, 한 회당 관객 56.5명 vs 45.9명(승인본 67.3 vs 48.5), 점유율(152편 합계), 썸네일·미리보기. 구조·제휴(XGIMI naver.me/5o0GvgTv 재사용)·사진·영상·교차링크는 승인본 그대로. 【근거】KOBIS 일별 박스오피스 12/20 직접 조회(analysis/raw/20261220/k1220.json 152편), 독립 V0 96/100 PASS 필수 0건(analysis 수치 전부 재계산 일치, drafts/_v0_AM-PE-043_20261221r2.md). 【위험】12/21(월) 값은 넣지 않음, 승인 즉시 게시(17시 전). 이전 카드 aroma-am-pe-043-approve-1221 은 이 카드로 대체.",
+   "due": "2026-12-21",
+   "cmd": "승인: aroma-am-pe-043r-approve-1221",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "이대리",
+   "sid": "de614107",
+   "preview": "aromapv_AM-PE-043.html"
+  },
+  {
+   "id": "fix-b454-v0-1221",
+   "added": "2026-12-21",
+   "what": "B4-54 V0 필수수정 4건 반영(월세면적 또는 관계·공제율 5,500만 17%/15% B4-22 정합·카드 자녀정의+B1-11 링크·12.31 기한+B4-48 1400만 혼동방지). heading OK·bodydup 🟢0.043·layout 🔴0. v0check 도장은 안 찍음 — 재검사 필요. 기록 docs/fix_B4-54_20261221.md",
+   "due": "2026-12-22",
+   "cmd": "python -m studio.bodydup --file 연말정산달라진공제주말부부월세카드한도_글_HTML.txt --code B4-54 --live",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "rlog-close-daily-publish-1221",
+   "added": "2026-12-21",
+   "what": "routinelog lifeinfo-daily-publish-1221 막힘 — 24h 게이트 지난 뒤 mark skip --expired-to fuel1030 로 닫기(부족분 3.에 넘김)",
+   "due": "2026-12-22",
+   "cmd": "python -m studio.batchboard mark --id routinelog --code lifeinfo-daily-publish-1221 --state skip --expired-to fuel1030 --note '미충족 종료 — 12-21 00:12 회차 부족분 3.(fuel1030) 이관'",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "promo-taca-id-1221",
+   "added": "2026-12-21",
+   "what": "루틴12 상품 후보 2일 연속 tacaItemId 미확보(12-20 본죽 동지팥죽·12-21 콜라비) — 토스 API PARTNER_NOT_AUTHORIZED, Aside 쉐어링크 목록에 id 없음. 한도절약 해제 후 Aside 로 상품 id 확보 경로 확인(docs/affiliate_issue_1221.md)",
+   "due": "2026-12-22",
+   "cmd": "python -m studio.productprop search 콜라비",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "pub-H1-60-1221",
+   "added": "2026-12-21",
+   "what": "H1-60 흑백요리사 시즌3 — 발행 막힘: 제휴 결정 없음(affiliate none --why 또는 add 필요) · V0 통과 기록 없음. 해결 후 결재함 등록.",
+   "due": "2026-12-21",
+   "cmd": "python -m studio.pubready --code H1-60",
+   "owner": "claude",
+   "state": "todo",
+   "by": "세션:0cdeb292",
+   "sid": "0cdeb292"
+  },
+  {
+   "id": "a5-2701-gobo-stage-1221",
+   "added": "2026-12-21",
+   "what": "고용보험 개편 보도자료 본문에 150일 예시 수치(198→170, 204→175) 없음 — 수정송부 hwpx 표에만 있음. 시행일 원문 미특정",
+   "due": "2026-12-28",
+   "cmd": "grep -c 198 C:/lifeinfo/docs/source_A5-2701_고용보험개편_20261221.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "세션:8b331799",
+   "sid": "8b331799"
+  },
+  {
+   "id": "rlog-close-daily-topics-1221",
+   "added": "2026-12-21",
+   "what": "routinelog lifeinfo-daily-topics-1221 막힘(A칸은 A5-30 으로 채움, 추천·B칸 미충족) — 12-22 09:19 이후 24h 게이트 열리면 skip 으로 닫기",
+   "due": "2026-12-22",
+   "cmd": "python -m studio.batchboard mark --id routinelog --code lifeinfo-daily-topics-1221 --state skip --expired-to fuel1030 --note '미충족 종료 — 12-21 09:19 회차 추천·B칸 부족분 3.(fuel1030) 이관(A칸은 A5-30 이부장 등록)'",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "testblog-daum-reject-1221",
+   "added": "2026-12-21",
+   "what": "다음 검색등록 거부(12-21 09:17, lifeinfo-memo, 사유 「홍보/스팸성 콘텐츠 유형」, 신청 12-18 17:46) + 루틴1 실측: lifeinfo-memo 는 시험 블로그와 같은 blogId 1859213542248438284, 옛 주소 saenghwal-memo-4827 은 404, 글 21편(12-15~19 — 시험 설계는 3편). 주소 변경·추가 발행의 결정 기록은 검색에서 못 찾음(전수 아님). 12-29 판정 조건에 영향 있는지와 다음 재신청 여부 판단",
+   "due": "2026-12-21",
+   "cmd": "curl -s \"https://lifeinfo-memo.blogspot.com/feeds/posts/default?alt=json&max-results=0\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "세션:cb9dbef2",
+   "sid": "cb9dbef2"
+  },
+  {
+   "id": "testblog-posts-who-1221",
+   "added": "2026-12-21",
+   "what": "시험 블로그(lifeinfo-memo) 글 확인: 설계는 3편인데 지금 21편(12-15 9편·12-16 3편·12-18 6편·12-19 3편, 주소도 바뀜). 사장님이 직접 올리신 것인지 알려 주십시오. 【권고】12-29 판정까지 더 올리지 않고, 다음(Daum) 재신청은 하지 않기 【근거】이 블로그는 구글 색인 시험용이라 글이 늘면 처음 3편만의 비교가 흐려집니다. 누가 올렸는지는 git·보드·세션 검색에서 못 찾았습니다(전수 아님) 【위험】계속 올리면 12-29 판정을 믿기 어렵습니다",
+   "due": "2026-12-21",
+   "cmd": "curl -s \"https://lifeinfo-memo.blogspot.com/feeds/posts/default?alt=json&max-results=40\"",
+   "owner": "user",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
