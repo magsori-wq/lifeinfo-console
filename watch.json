@@ -60315,6 +60315,53 @@
    "state": "wait",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-B4-54-1221-chevron",
+   "added": "2026-12-21",
+   "what": "B4-54 네이버 본문에 작업용 글자 [추천태그] 노출(원고에는 없음)",
+   "due": "2026-12-21",
+   "cmd": "python -I -c \"print('[추천태그]' in open(r'C:/Users/magso/AppData/Local/Temp/claude/d127bbacf628e9d6/a7dca46f-f53c-4660-a070-cda6cdeb5140/scratchpad/pv.html.txt',encoding='utf-8').read())\"",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-21",
+   "result": "오탐 — [추천태그] 줄은 네이버 표준 구성(osmu/CLAUDE.md A2-15), 정정 안 함"
+  },
+  {
+   "id": "naverwrite-tagline-leak-1221",
+   "added": "2026-12-21",
+   "what": "naverwrite 가 원고의 [추천태그] 줄을 네이버 본문에 그대로 남기고 태그를 인자와 합침(B4-54, 12-21 verify). 한도절약 풀리면 정비 지시(postlock-tag-falsepos 와 함께). 오늘 다른 네이버 글에도 있는지 그때 확인",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.watch due",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-naver-tagline-rule-1221",
+   "added": "2026-12-21",
+   "what": "verify 에이전트 정의에 네이버 표준 구성(맨 끝 [추천태그] 줄은 정상)을 적는다 — 12-21 오탐으로 정정 지시가 나갔다 취소. 한도절약 풀리면 정비에, naverwrite-tagline-leak-1221 은 본문 줄이 아니라 태그 합치기만 남김",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.watch due",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "photodl-b454-1221",
+   "added": "2026-12-21",
+   "what": "【사진 2장 내려받기 승인 · 17:00 마감】B4-54(2026 연말정산 변경) 인스타·쓰레드용 새 사진. Pexels 무료 라이선스(상업 이용 가능), 얼굴 없음. ① 인스타 표지: 영수증·계산기 손 pexels-photo-7680736.jpeg 약 196KB https://www.pexels.com/photo/person-holding-receipts-and-using-a-calculator-7680736/ ② 쓰레드: 식탁 위 열쇠 pexels-photo-29726512.jpeg 약 177KB https://www.pexels.com/photo/keys-to-new-home-with-modern-interior-design-29726512/ 【권고】 승인 【근거】 주제(카드 한도·월세)에 맞고, 받아 둔 사진 중 쓸 것이 없음. 승인 전에는 인스타·쓰레드를 내지 않음 【위험】 외국 참고 사진이라 캡션에 「이번 제도와 무관」 표기. 저자명은 내려받을 때 확인",
+   "due": "2026-12-21",
+   "cmd": "python -m studio.batchboard now --batch pub1221b454 --step 6 --what '사장님 결재: B4-54 사진 2장(Pexels 7680736·29726512) 내려받기 승인 — 이과장 인스타·쓰레드 진행(캡션에 참고 사진 표기)'",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
