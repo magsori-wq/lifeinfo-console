@@ -1,15 +1,23 @@
 {
- "at": "2026-12-21 23:29:01",
+ "at": "2026-12-21 23:29:35",
  "errors": [],
  "rows": [
   {
    "code": "AM-PE-044",
-   "approvals": [],
+   "approvals": [
+    {
+     "id": "aroma-am-pe-044-approve-1221",
+     "state": "todo",
+     "kind": "approve",
+     "at": "2026-12-21"
+    }
+   ],
    "title": "서울무료전시회12월",
    "last_file_at": "2026-12-21 23:28",
-   "stage": "draft",
-   "label": "초안",
-   "detail": "1개 파일"
+   "stage": "boss_wait",
+   "label": "결재 대기",
+   "detail": "aroma-am-pe-044-approve-1221",
+   "no_preview": false
   }
  ],
  "old_inflight": [],
@@ -430,7 +438,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-21 23:28:35",
+   "last_at": "2026-12-21 23:29:36",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -493,7 +501,7 @@
   {
    "name": "aromapv 자동 동기",
    "node": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사)",
-   "last_at": "2026-12-21 23:26",
+   "last_at": "2026-12-21 23:29",
    "src": "webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다)",
    "today_n": null,
    "note": "복사된 미리보기 218개",
@@ -510,7 +518,9 @@
  },
  "open_requests": [],
  "nodes": {
-  "draft": [
+  "draft": [],
+  "v0": [],
+  "boss": [
    {
     "code": "AM-PE-044",
     "title": "서울무료전시회12월",
@@ -518,8 +528,6 @@
     "lvl": "ok"
    }
   ],
-  "v0": [],
-  "boss": [],
   "deploy": [],
   "publish": [],
   "osmu": []
@@ -659,7 +667,7 @@
     },
     {
      "code": "AM-SP-048",
-     "title": "V리그 순위 지금 1위는 어디? 남자부 승점 1점 차, 여자부 2·3위 동률",
+     "title": "V리그 순위 12월 20일, 남자부 현대캐피탈·여자부 도로공사가 1위",
      "url": "https://blog.naver.com/aroma-mag/224522344592"
     },
     {
@@ -1467,7 +1475,7 @@
   "today": "2026-12-21",
   "done_today": 4,
   "published_today": 4,
-  "boss_wait": 0,
+  "boss_wait": 1,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1527,7 +1535,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "대기"
+   "state": "결재 대기 1건"
   }
  ],
  "suppliers": [
@@ -1566,13 +1574,27 @@
    ]
   }
  ],
- "approvals": [],
+ "approvals": [
+  {
+   "kind": "aroma",
+   "id": "aroma-am-pe-044-approve-1221",
+   "what": "【권고】AM-PE-044 「서울 무료 전시회 12월, 8천원 서도호전이 0원 되는 시간은?」 승인 【근거】자동완성 「서울 무료 전시회 12월」·",
+   "by": "이대리",
+   "waited": ""
+  }
+ ],
  "edits": [],
  "today_events": [
   {
    "code": "AM-SP-050",
    "stage": "proc",
    "at": "2026-12-21 04:12:00",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-SP-049",
+   "stage": "proc",
+   "at": "2026-12-21 21:50:48",
    "src": "파일 수정 시각"
   },
   {
@@ -1594,9 +1616,9 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-DG-043",
+   "code": "AM-BO-037",
    "stage": "proc",
-   "at": "2026-12-21 04:21:37",
+   "at": "2026-12-21 04:26:28",
    "src": "파일 수정 시각"
   },
   {
@@ -1606,15 +1628,9 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-BO-037",
+   "code": "AM-DG-043",
    "stage": "proc",
-   "at": "2026-12-21 04:26:28",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-SP-049",
-   "stage": "proc",
-   "at": "2026-12-21 21:50:48",
+   "at": "2026-12-21 04:21:37",
    "src": "파일 수정 시각"
   },
   {
@@ -1741,7 +1757,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-21 23:28:35",
+     "chip": "2026-12-21 23:29:36",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1783,7 +1799,7 @@
     {
      "head": "aromapv 자동 동기",
      "lvl": "ok",
-     "chip": "2026-12-21 23:26",
+     "chip": "2026-12-21 23:29",
      "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 218개"
     }
    ]
