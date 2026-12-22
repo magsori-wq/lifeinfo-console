@@ -60720,9 +60720,11 @@
    "due": "2026-12-22",
    "cmd": "python -m studio.topicprop table",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-22",
+   "result": "A5-30 pick·verify(주의 1: A5-01 관련글) 후 글감 카드로 결재함 상정, 초안 지시는 카드 승인 뒤 자동"
   },
   {
    "id": "v0reject-h1-60",
@@ -60745,9 +60747,11 @@
    "due": "2026-12-22",
    "cmd": "python -m studio.pubready --code H1-60",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-22",
+   "result": "V0 통과 13:11, 커밋 914724a5b·c4e5a8cf4, deploy·썸네일 200 확인, 남은 것 = 사장님 승인 도장"
   },
   {
    "id": "fix-h160-v0-1222",
@@ -60755,6 +60759,19 @@
    "what": "H1-60: 썸네일을 gasflame_266896 실사진판(방송·연예)으로 교체. V0 통과 뒤 원고 2곳 수정분은 v0check 재검사 필요(이부장 확인). 남음: 커밋·deploy",
    "due": "2026-12-23",
    "cmd": "python -c \"import sys;sys.path.insert(0,'studio');import blogger;print(blogger.std_label('H1-60'))\" && python -m studio.v0check gate --code H1-60",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-22",
+   "result": "원고·썸네일 수정 반영, V0 재통과 13:11"
+  },
+  {
+   "id": "fuel-addendum-read-1222",
+   "added": "2026-12-22",
+   "what": "3.이 fuel1030 13:25 덧붙임(추천1·C·D·E·엔터 부족분)을 읽었는지 — 13:28 깨움은 전달 미확인",
+   "due": "2026-12-22",
+   "cmd": "python -c \"from studio.sessionstate import read_info;print(read_info('fuel1030'))\"",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
