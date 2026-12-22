@@ -30296,17 +30296,22 @@
    ]
   }
  },
- "updated": "2026-12-23 06:02:44",
+ "updated": "2026-12-23 06:13:36",
  "current": {
-  "batch": "chkmon",
+  "batch": "fuel1030",
   "code": "",
   "title": "",
-  "step": 1,
-  "what": "🙋 이부장 요청: [점검모니터] 🔴7 🔵11 🟡12 — 즉시: 결재 뒤 미발행 H1-61 2027 누구나 클래식 1월 7일 — 관람료 1천~1만; 결재 뒤 미발행 A5-30 구직급여 이렇게 달라집니다 — 주 6일 지급·월 198; V0 지연 D1-33 지방행정제재 납부증명서, 1월부터 대금 받을 때 낸다; 결재 뒤 미발행 E2-23 AI국민비서 정부24 등본 발급, 말로 되는 것과 안 외 14 · 묶음: 막힌 보드 항목×2 사건×5 반영 감사×1 기타×4 (상세 python -m studio.chkmon show)",
-  "since": "14:39",
-  "since_at": "2026-12-01 14:39:13"
+  "step": 26,
+  "what": "06:1x F4-57 재시도 — 절차 1) 지시 확인: batchboard order fuel1030 에 05:34 F4-57 조사 지시(목베개·수면안대·내려받기 금지·조회 실패는 none 금지) 확인 2) Aside 잠금 확인: asidelock.state() = (False, '') 즉 풀림 → 재시도 진행 3) brandconnect 에이전트 1회 재투입(목베개·수면안대, 스크래치패드 스크립트 각 1회, 링크 발급·affiliate 기록 금지). 판정 나오면 맞음→affiliate propose / 없음→affiliate none --why / 실패→보고, 같은 턴에 batchboard now 한 줄.",
+  "since": "14:37",
+  "since_at": "2026-12-01 14:37:53"
  },
  "log": [
+  {
+   "t": "06:13:36",
+   "text": "▶   — 26/7단계 · 06:1x F4-57 재시도 — 절차 1) 지시 확인: batchboard order fuel1030 에 05:34 F4-57 조사 지시(목베개·수면안대·내려받기 금지·조회 실패는 none 금지) 확인 2) Aside 잠금 확인: asidelock.state() = (False, '') 즉 풀림 → 재시도 진행 3) brandconnect 에이전트 1회 재투입(목베개·수면안대, 스크래치패드 스크립트 각 1회, 링크 발급·affiliate 기록 금지). 판정 나오면 맞음→affiliate propose / 없음→affiliate none --why / 실패→보고, 같은 턴에 batchboard now 한 줄.",
+   "actor": "3."
+  },
   {
    "t": "06:02:44",
    "text": "✔ 이부장 접수 draft1223d133",
@@ -30501,11 +30506,6 @@
    "t": "05:27:48",
    "text": "▶   — 1/7단계 · D1-33 착수 예정: F4-57 큐 적재 직후(05:45 무렵) 이어서. 지시서 곧 읽음",
    "actor": "이과장"
-  },
-  {
-   "t": "05:26:02",
-   "text": "▶   — 1/7단계 · 🤝 이과장에게 침묵 확인 — D1-33 초안 지시(05:12) 10분 넘게 안 읽힘(F4-57 작성 중으로 05:20 보고)",
-   "actor": "이부장"
   }
  ],
  "currents": {
@@ -30855,8 +30855,8 @@
    "batch": "fuel1030",
    "code": "",
    "title": "",
-   "step": 25,
-   "what": "05:4x 이부장 05:45 접수: 06:10 이후 F4-57 브랜드커넥트 1회 재시도, 다시 잠기면 보드 보고. 세션 전용 일회 알림(06:12)을 걸었습니다(CronCreate 152f695e) — 알림이 오면 Aside 잠금부터 확인하고, 잠기면 재시도 없이 보고합니다. 세션이 그 전에 닫히면 watch f457-brandconnect-retry-1223 이 남아 있습니다.",
+   "step": 26,
+   "what": "06:1x F4-57 재시도 — 절차 1) 지시 확인: batchboard order fuel1030 에 05:34 F4-57 조사 지시(목베개·수면안대·내려받기 금지·조회 실패는 none 금지) 확인 2) Aside 잠금 확인: asidelock.state() = (False, '') 즉 풀림 → 재시도 진행 3) brandconnect 에이전트 1회 재투입(목베개·수면안대, 스크래치패드 스크립트 각 1회, 링크 발급·affiliate 기록 금지). 판정 나오면 맞음→affiliate propose / 없음→affiliate none --why / 실패→보고, 같은 턴에 batchboard now 한 줄.",
    "since": "14:37",
    "since_at": "2026-12-01 14:37:53"
   },
@@ -79528,6 +79528,16 @@
    "what": "[이부장 접수 06:02] D1-33 V0 요청 접수 — v0 에이전트 06:03 실행, 결과는 끝나는 대로 통지",
    "actor": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-23 06:13:36",
+   "bid": "fuel1030",
+   "code": "",
+   "title": "",
+   "owner": "3.",
+   "what": "06:1x F4-57 재시도 — 절차 1) 지시 확인: batchboard order fuel1030 에 05:34 F4-57 조사 지시(목베개·수면안대·내려받기 금지·조회 실패는 none 금지) 확인 2) Aside 잠금 확인: asidelock.state() = (False, '') 즉 풀림 → 재시도 진행 3) brandconnect 에이전트 1회 재투입(목베개·수면안대, 스크래치패드 스크립트 각 1회, 링크 발급·affiliate 기록 금지). 판정 나오면 맞음→affiliate propose / 없음→affiliate none --why / 실패→보고, 같은 턴에 batchboard now 한 줄.",
+   "actor": "3.",
+   "sid": "88de804b"
   }
  ]
 }
