@@ -60773,6 +60773,63 @@
    "due": "2026-12-22",
    "cmd": "python -c \"from studio.sessionstate import read_info;print(read_info('fuel1030'))\"",
    "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-22",
+   "result": "3. 13:30 보드 보고 「13:25 부족분 지시 접수 — 추천1·C·D·E 각1·엔터 1」 확인"
+  },
+  {
+   "id": "wikitree-1180812-dup",
+   "added": "2026-12-22",
+   "what": "wikitree 1180812 (2027 새해 제도 7가지) 발굴 10건 전부 기발행 주제 중복 — 신규 0 · 아동기본수당·음주운전 조장은 각각 A2-25 4절·D5-37 네이버 원고와 겹침(발행본 대조 미확인)",
+   "due": "2026-12-23",
+   "cmd": "PYTHONIOENCODING=utf-8 python -m studio.dupcheck \"음주운전 조장 처벌\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석",
+   "sid": "88de804b"
+  },
+  {
+   "id": "c315-card-after-drafts-1222",
+   "added": "2026-12-22",
+   "what": "C3-14·C1-30 초안이 생기면 topicprop kakao 로 C3-15(외래 300회) 글감 카드 상정 — 초안 없는 추천 2건 때문에 13:4x 에 거부됨. 이과장이 draft1222c314 를 읽었는지도 같이 확인",
+   "due": "2026-12-22",
+   "cmd": "python -m studio.draftfind C3-14 C1-30",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "c3-14-telemed-decree-1224",
+   "added": "2026-12-22",
+   "what": "C3-14 비대면진료: 의료법 시행령 공포번호·시행규칙 공포 미확보. 12-22 13:50 기준 시행령은 국무회의 의결(54회)·공포대기, 시행규칙(govLm 2000000331304)은 입법예고 표시뿐. 입법센터·law.go.kr 현행/예정 목록·행정규칙 검색까지 확인함",
+   "due": "2026-12-23",
+   "cmd": "python tools/aside_read.py https://opinion.lawmaking.go.kr/lmSts/govLm/2000000331304/detailRP (시행령은 2000000331074). law.go.kr 의료법시행령/시행규칙 현행본의 부령 번호·12.24 시행 확인",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-telemed-1222",
+   "added": "2026-12-22",
+   "what": "C-비대면진료 확정 확인 절 ② 법률 조문 대조 재지 못함(law.go.kr 본문 JS)",
+   "due": "2026-12-22",
+   "cmd": "curl -s -A 'Mozilla/5.0' 'https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9D%98%EB%A3%8C%EB%B2%95/(21238,20251223)' | grep -c 비대면",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "merge-photoreuse2-1222",
+   "added": "2026-12-22",
+   "what": "정비 브랜치 maint/maint1220photoreuse2(카드 사진 크롭 계열 보강) 병합 검수·결정 — 17:00 뒤",
+   "due": "2026-12-22",
+   "cmd": "git -C C:/lifeinfo log --oneline main..maint/maint1220photoreuse2",
+   "owner": "claude",
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
