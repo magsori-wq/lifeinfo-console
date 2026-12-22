@@ -61423,6 +61423,32 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-index4-1222",
+   "added": "2026-12-22",
+   "what": "이과장 색인요청 REQUESTED 4건(H1-60 C3-14 C1-30 F1-25) 결과 원본 파일 미확인",
+   "due": "2026-12-22",
+   "cmd": "grep -rn REQUESTED data/gsc_rerequest.jsonl webapp/batch.json",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-22",
+   "result": "날짜 기록 4건 확인(gsc_req_dates 12-22). 「REQUESTED」 결과는 원본 출력 파일이 없어 이과장 보고로만 — 직접 확인 안 됨. 다시 요청하지 않음"
+  },
+  {
+   "id": "approve-nwtest-1222",
+   "added": "2026-12-22",
+   "what": "【권고】승인: 네이버 본문 「표 이미지」 기능의 시험 실행(게시 자물쇠가 검수 시험을 막아 병합을 못 함) 【근거】모의 시험만이라 네이버에 게시·저장하지 않습니다. 정비 보고(966건 통과)를 검수 에이전트가 따로 확인해야 병합합니다 【위험】자물쇠가 막은 시험이 「전체 시험」 방식으로 돌게 됩니다. 누르지 않으시면 병합하지 않고 표 이미지 자동 첨부는 계속 없습니다",
+   "due": "2026-12-23",
+   "cmd": "git worktree 사본(98c4d11fa)에서 python -m unittest discover -s tests",
+   "owner": "user",
+   "verify": "시험 로그의 Ran N / OK 줄",
+   "kind": "approve",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
