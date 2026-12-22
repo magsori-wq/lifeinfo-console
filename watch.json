@@ -61573,6 +61573,83 @@
    "sid": "a7dca46f",
    "done_at": "2026-12-22",
    "result": "오판 철회: pub1222a530·pub1222h161 배치 항목은 todo 이고 제목의 (라이브 발행) 은 해야 할 단계 이름이지 완료 주장이 아니다. 라이브 미반영 자체는 bosstrack·autoflow 가 이미 띄운 사안이라 이 watch 는 중복이었다"
+  },
+  {
+   "id": "loopcheck-stale-commit-match",
+   "added": "2026-12-22",
+   "what": "loopcheck ④ '마킹만 없음' 두 줄(tower1103 49일·tower1030 32일)이 같은 커밋 efb01dc7d(12-22 naveredit) 문구를 인용하지만, 두 배치의 batch.json 에는 그 문구가 없다(실측 False). 최신 커밋을 옛 배치에 잘못 붙인 오탐으로 보인다",
+   "due": "2026-12-23",
+   "cmd": "PYTHONIOENCODING=utf-8 python -m studio.loopcheck",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "docflow-1222-2310",
+   "added": "2026-12-22",
+   "what": "F4-56 선별·초안 지시(draft1222f456) 뒤 초안→V0 남음(1만1천 부 한정, 시급) · F4-57 선별, 02:00 글감 카드 상정 확인 · F4-55/C3-15 보류 지시서 todo 정리 판단 · docs/backlog_pipeline_20261222.md",
+   "due": "2026-12-23",
+   "cmd": "python -m studio.pubqueue list",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "backlog-watch-triage-1222",
+   "added": "2026-12-22",
+   "what": "watch 열린 항목 2,070건(todo 1,500 · wait 554 · blocked 16 · user 12) 중 기한 지난 것 1,515건. 분류 결과 (가) 394 끝남 근거 있음 · (나) 37 낡음 · (다) 1,611 지금 할 일 · (라) 28. 보고서 docs/backlog_watch_triage_20261222.md. 닫기는 제안만, watch done 은 사장님 또는 이부장 확인 뒤",
+   "due": "2026-12-23",
+   "cmd": "PYTHONIOENCODING=utf-8 python -c \"import json;d=json.load(open('C:/lifeinfo/webapp/watch.json',encoding='utf-8'))['items'];print('open',sum(1 for i in d if i['state']!='done'),'overdue',sum(1 for i in d if i['state']!='done' and (i.get('due') or '9')<'2026-12-22'))\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "tick-timeout-after-agents-1222",
+   "added": "2026-12-22",
+   "what": "에이전트 끝난 뒤 상황판 굽기 시간 초과가 멈췄는지 확인",
+   "due": "2026-12-22",
+   "cmd": "grep -c build_timeout data/_tick_phase.log",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-C3-15-1222",
+   "added": "2026-12-22",
+   "what": "검수 ❌ C3-15: 사장님께 보류를 알린 기록이 watch.json·batch.json 에 없음(이부장 내부 답 14:58·15:16만 있음). topicprop 상태 approved 잔존",
+   "due": "2026-12-22",
+   "cmd": "PYTHONIOENCODING=utf-8 python -m studio.watch list",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "tell-boss-c315-hold-1222",
+   "added": "2026-12-22",
+   "what": "C3-15(외래 300회 초과 90%) 보류를 사장님께 알림 — 12-22 23:1x 채팅으로 알림. 되살리라고 하시면 차별점 설계 후 재상정, 아니면 drop",
+   "due": "2026-12-23",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-backlog-1222",
+   "added": "2026-12-22",
+   "what": "밀린배치 검증: 4채널 미완(A1-36 A3-25 B5-43 D1-37 쓰레드 사진재사용, C3-14 쓰레드·인스타 누락), 부분 2건 GSC 기록 미확인",
+   "due": "2026-12-22",
+   "cmd": "python -m studio.osmu_manifest table --code <코드>",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
