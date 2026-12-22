@@ -2,150 +2,6 @@
  "version": 1,
  "items": [
   {
-   "at": "2026-11-28T05:44:37",
-   "actor": "세션(CLI)",
-   "action": "topicprop.drop",
-   "target": "B4-40",
-   "detail": "기발행 A3-03(국민연금 추납 보험료 계산 — 요율은 납부기한 달 기준, 12월) 과 같은 내용 — 중복 제안 철회",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T06:02:01",
-   "actor": "사장님",
-   "action": "watch.done",
-   "target": "aroma-am-pe-023-1128",
-   "detail": "운영콘솔 전자결재함에서 사장님 승인",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T06:19:35",
-   "actor": "v0검사관",
-   "action": "v0check.fail",
-   "target": "A2-38",
-   "detail": "원본가치는 있음(함정: 현행법 제8조3항 '우선 필요한 지원' 대조로 '지금은 심사 끝나야만 준다' 통념 반박·제15조 범위로 탈락 시 30만원 반환 미확인·차감이지 추가 아님 + 공식 사례 H씨 출처 표기) — 반려 사유는 제목·첫화면이 본문과 모순: 본문은 '27년부터·추진·담당자 ",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T06:28:01",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "card-srcdoc-8011-1128",
-   "detail": "06:3x 실측: 8011 /api/file docs/source_12월시행제도_20261128.md → 200(수정 전 docs 는 403 「읽을 수 없는 위치」) · docs/엔진설계도.md 는 여전히 403 — 8011 이 재시작 없이 새 코드를 읽음",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T06:32:53",
-   "actor": "세션(CLI)",
-   "action": "topicprop.drop",
-   "target": "B3-08",
-   "detail": "코드 재배정 → B4-41(중분류 B3 연금·연말정산 아님, 근로소득 식대 비과세는 B4 세금) · why 문구 정정(2026.7.1은 소득세법 현행판 시행일이지 식대 한도 개정이 아님)",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T06:38:29",
-   "actor": "v0검사관",
-   "action": "v0check.pass",
-   "target": "A2-38",
-   "detail": "재검사(diff 34bfa315c·f8f71fcff) 반려 5건 해소: ①bigwrap·sec3 사다리②·마무리 '’27년부터(계획)·담당자 판단 시 당일'(출처 A-4 '판단하면…지급할 수 있다' 일치) ②sec1 열 '2029년 목표(안)'·도입 '3년 후 달라지는 모습(안)'(A-",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T06:38:38",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "v0reject-a2-38",
-   "detail": "V0 통과로 해소 — 검사자 v0검사관 · 재검사(diff 34bfa315c·f8f71fcff) 반려 5건 해소: ①bigwrap·sec3 사다리②·마무리 '’27년부터(계획)·담당자 판단 시 당일'(출처 A-4 '판단하면…지급할 수 있다' 일치) ②sec1",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T06:42:05",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "thumb570-200-1128",
-   "detail": "06:42 github.io 200 · 원고 9714d8018 푸시 · 카톡 발송",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T07:06:35",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-4fd7472bb-1128",
-   "detail": "verify ✅ 시험16 OK·범위2·4·6·enginemap0·validate FAIL0 · CLI 배선 시험은 정비 addendum",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T07:33:23",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "cp8000-vbs-after-reboot",
-   "detail": "11-28 04:48:46 재부팅(LastBootUpTime) 뒤 data/cpserver.log 「2026-11-28 04:51:48 pid=9848 기동 :::8000」 — VBS 교체 뒤 첫 재부팅에서 cpserve 가 8000 을 띄움 · readycheck ✅ CP 화면 127.0.0.1:8000 응답(07:3x 정비 실측)",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T07:35:27",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-86db50b70-1128",
-   "detail": "verify ✅: origin 포함·세 곳 added>=2026-11-28 동일·/api/file 경로탈출 10종 403·test_topiccard 11 OK·falsepos🔴0·enginemap🔴0·validate FAIL0. 남은 것: falsepos _r_card_start_literal_1128 미커밋(정비에 통지)",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T07:37:08",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "card-start-literal-drift-1128",
-   "detail": "9ed37653f(origin/main): 굽기 대신 falsepos _r_card_start_literal_1128 이 approval.html 카드 시행일 리터럴 = topicquota.CARD_START 를 감시 — 지금 ['2026-11-28'] 일치 [] · CARD_START 모의 변경 시 🔴 · 시험 tests/test_falsepos_1128 CardStartLiteralTest 2건",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T07:37:40",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-a4ee38dbb-enter-slot-1128",
-   "detail": "450c924e0 verify ✅: slot_of(H1-15)=엔터, LABEL_OVERRIDE H 13편 전부 엔터(H1-13 topicprop 없음)",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T07:48:10",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-f8f0ab81a-1128",
-   "detail": "verify ✅: alt 카드만 제외·rec 은 계속 울림(모의)·solo 판정 실패=거부·소급 6건 시행일 전·threadimg 위반0·시험 21 OK·falsepos🔴0. 관찰: scan 은 미게시 글 solo 재사용을 안 봄(게이트 check 는 막음)",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T07:48:12",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-b4a10b7d1-1128",
-   "detail": "verify ✅: solo_sid_ok 영숫자·하이픈만·잘못된 id·첨부0 모두 거부·시험 10 OK·ecf5f2c78 과 어긋남 없음",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T09:19:15",
-   "actor": "세션(CLI)",
-   "action": "topicprop.drop",
-   "target": "A2-39",
-   "detail": "A6-08 기발행(2026/10 블로그 게시: 장애인일자리 2027 모집 11~12월·유형별 월급여) — 같은 제도 중복. 신규 각도 없음",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T09:31:46",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-aroma-affimg9-1128",
-   "detail": "✅ verify: 9편 watch done·결재/회수 커밋·b624517 장부 9코드 revised·공개 200·naver.me·대가성 문구 링크 앞 전부 맞음. 미측정: 가격 재확인·상품사진·링크 도착. DG-021(done·공개 224494430034)이 이번 보고에 없음 → 이대리에 문의",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T09:33:02",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-acd951a86-1128",
-   "detail": "❌ 1건: falsepos 규칙 본문 문자열 매칭으로 🔴0(보고는 🔴2) · 1·2·4 ✅(origin 포함·시험 Ran 3 OK·enginemap 🔴0·validate FAIL0) · DG-018 처음 done=6fc320a44 → 정비 addendum 09:33",
-   "via": "cli"
-  },
-  {
    "at": "2026-11-28T10:02:14",
    "actor": "세션(CLI)",
    "action": "watch.done",
@@ -16064,6 +15920,150 @@
    "action": "watch.done",
    "target": "gatesync-push-fail-11121518",
    "detail": "12-23 02시 재확인: origin/main 대비 앞선 커밋 0",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:21:19",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "gatesync-push-fail-11121521",
+   "detail": "12-23 02시 재확인: origin/main 대비 앞선 커밋 0",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:21:31",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "gatesync-push-fail-11150354",
+   "detail": "12-23 02시 재확인: origin/main 대비 앞선 커밋 0",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:21:40",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "gatesync-push-fail-11200446",
+   "detail": "12-23 02시 재확인: origin/main 대비 앞선 커밋 0",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:21:51",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "gatesync-push-fail-11220405",
+   "detail": "12-23 02시 재확인: origin/main 대비 앞선 커밋 0",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:22:00",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "gatesync-push-fail-12011409",
+   "detail": "12-23 02시 재확인: origin/main 대비 앞선 커밋 0",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:22:11",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "gostamp-push-fail-b4-47-12071230",
+   "detail": "12-23 02시 재확인: DB(webapp/lifeinfo_db.txt) B4-47 발행 URL: https://lifeinfo8975.blogspot.com/2026/12/2027-14-12.html",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:22:21",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "gatesync-push-fail-12120627",
+   "detail": "12-23 02시 재확인: origin/main 대비 앞선 커밋 0",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:22:37",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "gatesync-push-fail-12171702",
+   "detail": "12-23 02시 재확인: origin/main 대비 앞선 커밋 0",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:22:56",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "gatesync-push-fail-12201526",
+   "detail": "12-23 02시 재확인: origin/main 대비 앞선 커밋 0",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:23:12",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "adstxt-verify-0923",
+   "detail": "12-23 02시 재확인: curl -L lifeinfo8975.blogspot.com/ads.txt = 200 text/plain (2026-12-22 실측)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:23:28",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "naver-toss-card-ok-0921",
+   "detail": "12-23 02시 재확인: curl PostView logNo=224418237487 본문 toss.im 6건 (2026-12-22 실측)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:23:43",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "h124-dup-d119-1107",
+   "detail": "12-23 닫음: 시험일·마감 경과로 대상 소멸(작업 수행 여부는 확인하지 않음)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:23:59",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "d119-cgv2025-check-1103",
+   "detail": "12-23 닫음: 시험일·마감 경과로 대상 소멸(작업 수행 여부는 확인하지 않음)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:24:13",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "d119-recheck-notice-1112",
+   "detail": "12-23 닫음: 시험일·마감 경과로 대상 소멸(작업 수행 여부는 확인하지 않음)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:24:28",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "suneung-reward-source-1124",
+   "detail": "12-23 닫음: 시험일·마감 경과로 대상 소멸(작업 수행 여부는 확인하지 않음)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:24:42",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "update-d111-after-announce",
+   "detail": "12-23 닫음: 시험일·마감 경과로 대상 소멸(작업 수행 여부는 확인하지 않음)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:24:56",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deep19b-d123-quake-update",
+   "detail": "12-23 닫음: 시험일·마감 경과로 대상 소멸(작업 수행 여부는 확인하지 않음)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:25:12",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "banggye-ginkgo-f4-31",
+   "detail": "12-23 닫음: 시험일·마감 경과로 대상 소멸(작업 수행 여부는 확인하지 않음)",
    "via": "cli"
   }
  ]
