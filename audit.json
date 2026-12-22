@@ -2,198 +2,6 @@
  "version": 1,
  "items": [
   {
-   "at": "2026-11-28T10:02:14",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-517ff1967-1128",
-   "detail": "❌ 설계도 DG-018 칸 오류(이부장 09:32 지시 오류, 정답 79f2371c4)·falsepos CLI 진입점 결함 → maint1128apprcommit 10:01 덧붙임으로 재작업 · ✅ 함수·시험(Ran 4 OK)",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T10:03:27",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "recover-commit-1127-2cards-1128",
-   "detail": "회수 커밋 3421bc007(cp8000-zombie-clear-1127)·7b21856ea(approve-lf3-srcbox-1127) push 완료 · import 경로 check_rules 에서 「결재 커밋 누락」 행 사라짐 확인",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T10:32:46",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-f1ec4d59c-1128",
-   "detail": "✅ 합격 — 진입점 4313행(뒤 RULES.append 0)·RULES 117·결재커밋 규칙 []·설계도 514행 79f2371c4·시험 5/5·전체 1213 OK·enginemap 🔴0·validate FAIL0",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T10:54:00",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-fdbf4463f-1128",
-   "detail": "✅ 합격 — wake.py 무변경·jsonl 장치 실동작·falsepos 🔴0·naverwrite CREATE_NO_WINDOW·시험 3/3·enginemap 🔴0 (참고: d526a42d1 은 낱말만이 아니라 경로·비교도 바꿈, 등록부는 같은 파일)",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T11:10:27",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "fuel1030-1100-report-1128",
-   "detail": "11:00 보고 = 10:56 원문 미확보·도움 요청 → source 에이전트 투입·마감 13:00 으로 넘김(fuel1030-1300-result-1128)",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T11:15:34",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "src-jongbu-2026-1128",
-   "detail": "확보: 국세청 보도참고자료 2026-11-26(nttSn=1356421) Synap 뷰어 18쪽 판독 → docs/source_종부세_2026_고지_20261128.md. 납부기한 12-15·고지 82만명 6.0조·분납 '27-06-15(기준 300만[농특세포함] vs 부록 250만 내부불일치)·카드납부 원문에 없음",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T11:43:59",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-D2-15-1128",
-   "detail": "실측 11-28: D2-15 short='유류세 인하 2027년 1월 31일'(2027 기준 정정 확인), title 2027년 1월 31일 유지, c13b5a824 가 origin/main 에 포함, validate_db exit 0 (PASS14·WARN5·FAIL0)",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T11:46:17",
-   "actor": "v0에이전트",
-   "action": "v0check.fail",
-   "target": "B2-30",
-   "detail": "원본가치 4요소는 실질 성립(공식사례 B씨 30만→1주 50만 연 3,476% 검산 일치 · 가상 59.6/60.8/365% 산식 정확 · 계약유형별 무효범위 판단표 · 함정 60%이하 이자무효/무효확인서 25.7.22이후 체결) · 실적·사례A/B·대구지법 9.29 판결 수치는 보도자",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T11:55:26",
-   "actor": "V0검사관",
-   "action": "v0check.pass",
-   "target": "B2-30",
-   "detail": "재검사(diff 204a28cb4): 11:46 반려 4건 반영 확인 — ①25.7.22 이후 계약 기준·7절 미확인 단서가 요약·6단계표②·가상②캡션·계약유형표 머리·마무리②에 붙음 ②4절·마무리 '한 달 5%면 60% 초과' 단정 → '30일 5% 단리 연 60.8% vs 월×12=",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T11:55:47",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "v0reject-b2-30",
-   "detail": "V0 통과로 해소 — 검사자 V0검사관 · 재검사(diff 204a28cb4): 11:46 반려 4건 반영 확인 — ①25.7.22 이후 계약 기준·7절 미확인 단서가 요약·6단계표②·가상②캡션·계약유형표 머리·마무리②에 붙음 ②4절·마무리 '한 달 5%면 ",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T11:58:30",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "b230-draft-read-1128",
-   "detail": "초안 읽음·V0 통과",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T11:58:35",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "b230-v0-aff-verify-1128",
-   "detail": "V0 🟢 11:55·affiliate none 기록",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T12:01:16",
-   "actor": "사장님",
-   "action": "pubqueue.go",
-   "target": "A2-38",
-   "detail": "",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T12:01:42",
-   "actor": "사장님",
-   "action": "pubqueue.go",
-   "target": "B2-30",
-   "detail": "",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T12:02:29",
-   "actor": "사장님",
-   "action": "watch.done",
-   "target": "approve-d215naver1128",
-   "detail": "운영콘솔 전자결재함에서 사장님 승인",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T12:03:24",
-   "actor": "사장님",
-   "action": "watch.done",
-   "target": "aroma-aff-adfix-1128",
-   "detail": "운영콘솔 전자결재함에서 사장님 승인",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T12:03:37",
-   "actor": "사장님",
-   "action": "watch.done",
-   "target": "aroma-aff-adfix10-1128",
-   "detail": "운영콘솔 전자결재함에서 사장님 승인",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T12:05:23",
-   "actor": "사장님",
-   "action": "topicprop.approve",
-   "target": "B4-41",
-   "detail": "",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T12:05:57",
-   "actor": "사장님",
-   "action": "topicprop.approve",
-   "target": "B4-41",
-   "detail": "",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T12:06:06",
-   "actor": "사장님",
-   "action": "topicprop.approve",
-   "target": "B4-42",
-   "detail": "",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T12:14:36",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "pub-chain-a238-b230-1128",
-   "detail": "A2-38 run 46100946948 ✅·B2-30 run 46101340926 ✅ · 라이브 둘 다 HTTP 200·og:title 승인 제목·og:image 있음(12:14) · 4채널 후속은 pub1128a238/b230 지시서 덧붙임으로 이과장",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T13:08:24",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-B2-30-1128",
-   "detail": "13:08 verify 재검수: gsc_req_dates B2-30=2026-11-28, 657b88b6a origin/main 포함 ✅",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T13:30:12",
-   "actor": "v0",
-   "action": "v0check.pass",
-   "target": "B4-42",
-   "detail": "계산예시(공식 사례 400만·800만 원문 일치+가상 280·540·1000만, 가산세 400만×3%+26,800×6=280,800원 산술 정확)·판단형 비교(분납/납부유예/연체 3갈래 표)·함정 4개·법령 250만(본세)과 보도자료 300만(농특세 포함) 병기, 환산은 본 글 해석으로",
-   "via": "cli"
-  },
-  {
-   "at": "2026-11-28T13:30:30",
-   "actor": "V0검사관",
-   "action": "v0check.pass",
-   "target": "B4-42",
-   "detail": "계산예시(공식 사례 400만·800만 원문 일치+가상 280·540·1000만, 가산세 400만×3%+26,800×6=280,800원 산술 정확)·판단형 비교(분납/납부유예/연체 3갈래 표)·함정 4개·법령 250만(본세)과 보도자료 300만(농특세 포함) 병기, 환산은 본 글 해석으로",
-   "via": "cli"
-  },
-  {
    "at": "2026-11-28T13:35:01",
    "actor": "세션(CLI)",
    "action": "watch.done",
@@ -16064,6 +15872,198 @@
    "action": "watch.done",
    "target": "banggye-ginkgo-f4-31",
    "detail": "12-23 닫음: 시험일·마감 경과로 대상 소멸(작업 수행 여부는 확인하지 않음)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:35:14",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "verify-nwconfirm-3941c31-1223",
+   "detail": "verify 에이전트(페이블 아님): 3941c3108 불합격 1건(굽기 잠금 경합) → 수정 e5d02ecb2 재검수 합격, 병합 09093fe00(충돌 해결분 없음). 근거 docs/검증_네이버게시확인_1223.md",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:41:07",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "verify-iggrid-b3eea5e-1223",
+   "detail": "verify 에이전트 합격: b3eea5e38f(인스타 S0·S6 프로필 그리드), 병합 155c13dbd. 근거 docs/검증_인스타그리드_1223.md",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:51:55",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "v0-c311-1107",
+   "detail": "2차 감시 실측(verify 합격): v0check list: C3-11 🟢 pass 시각 2026-11-07T05:13 (item added 2026-11-07, DB 등재) || 재측정: V0 검사 자체. v0check: C3-11 🟢 pass 2026-11-07T05:13 (항목 added 11-07). 단일 기록, 반려 기록 없음",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:52:14",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "c311-publish-1107",
+   "detail": "2차 감시 실측(verify 합격): DB url 존재 + 라이브 HTTP200: C3-11=200 || 재측정: publish 실측: DB C3-11 url·라이브 HTTP 200·DB제목=라이브 <title>(엔티티 해제 후 일치)·네이버/쓰레드/인스타 ✅ 게시완료 (osmu_manifest table). 승인 제목 대조는 대기열에 해당 코드 없어 재지 못함",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:52:30",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "v0-g415-1107",
+   "detail": "2차 감시 실측(verify 합격): v0check list: G4-15 🟢 pass 시각 2026-11-07T14:37 (item added 2026-11-07, DB 등재) || 재측정: V0 반박 검사. v0check: G4-15 🟢 pass 2026-11-07T14:37 (added 11-07). 단일 기록",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:52:45",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "v0-a125-1107",
+   "detail": "2차 감시 실측(verify 합격): v0check list: A1-25 🟢 pass 시각 2026-11-07T14:45 (item added 2026-11-07, DB 등재) || 재측정: V0 반박 검사. v0check: A1-25 🟢 pass 2026-11-07T14:45 (added 11-07). 단일 기록",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:53:03",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "v0-b430-1107",
+   "detail": "2차 감시 실측(verify 합격): v0check list: B4-30 🟢 pass 시각 2026-11-07T15:08 (item added 2026-11-07, DB 등재) || 재측정: V0 반박 검사. v0check: B4-30 🟢 pass 2026-11-07T15:08 (added 11-07). 단일 기록",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:53:18",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "v0-d315-1109",
+   "detail": "2차 감시 실측(verify 합격): v0check list: D3-15 🟢 pass 시각 2026-11-09T02:04 (item added 2026-11-09, DB 등재) || 재측정: V0 반박 검사. v0check: D3-15 🟢 pass 2026-11-09T02:04 (added 11-09). docs/v0_D3-15_20261109.md 존재 확인. 수정·재검 항목은 별도 불합격",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:53:33",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "v0-g207-1109",
+   "detail": "2차 감시 실측(verify 합격): v0check list: G2-07 🟢 pass 시각 2026-11-09T02:17 (item added 2026-11-09, DB 등재) || 재측정: V0 검사 진행. v0check: G2-07 🟢 pass 2026-11-09T02:17 (added 11-09). 검사 기록 존재. (ask 명령은 실행하지 않음)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:53:44",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "v0-f314-1115",
+   "detail": "2차 감시 실측(verify 합격): v0check list: F3-14 🟢 pass 시각 2026-11-15T13:15 (item added 2026-11-15, DB 등재) || 재측정: V0 반박 검사. v0check: F3-14 🟢 pass 2026-11-15T13:15 (added 11-15). 단일 기록. 반려 수정·재검은 별도 불합격",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:53:57",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "v0-b227-1115",
+   "detail": "2차 감시 실측(verify 합격): v0check list: B2-27 🟢 pass 시각 2026-11-15T13:54 (item added 2026-11-15, DB 등재) || 재측정: V0 반박 검사. v0check: B2-27 🟢 pass 2026-11-15T13:54 (added 11-15). 단일 기록",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:54:10",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "v0-f122-1115",
+   "detail": "2차 감시 실측(verify 합격): v0check list: F1-22 🟢 pass 시각 2026-11-15T14:29 (item added 2026-11-15, DB 등재) || 재측정: V0 반박검사. v0check: F1-22 🟢 pass 2026-11-15T14:29 (added 11-15). 단일 기록. 재검은 별도 불합격",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:54:20",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "pub-b229-0825",
+   "detail": "2차 감시 실측(verify 합격): DB url 존재 + 라이브 HTTP200: B2-29=200 || 재측정: publish 실측: B2-29 라이브 200·DB제목=라이브 제목·3채널 ✅ 게시완료(osmu_at 11-25). 승인 제목 대조는 대기열에 없어 재지 못함",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:54:32",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "g417-publish-1201",
+   "detail": "2차 감시 실측(verify 합격): DB url 존재 + 라이브 HTTP200: G4-17=200 || 재측정: publish+4채널 실측: G4-17 라이브 200·DB제목=라이브 제목·3채널 ✅ 게시완료(12-01). 승인 제목 대조 재지 못함",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:54:44",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "pub-after-midnight-g342-1218",
+   "detail": "2차 감시 실측(verify 합격): DB url 존재 + 라이브 HTTP200: G3-42=200 || 재측정: publish 실측: G3-42 라이브 200·제목 일치·3채널 ✅ 게시완료(12-18). 승인 제목 대조 재지 못함",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:54:58",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "v0-A1-35-1219",
+   "detail": "2차 감시 실측(verify 합격): v0check list: A1-35 🟢 pass 시각 2026-12-19T16:24 (item added 2026-12-19, DB 등재) || 재측정: V0 검사. v0check: A1-35 🟢 pass 2026-12-19T16:24 (added 12-19). 단일 기록. 보완 수정은 별도 불합격",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:55:13",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "a136-publish-0000-1219",
+   "detail": "2차 감시 실측(verify 합격): DB url 존재 + 라이브 HTTP200: A1-36=200 || 재측정: publish 실측: A1-36 라이브 200·제목 일치·네이버/인스타 ✅ 게시완료. 쓰레드는 ✅ 게시완료이나 manifest 에 PHOTO_REUSE_CROSS(다른 글 원본 사진 재사용) 표시 — 별도 조치 필요. 승인 제목 대조 재지 못함",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:55:26",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "a136-naver-retry-0630",
+   "detail": "2차 감시 실측(verify 합격): DB osmu ['naver'] 존재·osmu_at ['2026-12-20'] (item added 2026-12-20) || 재측정: naver 재시도 실측: A1-36 네이버 ✅ 게시완료(osmu_at 12-20, blog.naver.com/magsori8975/224523475791). 라이브 200·제목 일치",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:55:41",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "publish-d318-c121-1201",
+   "detail": "2차 감시 실측(verify 합격): DB url 존재 + 라이브 HTTP200 + osmu 채널 기록 — D3-18: 라이브 200 · osmu ['instagram', 'naver', 'threads'] · osmu_at ['2026-12-01'] | C1-21: 라이브 200 · osmu ['instagram', 'naver', 'threads'] · osmu_at ['2026-12-01",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:55:56",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "publish-e417-1201",
+   "detail": "2차 감시 실측(verify 합격): DB url 존재 + 라이브 HTTP200 + osmu 채널 기록 — E4-17: 라이브 200 · osmu ['instagram', 'naver', 'threads'] · osmu_at ['2026-12-01'] | D3-18: 라이브 200 · osmu ['instagram', 'naver', 'threads'] · osmu_at ['2026-12-01",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:56:10",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "pub-order-1202",
+   "detail": "2차 감시 실측(verify 합격): DB url 존재 + 라이브 HTTP200 + osmu 채널 기록 — D2-23: 라이브 200 · osmu ['instagram', 'naver', 'threads'] · osmu_at ['2026-12-02'] | H1-50: 라이브 200 · osmu ['instagram', 'naver', 'threads'] · osmu_at ['2026-12-02",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:56:23",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "pub-after-midnight-c241-g342-1218",
+   "detail": "2차 감시 실측(verify 합격): DB url 존재 + 라이브 HTTP200 + osmu 채널 기록 — C2-41: 라이브 200 · osmu ['instagram', 'naver', 'threads'] · osmu_at ['2026-12-18'] | G3-42: 라이브 200 · osmu ['instagram', 'naver', 'threads'] · osmu_at ['2026-12-18",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:56:37",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "pub-f2-22-1127am",
+   "detail": "2차 감시 실측(verify 합격): DB url 존재 + 라이브 HTTP200 + osmu 채널 기록 — F2-22: 라이브 200 · osmu ['instagram', 'naver', 'threads'] · osmu_at ['2026-11-26'] || 재측정: publish 실측: F2-22 라이브 200·제목 일치·3채널 ✅ 게시완료(11-26). 승인 제목 대조 재지 못함",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T02:57:32",
+   "actor": "이부장",
+   "action": "pubqueue.go",
+   "target": "E2-23",
+   "detail": "사장님 폰 원문: 승인: E2-23 (AI국민비서 정부24 등본 발급, 말로 되는 것) (폰 탭 02:55)",
    "via": "cli"
   }
  ]
