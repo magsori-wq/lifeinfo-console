@@ -62843,6 +62843,52 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "thread-reuse-b543-d137",
+   "added": "2026-12-23",
+   "what": "B5-43·D1-37 쓰레드 첨부 사진 재사용(PHOTO_REUSE_CROSS) — 아침 보고 때 사장님 결정 요청(권고: 게시물은 두고 다음 글부터 새 사진. 삭제·재게시는 사장님 승인 필요)",
+   "due": "2026-12-23",
+   "cmd": "python -m studio.osmu_manifest table --code B5-43",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "crosslink-C3-14",
+   "added": "2026-12-23",
+   "what": "C3-14 교차링크 미삽입 — 도구가 이번 실행을 무인으로 판정(12-23 03시대). 이과장 대화형 창 또는 이부장 선언 뒤 실행",
+   "due": "2026-12-23",
+   "cmd": "python studio/blogger.py crosslink --code C3-14",
+   "owner": "claude",
+   "state": "done",
+   "by": "이과장",
+   "sid": "c36eea8e",
+   "done_at": "2026-12-23",
+   "result": "03:4x 교차링크 갱신 — 라이브 200, 네이버·쓰레드·인스타 링크 각 1개 확인"
+  },
+  {
+   "id": "a238-fix-live-1223",
+   "added": "2026-12-23",
+   "what": "A2-38 우선드림 라이브 정정(시작 월·2027 금액 고시) — 정정본 verify → 미리보기 → 아침 결재 카드. 사장님 go 전 라이브 수정 없음",
+   "due": "2026-12-23",
+   "cmd": "ls docs/a238_update/",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "fix-a238-correction-1223",
+   "added": "2026-12-23",
+   "what": "A2-38 정정본 작성(docs/a238_update, 라이브 미반영): 시작 2027년 1월·2027 생계지원 1인 800,200원·재산기준 검토/2029 목표(안)·검색설명 새 문구. heading OK·layout 0·validate FAIL 0. 남은 것: verify·결재·update-post·검색설명·네이버 등 채널 문구",
+   "due": "2026-12-24",
+   "cmd": "ls docs/a238_update/ && git status --porcelain docs/a238_update/",
+   "owner": "claude",
+   "state": "todo",
+   "by": "에이전트",
+   "sid": "a7dca46f"
   }
  ]
 }
