@@ -63066,9 +63066,11 @@
    "due": "2026-12-23",
    "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "미상",
-   "sid": ""
+   "sid": "",
+   "done_at": "2026-12-23",
+   "result": "06:15 deploy.bat 실행, 썸네일 curl 200 확인"
   },
   {
    "id": "v0reject-f4-57",
@@ -63125,9 +63127,11 @@
    "due": "2026-12-23",
    "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "미상",
-   "sid": ""
+   "sid": "",
+   "done_at": "2026-12-23",
+   "result": "06:15 deploy.bat 실행, 썸네일 curl 200 확인"
   },
   {
    "id": "v0reject-d1-33",
@@ -63164,6 +63168,32 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-D1-33-1223",
+   "added": "2026-12-23",
+   "what": "D1-33 법령 링크 2건이 200이나 국가법령정보센터 '한글주소명을 찾을 수 없습니다' 페이지(본문 없음)",
+   "due": "2026-12-23",
+   "cmd": "curl -s -L -A Mozilla/5.0 <법령 URL 2건> | 본문 확인",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "법령 링크 2개 정상 — fixer 가 Aside 로 제1조 본문 확인. curl 검수의 ❌ 는 오판(원고 변경 없음)"
+  },
+  {
+   "id": "fix-d133-lawlink-1223",
+   "added": "2026-12-23",
+   "what": "D1-33 law.go.kr 링크 2종 '못 찾음' 신고는 재현 안 됨(curl 3방식·Aside 에서 제1조 본문 확인) — 원고 변경 없음, validate_db FAIL 0. 남은 것: 이부장이 신고 당시 curl 명령 대조",
+   "due": "2026-12-24",
+   "cmd": "python tools/aside_read.py \"https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A7%80%EB%B0%A9%ED%96%89%EC%A0%95%EC%A0%9C%EC%9E%AC%C2%B7%EB%B6%80%EA%B3%BC%EA%B8%88%EC%9D%98%EC%A7%95%EC%88%98%EB%93%B1%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0\"",
+   "owner": "claude",
+   "state": "done",
+   "by": "에이전트",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "법령 링크 2개 정상 — fixer 가 Aside 로 제1조 본문 확인. curl 검수의 ❌ 는 오판(원고 변경 없음)"
   }
  ]
 }
