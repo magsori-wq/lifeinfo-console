@@ -62976,6 +62976,29 @@
    "state": "blocked",
    "by": "3.분석",
    "sid": "88de804b"
+  },
+  {
+   "id": "d133-fee-channel-recheck",
+   "added": "2026-12-23",
+   "what": "D1-33 납부증명서: 수수료 무료 시행규칙(공고 2026-1383) 공포 여부와 위택스·정부24 발급 창구 미확인. 시도: law.go.kr 시행예정 검색(공포본 없음)·정부24 검색·위택스 로그인 화면에서 멈춤·행안부 보도자료 게시판. docs/source_D1-33_20261223.md",
+   "due": "2026-12-31",
+   "cmd": "python tools/aside_read.py https://www.law.go.kr/lsSc.do?menuId=1&query=지방행정제재 --frames 로 시행규칙 새 공포본 확인, 창구는 044-205-3875 문의",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "id": "approve-photos-f456-1223",
+   "added": "2026-12-23",
+   "what": "사진 2장 내려받기 승인 — F4-56 「국립공원 여권 5천 원, 도장 96개」 인스타 표지 Bukhansan_Rock.jpg(1.5MB, CC BY-SA 4.0)·쓰레드 첨부 Kayasan01.JPG(1.2MB, CC BY-SA 3.0), 출처 위키미디어 커먼즈. 【권고】승인 【근거】소재와 맞는 겨울 산 사진이고 다른 글 카드에 쓴 적 없음(이과장 확인) 【위험】출처·라이선스 표기 필요. 승인 전 내려받기 0",
+   "due": "2026-12-23",
+   "cmd": "python -m studio.watch --id approve-photos-f456-1223",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
