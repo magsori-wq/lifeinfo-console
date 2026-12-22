@@ -123,6 +123,13 @@ h1{font-size:17px;margin:0}
 <script>
 var API=null, RAW='', RO=false;
 
+// 게시 대기가 누구 차례인가 (설계도 D1) — 직접 게시 모드면 이과장. until 당일부터는 저절로 사장님.
+function direct(){
+  var u=(window.__OSMUTEXT__||{}).direct_until;
+  return !!u && new Date().toLocaleDateString('sv-SE') < u;
+}
+function who(){ return direct()?'이과장':'사장님'; }
+
 // 📄 읽기 전용 폴백 — 결재서버 없이 정적 JSON 만으로 같은 모양을 만든다.
 //    서버의 _pending() 과 **같은 데이터**(queue.json·lifeinfo_db.txt·watch.json)를 읽는다.
 //    새 상태파일을 만들지 않는다 — 같은 내용을 두 곳에 두면 반드시 한 곳이 뒤처진다.
@@ -447,8 +454,9 @@ function fileChip(path, label, isImg, exists){
     RO=true; render(D0); _repoll(); return;
   }
   sv.className='srv on';
+  try{ window.__OSMUTEXT__ = await j('osmu_text.json'); }catch(e){}
   sv.innerHTML='🟢 연결됨 ('+API.split(':')[2]+') — '
-    +'<b style="color:#5fd3a0">🟢완료</b> · <b style="color:#f0b26b">🟡게시대기(사장님 차례)</b> · '
+    +'<b style="color:#5fd3a0">🟢완료</b> · <b style="color:#f0b26b">🟡게시대기('+who()+' 차례)</b> · '
     +'<b style="color:#f0928a">🔴미준비(작업세션 차례)</b> · 파일을 클릭하면 아래에서 열립니다.';
 
   // 🔴 처리하면 그 자리에서 사라지게 한다 (2026-08-23 사장님 지시).
@@ -469,7 +477,7 @@ function fileChip(path, label, isImg, exists){
 
   document.getElementById('sig').innerHTML =
       '<div class="sg y"><span class="lt lt-ready"></span><span class="n">'+cnt.ready+'</span>'
-    + '<span class="l">게시 대기<br>사장님 차례</span></div>'
+    + '<span class="l">게시 대기<br>'+who()+' 차례</span></div>'
     + '<div class="sg r"><span class="lt lt-todo"></span><span class="n">'+cnt.todo+'</span>'
     + '<span class="l">미준비<br>작업세션 차례</span></div>'
     + '<div class="sg g"><span class="lt lt-done"></span><span class="n">'
@@ -701,7 +709,7 @@ function fileChip(path, label, isImg, exists){
         +'<span class="code">'+esc(p.code)+'</span>'
         +(function(){var _ok=c.light==='ready'&&!(key==='naver'&&!(_c2&&_c2.ch_title));
           return '<span class="badge '+(_ok?'b-wait':'b-todo')+'">'
-          +(_ok?'🟡 게시만 하면 됨':(c.light==='ready'?'⏳ 원고 준비 중':'🔴 자산 미준비'))+'</span>';})()+'</div>'
+          +(_ok?(direct()?'🟡 게시 대기 · 이과장 차례':'🟡 게시만 하면 됨'):(c.light==='ready'?'⏳ 원고 준비 중':'🔴 자산 미준비'))+'</span>';})()+'</div>'
         +'<div class="files">'+naverButtons(p.code,_c2)
         +(c.files&&c.files.length? chips(c.files)
           : '<span class="f miss">✕ 매니페스트 미등록 — osmu_manifest set --code '+esc(p.code)+'</span>')
@@ -778,7 +786,7 @@ function fileChip(path, label, isImg, exists){
       +'<b>🟢 지금 하실 수 있음 '+rdy+'편</b> &nbsp;·&nbsp; ⚪ 세션이 만들 수 있음 '+mkb+'편'
       +((F.stale||0)?' &nbsp;·&nbsp; ⚠️ 보류(원고≠라이브) '+F.stale+'편':'')
       +' &nbsp;·&nbsp; ⛔ 원고가 없어 대상이 아님 '+nod+'편<br>'
-      +'🔴 <b>사장님은 🟢 만 하십니다.</b> ⚪ 는 세션이 서식본을 만들면 🟢 로 올라옵니다 —'
+      +'🔴 <b>'+who()+(direct()?'이 🟢 를 올립니다.':'은 🟢 만 하십니다.')+'</b> ⚪ 는 세션이 서식본을 만들면 🟢 로 올라옵니다 —'
       +' 기억하실 필요 없습니다(목록이 파일에 남아 세션이 바뀌어도 이어집니다).<br>'
       +'⛔ '+nod+'편은 네이버 원고 파일이 없어 **처음부터 쓰는 일**입니다. 목록 맨 뒤로 내렸습니다.<br>'
       +'<span style="opacity:.7">✅ 적용 '+C.on+' · 🔴 미적용 '+C.off+' · 🟡 경계 '+C.edge
