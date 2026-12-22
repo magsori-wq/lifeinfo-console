@@ -766,7 +766,7 @@ function fileChip(path, label, isImg, exists){
         +'><div class="hd">'
         +'<span class="lt lt-'+(ready?'ready':'todo')+'"></span>'
         +'<span class="badge '+(ready?'b-wait':'b-todo')+'">'
-        +(ready?'🟢 지금 하실 수 있습니다':(stale?'⚠️ 보류(원고≠라이브)':(mk?'⚪ 세션 준비 대기':'⛔ 원고 없음')))+'</span>'
+        +(ready?(direct()?'🟢 게시 대기 · '+who()+' 차례':'🟢 지금 하실 수 있습니다'):(stale?'⚠️ 보류(원고≠라이브)':(mk?'⚪ 세션 준비 대기':'⛔ 원고 없음')))+'</span>'
         +'<span class="ttl">'+esc(String(r.title||'').slice(0,36))+'</span>'
         +'<span class="code">'+esc(r.code||'')+'</span>'
         +'<span class="badge b-todo">주황'+(r.orange||0)+' · 섹션19:'+(r.fs19||0)
@@ -783,7 +783,7 @@ function fileChip(path, label, isImg, exists){
       +'<b>고치는 순서</b> — 카드의 <b>①</b> 을 누르면 서식본이 <b>새 탭에 열립니다</b>'
       +' → 거기서 <b>Ctrl+A → Ctrl+C</b> → <b>②</b> 를 눌러 네이버 글 <b>수정</b>'
       +' → 본문 <b>Ctrl+A → Ctrl+V</b> → 저장. <b>파일을 찾으실 필요 없습니다.</b><br>'
-      +'<b>🟢 지금 하실 수 있음 '+rdy+'편</b> &nbsp;·&nbsp; ⚪ 세션이 만들 수 있음 '+mkb+'편'
+      +'<b>'+(direct()?'🟢 '+who()+' 게시 대기 ':'🟢 지금 하실 수 있음 ')+rdy+'편</b> &nbsp;·&nbsp; ⚪ 세션이 만들 수 있음 '+mkb+'편'
       +((F.stale||0)?' &nbsp;·&nbsp; ⚠️ 보류(원고≠라이브) '+F.stale+'편':'')
       +' &nbsp;·&nbsp; ⛔ 원고가 없어 대상이 아님 '+nod+'편<br>'
       +'🔴 <b>'+who()+(direct()?'이 🟢 를 올립니다.':'은 🟢 만 하십니다.')+'</b> ⚪ 는 세션이 서식본을 만들면 🟢 로 올라옵니다 —'

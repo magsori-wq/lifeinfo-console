@@ -62934,9 +62934,11 @@
    "due": "2026-12-23",
    "cmd": "curl -s -o /dev/null -w %{http_code} -A Mozilla/5.0 \"https://blog.naver.com/PostView.naver?blogId=aroma-mag&logNo=224527287876\"",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "12-23 08:13 curl 확인 HTTP 200, 제목 『1월 콘서트 KSPO돔 3주 연속…』"
   },
   {
    "id": "thread-reuse-b543-d137",
@@ -63246,6 +63248,30 @@
    "state": "todo",
    "by": "이부장",
    "sid": "1e3b5e29"
+  },
+  {
+   "id": "maint-3branch-followup-1223",
+   "added": "2026-12-23",
+   "what": "페이블 검증 🟡 후속 3건(정비 지시) 병합 확인 — 특히 대기열 preclear 정정 낱말 우회(12-31 직접 게시 모드 종료 전)",
+   "due": "2026-12-30",
+   "cmd": "git log --oneline -5 main -- studio/asidequeue.py studio/gatecheck.py",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "12-23 08:03 병합 aa6dd347c, verify 합격"
+  },
+  {
+   "id": "verify-aroma-rest-1223",
+   "added": "2026-12-23",
+   "what": "aroma 12·17·21시 예약 공개 확인(직접 HTTP 200·제목) — 이대리 보고의 logNo 로, 404 면 이대리에게 알림",
+   "due": "2026-12-23",
+   "cmd": "curl -s https://rss.blog.naver.com/aroma-mag.xml",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
