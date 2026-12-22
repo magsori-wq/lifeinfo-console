@@ -61332,9 +61332,59 @@
    "due": "2026-12-23",
    "cmd": "python -m studio.pubready --code H1-61",
    "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-22",
+   "result": "자정 예약 발행(세션 크론) 등록이 auto mode 분류기에서 거부됨(19:38) — 다른 방법으로 예약하지 않음. 사장님 확인 항목 publish-h161-a530-ask-1222 로 전환"
+  },
+  {
+   "id": "runner-naver-blogspot-link-1222",
+   "added": "2026-12-22",
+   "what": "정비: publish.yml 러너가 네이버 원고 끝에 블로그스팟 링크 줄을 다시 붙임(템플릿 v2 는 링크 제거) — 12-22 C3-14·C1-30·H1-60 원고에서 git diff 로 확인",
+   "due": "2026-12-23",
+   "cmd": "git log -3 -p -- osmu/네이버용_비대면진료처방일수12월24일시행.txt",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-22",
+   "result": "원인=굽기 때 build_package 가 줄 재삽입. 병합 af1ff3463(verify 합격 867 OK) 푸시 20:06. 다음 발행 뒤 원고에 링크 줄 없는지 확인"
+  },
+  {
+   "id": "h161-a530-answer-1223",
+   "added": "2026-12-22",
+   "what": "H1-61(신청 12-23 17:00 시작)·A5-30 발행 여부 — 채팅에서 사장님 답 대기(예약 발행은 auto mode 거부, 답 없이 실행하지 않는다). 12-23 오전에 다시 여쭙기",
+   "due": "2026-12-23",
+   "cmd": "python -m studio.pubready --code H1-61",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "naver-tagfix-check-2030-1222",
+   "added": "2026-12-22",
+   "what": "정비 추천태그 수정(20:30)·C3-14 네이버 게시 확인 — RSS·naver-link 기록. 미완이면 수동 우회 게시 지시",
+   "due": "2026-12-22",
+   "cmd": "python -m studio.naverfind --gate C3-14",
+   "owner": "claude",
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-F1-25-1222-naver",
+   "added": "2026-12-22",
+   "what": "F1-25 네이버 원고 검수 불합격 2건: 제목 37자(28~35 초과) · 61행 블로그스팟 링크·「원문에서 보실 수 있습니다」 잔존",
+   "due": "2026-12-22",
+   "cmd": "PYTHONIOENCODING=utf-8 python -c \"t=open('osmu/네이버용_미국USCIS주소변경10일신고.txt',encoding='utf-8').read();print(t.count('blogspot'),len(t.splitlines()[0])-2)\"",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-22",
+   "result": "이과장에게 수정 2건(제목 37자·블로그스팟 링크 줄) 전달 19:51 — 게시 확인은 naver-tagfix-check-2030-1222 와 함께"
   }
  ]
 }
