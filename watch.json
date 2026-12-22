@@ -61547,6 +61547,28 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-c1-30-5000-1222",
+   "added": "2026-12-22",
+   "what": "C1-30 의약품 피해구제 진료비 상한 5천만원 12/21 개정·공포 — 공식 원문 미확인, 본문 수치 대조 필요",
+   "due": "2026-12-23",
+   "cmd": "python -m studio.note list",
+   "owner": "claude",
+   "state": "todo",
+   "by": "세션:fd97cd7c",
+   "sid": "fd97cd7c"
+  },
+  {
+   "id": "batch-a530-h161-claim",
+   "added": "2026-12-22",
+   "what": "배치 pub1222a530·pub1222h161 제목은 '(라이브 발행)' 인데 실측 미발행: webapp/lifeinfo_db.txt posts 에 A5-30·H1-61 없음(count 709), webapp/pubqueue 발행 대기 3건에 두 편 그대로 있음. autoflow 도 '도장만 찍히고 라이브 미반영' 판정(12-22). 실측값 포함",
+   "due": "2026-12-23",
+   "cmd": "PYTHONIOENCODING=utf-8 python -X utf8 -c \"import json;db=json.load(open('webapp/lifeinfo_db.txt',encoding='utf-8'));print([a.get('code') for a in db['posts'] if a.get('code') in ('A5-30','H1-61')])\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
