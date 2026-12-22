@@ -61302,6 +61302,17 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "engine-screen-false-1222",
+   "added": "2026-12-22",
+   "what": "상황실 오표시 2건 정비 지시(발행 4편 끝난 뒤): ① 사장님이 12-22 16:04 보류한 G1-19 를 「처리 멈춤」 사고로 계속 띄움 ② 이미 승인된 발행실행 6건을 「전자결재 — 사장님 차례」로 셈(approvalcount.actionable=False 인 것). 근거 webapp/engine_state.json incidents·approvals, webapp/engine.html 957행",
+   "due": "2026-12-23",
+   "cmd": "python -c \"import json;s=json.load(open('webapp/engine_state.json',encoding='utf-8'));print([i['what'][:40] for i in s['incidents']][:3],[a['kind'] for a in s['approvals']])\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
