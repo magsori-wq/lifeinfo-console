@@ -60328,8 +60328,8 @@
    "state": "done",
    "by": "이부장",
    "sid": "a7dca46f",
-   "done_at": "2026-12-21",
-   "result": "병합할 것 없음: 두 커밋이 main·origin/main 에 이미 있다(89dfb2538·09904378e, 12-20 16:42) · 가지와 4파일 차이 0 · tests.test_photoreuse_1220 Ran 14 OK (17:0x 이부장 실측)"
+   "done_at": "2026-12-22",
+   "result": "12-22 로컬 main 에 병합 9551608a8 (미푸시). verify: 시험 14건 OK·병합 전후 전체 시험 실패 188건 동일(브랜치에서 생긴 것 0). 복사본 전체 시험의 188건 원인은 미분류"
   },
   {
    "id": "verify-B4-54-1221-chevron",
@@ -61249,7 +61249,31 @@
    "due": "2026-12-22",
    "cmd": "git -C C:/lifeinfo log --oneline main..maint/maint1220photoreuse2",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-22",
+   "result": "12-22 로컬 main 에 병합 9551608a8 (미푸시). verify: 시험 14건 OK·병합 전후 전체 시험 실패 188건 동일(브랜치에서 생긴 것 0). 복사본 전체 시험의 188건 원인은 미분류"
+  },
+  {
+   "id": "tests-188-fail-1222",
+   "added": "2026-12-22",
+   "what": "git archive 복사본(studio·tools·tests)에서 전체 시험 2277건 중 실패 26·오류 162 — 12-22 main 에도 동일. 복사본에 webapp·docs 가 없어서인지 진짜 결함인지 미분류. 정비에 분류 지시 검토",
+   "due": "2026-12-24",
+   "cmd": "python -m unittest discover -s tests (정비가 본체에서 실행해 분류)",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "tower-daily-1222",
+   "added": "2026-12-22",
+   "what": "이부장 일일 종합보고 12-22 18:00 — 블로그 새 글 0편(승인하신 6편은 아직 안 나감, 누구나 클래식 신청은 12-23 17시 시작). 네이버 원고 5편 검수 끝. 정비 가지 병합. 이대리 예약 3편 공개 보고·21시 1편 남음. 글감 루틴 빈칸 있음. 세션별 상세는 채팅 보고",
+   "due": "2026-12-22",
+   "cmd": "이부장 창의 18:00 채팅 보고를 읽고 완료",
+   "owner": "user",
+   "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
   }
