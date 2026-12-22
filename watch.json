@@ -60841,8 +60841,43 @@
    "due": "2026-12-22",
    "cmd": "python -m studio.v0check gate --code C3-14",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-22",
+   "result": "V0 통과로 해소 — 검사자 v0 · 재검 387b33913본: 반려 ①~⑦ 반영 확인(썸네일 2종·alt 정부 안, 판별표·가상사례 머리, 사후피임약·비만치료제 분리, 30일 산정 공포본 확인, 약국 밖 수령 감염병 환자·복지부령 지역, 12/23 문"
+  },
+  {
+   "id": "c314-promulgation-1223",
+   "added": "2026-12-22",
+   "what": "C3-14 비대면진료 시행규칙·고시 공포 여부 재확인 — 공포되면 정부 안 표기 해제·숫자 대조",
+   "due": "2026-12-23",
+   "cmd": "python -m studio.batchboard order --id draft1222c314",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장",
+   "sid": "c36eea8e"
+  },
+  {
+   "id": "deploy-thumb-695",
+   "added": "2026-12-22",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(695_telemed_dec24.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-22",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상",
+   "sid": ""
+  },
+  {
+   "id": "fix-c314-v0-1222",
+   "added": "2026-12-22",
+   "what": "C3-14 V0 반려 지적과 추가 2곳 반영·로컬 커밋 ce4024658, 387b33913. heading OK·bodydup 0.085·validate FAIL 0. 남음: push(에이전트 금지라 미실행), V0 재검",
+   "due": "2026-12-23",
+   "cmd": "git -C C:/lifeinfo log origin/main -1 --format=%h_%s -- thumbs/695_telemed_dec24.png",
+   "owner": "claude",
+   "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
   }
