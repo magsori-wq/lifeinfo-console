@@ -59770,9 +59770,11 @@
    "due": "2026-12-19",
    "cmd": "ls docs/source_국가장학금신청일정_20261219.md",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "원문 확보됨 docs/source_국가장학금신청일정_20261219.md(1차 2건: 신청 11-24~27-01-07 18시·서류 ~01-14). 라이브 A1-28 HTTP 200, 1월 7일·1월 14일 표기 확인(12-23 03:2x). 마감 미도래"
   },
   {
    "id": "verify-nw6-1219",
@@ -62826,6 +62828,17 @@
    "what": "E2-23 발행 트리거(이부장, 16:05 이후 — 사장님 02:55 폰 승인, 16시 엠바고 추정). pubready 뒤 1회",
    "due": "2026-12-23",
    "cmd": "python -m studio.pubready --code E2-23",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-aroma-pe045-0810",
+   "added": "2026-12-23",
+   "what": "08:10 뒤 aroma PE-045(224527287876) 공개 200 확인, 404 면 예약 실패 의심 → 이대리에게 알림. 12·17·21시분도 같은 방법",
+   "due": "2026-12-23",
+   "cmd": "curl -s -o /dev/null -w %{http_code} -A Mozilla/5.0 \"https://blog.naver.com/PostView.naver?blogId=aroma-mag&logNo=224527287876\"",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
