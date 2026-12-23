@@ -244,7 +244,7 @@ async function load(){
 // 🧾 글감 승인 라인 (2026-08-20) — 루틴 제안 → 이부장 선별 → 사장님 승인 → 큐
 //    이 화면이 없어서 사장님이 "루프가 제대로 동작하지 않는 것 같다"고 하셨다.
 //    데이터(topicprop.json)는 있었는데 콘솔이 안 읽었다. 큐 카드 **앞**에 세운다 — 순서가 곧 흐름이다.
-var TPL={proposed:['승인대기','#e0a11e'],picked:['사장님 답 대기','#4D9DE0'],
+var TPL={proposed:['이부장 선별 대기','#e0a11e'],picked:['선별됨 — 초안 대기','#4D9DE0'],
          approved:['승인됨 — 초안 작성','#3ddc97'],dropped:['제외','#7b8794']};
 var tpItems=[];
 try{
@@ -262,7 +262,7 @@ if(tpItems.length){
   var nPk=tpItems.filter(function(i){return i.state==='picked';}).length;
   var nPr=tpItems.filter(function(i){return i.state==='proposed';}).length;
   tpHtml='<div class="cnt">제안 '+tpItems.length+'건 — '
-    +'승인됨 '+nAp+' · 사장님 답 대기 '+nPk+' · 이부장 승인대기 '+nPr
+    +'승인됨 '+nAp+' · 초안 대기 '+nPk+' · 이부장 선별 대기 '+nPr
     +'  (큐에 들어가거나 발행되면 자동으로 사라집니다)</div>'
     +tpItems.map(function(i){
       var st=TPL[i.state]||[i.state,'#9fb0d0'];
@@ -311,11 +311,12 @@ if(tpItems.length){
   let paceHtml='';
   if(pace){
     const st=pace.state||'ok', n=pace.count||0, hard=pace.hard||2;
+    const unl=hard>=9999;   // 발행 한도 없음(pace.py UNLIMITED) — 9999·99 는 표시용 숫자가 아니다
     const lab=st==='err'?'⚠️ 오늘 발행량을 못 셌습니다 — '+esc(pace.error||'')
       // 🔴 상한을 문구에 **하드코딩하지 않는다** — 3→5→2→5 로 바뀌어 왔고 그때마다
       //    이 문구가 뒤처졌다(2026-08-31 실측: 상한 5인데 화면은 "3편 이상 금지"라고
       //    말하고 있었다). 값은 pace.json 의 hard 하나가 진실원이다.
-      :st==='block'?'⛔ 오늘 '+n+'편 발행됨 — 상한('+hard+'편)에 찼습니다. 오늘은 그만'
+      :st==='block'&&!unl?'⛔ 오늘 '+n+'편 발행됨 — 상한('+hard+'편)에 찼습니다. 오늘은 그만'
       :st==='warn'?'⚠️ 오늘 '+n+'편 발행됨'
       :'✅ 오늘 '+n+'편 발행 — 편수 한도 없음';
     const bg=st==='block'?'#3a1218':st==='warn'?'#3a2f12':st==='err'?'#2a2030':'#0c3a2c';

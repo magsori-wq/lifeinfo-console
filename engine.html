@@ -1087,11 +1087,17 @@ function rowHtml(x,extra){
   const u=urlsFor(x.code);
   return `<li class="${x.lvl==="red"?"rd":x.lvl==="amber"?"am":""}" data-code="${esc(x.code)}"><span class="c">${esc(x.code)}</span> ${esc(x.title||"")}<div class="w">${esc(x.who||"")}${extra||""}${affBadge(x.code)}${x.min!=null?` · <span class="m" data-min="${x.min}">경과 ${fmtMin(x.min)}</span>`:""}</div>`+
    `<div class="dtl"><b>${esc(x.code)}</b> · ${esc(x.title||"")} <a class="apo" href=${hq("approval.html#c-"+x.code)}>🖊 결재함에서 보기</a><br>누가: ${esc(x.who||"-")}<br>상태: ${x.lvl==="red"?"🚨 멈춤":x.lvl==="amber"?"⚠ 지연":"정상 진행"}${x.min!=null?" · 서 있은 지 "+fmtMin(x.min):""}${u?"<br>게시된 곳: "+u:"<br>게시된 곳: 아직 없음"}</div></li>`}
+/* 본사 방의 결재·조치 건수 — engine_state 의 boss_wait(둘을 합친 값)가 아니라 approvalcount 가 구운 approval_m.json 을 그대로 쓴다 */
+function bossKpi(B){
+  if(!B||typeof B.count!=="number")return `<span class="am">결재 대기 <b>미확인</b></span>`;
+  const act=typeof B.action_count==="number"?B.action_count:"미확인";
+  return `<span class="${B.count?"am":"ok"}">결재 대기 <b>${B.count}</b></span><span class="${B.action_count?"am":"ok"}">조치 <b>${act}</b></span>`;
+}
 function renderText(s,g){
   const k=s.kpi||{},tw=s.tower||{},as=s.aside||{},cnt=k.incidents_by_code||{},inc=(s.incidents||[]).length;
   document.getElementById("kp").innerHTML=
    `<span class="ok">오늘 완결 <b>${k.done_today||0}</b></span><span class="ok">오늘 발행 <b>${k.published_today||0}</b></span>`+
-   `<span class="${k.boss_wait?"am":"ok"}">결재 대기 <b>${k.boss_wait||0}</b></span>`+
+   (ROOM_ID==="main"?bossKpi(BOSS):`<span class="${k.boss_wait?"am":"ok"}">결재 대기 <b>${k.boss_wait||0}</b></span>`)+
    `<span class="${inc?(cnt[0]||cnt[1]?"rd":"am"):"ok"}">열린 사건 <b>${inc}</b></span>`+
    `<span class="${tw.age_min==null||tw.age_min>=15?"rd":tw.age_min<5?"ok":"am"}">감시 <b>${tw.age_min==null?"?":(tw.age_min<5?"생존":tw.age_min+"분")}</b></span>`+
    `<span class="${as.lvl==="red"?"rd":as.lvl==="amber"?"am":"ok"}">Aside <b>${as.unknown?"미확인":as.busy?"일함":(as.lvl==="red"?"멈춤":"대기")}</b></span>`+
@@ -1208,8 +1214,13 @@ async function getState(){
   ok.sort((p,q)=>String(q.j.at).localeCompare(String(p.j.at)));
   return ok[0];
 }
+let BOSS=null;
+async function getBoss(){
+  if(ROOM_ID!=="main")return null;
+  try{const r=await fetch("approval_m.json?ts="+Date.now(),{cache:"no-store"});return r.ok?await r.json():null}catch(e){return null}
+}
 async function load(){
-  try{const x=await getState();srvMod=x.lm;dataSrc=x.src;const s=x.j;fetchOk=true;pingRadar();render(DEMO?demo(s):s)}
+  try{const [x,b]=await Promise.all([getState(),getBoss()]);BOSS=b;srvMod=x.lm;dataSrc=x.src;const s=x.j;fetchOk=true;pingRadar();render(DEMO?demo(s):s)}
   catch(e){fetchOk=false;setLive();document.getElementById("at").textContent="상태 파일을 못 읽음("+e.message+") — 로컬 CP(localhost:8000)에서 열거나 배포 후 확인"}
 }
 document.getElementById("alarm").addEventListener("click",goAlert);
@@ -1226,7 +1237,7 @@ addEventListener("hashchange",()=>{hashDone="";goHashEng()});setInterval(goHashE
 /* ---------- 화면 낡음 방어(11-20 maint1120phone4) — 사장님 폰이 05:00 전 화면을 그대로 보고 「안 고쳐졌다」 고 오해한 사고 ----------
    ① 「마지막 갱신」 항상 표시 · 3분 넘게 낡으면 노란 띠(10분이면 빨강) ② 탭이 다시 보일 때 즉시 갱신 · 3분 넘게 숨었으면 reload · 페이지 복원(pageshow persisted)이면 reload
    ③ BUILD(bake 가 engine.html 내용 해시를 박는다) ≠ engine_build.txt 면 reload(10분 안 2회까지, 그래도 다르면 캐시 안내 띠) */
-const BUILD="9569dfe39e3e";let hiddenAt=0,buildStuck="";
+const BUILD="9674c25e8272";let hiddenAt=0,buildStuck="";
 const STALE_SEC=180,STALE_RED_SEC=600;
 function pad2(n){return String(n).padStart(2,"0")}
 function freshTick(){

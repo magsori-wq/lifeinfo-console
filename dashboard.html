@@ -146,7 +146,7 @@
   <!-- 핵심 지표 (DB 실시간) -->
   <div class="cards">
     <div class="card"><div class="k">발행 글</div><div class="v" id="kTotal">…<small>편</small></div></div>
-    <div class="card"><div class="k">200편까지</div><div class="v" id="kRemain">…<small>편</small></div></div>
+    <div class="card"><div class="k">200편 목표</div><div class="v" id="kRemain">…<small>편</small></div></div>
     <div class="card"><div class="k">카테고리</div><div class="v" id="kCats">…<small>분야</small></div></div>
     <div class="card"><div class="k">콘텐츠 품질</div><div class="v" id="kQual">…<small>%</small></div></div>
   </div>
@@ -388,6 +388,11 @@
 
   /* ---------- DB 실시간 지표 ---------- */
   function pct(a,b){return b?Math.round(a/b*100):0;}
+  /* 200편은 목표였고 발행 한도가 아니다 — 넘긴 뒤에는 「달성」으로 보인다 */
+  function goalCard(total,goal){return total>=goal?'달성':(goal-total)+'<small>편 남음</small>';}
+  function goalLine(total,goal){return total>=goal
+    ? total+'편 · '+goal+'편 목표 달성 · 발행 한도 없음'
+    : total+' / '+goal+'편 ('+pct(total,goal)+'%) · '+goal+'편까지 '+(goal-total)+'편 남았어요';}
   function setStep(n,total){
     var s1=document.getElementById('step1'),s2=document.getElementById('step2'),s3=document.getElementById('step3');
     [s1,s2,s3].forEach(function(s){s.classList.remove('now');});
@@ -406,7 +411,7 @@
     var tax=db.taxonomy||[];
     // 카드
     document.getElementById('kTotal').innerHTML=total+'<small>편</small>';
-    document.getElementById('kRemain').innerHTML=Math.max(0,GOAL-total)+'<small>편</small>';
+    document.getElementById('kRemain').innerHTML=goalCard(total,GOAL);
     document.getElementById('kCats').innerHTML=tax.length+'<small>분야</small>';
     var withThumb=posts.filter(function(p){return p.thumb;}).length;
     var withDesc=posts.filter(function(p){return p.desc;}).length;
@@ -415,8 +420,7 @@
     document.getElementById('kQual').innerHTML=qual+'<small>%</small>';
     // 목표 진행
     document.getElementById('goalBar').style.width=Math.min(100,pct(total,GOAL))+'%';
-    document.getElementById('goalText').textContent=
-      total+' / '+GOAL+'편 ('+pct(total,GOAL)+'%) · 200편까지 '+Math.max(0,GOAL-total)+'편 남았어요';
+    document.getElementById('goalText').textContent=goalLine(total,GOAL);
     setStep(null,total);
     // 카테고리별 분포
     var byCat={};

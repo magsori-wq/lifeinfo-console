@@ -80,13 +80,13 @@
 
   <div class="note">
     <b>📌 색인요청 사용법 (순서대로)</b>
-    <div style="background:#3a2f12;border:1px solid #5a4a1a;color:#ffd166;border-radius:8px;padding:8px 11px;margin:8px 0;font-size:12px"><b>⚠️ 핵심 (2026-07-28 정정)</b> — 색인 요청은 <b>클린 URL</b>(<code>?m=1</code> 없는 주소)로 합니다. 예전 안내는 "반드시 <code>?m=1</code>"이었으나 <b>그 전제가 사라졌습니다</b>: 실측 결과 <b>리디렉션 오류 0편</b>이고, <b>클린 URL 로 검사한 7편이 “색인됨”</b>으로 확인됩니다. <code>?m=1</code>로 요청하면 모바일 대체 주소를 등록하게 됩니다.</div>
+    <div style="background:#3a2f12;border:1px solid #5a4a1a;color:#ffd166;border-radius:8px;padding:8px 11px;margin:8px 0;font-size:12px"><b>⚠️ 핵심 (2026-07-28 정정)</b> — 색인 요청은 <b>클린 URL</b>(<code>?m=1</code> 없는 주소)로 합니다. 예전 안내 "반드시 <code>?m=1</code>"은 따르지 않습니다 — <code>?m=1</code>로 요청하면 모바일 대체 주소를 등록하게 됩니다. 지금의 색인·리디렉션 상태는 이 화면의 숫자 카드와 <b>색인상태</b> 칸(마지막 조회 시점 기준)을 보십시오.</div>
     <ol style="margin:8px 0 4px;padding-left:20px;line-height:1.9">
       <li><b>[미요청만]</b> 필터로 아직 요청 안 한 글만 봅니다.</li>
       <li>각 줄 <b>[GSC 검사]</b> 클릭 → GSC 열림 + <b>클린 URL 자동 복사</b> → GSC <b>상단 검사창에 붙여넣기(Ctrl+V)+Enter</b></li>
       <li><b>실제 URL 테스트</b> → "URL을 Google에 등록할 수 있음"(초록) 확인 → <b>파란 ‘색인 생성 요청’</b> 클릭 → <b>“색인 생성을 요청했습니다”</b> 팝업 확인.</li>
       <li>콘솔로 돌아와 <b>그 줄 ‘완료’를 직접 체크</b> — <b>실제로 요청한 글만</b> 체크.</li>
-      <li><b>하루 약 10건 한도</b>가 있어 초과 시 "할당량 초과"가 뜹니다 → 나눠서 진행.</li>
+      <li>요청 한도는 일정하지 않습니다. "할당량 초과"가 뜨면 <b>2시간 간격으로 다시 시도</b>합니다(내일로 미루지 않습니다).</li>
       <li>실제 색인 여부(✅색인/⏳발견/⚠️리다이렉트/⛔미발견)는 며칠 뒤 PC에서 <b>searchconsole.py inspect → deploy</b> 하면 <b>색인상태</b> 칸에 갱신됩니다.</li>
     </ol>
     <span style="color:#8a97ab">※ 완료 체크는 <b>자동이 아니라 직접</b> 합니다(구글은 요청 여부를 외부에 안 알려줌). 예전에 조회만 하고 체크된 게 있으면 아래 <b>[체크 초기화]</b>로 지우고 다시 정확히 관리하세요.</span>
@@ -99,10 +99,10 @@
       <b style="color:#ffd166">⚠️ 리다이렉트(Redirect error) = 고장이 아닙니다</b> — 블로그스팟은 모바일 접속 시 <b>?m=1로 302 이동</b>하고, 구글은 모바일 우선으로 크롤하므로 이 표시가 뜹니다. Blogger 커뮤니티 Product Expert 답변(<a href="https://support.google.com/blogger/thread/377434077" target="_blank" rel="noopener" style="color:#ffd166">스레드↗</a>, 2026-08-04 원문 확인): <b>“실제 오류가 아니라 검색 콘솔의 표시 오류”</b>이고 <b>“It comes and goes on its own”</b>(저절로 생겼다 없어진다). 처방은 커스텀 robots.txt 제거(우리는 기본값이라 해당 없음)와 <b>콘텐츠 품질·홍보</b>이지 기술이 아닙니다.<br>
       <span style="color:#8a97ab">※ 2026-08-04 실측으로 기술 원인 9개를 지웠습니다 — 페이지 내 리디렉션 코드 없음 · canonical 정확 · 맞춤 리디렉션 5건 무해 · 사이트맵 171건 전수 · robots.txt 기본값 · <code>X-Robots-Tag: all</code> · 맞춤 도메인 없음 · 수동 조치 없음 · 페이지 무게가 색인된 글과 동일 · 별도 모바일 테마 없음(<code>isMobile:false / isMobileRequest:true</code>). <b>다시 기술을 의심하지 마세요.</b><br>
       ※ 다만 <b>SERVER_ERROR·NOT_FOUND·차단</b>은 표시 오류가 아니라 진짜 이상입니다. 위 크롤 건강 배너가 그 둘을 갈라서 보여줍니다.</span><br>
-      <b style="color:#06d6a0">✅ 색인 요청은 클린 URL로</b> — <b>클린 URL 로 검사한 7편이 “Submitted and indexed”</b>로 확인됩니다(<code>A2-01·B1-01·D1-01·D1-02·D3-03·F2-08·H1-01</code>, 2026-07-28 실측). <code>?m=1</code>로 요청하면 색인시키려는 주소가 아니라 모바일 대체 주소를 등록하게 됩니다. 커뮤니티에 “<code>?m=1</code>을 제출하라”는 조언이 돌지만 <b>필수가 아니고</b>(원문도 “optionally”), 우리 실측은 클린 URL 쪽입니다.<br>
+      <b style="color:#06d6a0">✅ 색인 요청은 클린 URL로</b> — 2026-07-28 조회 당시에는 클린 URL 로 검사한 7편이 “Submitted and indexed”였습니다(<code>A2-01·B1-01·D1-01·D1-02·D3-03·F2-08·H1-01</code>. <b>그때 값이며 지금 상태가 아닙니다</b>). <code>?m=1</code>로 요청하면 색인시키려는 주소가 아니라 모바일 대체 주소를 등록하게 됩니다. 커뮤니티에 “<code>?m=1</code>을 제출하라”는 조언이 돌지만 <b>필수가 아니고</b>(원문도 “optionally”), 우리 실측은 클린 URL 쪽입니다.<br>
       <span style="color:#8a97ab">※ 정확히 말하면 <code>index_status.json</code>은 <b>우리가 제출한 URL(클린)</b>과 그 판정만 담습니다 — 구글이 고른 대표주소(google-selected canonical) 필드는 없습니다. 위 문장은 “클린 URL 로 물었더니 색인됨이라고 답했다”까지가 실측 범위입니다.</span><br>
       <b style="color:#7fc1ff">그 외</b> = 시간(신규 2~6주) · 트래픽/백링크(OSMU) · 꾸준한 발행.<br>
-      <span style="color:#8a97ab">※ <b>재요청은 크롤을 부르지만 색인을 만들지는 못합니다</b> — 2026-08-04 대조 실험: 5편을 요청하니 당일 1편 크롤·1편 <code>Discovered</code> 이동, 같은 시각 대조군 8편은 <b>8/8 무변화</b>였습니다. 즉 요청 자체는 듣습니다. 다만 크롤된 130편 중 색인은 5편이라 <b>진짜 벽은 색인 판정</b>이고, 그 레버는 본문 원본가치·OSMU 유입·시간입니다. / <code>?m=1</code> 테마 스크립트 강제 제거·커스텀 도메인은 권장하지 않음(우리는 이미 반응형 단일 테마).</span>
+      <span style="color:#8a97ab">※ <b>재요청은 크롤을 부르지만 색인을 만들지는 못합니다</b> — 2026-08-04 대조 실험: 5편을 요청하니 당일 1편 크롤·1편 <code>Discovered</code> 이동, 같은 시각 대조군 8편은 <b>8/8 무변화</b>였습니다. 즉 요청 자체는 듣습니다. 다만 당시(2026-08-04) 크롤된 130편 중 색인은 5편이라 <b>진짜 벽은 색인 판정</b>이고, 그 레버는 본문 원본가치·OSMU 유입·시간입니다. / <code>?m=1</code> 테마 스크립트 강제 제거·커스텀 도메인은 권장하지 않음(우리는 이미 반응형 단일 테마).</span>
     </div>
   </details>
 
@@ -134,7 +134,7 @@
 
   <p class="foot">
     ※ GSC 검사 링크는 <b>URL 접두어 속성</b>(https://lifeinfo8975.blogspot.com/) 기준입니다. 속성이 다르면 상단 <code>RESOURCE</code> 값을 수정하세요.<br>
-    ※ 색인 ‘요청’ 자체는 구글 서치콘솔에서만 가능(자동화 불가). 이 페이지는 요청 <b>진행 관리용</b>이며 체크는 브라우저(localStorage)에 저장됩니다.
+    ※ 색인 ‘요청’은 구글 서치콘솔 화면에서만 됩니다(API 없음) — Aside 또는 사람이 누릅니다. 이 페이지는 요청 <b>진행 관리용</b>이며 체크는 브라우저(localStorage)에 저장됩니다.
   </p>
 </div><!-- /viewIdx -->
 
