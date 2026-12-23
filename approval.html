@@ -198,6 +198,18 @@ code:hover{border-color:#4D9DE0;color:#cfe6fa}
 → ⑤ <b>이부장 V0검사</b> → ⑥ <b>사장님 발행승인</b> → ⑦ 발행 → ⑧ OSMU 4채널
 </div>
 <!-- 11-30 maint1130alarm(설계도 마디 SL · 신호 BOSS_ALARM_LOG): 사장님 「무슨 알람이 계속 울리나? 확인할수 있도록해줘!」 — boss_alarm.json(울릴 때마다 굽는 파생)만 읽는다. 화면이 판정하지 않는다. -->
+<div id="pausebox" hidden style="margin:6px 4px 8px;padding:8px 10px;border:1px solid rgba(255,176,46,.55);border-radius:10px;font-size:14px;font-weight:700;line-height:1.5"></div>
+<script>
+(function(){
+  function L(){
+    fetch('session_pause.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+      var b=document.getElementById('pausebox'),x=(d&&d.items)||[];
+      b.hidden=!x.length; b.innerText=x.map(function(i){return i.line;}).join('\n');
+    }).catch(function(){});
+  }
+  L(); setInterval(L,30000);
+})();
+</script>
 <details id="sirenbox" hidden style="margin:6px 4px 8px;padding:6px 10px;border:1px solid rgba(255,176,46,.55);border-radius:10px;font-size:13px;line-height:1.5">
 <summary id="sirensum" style="cursor:pointer;font-weight:700"></summary>
 <ol id="sirenlist" style="margin:6px 0 2px;padding-left:18px"></ol>
