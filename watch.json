@@ -63478,6 +63478,29 @@
    "state": "todo",
    "by": "towertick 자동(막힘 재발)",
    "sid": ""
+  },
+  {
+   "id": "fix-d138-patent-date-1223",
+   "added": "2026-12-23",
+   "what": "D1-38 V0 반려 수정: 개인 감면 연 10건 시행일 3.16 -> 2027.1.1(3.16 은 회복수수료만) - 초안·썸네일·queue·topicprop·출처문서 반영, 금액(46,000/166,000+51,000)과 사례 511,000원 추가. validate_db PASS. 남은 것: V0 재검사, 썸네일 배포(deploy 는 이부장), 커밋",
+   "due": "2026-12-24",
+   "cmd": "grep -c '2027년 1월 1일부터' 특허출원감면10건2027_글_HTML.txt && python -m studio.pubready --code D1-38",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "aroma-pe045photo-upd-1223",
+   "added": "2026-12-23",
+   "what": "【권고】AM-PE-045(1월 콘서트 KSPO돔) 게시 글에 본문 사진 1장 추가 승인 【근거】InSapphoWeTrust CC BY-SA 2.0 올림픽 제1체육관(지금의 KSPO DOME, 리모델링 전), 출처·라이선스 링크 캡션, 이전 글과 다른 사진. 글 문장·제목·썸네일·태그 그대로. 독립 V0 PASS(뒤에 캡션 링크만 추가). 대상: https://blog.naver.com/aroma-mag/224527287876 【위험】본문 사진 1장이라 기준 2~3장에는 미달. 라이브 수정이라 반영 전 백업",
+   "due": "2026-12-23",
+   "cmd": "승인: aroma-pe045photo-upd-1223",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "이대리",
+   "sid": "de614107"
   }
  ]
 }
