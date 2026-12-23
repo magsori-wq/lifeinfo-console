@@ -63450,9 +63450,11 @@
    "due": "2026-12-23",
    "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "미상",
-   "sid": ""
+   "sid": "",
+   "done_at": "2026-12-23",
+   "result": "20:04 github.io 썸네일 HTTP 200 직접 확인"
   },
   {
    "id": "v0reject-d1-38",
@@ -64143,9 +64145,11 @@
    "due": "2026-12-23",
    "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "미상",
-   "sid": ""
+   "sid": "",
+   "done_at": "2026-12-23",
+   "result": "20:04 github.io 썸네일 HTTP 200 직접 확인"
   },
   {
    "id": "v0reject-e3-15",
@@ -64230,9 +64234,11 @@
    "due": "2026-12-23",
    "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "미상",
-   "sid": ""
+   "sid": "",
+   "done_at": "2026-12-23",
+   "result": "20:04 github.io 썸네일 HTTP 200 직접 확인"
   },
   {
    "id": "cp-public-remove-1223",
@@ -64385,6 +64391,29 @@
    "sid": "a7dca46f",
    "done_at": "2026-12-23",
    "result": "운영콘솔 전자결재함에서 사장님 승인"
+  },
+  {
+   "id": "towertick-index-daily-1223",
+   "added": "2026-12-23",
+   "what": "감시가 60초에 끊겨 「색인 일일 점검」 줄을 12-23 저녁 7회 반복 — 수정 가지 maint/1223-indexdaily. 병합 뒤 다음 날 18시 회차에 줄이 1개인지 확인",
+   "due": "2026-12-23",
+   "cmd": "python -m studio.batchboard show --id adsense4_1104",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "console-check-indexold-1223",
+   "added": "2026-12-23",
+   "what": "lifeinfo-console 콘솔 정합성 검사 12-23 19:40~19:43 KST 3회 연속 실패 — 유일한 ⛔ = index.html 이 가리키는 index_old.html 이 배포 저장소에 미추적(git status ?? index_old.html). 로컬엔 파일 있음. 처방: deploy 저장소에 index_old.html 커밋(이부장 deploy) 또는 index.html 참조 제거",
+   "due": "2026-12-24",
+   "cmd": "gh run list -R magsori-wq/lifeinfo-console -w '콘솔 정합성 검사' -L 3; git -C C:/lifeinfo-deploy status --porcelain index_old.html",
+   "owner": "claude",
+   "kind": "action",
+   "state": "todo",
+   "by": "세션:6aa6c2ea",
+   "sid": "6aa6c2ea"
   }
  ]
 }

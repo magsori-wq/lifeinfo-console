@@ -947,6 +947,10 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
   var SOON=new Date(Date.now()-new Date().getTimezoneOffset()*6e4+2*864e5).toISOString().slice(0,10);
   W.forEach(function(w){
     if(w.owner!=='user' || w.state==='done') return;
+    // 「할 일」에서 빼는 기준 = studio/watch.py todo_exclusion. 일일 보고·상시 보고함은 싣지 않는다.
+    //    미룬 것(wait·기한 전)은 「기한 전」 개수에 남긴다(approvalcount.action_future_count 와 같다). 결재 카드는 안 뺀다.
+    var _wid=String(w.id||''), _card=(w.kind==='approve');
+    if(!_card && (_wid.indexOf('tower-daily-')===0 || _wid==='aside' || _wid==='followup')) return;
     // 🔴🔴 **승인 요청은 기한과 무관하게 즉시 올린다** (2026-09-07 사장님 지적:
     //    "이과장 승인요청이 cp에 바로 올라오지 않네!").
     //    기한 필터는 **조치**를 위한 것이다 — 다 보이면 아무것도 안 하게 되므로 도래분만.
