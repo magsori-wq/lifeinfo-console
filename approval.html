@@ -836,7 +836,10 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
             tip:'읽음 '+lr.slice(5,16)+(oa?'':' · 등록시각 미기록')};
   }
   // 세션 목록 = session_state ∪ (지시서가 걸린 배치). 합집합이라야 새 지시서가 뜬다.
-  var _sid={}; Object.keys((SSJ.sessions)||{}).forEach(function(k){_sid[k]=1;});
+  // 🔴 12-23 — 보관·사라진 배치(batch.json 에 없는 id)의 세션 기록은 세지 않는다. 끝난 배치가 「⏸ 지시 기다림」으로 떴다.
+  //    배치 목록을 못 받았거나 비었으면 거르지 않는다(모르면 그대로 보여 준다 — sessionstate._live_batches 와 같은 뜻).
+  var _known=Object.keys((B.batches)||{}).length;
+  var _sid={}; Object.keys((SSJ.sessions)||{}).forEach(function(k){ if(!_known || B.batches[k]) _sid[k]=1; });
   Object.keys((B.batches)||{}).forEach(function(k){ if((B.batches[k]||{}).order) _sid[k]=1; });
   // 🔴 2026-10-13 상태 판정은 CPX.status 한 곳(작업지시·보고 탭·studio/cpstate.py 와 동일).
   //    order 가 걸린 배치만 센다. 동결·끝남·완료는 「안 읽음」이 아니다.

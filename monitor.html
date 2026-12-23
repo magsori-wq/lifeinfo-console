@@ -126,7 +126,8 @@ var LAB16=['글감','코드','작성','팩트','관련글','썸네일','초안',
 
 async function load(){
   var a=await Promise.all([j('pace.json'),j('progress.json'),j('queue.json'),
-        j('topicprop.json'),j('v0check.json'),j('lifeinfo_db.txt'),j('session_state.json'),j('approval_m.json')]);
+        j('topicprop.json'),j('v0check.json'),j('lifeinfo_db.txt'),j('session_state.json'),j('approval_m.json'),
+        j('batch_view.json').then(function(v){return v||j('batch.json');})]);
   var P=a[0]||{},PR=a[1]||{},Q=arr(a[2]),T=arr(a[3]),V=arr(a[4]),DB=a[5]||{posts:[]},SS=a[6]||{};
   var v0={}; V.forEach(function(x){v0[x.code]=x;});
 
@@ -138,7 +139,10 @@ async function load(){
     var o=p.osmu||{}; if(!o.naver)mn++; if(!o.threads)mt++; if(!o.instagram)mi++; });
 
   // 세션
-  var ss=SS.sessions||{}, wait=0, work=0;
+  // 🔴 12-23 — 보관·사라진 배치의 세션 기록은 세지 않는다. 배치 목록을 못 받았거나 비었으면 거르지 않는다.
+  var bats=(a[8]||{}).batches||{}, known=Object.keys(bats).length;
+  var ss={}, wait=0, work=0;
+  Object.keys(SS.sessions||{}).forEach(function(k){ if(!known || bats[k]) ss[k]=SS.sessions[k]; });
   Object.keys(ss).forEach(function(k){ if(ss[k].state==='waiting')wait++; else if(ss[k].state==='working')work++; });
 
   var cnt=P.count!=null?P.count:0, hard=P.hard||5, bl=P.backlog!=null?P.backlog:Q.length;
