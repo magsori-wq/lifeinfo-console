@@ -63463,10 +63463,12 @@
    "due": "2026-12-23",
    "cmd": "python -m studio.watch --id approve-photos-h161-1223",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
   },
   {
    "id": "block-recur-10-2026w52",
@@ -63486,9 +63488,11 @@
    "due": "2026-12-24",
    "cmd": "grep -c '2027년 1월 1일부터' 특허출원감면10건2027_글_HTML.txt && python -m studio.pubready --code D1-38",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "fixer 수정 11:56·verify 12:04 항목 5개 ✅ (V0 재검은 별도 진행)"
   },
   {
    "id": "aroma-pe045photo-upd-1223",
@@ -63498,10 +63502,12 @@
    "cmd": "승인: aroma-pe045photo-upd-1223",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이대리",
    "sid": "de614107",
-   "preview": "aromapv_AM-PE-045p.html"
+   "preview": "aromapv_AM-PE-045p.html",
+   "done_at": "2026-12-23",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
   },
   {
    "id": "skip-console-push-ignored-1223",
@@ -63522,10 +63528,12 @@
    "cmd": "승인: aroma-dg045photo-upd-1223",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이대리",
    "sid": "de614107",
-   "preview": "aromapv_AM-DG-045p.html"
+   "preview": "aromapv_AM-DG-045p.html",
+   "done_at": "2026-12-23",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
   },
   {
    "id": "aroma-bo039photo-upd-1223",
@@ -63539,6 +63547,17 @@
    "by": "이대리",
    "sid": "de614107",
    "preview": "aromapv_AM-BO-039p.html"
+  },
+  {
+   "id": "gostamp-push-fail-d1-38-12231206",
+   "added": "2026-12-23",
+   "what": "D1-38 go 도장 origin 미반영 — push 실패(발행 run 진행 중이면 pre-push 가 막는다): l' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.",
+   "due": "2026-12-23",
+   "cmd": "git push origin main && python -m studio.pubready --code D1-38",
+   "owner": "claude",
+   "state": "todo",
+   "by": "에이전트",
+   "sid": ""
   }
  ]
 }
