@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "items": [
   {
    "id": "intro-numbers",
@@ -64668,9 +64668,9 @@
   {
    "id": "maint-reject-stamp-1224",
    "added": "2026-12-23",
-   "what": "approve- 카드의 보류·거절에 「사장님 승인 완료」 도장이 찍히는 결함(approve_server.py _stamp_bid 가 거절 여부를 안 봄, 12-23 22:49 코드로 확인·실제 사례 0건). 고치기 전까지 거절이 필요한 카드 이름을 approve- 로 시작하지 않는다",
+   "what": "발행 끝난 뒤 정비 가지 2개를 차이 읽고 병합: ① maint/1224-rejectstamp 9df6d70a4(사장님 거절 카드 도장·기록 문구) ② maint/1224-memindex 92844938d(색인 누락 메모리 오탐 수정, reflectcheck +4줄). 병합 전 git status 스테이징 전체 확인",
    "due": "2026-12-24",
-   "cmd": "python -m studio.batchboard show --id maint1223cp1",
+   "cmd": "git -C C:/lifeinfo log --oneline -3 maint/1224-memindex",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
@@ -64822,14 +64822,14 @@
   {
    "id": "aroma-am-dg-046-approve-1224",
    "added": "2026-12-23",
-   "what": "【권고】AM-DG-046 구글 원 요금제 연간 결제 Basic 24,000원·AI Plus 119,000원 게시 승인 【근거】one.google.com 공식 요금 직접 대조·계산 검산, V0 3차 PASS 88/100(1차 68→2차 84→3차 88), crossdup 최대 0.33, 검색형, 사진·영상 없음 — 결재 뒤 사진 선정 【위험】인기글 본문 미정독, 「알림은 보통 15GB가 찰 때」 문장 출처 없음. 🔴 기존 AM-DG-041 제목의 월 7,500원이 현재 공식 AI Plus 11,900원과 불일치 — 별도 점검 필요",
+   "what": "【권고】AM-DG-046 구글 원 요금제 연간 결제 Basic 24,000원·AI Plus 119,000원 글 승인 【근거】one.google.com 요금 대조, 보정 후 V0 재검 PASS 90/100(00시대 갱신): 출처 없던 알림 문장 삭제, Gemini 안내(월 7,500원·400GB)와 Google One 화면(2TB·11,900원) 표시 차이 명시, 오류 문장 3건 정정. 【정정】이전 카드의 「DG-041 제목 7,500원 불일치」는 틀림 — Gemini 구독 안내의 현재 표시와 일치 【위험】본문 사진·공식 영상 아직 없음(12-23 지시상 갖춘 뒤 게시). 인기글 본문 미정독",
    "due": "2026-12-25",
    "cmd": "start \"\" \"C:/naver-blog/aroma-mag/drafts/AM-DG-046_구글원요금.html\"",
    "owner": "user",
    "kind": "approve",
    "state": "todo",
-   "by": "세션:2fbb255a",
-   "sid": "2fbb255a",
+   "by": "이대리",
+   "sid": "de614107",
    "preview": "aromapv_AM-DG-046.html"
   }
  ]
