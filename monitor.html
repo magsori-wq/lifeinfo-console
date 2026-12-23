@@ -160,7 +160,7 @@ async function load(){
        : tile(boss?'warn':'ok','사장님 결재',boss+'건', boss?'승인 대기 중':'대기 없음'))
     + (lee===null ? tile('warn','이부장 결재','미확인','자료를 못 읽음')
        : tile(lee||rej?'warn':'ok','이부장 결재',lee+'건', (lee?'선별·초안·V0':'대기 없음')+(rej?' · 반려 '+rej+'건':'')))
-    + tile(P.backlog_over?'bad':'ok','발행 대기',bl+'건','⑦도장 '+goN+'건 · 재고 상한 '+(P.backlog_max||5))
+    + tile(P.backlog_over?'bad':'ok','발행 대기',bl+'건','⑥도장 '+goN+'건 · 재고 상한 '+(P.backlog_max||5))
     + tile((mn+mt+mi)?'warn':'ok','미확산',(mn+mt+mi)+'건','네'+mn+' 쓰'+mt+' 인'+mi)
     + (stk===null ? tile('warn','세션','미확인','cp_xlink.js 를 못 읽음') : tile(wait?'warn':(work?'ok':'idle'),'세션',work+' <span style="font-size:14px;color:#6b7a96">/ '+(work+wait)+'</span>',
            wait? wait+'곳 막힘·멈춤':'막힘·멈춤 없음'));

@@ -937,7 +937,7 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
     //    picked 인데 초안이 없으면 위에서 이미 lee 로 갔다. 초안이 있으면
     //    그대로 ④큐 → ⑤V0 → ⑥발행승인으로 흘러가므로 여기서 멈출 이유가 없다.
     if(false && t.state==='picked') boss.push({act:'topic_approve',c:t.code,t:t.title,
-      why:'글감 승인 대기(③) · '+(t.why||''),
+      why:'글감 승인 대기(②) · '+(t.why||''),
       sum:t.summary||'', facts:t.facts||'',
       cmd:'python -m studio.topicprop approve --code '+t.code});
     // 🔴 **승인 완료된 글감을 지우지 않는다** (2026-08-31 사장님 지시:
@@ -1119,10 +1119,10 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
   Q.forEach(function(q){
     var v=v0[q.code];
     if(!v) lee.push({act:'v0',c:q.code,t:q.title,
-      why:'V0 검사 대기(⑥) — 작성자가 아닌 이부장이 반박 검토한다',
+      why:'V0 검사 대기(⑤) — 작성자가 아닌 이부장이 반박 검토한다',
       cmd:'python -m studio.v0check ask --code '+q.code});
     else if(v.verdict==='pass' && !q.go) boss.push({act:'publish_go',c:q.code,t:q.title,
-      why:'발행 승인 대기(⑦) · V0 통과 — 이 원고를 지금 내는가',
+      why:'발행 승인 대기(⑥) · V0 통과 — 이 원고를 지금 내는가',
       by:q.by||'',   // 🔴 이 원고를 큐에 올린 사람(2026-09-09) — studio/approvalcount.py _by_for() 와 같은 출처
       thumbU:!!TUND[q.code], affM:!!AFFM[q.code],
       cmd:'python -m studio.pubqueue go --code '+q.code});
@@ -1426,7 +1426,7 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
         if(_dn) why.push('③ 이부장 지시 대기 '+_dn+'건');
         if(draft-_dn>0) why.push('④ 초안 작성 중 '+(draft-_dn)+'건');
         if(v0w) why.push('⑤ V0 검사 대기 '+v0w+'건');
-        if(gone) why.push('⑦ 승인 끝 · 발행 대기 '+gone+'건');
+        if(gone) why.push('⑥ 승인 끝 · 발행 대기 '+gone+'건');
         return '<p class="none">✅ 지금 사장님이 결재하실 원고는 없습니다.'
           +(why.length?'<br><b>비어 있는 이유:</b> '+esc(why.join(' · '))
                        +' — 앞 단계가 끝나면 여기로 올라옵니다.'
@@ -1588,7 +1588,7 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
 
   // ② 이부장 결재 + 반려 — 한 칸에 묶는다(둘 다 관제탑 몫)
   var leeBody = (lee.length? lee.map(function(x){return '<div class="card wait"><div class="hd">'
-      +'<span class="who w-lee">'+(x.act==='topic_pick'?'② 선별':x.act==='osmu'?'📣 OSMU':x.act==='topic_card_wait'?'🗂 카드 상정 대기':'⑤ V0')+'</span>'
+      +'<span class="who w-lee">'+(x.act==='topic_pick'?'② 선별':x.act==='osmu'?'📣 OSMU':x.act==='topic_card_wait'?'🗂 카드 상정 대기':x.act==='topic_draft'?(stepOf(x.c)===4?'④ 초안':'③ 지시'):'⑤ V0')+'</span>'
       +'<span class="ttl">'+esc(x.t||'')+'</span>'
       +'<span class="code">'+esc(x.c)+'</span></div>'
       +(function(){var oc=ordChips(x);return oc?'<div class="ordrow">'+oc+'</div>':'';})()
