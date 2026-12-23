@@ -61,10 +61,44 @@
     if ((rd && (!oa || rd >= oa)) || (lr && lr > oa)) return 'doing';
     return 'unread';
   }
+  // 🔴 「막힘·멈춤」 판정은 여기 한 곳(12-23) — 결재함·모니터가 같이 쓴다. 파이썬 짝 = studio/cpstate.py stuck()
+  //    막힘 · 등록 30분 지난 안 읽음(예약 루틴 제외) · 48시간 안의 대기. 끝남·중단한 배치와 보관한 배치는 세지 않는다.
+  //    배치 목록이 비었으면(못 받음) 거르지 않는다. 돌려주는 값 = [{id, why}] (why: block|unread|waiting)
+  function stuck(batches, sessions, ao, now) {
+    batches = batches || {}; sessions = sessions || {}; now = now || Date.now();
+    var known = Object.keys(batches).length, ids = {};
+    var age = function (t) {
+      var d = Date.parse(String(t || '').trim().slice(0, 19).replace(' ', 'T')); return isNaN(d) ? 1e12 : now - d; };
+    Object.keys(sessions).forEach(function (k) { if (!known || batches[k]) ids[k] = 1; });
+    Object.keys(batches).forEach(function (k) { if ((batches[k] || {}).order) ids[k] = 1; });
+    return Object.keys(ids).map(function (k) {
+      var b = batches[k] || {}, v = sessions[k] || {}, st = b.order ? status(b, v, ao) : '', why = '';
+      if (st === 'block') why = 'block';
+      else if (st === 'unread' && !/루틴/.test(String(b.owner || v.owner || '')) && age(b.order_at) > 30 * 60e3) why = 'unread';
+      else if (v.state === 'waiting' && st !== 'closed' && st !== 'frozen' && age(v.last_report || v.last_read) < 48 * 3600e3) why = 'waiting';
+      return { id: k, why: why };
+    }).filter(function (x) { return x.why; });
+  }
+  // 🔴 「이부장 결재」 판정도 여기 한 곳(12-23) — 결재함·모니터가 같이 쓴다. 글감 하나가 이부장 몫이면 그 종류, 아니면 ''.
+  //    후보 카드 상정 전 · 고른 글감인데 초안 없음 · 선별 전. 이미 라이브이거나 큐에 든 코드는 아니다.
+  function leeTopic(t, live, queued) {
+    if (live || queued) return '';
+    if (t.state === 'picked' && t.rank === 'alt' && String(t.added || '') >= '2026-11-28') return t.reported_at ? '' : 'topic_card_wait';
+    if (t.state === 'picked' && t.draft === false) return 'topic_draft';
+    return t.state === 'proposed' ? 'topic_pick' : '';
+  }
+  function leeList(topics, queue, v0, posts) {
+    var live = {}, q = {}, out = [];
+    posts.forEach(function (p) { if (p.url) live[p.code] = 1; });
+    queue.forEach(function (x) { q[x.code] = 1; });
+    topics.forEach(function (t) { var a = leeTopic(t, live[t.code], q[t.code]); if (a) out.push({ act: a, code: t.code }); });
+    queue.forEach(function (x) { if (!v0[x.code]) out.push({ act: 'v0', code: x.code }); });
+    return out;
+  }
   var CHIP = { unread: ['c-unread', '⏳ 안 읽음'], doing: ['c-doing', '👀 진행 중'], block: ['c-block', '⛔ 막힘'],
                done: ['c-done', '✅ 완료(확인 전)'], closed: ['c-closed', '🏁 끝남'], frozen: ['c-closed', '🧊 중단·통합'] };
   var CPX = {
-    status: status, CHIP: CHIP,
+    status: status, stuck: stuck, leeTopic: leeTopic, leeList: leeList, CHIP: CHIP,
     go: function (tab, bid) {
       var hash = bid ? '#b-' + encodeURIComponent(bid) : '';
       try {

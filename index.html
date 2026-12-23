@@ -206,7 +206,6 @@
       <div class="leafrow hide" data-group="ops">
         <button data-t="orders">📄 작업지시</button>
         <button data-t="opsapv">🪪 이부장 결재</button>
-        <button data-t="batch">🔧 배치보드</button>
         <button data-t="chkmon">🖥️ 점검 모니터</button>
         <button data-t="lanes">👥 세션 지휘판</button>
         <button data-t="naverfix">🎨 네이버 서식</button>
@@ -467,7 +466,6 @@
     <iframe id="f_dashboard" data-src="dashboard.html"></iframe>
     <iframe id="f_ctrl" data-src="monitor.html"></iframe>
     <iframe id="f_progress" data-src="progress.html"></iframe>
-    <iframe id="f_batch" data-src="batch.html"></iframe>
     <iframe id="f_approval" data-src="approval.html"></iframe>
     <iframe id="f_pendosmu" data-src="pending_osmu.html"></iframe>
     <iframe id="f_naverfix" data-src="naverfix.html"></iframe>
@@ -494,11 +492,11 @@
   var nav=document.getElementById('nav');
   /* v2(2026-10-02): batch.json(1.2MB)이 첫 화면에서 2번 내려받아지던 것을 1번으로 — 같은 요청을 공유 */
   (function(){var of=window.fetch,P=null;window.fetch=function(u){if(typeof u==='string'&&u.indexOf('batch_view.json')===0){if(!P)P=of.apply(window,arguments);return P.then(function(r){return r.clone();});}return of.apply(window,arguments);};})();
-  var iframes=['ctrl','search','categories','generator','osmu','jisikin','naverstats','dashboard','progress','batch','approval','pendosmu','naverfix','orders','opsapv','reports','chkmon','idxboard','gsc','seo','adsense','adsensecheck','incidents','opsguide','comments','daylog','timeline','lanes'];
-  // 12-23 CP 결재 cp-public-remove-1223 — batch·orders·reports 화면은 PC(localhost·127.0.0.1·file)에서만 연다.
+  var iframes=['ctrl','search','categories','generator','osmu','jisikin','naverstats','dashboard','progress','approval','pendosmu','naverfix','orders','opsapv','reports','chkmon','idxboard','gsc','seo','adsense','adsensecheck','incidents','opsguide','comments','daylog','timeline','lanes'];
+  // 12-23 CP 결재 cp-public-remove-1223 — orders·reports 화면은 PC(localhost·127.0.0.1·file)에서만 연다.
   //    공개 주소에서는 data-src 를 떼고 안내만 넣는다. 그 파일을 부르지 않으므로 404 가 안 뜬다.
   var CP_PC=location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  var PC_ONLY=['batch','orders','reports','opsapv'];
+  var PC_ONLY=['orders','reports','opsapv'];
   if(!CP_PC) PC_ONLY.forEach(function(n){
     var f=document.getElementById('f_'+n); f.removeAttribute('data-src');
     f.srcdoc='<meta charset="utf-8"><body style="margin:0;padding:40px 16px;background:#0f1626;color:#e8edf7;font:700 16px/1.7 sans-serif;text-align:center">PC에서만 볼 수 있습니다</body>';
@@ -886,7 +884,7 @@
     {t:'📝 발행',d:'publish-post로 Blogger 초안 생성 → 미리보기 후 발행',go:function(){goDispatch(function(){dispatchPublish();});}},
     {t:'🔁 OSMU 확산',d:'네이버·쓰레드·지식인으로 재가공',go:function(){goTab('osmu');}},
     {t:'🔍 색인 점검',d:'색인관리 탭 — 상태 확인 + ?m=1 색인요청 + 로그',go:function(){goTab('gsc');}},
-    {t:'🔧 배치보드',d:'여러 편을 도는 긴 작업의 진척·현재 단계·최근 활동 (studio/batchboard.py)',go:function(){goTab('batch');}},
+    {t:'📄 작업지시',d:'지시서·항목별 진척·지시서 없는 배치·최근 활동 (studio/batchboard.py)',go:function(){goTab('orders');}},
     {t:'📡 모니터링',d:'발행·품질·성과·채널 현황 + 연계 도구',go:function(){goTab('dashboard');}},
     {t:'🛡️ 댓글·대응',d:'부정·오류 댓글 검증 → 출처 단 답변 초안 → Gmail',go:function(){goDispatch(function(){dispatchComments();});}}
   ];

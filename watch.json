@@ -64478,6 +64478,107 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "maint-verify-stuckone-1224",
+   "added": "2026-12-23",
+   "what": "막힘 기준 통일 재발확인 — 병합 뒤 결재함 「막힘·멈춤 세션」·모니터 「세션」 칸·selfcheck 9e 의 수가 같은지",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.cpstate --stuck",
+   "owner": "claude",
+   "state": "todo",
+   "expect": "세 곳의 배치 이름과 수가 같음",
+   "by": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "id": "maint-verify-pubremove-1224",
+   "added": "2026-12-23",
+   "what": "공개 사본에서 지운 170개가 다음 배포·자동 push 뒤에도 다시 올라오지 않았는지(되살아난 파일 0 이어야 함)",
+   "due": "2026-12-24",
+   "cmd": "git -C C:/lifeinfo-deploy log 1c243a416c..HEAD --diff-filter=A --name-only --format=%h",
+   "owner": "claude",
+   "state": "todo",
+   "expect": "지운 170개 이름이 하나도 안 나옴",
+   "by": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "id": "public-autoorder-items-1224",
+   "added": "2026-12-23",
+   "what": "공개 저장소에 남은 _autoorder_items_A2-48·B2-37·E3-15.json — 발행 전이라 남겨 둔 것. 각 글 발행 뒤 삭제 카드에 넣는다(cp-remodel-later-cards-1223 과 함께)",
+   "due": "2026-12-24",
+   "cmd": "python studio/pubcopy.py leftover C:/lifeinfo-deploy",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "maint-verify-batchhtml-1224",
+   "added": "2026-12-23",
+   "what": "CP 5단계 ③ 재발확인 — 없앤 배치 화면이 다시 생기지 않았나(회귀규칙 _r_no_batch_html_1223)",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.falsepos",
+   "owner": "claude",
+   "state": "wait",
+   "by": "세션:6451dd1a",
+   "sid": "6451dd1a"
+  },
+  {
+   "id": "maint-verify-monitor2-1224",
+   "added": "2026-12-23",
+   "what": "모니터 「이부장 결재」 수가 결재함과 같은지 · 이미 라이브인 글이 「지금 도는 발행」으로 안 보이는지 배포본에서 확인(시험 파일은 371b535fa 병합 뒤 본체에 생긴다)",
+   "due": "2026-12-24",
+   "cmd": "python -m unittest tests.test_monitor_tower_1223",
+   "owner": "claude",
+   "state": "todo",
+   "by": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "id": "maint-cp-badge-progress-1224",
+   "added": "2026-12-23",
+   "what": "정비 지시서 내기: ① 결재함 G3-45 배지가 초안 대기인데 「⑥ V0」로 나옴 ② progress.html·dashboard.html 이 이미 라이브인 C1-30 을 진행 중으로 보일 수 있음(정비가 코드만 읽음) — 12-23 22:02 정비 보고",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.batchboard show --id maint1223cp1",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "maint-cp-refresh-batch-1224",
+   "added": "2026-12-23",
+   "what": "정비 지시서 내기: bake 도는 약 35초 동안 결재함이 파일 저장마다 다시 읽어 14초에 12~16MB 받음 — 변경 신호를 3초쯤 묶기(CP 창 12-23 22:02 측정)",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.batchboard show --id cp1013",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-monitor2-1223",
+   "added": "2026-12-23",
+   "what": "maint/1223-monitor2 병합 충돌: studio/falsepos.py (main 과 충돌, 병합 전 해소 필요)",
+   "due": "2026-12-23",
+   "cmd": "git -C C:/lifeinfo merge-tree --write-tree main maint/1223-monitor2",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "maint-cp-stuck-flicker-1224",
+   "added": "2026-12-23",
+   "what": "정비 지시서 내기: 결재함을 연 직후 「막힘·멈춤 세션」이 24→4→3 으로 변함(12-23 22:05~22:06 PC 화면). 약 20초 뒤 맞는 값. 자료가 다 오기 전에는 「불러오는 중」으로 보이게 — 원인은 미확인",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.cpstate --stuck",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
