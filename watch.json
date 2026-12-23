@@ -64745,6 +64745,17 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-CP3-1223",
+   "added": "2026-12-23",
+   "what": "CP 리모델링 완료 기준 실측 반려: 화면 직접 세기 코드 잔존(approval/index/pending_osmu), 애드센스 반려 8/5/4회, 옛 번호 ⑦승인류 잔존(approval 1125·1429, monitor 163)",
+   "due": "2026-12-23",
+   "cmd": "cd /c/lifeinfo; python -m studio.approvalcount; grep -n \"owner==='user'\" webapp/approval.html webapp/index.html webapp/pending_osmu.html; grep -n 반려 webapp/adsense_plan.json webapp/adsense.html",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
