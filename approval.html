@@ -1262,7 +1262,7 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
   var HUDO={publish_run:'🚀 발행합니다',publish_go:'📄 원고를 보고 승인',
             topic_approve:'💡 글감 승인',topic_card:'🗂 이 글감을 쓸까요',osmu:'📝 네이버에 게시'};
   var HUWHO={publish_run:'승인 → 이과장이 발행',publish_go:'승인 → 이과장이 발행',
-             topic_approve:'승인 → 이과장이 진행',topic_card:'승인 → 이과장 초안 지시 자동',osmu:'✋ 사장님이 직접(세션은 네이버를 못 엽니다)'};
+             topic_approve:'승인 → 이과장이 진행',topic_card:'승인 → 이과장 초안 지시 자동',osmu:'✋ 사장님이 직접(본인 확인이라 세션이 대신할 수 없습니다)'};
   var HANDS_ON_ACT={watch_blocked:1,watch_approve:1,watch_done:1};
   // 🔴 id 접두사 힌트(2026-09-09) — kind 만으로는 "네이버는 세션이 못 연다"가
   //    안 보이는 경우가 있다. 발행 직후 글은 📣네이버(osmu) 가 아니라 watch_done
@@ -1271,7 +1271,7 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
   var IDENT_HINT=[['naver-post-','📝 네이버에 게시'],['naver-aff-','🔗 네이버 글에 링크 붙이기'],
     ['adpost-capture','📸 네이버 화면 캡처'],['naverlab-','📸 네이버 화면 캡처'],
     ['naverstats-','📸 네이버 화면 캡처']];
-  var IDENT_WHO='✋ 사장님이 직접(세션은 네이버를 못 엽니다)';
+  var IDENT_WHO='✋ 사장님이 직접(본인 확인이라 세션이 대신할 수 없습니다)';
   function identHint(id){
     var s=String(id||'');
     for(var i=0;i<IDENT_HINT.length;i++){ if(s.indexOf(IDENT_HINT[i][0])===0) return IDENT_HINT[i][1]; }

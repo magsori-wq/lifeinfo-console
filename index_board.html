@@ -94,7 +94,7 @@ function ageChip(n){ if(n==null) return '';
 (async function(){
   var a=await Promise.all([j('index_status.json'),j('reindex.json'),
                            j('gsc_requested.json'),j('lifeinfo_db.txt'),j('gsc_monitor.json'),j('pub_dates.json'),j('gsc_req_dates.json'),
-                           j('idxstate_def.json')]);
+                           j('idxstate_def.json'),j('pending.json')]);
   var IX=a[0]||{}, RI=a[1]||{}, GR=a[2]||{}, DB=a[3]||{posts:[]}, GM=a[4]||{},
       PD=(a[5]||{}).dates||{}, RQ=a[6]||{}, RQD=(a[6]||{}).dates||{},
       BULK=new Set((a[6]||{}).bulk_dates||[]);
@@ -119,6 +119,14 @@ function ageChip(n){ if(n==null) return '';
   });
   y.sort(function(x,z){return String(z.req||'').localeCompare(String(x.req||''));});
 
+  // 🔴 「요청한 글 수」는 여기서 다시 세지 않는다 — studio/gsc_log.request_counts() 가 센 값을 pending.json 으로 받는다
+  //    (2026-12-23: 이 화면만 544, 색인관리는 549 였다. 조회 기록이 아직 없는 새 글이 빠져서였다). 못 받으면 '–'.
+  var RP=((a[8]||{}).counts||{}).requested_posts, reqN=(RP==null?'–':RP);
+  // 조회 전 = DB 에는 있는데 index_status.json 에 아직 없는 새 글. 위 분류·독려 계산에는 안 섞고 따로 보여준다.
+  var pre=(DB.posts||[]).filter(function(p){return p.code && !posts[p.code];}).map(function(p){
+    return {code:p.code,title:p.title||'',pre:1,req:reqd[p.code]||RQD[p.code]||null,inUrls:urls.has(p.url),pub:PD[p.code]||null};});
+  var preReq=pre.filter(function(x){return x.req||x.inUrls;});
+
   // 🔴 stale(독려 대상)에서 양성(bn)은 뺀다 — 손대도 소용없는 것을 독려하지 않는다.
   var stale=y.concat(r).filter(function(x){var d=days(x.pub); return d!=null && d>=14;}).length;
   var idx=GM.index_current!=null?GM.index_current:g.length;
@@ -126,8 +134,10 @@ function ageChip(n){ if(n==null) return '';
   document.getElementById('sig').innerHTML =
       '<div class="sg g"><span class="lt lt-g"></span><span class="n">'+g.length+'</span>'
     + '<span class="l">색인 완료<br>전체 '+tot+'편 중</span></div>'
-    + '<div class="sg y"><span class="lt lt-y"></span><span class="n">'+y.length+'</span>'
-    + '<span class="l">요청함 · 대기<br>크롤을 기다리는 중</span></div>'
+    + '<div class="sg y"><span class="lt lt-y"></span><span class="n" id="reqPosts">'+reqN+'</span>'
+    + '<span class="l">요청한 글<br>조회 전 '+preReq.length+'편 포함</span></div>'
+    + '<div class="sg" title="'+esc(pre.map(function(x){return x.code;}).join(' · '))+'"><span class="n" id="prePosts">'+pre.length+'</span>'
+    + '<span class="l">조회 전<br>아직 상태를 안 읽은 새 글</span></div>'
     + '<div class="sg r"><span class="lt lt-r"></span><span class="n">'+r.length+'</span>'
     + '<span class="l">미요청<br>실제 할 일</span></div>'
     + '<div class="sg y" title="Redirect error — Blogger 표시 오류(조치불필요), 재조사·재요청 금지">'
@@ -151,7 +161,7 @@ function ageChip(n){ if(n==null) return '';
       var dp=days(x.pub), dr=days(x.req);
       return '<div class="row"><span class="c">'+esc(x.code)+'</span>'
         +'<span class="t">'+esc(String(x.title).slice(0,26))+'</span>'
-        + (x.pub? '<span class="d">발행 '+esc(x.pub)+'</span>'+ageChip(dp)
+        + (x.pub? '<span class="d">발행 '+esc(x.pub)+'</span>'+(x.pre? '<span class="age">조회 전</span>' : ageChip(dp))
                 : '<span class="d" style="color:#6b7a96">발행일 미상</span>')
         + (showReq ? (x.req? '<span class="d" style="color:#f0b26b">· 요청 '+esc(x.req)
              +(BULK.has(x.req)?' <span title="로그 일괄 기록일 — 실제 요청일 아님" style="color:#8e6b3a">(일괄)</span>':'')
@@ -191,10 +201,10 @@ function ageChip(n){ if(n==null) return '';
       + barH + lgH + yH;
 
   var H = pane('📊','색인 상태 분포', total+'편', H1)
-    + pane('🟡','요청함 · 크롤 대기', y.length+'건',
+    + pane('🟡','요청함 · 크롤 대기', (y.length+preReq.length)+'건',
         '<div class="warn" style="background:#e0a01e14;border-color:#e0a01e44;color:#f0c58a">'
         +'요청일이 오래됐는데 색인이 안 되면 <b>재요청이 아니라 본문을 손봐야 한다</b>. '
-        +'요청 자체는 이미 접수돼 있다.</div>' + rows(y,true))
+        +'요청 자체는 이미 접수돼 있다.</div>' + rows(y.concat(preReq),true))
     + pane('🔴','미요청 — 실제 할 일', r.length+'건',
         (r.length? '<div style="margin-bottom:7px">'
           +cmd('python -m studio.searchconsole inspect')+' 로 상태를 새로 읽은 뒤, '
