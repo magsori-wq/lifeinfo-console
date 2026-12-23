@@ -120,8 +120,9 @@ h1{font-size:17px;margin:0}
 </div>
 <div class="toast" id="tst">복사됨</div>
 <script src="cp_clip.js"></script>
+<script>document.write('<scr'+'ipt src="cp_judge.js?v='+Date.now()+'"></scr'+'ipt>');</script>
 <script>
-var API=null, RAW='', RO=false;
+var API=null, RAW='', RO=false, JN=!!(window.CPJ&&CPJ.isNew());
 
 // 게시 대기가 누구 차례인가 (설계도 D1) — 직접 게시 모드면 이과장. until 당일부터는 저절로 사장님.
 function direct(){
@@ -194,6 +195,13 @@ async function fallbackPending(){
   var actsFuture=__userItems.filter(function(x){ return String(x.due||'9999')>__today; })
     .map(__actMap).sort(__actSort);
 
+  // 🔢 CP 3단계 — 서버가 구워 둔 같은 판정을 쓴다(위 옛 계산은 스위치가 옛 계산일 때만 나간다). 언제 것인지 화면에 적는다.
+  if(JN){
+    var vp=await j('view_pending.json').catch(function(){return null;});
+    if(!vp||!Array.isArray(vp.posts)||!Array.isArray(vp.publish)||!Array.isArray(vp.actions)) return null;
+    return {ok:true, publish:vp.publish, posts:vp.posts, actions:vp.actions, actionsFuture:vp.actionsFuture||[], readonly:true,
+            asof:CPJ.asof({v:{at:String(vp.computed_at||'')}})};
+  }
   return {ok:true, publish:pub, posts:out, actions:acts, actionsFuture:actsFuture, readonly:true};
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(m){
@@ -467,6 +475,7 @@ function fileChip(path, label, isImg, exists){
     //    그래서 이 화면은 열어둔 채로 영원히 낡았다 — 폰(외부)은 항상 이 경로이므로
     //    사장님이 보시는 화면이 늘 옛것이었다. 실제로 B2-12 가 발행됐는데도
     //    「글 발행 대기」에 남아 있고 네이버 미확산에는 안 뜬 것이 이 결함이다.
+    if(D0.asof) sv.innerHTML+=' <b id="svasof">'+D0.asof+'</b>';
     RO=true; render(D0); _repoll(); return;
   }
   sv.className='srv on';
@@ -480,7 +489,14 @@ function fileChip(path, label, isImg, exists){
   //    사장님이 네이버에 게시하고 세션이 URL 을 기록해도 화면은 그대로였다 —
   //    '처리 즉시'가 체감되지 않는다. 20초마다 데이터만 다시 읽어 그린다.
   //    ⚠️ 뷰어(원고·이미지)가 열려 있으면 건너뛴다 — 보고 있는 걸 지우면 안 된다.
-  var D=await (await fetch(API+'/api/pending')).json();
+  var D=null;
+  try{ var _r=await fetch(API+'/api/pending?t='+Date.now()); if(_r.ok) D=await _r.json(); }catch(e){}
+  if(!D||!D.posts){        // 서버가 답을 못 줬다 — 0건으로 보이지 않게 저장된 값을 시각과 함께 보인다
+    D=await fallbackPending();
+    sv.className='srv off';
+    sv.innerHTML='🔴 결재 서버가 목록을 주지 못해 저장된 값을 표시합니다'+(D&&D.asof?' — <b id="svasof">'+D.asof+'</b>':'');
+    if(!D){ document.getElementById('out').innerHTML='<div class="pane"><div class="pb"><p class="none">데이터를 불러오지 못했습니다.</p></div></div>'; return; }
+  }
   // 🔴 서버 모드에서도 완성본(osmu_text.json)을 먼저 싣는다 (2026-09-27).
   //    폴백에서만 읽고 있어서 서버 모드 카드가 **블로그스팟 제목**을 보여줬다 —
   //    B4-16 이 네이버에 원문 제목으로 게시된 원인이다(C안 위반).
@@ -597,7 +613,7 @@ function fileChip(path, label, isImg, exists){
     var A=(D.actions||[]), box=document.getElementById('actbox');
     if(!box) return;
     if(!A.length){ box.innerHTML=''; return; }
-    var today=new Date().toISOString().slice(0,10);
+    var today=new Date().toLocaleDateString('sv-SE');
     var rows=A.map(function(a){
       var over=a.due&&a.due<today, now=a.due===today;
       var col=over?'#ff8a8a':(now?'#ffd479':'#9fc9ee');
@@ -610,7 +626,7 @@ function fileChip(path, label, isImg, exists){
         +esc(a.id)+'</span>'
         +'<span style="flex:1 1 auto;color:#cfe0f2;font-size:13px;line-height:1.45">'
         +esc(String(a.what||'').slice(0,300))
-        +(a.cmd?'<br><code style="color:#8fd6a0;font-size:13px">'+esc(a.cmd)+'</code>':'')
+        +(a.cmd&&!JN?'<br><code style="color:#8fd6a0;font-size:13px">'+esc(a.cmd)+'</code>':'')
         +'</span></div>';}).join('');
     var futHtml='';
     var Af=(D.actionsFuture||[]);
@@ -624,7 +640,7 @@ function fileChip(path, label, isImg, exists){
           +esc(a.id)+'</span>'
           +'<span style="flex:1 1 auto;color:#cfe0f2;font-size:13px;line-height:1.45">'
           +esc(String(a.what||'').slice(0,300))
-          +(a.cmd?'<br><code style="color:#8fd6a0;font-size:13px">'+esc(a.cmd)+'</code>':'')
+          +(a.cmd&&!JN?'<br><code style="color:#8fd6a0;font-size:13px">'+esc(a.cmd)+'</code>':'')
           +'</span></div>';}).join('');
       // 🔴 기본 접힘 — "너무 많은 글을 보여주니 다 읽을 수가 없어"(2026-08-27 사장님 지적).
       //    기한 도래분(위 박스)만 펼쳐 보이고, 기한 전은 여기 접어 둔다.
@@ -972,7 +988,7 @@ function _repoll(){
     try{
       if(RO){                       // 읽기 전용: 없는 서버를 부르지 않는다
         var D2=await fallbackPending();
-        if(D2) render(D2);
+        if(D2){ render(D2); var _as=document.getElementById('svasof'); if(_as&&D2.asof) _as.textContent=D2.asof; }
         return;
       }
       // 🔴 **글감·발행 상태도 매번 다시 읽는다** (2026-09-01 사장님 지적

@@ -191,7 +191,7 @@ code:hover{border-color:#4D9DE0;color:#cfe6fa}
 .card.hashflash{outline:3px solid #ffb02e;outline-offset:2px}
 </style></head><body>
 <div class="hdrow"><h1>📋 전자결재</h1>
- <span class="tip">승인 버튼은 <b>두 번</b> 눌러야 실행됩니다 · 명령을 클릭하면 복사</span><label id="autosw" class="on" title="끄면 화면이 저절로 바뀌지 않습니다"><span class="kn"></span><span id="autolab">자동갱신 켜짐</span></label>
+ <span class="tip">승인 버튼은 <b>두 번</b> 눌러야 실행됩니다</span><label id="autosw" class="on" title="끄면 화면이 저절로 바뀌지 않습니다"><span class="kn"></span><span id="autolab">자동갱신 켜짐</span></label>
 </div>
 <div class="flow">
 ① 제안 → ② <b>이부장 선별</b> → ③ 지시서 → ④ 초안·큐
@@ -254,6 +254,7 @@ code:hover{border-color:#4D9DE0;color:#cfe6fa}
 <iframe id="pvb" sandbox="allow-same-origin"></iframe></div></div>
 <div class="copied" id="cp">복사됨</div>
 <script src="cp_clip.js"></script>
+<script>document.write('<scr'+'ipt src="cp_judge.js?v='+Date.now()+'"></scr'+'ipt>');</script>
 <script>document.write('<scr'+'ipt src="cp_xlink.js?v='+Date.now()+'"></scr'+'ipt>');</script>
 <script>
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){
@@ -293,7 +294,15 @@ function linkify(t){
   });
 }
 
-function cmd(c){
+// 결재함은 사장님 화면이다 — 터미널에 붙여넣는 명령과 이부장용 선별·제외 버튼은 운영실(approval.html?ops=1)에서만 보인다
+//    (CP 결재 cp-menu5-1223). 【권고】【근거】 같은 글은 명령이 아니므로 그대로 보인다.
+var OPS=/[?&]ops=1/.test(location.search||'');
+function isCmd(c){ return !!(window.CPJ && CPJ.isCmd(c)); }   // cp_judge.js 를 못 받아도 결재함은 떠야 한다
+function cmdText(c){
+  return String(c||'').split('\n').filter(function(l){ return !isCmd(l); }).join('\n').trim();
+}
+function cmd(c, todo){
+  if(!OPS){ var g=cmdText(c); if(todo&&!g&&isCmd(c)) return '<div class="meta">💻 실행할 명령은 PC 의 운영실 → 「이부장 결재」에 있습니다</div>'; return g?'<div class="meta" style="white-space:pre-wrap">'+linkify(esc(g))+'</div>':''; }
   var t = esc(c);
   t = t.replace(/(https?:\/\/[^\s"'<>()]+)/g, function(u){
     return '<a href="'+u+'" target="_blank" rel="noopener" '
@@ -323,6 +332,7 @@ function pubLink(code, file, title){
   //    "이과장이 실행합니다" 는 사실이 아니었다. 발행은 사장님 PC 의 한 줄이다.
   // 🔴 2026-10-04 사장님: "복붙을 할수있으면 마우스 드래그하고 복사 붙여넣기를 줄일수 있잖아?"
   //    → 두 줄(cd + pubgo)을 어디서든 도는 한 줄로 줄이고, **누르면 복사**되게 cmd() 로 감싼다.
+  if(!OPS) return '<div class="exthint">발행은 이부장이 이어서 실행합니다 — code <b>'+esc(code)+'</b></div>';
   return '<div class="exthint">발행: 아래 줄을 <b>누르면 복사</b>됩니다 → PC PowerShell 에 붙여넣기(Ctrl+V)'
     +cmd('python C:\\lifeinfo\\tools\\pubgo.py')
     +' (승인된 글을 썸네일 확인 후 한 건씩 자동 발행) — code <b>'+esc(code)+'</b>'
@@ -648,9 +658,9 @@ function nmBy(s){
   for (var k in SNAMES) { if (k.indexOf(p) === 0 && SNAMES[k]) return SNAMES[k].name || SNAMES[k].role || s; }
   return s;
 }
-var DATA = Promise.all([j('batch_view.json').then(function(v){return v||j('batch.json');}),j('queue.json'),j('topicprop.json'),j('v0check.json'),
+var DATA = Promise.all([j('batch_view.json'),j('queue.json'),j('view_topic.json'),j('view_v0.json'),
              j('lifeinfo_db.txt'),j('pace.json'),j('session_state.json'),
-             j('watch.json'),j('pending.json'),j('osmu_text.json'),j('rep_groups.json'),
+             j('view_watch.json'),j('pending.json'),j('osmu_text.json'),j('rep_groups.json'),
              // 🔴🔴 **파이썬이 판정한 결과** (2026-09-19 · approvalcount.flow()).
              //    진행중 문서 단계·「비어 있는 이유」·기한 분류를 **여기서 다시 계산하지 않는다.**
              //    그전에는 JS 가 같은 조건을 옮겨 적었고(주석이 그렇게 자백했다),
@@ -728,8 +738,8 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
        //    127.0.0.1 은 '보는 PC 자신'이라, 그 PC 에 저장소가 없으면 실행할 것도 없다.
        //    틀린 안내를 주면 사장님이 되지도 않는 일을 시도하신다.
        ? '📄 <b>읽기 전용</b> — 여기는 본 PC 가 아니라 결재 버튼이 동작하지 않습니다. '
-         + '내용 확인과 <b>명령 복사</b>는 그대로 됩니다. 결재는 본 PC(C:\lifeinfo)에서 하세요.'
-       : '🔴 결재 서버가 꺼져 있어 버튼이 비활성입니다. 터미널에서 <b>python -m studio.approve_server</b> 를 한 번 실행하세요. (명령 복사는 그대로 됩니다)');
+         + '내용 확인은 그대로 됩니다. 결재는 본 PC(C:\lifeinfo)에서 하세요.'
+       : '🔴 결재 서버가 꺼져 있어 버튼이 비활성입니다. 터미널에서 <b>python -m studio.approve_server</b> 를 한 번 실행하세요.');
   var o=document.getElementById('out'); o.parentNode.insertBefore(d,o);
   var rb=document.getElementById('srvReload');
   if(rb) rb.onclick=function(){
@@ -738,13 +748,15 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
       .then(function(){ toast('🔁 서버를 다시 켰습니다 — 5초 뒤 새로고침합니다'); })
       .catch(function(){ toast('🔁 재시작 신호를 보냈습니다 — 5초 뒤 새로고침합니다'); })
       .then(function(){ setTimeout(function(){ location.reload(); }, 5000); }); };
- return DATA.then(function(a){
+ return DATA.then(function paint(a){
+  var JN=!!(window.CPJ&&CPJ.isNew()), _at=a._at||(a._at=Date.now());
   // 🔴 11-01 「진행 중 문서 252건·이부장 13건」 튐 — 큰 json(lifeinfo_db·v0check·topicprop)을 읽다 null 이 되면
   //    빈 폴백으로 그려 이미 발행된 글이 되살아났다(docs/조사_CP숫자튐_20261101.md). 핵심 입력이 하나라도 null 이면
   //    이전 화면을 그대로 두고(cp_view 도 안 보낸다) 다음 재조회를 기다린다. 첫 화면이면 1.5초 뒤 다시 읽는다.
-  if(a[0]==null||a[1]==null||a[2]==null||a[3]==null||a[4]==null){
+  if(a[0]==null||a[1]==null||a[2]==null||a[3]==null||a[4]==null||a[7]==null){
     REFRESHING=false;
-    if(!document.getElementById('out').dataset.sig) setTimeout(refresh,1500);
+    var _o=document.getElementById('out');
+    if(!_o.dataset.sig){ _o.innerHTML='<p class="none">자료를 못 읽었습니다 — 잠시 뒤 다시 읽습니다.</p>'; setTimeout(refresh,1500); }
     return;
   }
   var B=a[0]||{},Q=arr(a[1]),T=arr(a[2]),V=arr(a[3]),DB=a[4]||{posts:[]},P=a[5]||{},SSJ=a[6]||{};
@@ -968,7 +980,7 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
     //    와 같다(파이썬을 못 불러 그대로 옮겨 적는다 — uicheck 가 대조한다).
     if(w.kind!=='approve'){
       if(String(w.due||'9999')<=TODAY){
-        actions.push({id:w.id, what:w.what||w.id, due:w.due||'', blocked:(w.state==='blocked'), by:w.by||''});
+        actions.push({id:w.id, what:w.what||w.id, due:w.due||'', blocked:(w.state==='blocked'), by:w.by||'', cmd:w.cmd||''});
       } else {
         actionsFutureN++;               // 기한 전 — 목록은 안 싣는다(펼쳐도 압도됨), 개수만
         // 🔴🔴 **'가까운 것' 과 '한참 뒤' 를 가른다** (2026-09-19 사장님 지적)
@@ -1288,6 +1300,21 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
   //    관제탑은 채팅에서 "1번"이라 부르는데 화면에는 번호가 없어 사장님이 매번 대조하셔야 했다.
   //    번호는 이 목록의 순서다 — 항목이 처리되면 뒤 번호가 당겨진다. 그래서 관제탑은
   //    보고할 때 **번호와 함께 코드·제목을 반드시 같이** 적는다(번호만 쓰면 어긋난다).
+  // 🔢 CP 3단계 — 새 계산이면 무엇을 보이고 몇 건인지는 파이썬 판정(cp_judge.js)이 정한다. 카드의 글·버튼은 그대로다.
+  //    bossScreen·actionsScreen = 화면이 센 옛 목록. 아래 비교 기록은 전환 뒤에도 이것으로 계속 남긴다.
+  var bossScreen=boss, JX=JN?CPJ.now(a[12]):null, JB=null, JT=null;
+  if(JN){
+    JB=CPJ.apply(JX,'boss',boss,function(x){return x.c;},function(x){return !!x.done||x.act==='publish_run';},_at);
+    boss=JB.cards.map(function(o){o.c.unsure=o.unsure;return o.c;}).concat(JB.extra.map(function(i){
+      return {act:'',c:i.id,t:i.what||i.id,srv:true,why:'서버에는 결재 대기로 있는데 이 화면이 내용을 아직 못 읽었습니다. 새로고침하면 버튼이 나옵니다.'};}));
+    // 지금 누르실 것이 맨 위 — 이미 승인하신 카드(실행 대기·완료)는 그 아래. 번호가 approvalcount 와 같아진다.
+    var wait=function(x){return !x.done&&x.act!=='publish_run';};
+    boss=boss.filter(wait).concat(boss.filter(function(x){return !wait(x);}));
+    JT=CPJ.apply(JX,'todo',actions,function(x){return x.id;},function(){return false;},_at);
+    actions=JT.cards.map(function(o){o.c.unsure=o.unsure;return o.c;}).concat(JT.extra.map(function(i){
+      return {id:i.id,what:i.what||i.id,blocked:/막힘/.test(i.kind||''),srv:true};}));
+  }
+  function unsureTag(x){return x.unsure?'<span class="who w-work">서버 확인 전</span>':'';}
   var bossBody = boss.length? boss.map(function(x,_i){return '<div class="card boss'+(x.done?' fin':'')+'" id="c-'+esc(x.c)+'"><div class="hd">'
       +(x.done?'<span class="num" style="background:#2f8f68">✓</span>'
               :'<span class="num">'+(_i+1)+'</span>')
@@ -1296,7 +1323,7 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
       //    알아야 하는게 기본이잖아?"). repWc() 와 같은 색 규칙 — 보고 패널·결재함이
       //    같은 색으로 읽힌다. 없으면(옛 항목·자동집계) 뱃지를 안 그린다.
       +(x.by?'<span class="who '+repWc(nmBy(x.by))+'">올린이 '+esc(nmBy(x.by))+'</span>':'')
-      +(x.apr?'<span class="who w-fin">✅ '+esc(x.apr)+'</span>':'')
+      +(x.apr?'<span class="who w-fin">✅ '+esc(x.apr)+'</span>':'')+unsureTag(x)
       +'<span class="ttl">'+esc(String(x.t||'').split(' — ')[0].slice(0,70))+'</span>'
       +'<span class="code">'+esc(x.c)+'</span>'+engChip(x.c)+'</div>'
       +(function(){var oc=ordChips(x);return oc?'<div class="ordrow">'+oc+'</div>':'';})()
@@ -1416,7 +1443,7 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
   var bossTodo = boss.filter(function(x){
       return !x.done && x.act !== 'publish_run';
     }).length;
-  var bossBadge = bossTodo + '건' + (boss.length>bossTodo
+  var bossBadge = (JN ? CPJ.text(JB.n,JX) : bossTodo + '건') + (boss.length>bossTodo
       ? ' <span style="opacity:.55">(+완료 '+(boss.length-bossTodo)+')</span>' : '');
 
   // 🧪 CP 마이그레이션 6단계 1차(그림자 운용, 2026-10-03) — docs/CP_마이그레이션_계획_20261003.md.
@@ -1427,7 +1454,9 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
   //    을 그대로 조합한다. 불일치가 나와도 **여기서 고치지 않는다**(그게 그림자
   //    단계의 산출물이다).
   (function(){
-    var screenIds = boss.filter(function(x){ return !x.done && x.act !== 'publish_run'; })
+    if(JN && a._asked) return;      // 서버 답을 받아 다시 그리는 중 — 묻기·비교는 이미 했다
+    a._asked = true;
+    var screenIds = bossScreen.filter(function(x){ return !x.done && x.act !== 'publish_run'; })
       .map(function(x){ return String(x.c||''); }).filter(function(x){ return x; }).sort();
     function paintDiff(view){
       var old = document.getElementById('cpvDiff'); if(old) old.remove();
@@ -1438,6 +1467,7 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
       var onlyView = vIds.filter(function(x){ return screenIds.indexOf(x) < 0; });
       sendDiff(view, same, onlyScreen, onlyView, vIds.length);
       if(same) return;   // 일치 — 표시 안 함
+      if(JN){ console.log('[cpview] 옛 계산과 다름', {onlyScreen:onlyScreen, onlyView:onlyView}); return; }   // 화면은 이미 서버 판정을 쓴다 — 기록만
       console.log('[cpview] approval 판정 불일치', {onlyScreen:onlyScreen, onlyView:onlyView,
         computed_at:view.computed_at, source_head:view.source_head});
       var d = document.createElement('div'); d.id = 'cpvDiff';
@@ -1464,7 +1494,13 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
       }catch(e){}
     }
     var staticView = a[12] || null;
-    if(SRV && API){
+    if(JN){
+      CPJ.ask(SRV?API:null,_at).then(function(v){
+        live = v ? v.raw : null; paintDiff(live || staticView);
+        if(document.querySelector('.act[data-armed="1"]') || _userBusy()){ _pendingRefresh = true; return; }
+        paint(a);
+      }).catch(function(e){ console.log('[cpview] 다시 그리기 실패', e); });
+    } else if(SRV && API){
       fetch(API+'/api/view/approval?t='+Date.now()).then(function(r){ return r.ok ? r.json() : null; })
         .catch(function(){ return null; }).then(function(v){ live = (v && Array.isArray(v.ids)) ? v : null; paintDiff(v || staticView); });
     } else {
@@ -1486,12 +1522,16 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
     return '<div class="card wait" id="c-'+esc(x.id)+'"><div class="hd">'
       +'<span class="who '+(x.blocked?'w-boss':'w-lee')+'">'+(x.blocked?'🚫 막힘':'☑ 조치')+'</span>'
       +(x.by?'<span class="who '+repWc(nmBy(x.by))+'">올린이 '+esc(nmBy(x.by))+'</span>':'')
-      +'<span class="code">'+esc(x.id)+'</span></div>'
+      +unsureTag(x)+'<span class="code">'+esc(x.id)+'</span></div>'
       +'<div class="meta">'+esc(String(x.what||'').slice(0,180))
-      +(x.due?' · 기한 '+esc(x.due):'')+'</div></div>';
+      +(x.due?' · 기한 '+esc(x.due):'')+'</div>'
+      +(x.cmd&&(JN||OPS)?'<div style="margin-top:6px">'+cmd(x.cmd,true)+'</div>':'')   // 설명은 여기, 명령은 운영실(?ops=1)에서만
+      +(JN&&!x.srv?'<div style="margin-top:8px">'+btn('watch_done',x.id,'✅ 끝냈습니다','ok')+'</div>':'')+'</div>';
   }).join('') : '<p class="none">✅ 없음</p>';
-  var actionsDetails = '<details data-k="actions" style="margin-top:10px"><summary class="why" style="cursor:pointer">'
-    +'☑️ 미결 조치 '+actions.length+'건 펼치기 '
+  var actionsDetails = '<details data-k="'+(JN?'todo':'actions')+'"'+(JN&&!window._todoShut?' open':'')+' style="margin-top:10px"'
+    +(JN?' ontoggle="window._todoShut=!this.open"':'')+'><summary class="why" style="cursor:pointer">'
+    +(JN?'☑️ <b>직접 하실 일 '+CPJ.text(JT.n,JX)+'</b> '
+        :'☑️ 미결 조치 '+actions.length+'건 펼치기 ')
     +'<span style="opacity:.6;font-weight:400">(결재 건수에 안 들어감 — 기한 도래분만'
     +')</span>'
     // 🔴 2026-09-18 사장님 지적("왜 CP엔 보이지 않지?") — 그전에는 '기한 전 N건
@@ -1533,7 +1573,14 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
       +'📣 네이버 게시 '+(OT.items||[]).length+'편'+(_otOn.length?' · 지금 올릴 것: '+esc(_otOn[0].code):'')
       +' → 미결사항 탭에서 게시하기</a>'
     : '';
-  H+=pane('🙋','사장님 결재 대기',bossBadge,naverLine+bossBody+actionsDetails);
+  // 첫 화면 「오늘」 — 위 결재 · 아래 직접 하실 일, 건수는 따로(CP 결재 cp-menu5-1223)
+  var todayLine='';
+  if(JN){
+    var aromaN=boss.filter(function(x){return !x.done&&/^aroma/i.test(String(x.c||''));}).length;
+    todayLine='<div class="ttl" style="margin:0 0 10px">결재 '+CPJ.text(JB.n,JX)+' · 하실 일 '+CPJ.text(JT.n,JX)+'</div>'
+      +(aromaN?'<div class="meta" style="margin:0 0 10px">🧑‍💼 그중 이대리(aroma-mag) 결재 '+aromaN+'건</div>':'');
+  }
+  H+=pane('🙋','사장님 결재 대기',bossBadge,todayLine+naverLine+bossBody+actionsDetails);
 
   // ② 이부장 결재 + 반려 — 한 칸에 묶는다(둘 다 관제탑 몫)
   var leeBody = (lee.length? lee.map(function(x){return '<div class="card wait"><div class="hd">'
@@ -1546,7 +1593,7 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
       //    보고가 데이터에 있어도 화면이 안 그리면 없는 것과 같다.
       +(x.full&&x.full.length>70
         ? '<pre class="plain">'+linkify(esc(x.full))+'</pre>' : '')
-      +(x.act==='topic_pick'?'<div style="margin-top:8px">'
+      +(OPS&&x.act==='topic_pick'?'<div style="margin-top:8px">'
         +btn('topic_pick',x.c,'② 선별','ok')+btn('topic_drop',x.c,'제외','no')+'</div>':'')
       +'<div style="margin-top:6px">'+cmd(x.cmd)+'</div></div>';}).join('')
     : '<p class="none">✅ 없음.</p>')
@@ -1818,10 +1865,11 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
   //    → ① 내용이 같으면 **아예 건드리지 않는다**(깜빡임도 사라진다)
   //      ② 달라졌을 때만 갈아끼우고 스크롤을 제자리로 되돌린다.
   var _out = document.getElementById('out');
-  if(_out.dataset.sig === H.length + ':' + H.slice(0,120)){ REFRESHING=false; return; }
+  var _sig = H.length + ':' + H.slice(0,120) + (JN ? '|'+bossBadge+'|'+CPJ.text(JT.n,JX) : '');
+  if(_out.dataset.sig === _sig){ REFRESHING=false; return; }
   var _sy = (window.pageYOffset || document.documentElement.scrollTop || 0);
   _out.innerHTML=H;
-  _out.dataset.sig = H.length + ':' + H.slice(0,120);
+  _out.dataset.sig = _sig;
   // 🔴 10-26 사장님 「CP 기록된 데이터를 읽을 수 없는가? 기록과 답변이 다르다」 — 이 화면이 **보여 준 그대로**
   //    칸 제목·건수·카드(제목·코드·보류)를 서버에 남긴다(webapp/cp_view.json). 이부장은 매 입력 이것을 받는다.
   //    화면 계산(진행 중 문서 등)이 JS 에만 있어 이부장 쪽 도구와 숫자가 갈렸다 — 같은 화면을 읽게 한다.

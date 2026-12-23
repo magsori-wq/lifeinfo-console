@@ -205,6 +205,7 @@
       </div>
       <div class="leafrow hide" data-group="ops">
         <button data-t="orders">📄 작업지시</button>
+        <button data-t="opsapv">🪪 이부장 결재</button>
         <button data-t="batch">🔧 배치보드</button>
         <button data-t="chkmon">🖥️ 점검 모니터</button>
         <button data-t="lanes">👥 세션 지휘판</button>
@@ -247,7 +248,7 @@
           <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
             <h3 style="margin:0;font-size:16px">🗓️ 오늘 진행 계획</h3>
             <span id="mtPlanPct" style="font-size:13px;opacity:.75"></span>
-            <span style="font-size:12px;opacity:.55">클릭 = 완료 명령 복사 → 터미널에 붙여넣기</span>
+            <span class="mtcopyhint" style="font-size:12px;opacity:.55">클릭 = 완료 명령 복사 → 터미널에 붙여넣기</span>
           </div>
           <div style="height:10px;background:#232c44;border-radius:8px;overflow:hidden;margin:8px 0 12px">
             <div id="mtPlanBar" style="height:100%;width:0;background:linear-gradient(90deg,#4D9DE0,#3ddc97);transition:width .3s"></div>
@@ -270,7 +271,7 @@
           <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
             <h3 style="margin:0;font-size:16px">🧹 직접 처리할 묶음</h3>
             <span id="mtLotPct" style="font-size:13px;opacity:.75"></span>
-            <span style="font-size:12px;opacity:.55">클릭 = 완료 명령 복사 → 터미널에 붙여넣기</span>
+            <span class="mtcopyhint" style="font-size:12px;opacity:.55">클릭 = 완료 명령 복사 → 터미널에 붙여넣기</span>
           </div>
           <div id="mtLotList" style="margin:10px 0 0"></div>
         </div>
@@ -471,6 +472,7 @@
     <iframe id="f_pendosmu" data-src="pending_osmu.html"></iframe>
     <iframe id="f_naverfix" data-src="naverfix.html"></iframe>
     <iframe id="f_orders" data-src="orders.html"></iframe>
+    <iframe id="f_opsapv" data-src="approval.html?ops=1"></iframe>
     <iframe id="f_chkmon" data-src="chk_monitor.html"></iframe>
     <iframe id="f_reports" data-src="reports.html"></iframe>
     <iframe id="f_incidents" data-src="incidents.html"></iframe>
@@ -487,15 +489,16 @@
   <div class="copied" id="copied">복사됨! Claude에 붙여넣기 하세요</div>
 
 <script src="cp_clip.js"></script>
+<script>document.write('<scr'+'ipt src="cp_judge.js?v='+Date.now()+'"></scr'+'ipt>');</script>
 <script>
   var nav=document.getElementById('nav');
   /* v2(2026-10-02): batch.json(1.2MB)이 첫 화면에서 2번 내려받아지던 것을 1번으로 — 같은 요청을 공유 */
   (function(){var of=window.fetch,P=null;window.fetch=function(u){if(typeof u==='string'&&u.indexOf('batch_view.json')===0){if(!P)P=of.apply(window,arguments);return P.then(function(r){return r.clone();});}return of.apply(window,arguments);};})();
-  var iframes=['ctrl','search','categories','generator','osmu','jisikin','naverstats','dashboard','progress','batch','approval','pendosmu','naverfix','orders','reports','chkmon','idxboard','gsc','seo','adsense','adsensecheck','incidents','opsguide','comments','daylog','timeline','lanes'];
+  var iframes=['ctrl','search','categories','generator','osmu','jisikin','naverstats','dashboard','progress','batch','approval','pendosmu','naverfix','orders','opsapv','reports','chkmon','idxboard','gsc','seo','adsense','adsensecheck','incidents','opsguide','comments','daylog','timeline','lanes'];
   // 12-23 CP 결재 cp-public-remove-1223 — batch·orders·reports 화면은 PC(localhost·127.0.0.1·file)에서만 연다.
   //    공개 주소에서는 data-src 를 떼고 안내만 넣는다. 그 파일을 부르지 않으므로 404 가 안 뜬다.
   var CP_PC=location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  var PC_ONLY=['batch','orders','reports'];
+  var PC_ONLY=['batch','orders','reports','opsapv'];
   if(!CP_PC) PC_ONLY.forEach(function(n){
     var f=document.getElementById('f_'+n); f.removeAttribute('data-src');
     f.srcdoc='<meta charset="utf-8"><body style="margin:0;padding:40px 16px;background:#0f1626;color:#e8edf7;font:700 16px/1.7 sans-serif;text-align:center">PC에서만 볼 수 있습니다</body>';
@@ -532,7 +535,9 @@
     document.getElementById('p_trends').classList.toggle('show',t==='trends');
     document.getElementById('p_mytasks').classList.toggle('show',t==='mytasks');
     if(t==='trends')loadTrends();
-    localStorage.setItem('console.tab', t);
+    if(t==='mytasks'&&window.mtOpen)mtOpen();
+    localStorage.setItem('console.tab', t);   // 옛 메뉴(index_old.html)가 읽는다
+    try{ sessionStorage.setItem('console.tab', t); }catch(e){}
   }
   function selectGroup(g, opts){
     opts=opts||{};
@@ -565,12 +570,10 @@
     if(b){ selectGroup(TAB_GROUP.chkmon); selectTab(b); }
   });
   // 새로고침해도 마지막으로 보던 그룹·탭을 기억한다(2026-08-13, 스크롤/탐색 반복 줄이기).
-  // 첫 화면은 「오늘」의 결재함. 새 메뉴를 처음 여는 한 번은 옛 메뉴에서 기억한 탭을 쓰지 않는다(12-23).
+  // 기억은 그 창에서만(새로고침). CP 를 새로 열면 늘 「오늘」의 결재함이 먼저다(12-23 결재 cp-menu5-1223 ①).
   (function(){
-    var seen=localStorage.getItem('console.menu')==='5';
-    var t=seen?localStorage.getItem('console.tab'):null;
+    var t=null; try{ t=sessionStorage.getItem('console.tab'); }catch(e){}
     if(!t||!TAB_GROUP[t]||(!CP_PC&&PC_ONLY.indexOf(t)>=0)) t='approval';
-    localStorage.setItem('console.menu','5');
     selectGroup(TAB_GROUP[t]); selectTab(document.querySelector('.leafrow button[data-t="'+t+'"]'));
   })();
 
@@ -586,6 +589,7 @@
       localStorage.setItem('mytask_checked', JSON.stringify(s));
       var row=el.closest('.mtrow'); if(row) row.classList.toggle('done', el.checked);
     };
+    var JN=!!(window.CPJ&&CPJ.isNew());
     // 「할 일」에서 빼는 기준 = studio/watch.py todo_exclusion 과 같다(일일 보고·상시 보고함·다시 볼 날이 안 된 것).
     function todoExcluded(w,today){
       if(w.kind==='approve') return false;
@@ -625,7 +629,71 @@
           +'</span></label>';
       }).join('');
     }
-    fetch('watch.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;})
+    /* 🔢 CP 3단계 — 몇 건이고 무엇이 할 일인지는 결재 서버 판정(cp_judge.js)만 쓴다. 여기서 세지 않는다.
+       결재와 하실 일은 따로 보이고, 「끝냈습니다」는 체크가 아니라 CP 에 바로 기록된다. */
+    var MT={srv:null,at:0,w:null,baked:null,busy:false};
+    function mtGet(f){return fetch(f+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
+    function mtPaint(){
+      var J=CPJ.now(MT.baked), T=J&&J.v.todo, byId={}, today=CPJ.today();
+      ((MT.w&&MT.w.items)||[]).forEach(function(w){byId[String(w.id)]=w;});
+      var fresh=!!(J&&J.live&&J.asked>=MT.at);
+      function info(id){return byId[id]||((T&&T.items)||[]).filter(function(x){return String(x.id)===id;})[0]||{id:id};}
+      // 화면 자료가 판정보다 새것이면 그 사이 끝난 일은 뺀다(방금 누른 「끝냈습니다」)
+      var ids=T?T.ids.filter(function(i){return fresh||!MT.w||byId[i];}):[];
+      var n=T?(ids.length===T.ids.length?T.n:ids.length):null;
+      var rows=ids.map(info);
+      var over=rows.filter(function(w){return w.due&&w.due<today;}).length, now=rows.filter(function(w){return w.due===today;}).length;
+      function kpi(v,l,c,go){return '<div class="kpi '+c+'"'+(go?' style="cursor:pointer" onclick="goTab(\'approval\')"':'')+'><div class="kv">'+v+'</div><div class="kl">'+l+'</div></div>';}
+      document.getElementById('mtCount').innerHTML='<div class="kpi-grid">'
+        +kpi(J?J.v.n:'?','결재 (누르면 결재함)',J&&!J.v.n?'ok':'',true)+kpi(n==null?'?':n,'직접 하실 일',n===0?'ok':'')
+        +kpi(T?over:'?','기한 지남',over?'bad':'ok')+kpi(T?now:'?','오늘 마감',now?'warn':'ok')+'</div>'
+        +(J&&J.live?'':'<p class="mtnote">'+(J?'결재 서버에 닿지 않아 저장된 값을 보입니다 — '+esc(CPJ.asof(J)):'건수를 확인하지 못했습니다 — 결재 서버와 저장된 값이 모두 없습니다')+'</p>');
+      function row(w){
+        var od=w.due&&w.due<today, lab=w.due?(w.due===today?'오늘':esc(w.due)+(od?' 지남':'')):'';
+        return '<div class="mtrow" style="cursor:default"><span class="mtbody"><span class="mtwhat" style="overflow-wrap:anywhere">'+esc(w.what||w.id)+'</span>'
+          +(lab?'<span class="mtdue'+(od?' over':'')+'">⏰ '+lab+'</span>':'')
+          +(CPJ.isCmd(w.cmd)?'<span class="mtdue">💻 실행할 명령은 PC 의 운영실 → 「이부장 결재」에 있습니다</span>':'')
+          +(MT.srv?'<span><button type="button" class="mtdone" data-id="'+esc(w.id)+'" onclick="mtDone(this)" style="min-height:40px;padding:8px 14px;border-radius:9px;border:1px solid #2f6b4f;background:#123528;color:#8fe3bd;font:700 13.5px sans-serif;cursor:pointer">✅ 끝냈습니다</button></span>':'')
+          +'</span></div>';
+      }
+      var fut=((J&&J.v.future)||[]).filter(function(i){return byId[i];}).map(info);
+      document.getElementById('mtList').innerHTML=(!T?'<div class="mtempty">할 일 목록을 확인하지 못했습니다</div>'
+          :rows.length?rows.map(row).join(''):'<div class="mtempty">지금 직접 하실 일은 없습니다</div>')
+        +(fut.length?'<details'+(MT.open?' open':'')+' ontoggle="mtFut(this.open)"><summary style="cursor:pointer;padding:10px 0;color:#9fb0d0">⏳ 아직 기한 전 '+fut.length+'건</summary>'+fut.map(row).join('')+'</details>':'');
+    }
+    window.mtFut=function(o){MT.open=o;};
+    window.mtOpen=async function(){
+      if(!JN||MT.busy) return; MT.busy=true;
+      try{
+        var at=Date.now(), r=await Promise.all([mtGet('view_watch.json'),mtGet('view_approval.json')]);
+        MT.at=at; if(r[0]) MT.w=r[0]; MT.baked=r[1];
+        if(!document.querySelector('.mtdone[data-armed="1"]')) mtPaint();
+        MT.srv=await CPJ.server();
+        await CPJ.ask(MT.srv,at);
+        if(!document.querySelector('.mtdone[data-armed="1"]')) mtPaint();
+      }finally{MT.busy=false;}
+    };
+    window.mtDone=async function(el){
+      if(!el.dataset.armed){
+        el.dataset.armed='1'; el.textContent='정말 실제로 끝냈나요? 한 번 더'; el.style.background='#7a2b22';
+        setTimeout(function(){if(el.dataset.armed==='1'){el.dataset.armed='';el.textContent='✅ 끝냈습니다';el.style.background='#123528';}},6000);
+        return;
+      }
+      el.dataset.armed='2'; el.disabled=true; el.textContent='처리 중…';
+      var d=null;
+      try{ d=await (await fetch(MT.srv+'/api/approve',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({action:'watch_done',code:el.dataset.id,why:null})})).json(); }catch(e){ d={error:'결재 서버에 닿지 않았습니다'}; }
+      if(d&&d.ok){ el.textContent='기록했습니다'; setTimeout(mtOpen,600); return; }
+      el.disabled=false; el.dataset.armed=''; el.style.background='#123528';
+      el.textContent='실패: '+String((d&&d.error)||'').slice(0,60)+' — 다시 누르기';
+    };
+    if(JN){
+      document.querySelector('#p_mytasks .sub').textContent='사장님이 직접 하실 일입니다. 끝낸 뒤 「끝냈습니다」를 누르면 CP 에 바로 기록되고 목록에서 빠집니다. 결재는 결재함에서 누르십니다.';
+      document.querySelectorAll('#p_mytasks .mtcopyhint').forEach(function(x){x.style.display='none';});
+      setInterval(function(){ if(document.getElementById('p_mytasks').classList.contains('show')&&!document.hidden) mtOpen(); },60000);
+      if(document.getElementById('p_mytasks').classList.contains('show')) mtOpen();
+    }
+    else fetch('watch.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;})
       .then(function(j){render(j&&j.items);})
       .catch(function(){document.getElementById('mtList').innerHTML='<div class="mtempty">불러오기 실패</div>';});
 
@@ -665,8 +733,8 @@
               +'<span class="mtwhat"><b>'+esc(x.code||'')+'</b> '+esc(String(x.title||'').slice(0,52))+'</span>'
               +(url?'<a class="mtcmd" href="'+esc(url)+'" target="_blank" rel="noopener">▸ '+esc(url)+'</a>':
                     (note?'<span class="mtcmd">'+note.slice(0,110)+'</span>':''))
-              +'<span class="mtdue" style="cursor:pointer;color:#7ee0c9" '
-              +'onclick="mtLotCopy(\''+esc(L.id)+'\',\''+esc(x.code||'')+'\',this)">완료 명령 복사</span>'
+              +(JN?'':'<span class="mtdue" style="cursor:pointer;color:#7ee0c9" '
+              +'onclick="mtLotCopy(\''+esc(L.id)+'\',\''+esc(x.code||'')+'\',this)">완료 명령 복사</span>')
               +'</span></div>';
           }).join('');
           return '<div style="margin:0 0 16px">'
@@ -675,8 +743,8 @@
             +'<div style="height:8px;background:#232c44;border-radius:6px;overflow:hidden;margin:0 0 10px">'
             +'<div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#4D9DE0,#3ddc97)"></div></div>'
             +rows
-            +(L.left.length>5?'<div class="mtnote">… 외 '+(L.left.length-5)+'건 · 전체 목록: '
-              +'<code>python -m studio.batchboard order --id '+esc(L.id)+'</code></div>':'')
+            +(L.left.length>5?'<div class="mtnote">… 외 '+(L.left.length-5)+'건'+(JN?'':' · 전체 목록: '
+              +'<code>python -m studio.batchboard order --id '+esc(L.id)+'</code>')+'</div>':'')
             +'</div>';
         }).join('');
       }).catch(function(){});
@@ -727,8 +795,8 @@
           var ico=x.state==='doing'?'🔄':(x.state==='blocked'?'🚫':'⬜');
           var t=esc(String(x.title||'').split(']').slice(1).join(']').trim()||x.title||'');
           return '<div class="mtrow" style="border-left:3px solid '+col+';padding:7px 10px;margin:0 0 5px;'
-            +'border-radius:8px;background:#16203a;'+(x.state==='blocked'?'opacity:.55;':'cursor:pointer;')+'" '
-            +(x.state==='blocked'?'':'onclick="mtCopyDone(\'' + bid + '\',\'' + esc(x.code) + '\',this)"')+'>'
+            +'border-radius:8px;background:#16203a;'+(x.state==='blocked'?'opacity:.55;':JN?'':'cursor:pointer;')+'" '
+            +(x.state==='blocked'||JN?'':'onclick="mtCopyDone(\'' + bid + '\',\'' + esc(x.code) + '\',this)"')+'>'
             +'<span style="margin-right:5px">'+ico+'</span><b>'+circ(x.code)+'</b> '+t
             +(x.note?'<div style="font-size:11.5px;opacity:.55;margin-top:3px;line-height:1.45">'+esc(String(x.note).slice(0,120))+'</div>':'')
             +'<div class="mtpmsg" style="font-size:12px;color:#3ddc97;margin-top:3px"></div></div>';
