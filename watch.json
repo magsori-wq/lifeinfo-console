@@ -63768,9 +63768,11 @@
    "due": "2026-12-26",
    "cmd": "python tools/routinesync.py",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "verify 1~5 합격 · 커밋 4d7c9eac3 · 첫 실회차는 reform3-first-run-1223"
   },
   {
    "id": "reform3-first-run-1223",
@@ -63786,10 +63788,92 @@
   {
    "id": "reform-complete-report-1223",
    "added": "2026-12-23",
-   "what": "👤 사장님 직접 지시 12-23 14:06: 「완료되면 완료보고하고, 텍스트파일로 만들어줘! 완료 알림을 음성으로」 — 개혁 ②(루틴12) 결정·④ 알림 코드(정비)가 끝나면 docs/완료보고_개혁_20261223.txt 갱신·SendUserFile·음성(Heami)",
+   "what": "지시 이행 최종 보고서(검수 3건 반영) 사장님께 15:30까지 재전달 — 12-23 14:3x 사장님 「언제까지 할건데」에 답한 시각",
+   "due": "2026-12-23",
+   "cmd": "python -m studio.watch due",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "boss-orders-6451-1223",
+   "added": "2026-12-23",
+   "what": "👤 사장님 직접 지시(6451dd1a 창) 13:28 「애플리케이션 심층분석·로직 불일치·중복 + CP 리모델링 개선방안 보고서 — 정말 중요」 · 14:03 「세션·루틴·에이전트 지침도 달라져야」 — 14:18 보고서 6·7장 추가 전달(그 세션 보고, 직접 확인 안 함). 이부장: 보고서 읽고 사장님 결정 항목 정리",
    "due": "2026-12-24",
    "cmd": "python -m studio.watch due",
    "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-nwfast-d9ea38d70-1223",
+   "added": "2026-12-23",
+   "what": "d9ea38d70·20ce1336c naverwrite 120초 수리(병합 d36f2b9b5) — verify 에이전트 검수 합격, Ran 1098 OK·enginemap 🔴 없음 (페이블 검증 아님 · 실편집기 게시 전 확인은 이과장 14:17 시험 통과 보고)",
+   "due": "2026-12-23",
+   "cmd": "git show d9ea38d70 --stat",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "verify 에이전트 합격(d9ea38d70·20ce1336c) Ran 1098 OK"
+  },
+  {
+   "id": "verify-orders-1223",
+   "added": "2026-12-23",
+   "what": "A 23건: 고침 2·사장님몫 5·남음 15·재지못함 1 / C 전부조치 미달(due 1532·기한초과 231·멈춤 78·낡은감시 1256·12-22이후 닫힘 482) / D 12-22 2편 완료·2편 미게시, 오늘 4편 전부 미완",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.watch due",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-nwfast-fable-1223",
+   "added": "2026-12-23",
+   "what": "d9ea38d70·20ce1336c 페이블 검증: 합격(설계도=코드 일치·본문 검사 줄 무변경·회귀 없음) — 주의 3건: 본문 검사는 원래 80%·첫끝30자·표 수준(글자 단위 아님), 100초 관문은 새 글 JS 에만(FIX_JS·EDIT_JS 없음), 실제 aside 에서 allInnerTexts 지원 여부·시험 실행은 재지 못함",
+   "due": "2026-12-24",
+   "cmd": "git show d9ea38d70 --stat",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "페이블 독립 검증 합격(d9ea38d70·20ce1336c 설계=코드·본문 검사 유지·회귀 없음). 주의: 100초 관문은 새 글 JS 에만(FIX_JS·EDIT_JS 는 정비 후속), 실편집기 속도 해소는 미측정"
+  },
+  {
+   "id": "triage-overdue-1223",
+   "added": "2026-12-23",
+   "what": "기한초과 231건 분류(12-23): 가 11 · 나 23 · 다 197 — 분류표 docs/검수_기한초과분류_20261223.md. 가=읽기 명령으로 증명(H1-61·B4-07 제목·owed5 합격·G3-42/C2-27/A1-27 게시완료 등), 나=대상 소멸·낡음 후보, 다=실제 일 남음(197 중 대부분 cmd 미실행)",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.watch due",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "audit-docfix-1223",
+   "added": "2026-12-23",
+   "what": "감사 문서상충 1223. 적용: docs/루틴공통절.md 2줄(항목 5·22) → routinesync --apply 필요(지금 어긋남 13건). 미적용·사장님 승인 대기: 항목 3·4·5·6·9·12·13일부·14·15·22 = CLAUDE.md·osmu/CLAUDE.md·지침색인·제목기준목록 패치 C:/lifeinfo/docs/claude_md_docfix_1223.patch (승인 뒤 git apply). 항목 16 안 고침",
+   "due": "2026-12-24",
+   "cmd": "git diff --stat",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "approve-h161-resume-1223",
+   "added": "2026-12-23",
+   "what": "이과장 중지 해제 + H1-61 네이버·인스타·쓰레드 게시 (누구나 클래식 2027년 1월 7일 신청, 17:00 시작) 【권고】승인 【근거】사장님 14:34 「다시 재개하라고 지시해봐」, 블로그스팟은 게시됐고 네이버 원고가 있음. 신청 시작 전에 나가야 함 【위험】공개 게시. 쓰레드는 15분 뒤 수정 불가 【무엇이 막혔나】13:31 「모든업무 일시 중지」로 멈춤, 이과장은 전달로는 안 받음 【재승인하면 무엇이 실행되나】이과장이 네이버 → 인스타 → 쓰레드 순서로 게시. 17:00 안에 못 끝낸 것은 내일",
+   "due": "2026-12-23",
+   "cmd": "python -m studio.osmu_manifest table --code H1-61",
+   "owner": "user",
+   "kind": "approve",
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
