@@ -83,7 +83,7 @@
   //    후보 카드 상정 전 · 고른 글감인데 초안 없음 · 선별 전. 이미 라이브이거나 큐에 든 코드는 아니다.
   function leeTopic(t, live, queued) {
     if (live || queued) return '';
-    if (t.state === 'picked' && t.rank === 'alt' && String(t.added || '') >= '2026-11-28') return t.reported_at ? '' : 'topic_card_wait';
+    if (t.state === 'picked' && t.rank === 'alt' && String(t.added || '') >= '2026-11-28') return t.reported_at || t.draft === true ? '' : 'topic_card_wait';   // 원고 있는 후보는 카드가 아니다(12-24)
     if (t.state === 'picked' && t.draft === false) return 'topic_draft';
     return t.state === 'proposed' ? 'topic_pick' : '';
   }
