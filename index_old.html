@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- 11-09 Aside 는 localhost 주소에 ?쿼리가 붙으면 ERR_FAILED 로 막는다(127.0.0.1 은 통과). 셸이 서브탭마다 ?t= 를 붙이므로 localhost 로 열렸으면 127.0.0.1 로 옮긴다. -->
+<script>try{if(location.hostname==='localhost')location.replace(location.href.replace('//localhost','//127.0.0.1'));}catch(e){}</script>
+<meta charset="UTF-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f1626">
+<link rel="manifest" href="manifest_cp.json">
+<link rel="apple-touch-icon" href="icon_cp_180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CP">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>CP · 생활정보 모음</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;font-family:'Noto Sans KR','Malgun Gothic',system-ui,sans-serif;background:#0f1626;color:#e8edf7;display:flex;flex-direction:column;min-height:100vh}
+  .top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#111a2e;border-bottom:1px solid #2a3a5e;flex:none;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+  .brand{font-weight:800;font-size:15px;white-space:nowrap}
+  .brand .dot{color:#06d6a0}
+  #roleBadge{margin-left:8px;font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;white-space:nowrap;vertical-align:middle}
+  #roleBadge.admin{background:#0c3a2c;color:#06d6a0;border:1px solid #1f6b52}
+  /* 📅 오늘 날짜 · 🔄 데이터 갱신 시각 (2026-10-05 사장님 지시 "CP 상단에 오늘날짜 및 데이터 갱신일자 표기") */
+  #cpDates{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:11px;font-weight:600;color:#9fb0d0;font-variant-numeric:tabular-nums}
+  #cpDates .stale{color:#ff8a80}
+  /* 🚨 사장님 몫 새 항목 알림 (2026-10-05 사장님 "조치사항이 발생하면 나에게 알려, 빠른 조치할 수 있도록") */
+  #cpBellBtn{font:inherit;font-size:11px;font-weight:700;padding:1px 8px;border-radius:12px;border:1px solid #3a4a6e;background:#1a2440;color:#9fb0d0;cursor:pointer}
+  #cpBellBtn.on{border-color:#1f6b52;background:#0c3a2c;color:#06d6a0}
+  #cpAlert{margin:6px 0 0;padding:8px 12px;border-radius:10px;background:#3a1418;border:1px solid #b23a48;color:#ffd6da;font-size:13px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+  #cpAlert[hidden]{display:none}
+  #cpAlert button{font:inherit;font-size:12px;padding:3px 10px;border-radius:8px;border:0;cursor:pointer;background:#ff5d6c;color:#fff}
+  #cpAlert button.sec{background:transparent;border:1px solid #b23a48;color:#ffd6da}
+  #roleBadge.ro{background:#26314f;color:#9fb0d0;border:1px solid #3a4a6e}
+  nav{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+  nav button{cursor:pointer;border:1px solid #2a3a5e;background:#16203a;color:#cdd8ee;border-radius:9px;padding:9px 13px;font-size:13px;font-weight:700;font-family:inherit}
+  nav button.active{background:#4d9de0;color:#fff;border-color:#4d9de0}
+  /* 대분류(그룹) 탭 — 살짝 옅게 둬서 그 아래 실제 탭(leaf)과 위계 차이를 준다 */
+  .navgroups{display:flex;gap:6px;flex-wrap:wrap}
+  .navgroups .grouptab{background:#0f1626;border-color:#26324f;color:#9fb0d0;padding:7px 12px;font-size:12.5px}
+  .navgroups .grouptab.active{background:#1c2c4d;color:#fff;border-color:#4d9de0}
+  .leafrow{display:flex;gap:6px;flex-wrap:wrap}
+  .leafrow.hide{display:none}
+  .stage{flex:1;position:relative;background:#0f1626;min-height:60vh}
+  iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0f1626;display:none}
+  iframe.show{display:block}
+  .panel{position:absolute;inset:0;overflow:auto;padding:18px;display:none}
+  .panel.show{display:block}
+  /* 2026-08-13 사용자 지시: "운영관리 탭과 화면구성이 달라 일목요연하지 않다" —
+     760px 좁은 폼이었던 걸 넓혔다. 재수정("가운데로 화면이 몰려있잖아!"):
+     gsc·batch·seo 등 운영관리 대부분은 폭 제한이 없다. 1080px 가운데정렬도
+     adsense.html 혼자만의 패턴이었다 — 폭 제한을 없애 화면을 꽉 채운다. */
+  .d-wrap{width:100%}
+  .d-wrap h2{font-size:19px;margin:0 0 6px}
+  .d-wrap p.sub{color:#9fb0d0;font-size:13px;margin:0 0 16px;line-height:1.6}
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 18px}
+  .kpi{background:#0c1220;border:1px solid #2a3a5e;border-top:3px solid #3a4a63;border-radius:12px;padding:12px 14px}
+  .kpi.bad{border-top-color:#ff5c5c}
+  .kpi.warn{border-top-color:#ffd166}
+  .kpi.ok{border-top-color:#06d6a0}
+  .kpi .kv{font-size:24px;font-weight:800;line-height:1.2}
+  .kpi.bad .kv{color:#ff5c5c}
+  .kpi.warn .kv{color:#ffd166}
+  .kpi.ok .kv{color:#06d6a0}
+  .kpi .kl{font-size:11.5px;color:#9fb0d0;margin-top:3px;font-weight:700}
+  .card{background:#16203a;border:1px solid #2a3a5e;border-radius:14px;padding:16px;margin-bottom:14px}
+  .card h3{margin:0 0 6px;font-size:15px;color:#7fc1ff}
+  .card p{margin:0 0 10px;color:#9fb0d0;font-size:13px;line-height:1.6}
+  label{display:block;font-size:12px;color:#9fb0d0;margin:10px 0 5px;font-weight:600}
+  input,textarea{width:100%;background:#0f1626;border:1px solid #2a3a5e;color:#e8edf7;border-radius:9px;padding:12px;font-size:16px;font-family:inherit}
+  .btn{cursor:pointer;border:none;border-radius:10px;padding:13px 16px;font-size:15px;font-weight:800;font-family:inherit;width:100%;margin-top:10px}
+  .btn.go{background:#06d6a0;color:#04221a}
+  .btn.alt{background:#4d9de0;color:#fff}
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .links a{display:block;text-align:center;text-decoration:none;background:#16203a;border:1px solid #2a3a5e;border-radius:10px;padding:13px 8px;font-size:14px;font-weight:700;color:#cdd8ee}
+  .links a.go{background:#06b07a;color:#fff;border-color:#06b07a}
+  .links a.ad{background:#3a2f12;color:#ffd166;border-color:#5a4a1a}
+  .out{white-space:pre-wrap;background:#0c1220;border:1px dashed #2a3a5e;border-radius:10px;padding:13px;font-size:12px;color:#cdd8ee;margin-top:12px;display:none}
+  .note{font-size:12px;color:#ffd166;margin-top:10px;line-height:1.6}
+  .mt-count{font-size:12px;color:#9fb0d0;margin:0 0 14px}
+  .mtrow{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;margin:0 0 10px;background:#16203a;border:1px solid #2a3a5e;border-radius:12px;cursor:pointer}
+  .mtrow.done{opacity:.45}
+  .mtrow.done .mtwhat{text-decoration:line-through}
+  .mtchk{width:19px;height:19px;flex:none;margin-top:2px;accent-color:#06d6a0}
+  .mtbody{display:flex;flex-direction:column;gap:5px;font-size:13.5px;line-height:1.55}
+  .mtwhat{color:#e8edf7}
+  .mtdue{font-size:11px;color:#9fb0d0;font-weight:700}
+  .mtdue.over{color:#ff6b6b}
+  .mtcmd{font-size:11.5px;color:#7ee0c9;font-family:ui-monospace,Consolas,monospace;word-break:break-all;background:#0c1220;border-radius:6px;padding:4px 7px;margin-top:2px}
+  .mtnote{font-size:11.5px;color:#9fb0d0;margin:0 0 14px}
+  .mtempty{color:#9fb0d0;font-size:13px;padding:20px;text-align:center;background:#16203a;border:1px dashed #2a3a5e;border-radius:12px}
+  .copied{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#06d6a0;color:#04221a;font-weight:800;padding:11px 20px;border-radius:24px;font-size:14px;display:none;z-index:20}
+  /* 🗺️ 네비게이터 */
+  .nav-sec{font-size:14px;color:#7fc1ff;margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+  .flow{display:flex;flex-direction:column;gap:0}
+  .fstep{background:#0c1220;border:1px solid #2a3a5e;border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;gap:11px;align-items:flex-start;transition:.15s}
+  .fstep:hover{border-color:#4d9de0;background:#13203a;transform:translateX(2px)}
+  .fstep .fn{flex:none;width:24px;height:24px;border-radius:50%;background:#4d9de0;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .fstep .fb{flex:1}
+  .fstep .ft{font-weight:700;font-size:14px}
+  .fstep .fd{color:#9fb0d0;font-size:12px;margin-top:2px;line-height:1.5}
+  .fstep .fgo{flex:none;color:#4d9de0;font-size:18px;align-self:center}
+  .farrow{text-align:center;color:#2a4a6e;font-size:15px;line-height:1.2;margin:1px 0}
+  .agrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:640px){.agrid{grid-template-columns:1fr}}
+  .acard{background:#0c1220;border:1px solid #2a3a5e;border-left:4px solid #4d9de0;border-radius:12px;padding:12px 13px;cursor:pointer;transition:.15s}
+  .acard:hover{border-color:#4d9de0;background:#13203a}
+  .acard.blk{cursor:default;border-left-color:#ffd166}
+  .acard.blk:hover{background:#0c1220}
+  .acard.man{border-left-color:#9fb0d0}
+  .acard h4{margin:0;font-size:14px;display:flex;align-items:center;gap:7px}
+  .acard h4 .st{margin-left:auto;font-size:9px;font-weight:800;padding:2px 8px;border-radius:20px;white-space:nowrap}
+  .st.live{background:#0c3a2c;color:#06d6a0;border:1px solid #1f6b52}
+  .st.man{background:#26314f;color:#9fb0d0;border:1px solid #3a4a6e}
+  .st.plan{background:#3a2f12;color:#ffd166;border:1px solid #5a4a1a}
+  .acard .gl{margin:6px 0 0;font-size:12px;color:#cdd8ee;line-height:1.5}
+  .acard .meta{margin:6px 0 0;font-size:11px;color:#9fb0d0}
+  .acard .blkwhy{margin:6px 0 0;font-size:11px;color:#ffd166;line-height:1.5}
+  /* 📱 폰 전용(2026-10-19 사장님 "CP 를 핸드폰으로 최적화"). 이 블록 안에서만 바꾼다 — 데스크톱 렌더는 0 변경.
+     상단(제목·날짜·알림·그룹탭·세부탭)이 화면 30% 를 차지하던 것을 줄이고, 탭 줄은 한 줄 가로 스와이프. */
+  /* 📲 홈 화면에 추가 버튼(2026-10-19 사장님 "홈 화면에 추가 버튼 CP 화면에 넣어줘") — 기본은 숨김, 폰 폭에서만 보인다 */
+  #cpInstallBtn{display:none}
+  @media(max-width:700px){
+    .top{padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));gap:6px;
+      padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+    .brand{font-size:14px;white-space:normal}
+    #cpDates{font-size:10.5px;gap:2px 8px;margin-top:2px}
+    #cpBellBtn{min-height:28px;padding:2px 10px}
+    #cpAlert{font-size:12px;padding:6px 10px}
+    nav{gap:4px;flex-basis:100%}   /* 12-23 브랜드 칸이 넓으면 nav 가 10px 로 눌렸다 — 폰에서는 한 줄을 다 쓴다 */
+    .navgroups,.leafrow{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+      scrollbar-width:none;gap:6px;padding-bottom:2px;overscroll-behavior-x:contain}
+    .navgroups::-webkit-scrollbar,.leafrow::-webkit-scrollbar{display:none}
+    .navgroups button,.leafrow button{flex:none;white-space:nowrap;min-height:40px}
+    nav button{padding:8px 12px;font-size:13px}
+    .navgroups .grouptab{padding:7px 11px;font-size:12.5px}
+    .stage{min-height:0;min-height:calc(100vh - 150px);min-height:calc(100dvh - 150px)}
+    .panel{padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+    .panel h2{font-size:18px}
+    #f_daylog,#f_timeline{height:calc(100vh - 150px)!important;height:calc(100dvh - 150px)!important}
+    select,input,textarea{font-size:16px}
+    .acard{padding:12px}
+    #cpInstallBtn.on{display:inline-flex;align-items:center;gap:6px;width:max-content;min-height:40px;padding:6px 14px;margin:10px 12px 0;
+      border-radius:10px;border:1px solid #1f6b52;background:#0c3a2c;color:#06d6a0;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+    #cpInstallHelp{margin:8px 12px 0;padding:10px 12px;border-radius:10px;border:1px solid #2a3a5e;background:#16203a;color:#cdd8ee;font-size:12.5px;line-height:1.6}
+  }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand">🏛️ CP <span class="dot">·</span> 생활정보 모음<span id="roleBadge" class="ro">👁 읽기 전용</span><div id="cpDates"><span id="cpToday">📅 오늘 —</span><span id="cpData">🔄 데이터 갱신 —</span><button id="cpBellBtn" type="button" title="새 결재·조치가 생기면 알림·소리로 알려 드립니다">🔔 알림 켜기</button></div><a id="cpNewMenu" href="index.html" style="display:inline-block;margin-top:6px;padding:6px 12px;border-radius:999px;border:1px solid #4d9de0;color:#7fc1ff;font-size:12.5px;text-decoration:none">← 새 메뉴로 돌아가기</a><div id="cpAlert" hidden></div></div>
+    <nav id="nav">
+      <!-- 🔴 2026-08-13 사용자 지시: "메인탭도 연관된작업들은 서브탭으로 들어가 작업할수
+           있도록" — 15개가 한 줄에 다 펼쳐져 있어 원하는 걸 찾으려면 계속 훑어야 했다.
+           위(대분류 6개) → 아래(그 안의 실제 탭) 2단 구조로 묶는다. data-t 를 쓰는 기존
+           패널/iframe 전환 로직은 그대로 두고, 어느 그룹에 속하느냐만 새로 씌운 것이다. -->
+      <!-- 2026-10-22 사장님 「CP에서 엔진상황실을 열 수 있도록 버튼」 — 어느 탭에 있든 보이게 맨 위 -->
+      <!-- 사장님 11-19 16:53 「2줄로 하지 말고 2분할」 — 한 줄에 같은 폭 두 칸 -->
+      <div id="engineRow" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px">
+        <!-- 11-22 maint1122phonefx 임시: CP 앱(PWA)→엔진 버튼 경로에서만 폰 지도가 번졌다(사장님 답) — 방어판 ?safe=1 로 연다(방어판 띠 표시). 원복 = 두 href 에서 ?theme=dark&safe=1 삭제(engine.html / engine_aroma.html). 07:0x 같은 창으로 열기(target=_blank 제거 — PWA 가 _blank 를 커스텀 탭으로 열어 번졌다는 가설 시험, 원복=target="_blank" rel="noopener" 되돌림) -->
+        <a href="engine.html?theme=dark&safe=1" id="engineBtn" style="flex:1 1 45%;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:6px 8px;border-radius:999px;background:#c62828;color:#fff;font-weight:700;text-decoration:none">🚨 엔진 상황실</a>
+        <a href="engine_aroma.html?theme=dark&safe=1" id="aromaEngineBtn" style="flex:1 1 45%;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:6px 8px;border-radius:999px;background:#6a3fb5;color:#fff;font-weight:700;text-decoration:none">🧑‍💼 이대리 상황실</a>
+      </div>
+      <div class="navgroups" id="navgroups">
+        <button class="grouptab active" data-g="today">🙋 오늘 할 일</button>
+        <button class="grouptab" data-g="approval">📋 전자결재</button>
+        <!-- 11-30 16:44 사장님 「cp 상위탭에 에드센스승인점검탭」 (ac1130maint · 설계도 마디 AC) -->
+        <button class="grouptab" data-g="adcheck">✅ 애드센스 승인점검</button>
+        <button class="grouptab" data-g="manage">📊 운영 관리</button>
+        <button class="grouptab" data-g="content">✍️ 콘텐츠 제작</button>
+        <button class="grouptab" data-g="browse">🔎 탐색</button>
+        <button class="grouptab" data-g="monitor">📡 모니터링</button>
+        <button class="grouptab" data-g="info">🗺️ 안내</button>
+      </div>
+      <div class="leafrow" data-group="today">
+        <button data-t="ctrl" class="active">🖥️ 관제</button>
+        <button data-t="mytasks">🙋 내가 할 일</button>
+        <button data-t="daylog">📅 일자별 처리내역</button>
+        <button data-t="timeline">🕐 변경 로그</button>
+        <button data-t="dispatch">⚡ 디스패치</button>
+        <button data-t="progress">📋 발행대기</button>
+        <button data-t="comments">💬 댓글 현황</button>
+      </div>
+      <!-- 🔴 색인관리를 이 그룹 맨 앞에 둔다 (2026-08-04 근거 유지). "구글이 우리 글을
+           가져가고 있는가"는 발행·보강보다 먼저 봐야 할 질문이다. -->
+      <div class="leafrow hide" data-group="approval">
+        <button data-t="approval">📋 결재함</button>
+        <button data-t="pendosmu">🗂️ 미결사항</button>
+        <!-- 🎨 2026-10-06 사장님 "미결사항탭 오른쪽에 임시탭을 만들어 별도 화면으로 보내지 말고" — 네이버 서식 바꾸기(적용 체크 = 라이브 재측정) -->
+        <button data-t="naverfix">🎨 네이버 서식</button>
+        <!-- 🗒️ 임시탭: 2026-10-03 사장님 승인으로 메뉴에서 뺐다(08-28 내용에 한 달 멈춤). 진행은 결재함·미결사항에서 본다. -->
+        <button data-t="orders">📄 작업지시</button>
+        <button data-t="reports">📢 보고</button>
+        <!-- 🖥️ 2026-11-05 사장님 「한 화면으로 구성하여 화면 분할하여 CP 전자결재 하위탭에 만들어 모니터링」 — 점검 체크리스트·재점검·반영 감사·신호등 4분할 -->
+        <button data-t="chkmon">🖥️ 점검 모니터</button>
+      </div>
+      <div class="leafrow hide" data-group="adcheck">
+        <button data-t="adsensecheck">☑️ 수정 후보 작업 순서</button>
+      </div>
+      <div class="leafrow hide" data-group="manage">
+        <button data-t="idxboard">🔍 색인 보드</button>
+        <button data-t="gsc">🔍 색인관리</button>
+        <button data-t="batch">🔧 배치보드</button>
+        <button data-t="seo">🔧 SEO점검</button>
+        <button data-t="adsense">📋 애드센스 승인</button>
+        <!-- 2026-08-23 사용자 지시: "내가 원치않은 이상현상은 운영콘솔에 기록하고
+             별도의 운영관리의 서브탭에 로그를 남기고 문제 발생시 로그분석" -->
+        <button data-t="incidents">🚨 이상현상</button>
+        <!-- 2026-08-30 사장님 지시: "오늘 정리한 것 결과 나오면 문서로 기록하고,
+             운영콘솔에 저장하여 운영관리 지침으로 사용해!"
+             🔴 이 화면은 파생이다 — 원본은 docs/운영관리지침_오탐과정리_2026-08-30.md 이고
+             `python tools/md2console.py <md> --out webapp/opsguide.html` 로 굽는다.
+             HTML 을 직접 고치면 다음 굽기에서 사라진다. -->
+        <button data-t="opsguide">📘 운영지침</button>
+      </div>
+      <div class="leafrow hide" data-group="content">
+        <button data-t="trends">📰 글감</button>
+        <button data-t="generator">글 생성기</button>
+        <button data-t="osmu">OSMU</button>
+        <button data-t="jisikin">지식인</button>
+        <button data-t="naverstats">📊 네이버통계</button>
+      </div>
+      <div class="leafrow hide" data-group="browse">
+        <button data-t="search">🔎 검색</button>
+        <button data-t="categories">🗂️ 분류</button>
+      </div>
+      <div class="leafrow hide" data-group="monitor">
+        <button data-t="dashboard">📡 모니터링</button>
+      </div>
+      <div class="leafrow hide" data-group="info">
+        <button data-t="nav">🗺️ 네비게이터</button>
+        <button data-t="about">ℹ️ 소개</button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- 🚨 크롤 경고띠 (2026-08-04) — 탭에 들어가야만 아는 정보는 없는 것과 같다.
+       2026-07-31 이후 예약 크롤 10건이 전부 실패했는데 나흘간 아무도 몰랐고,
+       그 나흘 동안 발행도 보강도 했지만 구글은 아무것도 가져가지 못했다.
+       정상일 때는 아무것도 그리지 않는다 — 늘 떠 있는 배너는 곧 안 보이게 된다. -->
+  <div id="crawlAlert"></div>
+
+  <div id="cpInstallBar"><button id="cpInstallBtn" type="button">📲 홈 화면에 추가</button><div id="cpInstallHelp" hidden></div></div>
+  <div class="stage">
+    <div id="p_mytasks" class="panel show">
+      <div class="d-wrap">
+        <h2>🙋 내가 할 일</h2>
+        <p class="sub">watch.json 에서 사용자(owner=user) 몫으로 등록된 미완료 항목입니다. 체크는 이 브라우저에만 저장됩니다(안 사라짐 방지) — 실제 완료 처리는 <code>watch.py done</code> 이 유일한 진실원입니다.</p>
+        <!-- 🗓️ 오늘 진행 계획 (2026-08-17 사용자 지시 "내가 할일 탭에 프로그레스처럼 보여줘,
+             체크하면서 진행할 수 있도록"). 진실원 = batch.json 의 today<MMDD> 배치.
+             🔴 체크박스는 화면 표시일 뿐이다 — 정적 페이지는 batch.json 에 쓸 수 없다.
+             그래서 클릭하면 완료 처리 **명령을 클립보드에 복사**한다. 그걸 터미널에 붙이면
+             데이터가 바뀌고 다음 새로고침에 항목이 사라진다. (localStorage 체크만 남기면
+             데이터와 갈라진다 — 색인관리 체크박스에서 이미 겪은 실패다.) -->
+        <div id="mtPlanWrap" style="display:none;margin:0 0 22px">
+          <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+            <h3 style="margin:0;font-size:16px">🗓️ 오늘 진행 계획</h3>
+            <span id="mtPlanPct" style="font-size:13px;opacity:.75"></span>
+            <span style="font-size:12px;opacity:.55">클릭 = 완료 명령 복사 → 터미널에 붙여넣기</span>
+          </div>
+          <div style="height:10px;background:#232c44;border-radius:8px;overflow:hidden;margin:8px 0 12px">
+            <div id="mtPlanBar" style="height:100%;width:0;background:linear-gradient(90deg,#4D9DE0,#3ddc97);transition:width .3s"></div>
+          </div>
+          <div id="mtPlanBadges" style="margin:0 0 10px"></div>
+          <div id="mtPlanCols" style="display:grid;grid-template-columns:1.15fr .85fr;gap:14px">
+            <div><div class="mtcolh">남은 일 <span id="mtLeftN"></span></div><div id="mtPlanList"></div></div>
+            <div><div class="mtcolh">완료 <span id="mtDoneN"></span></div><div id="mtPlanDone"></div></div>
+          </div>
+          <style>
+          .mtcolh{font-size:13px;font-weight:700;opacity:.75;border-bottom:1px solid #2a3a5e;padding:0 0 6px;margin:0 0 8px}
+          .mtown{font-size:12px;font-weight:700;margin:10px 0 4px;letter-spacing:.2px}
+          @media(max-width:900px){#mtPlanCols{grid-template-columns:1fr}}
+          </style>
+        </div>
+        <!-- 🧹 직접 처리할 묶음 (2026-08-20) — 담당이 사장님인 batch.json 배치.
+             '내가 할 일' 탭이 watch.json 만 읽어서, 네이버 중복정리 59편 같은 묶음이
+             배치보드 안쪽에 묻혀 한 줄도 안 떴다. 사장님이 보는 화면은 콘솔이다. -->
+        <div id="mtLotWrap" style="display:none;margin:0 0 22px">
+          <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+            <h3 style="margin:0;font-size:16px">🧹 직접 처리할 묶음</h3>
+            <span id="mtLotPct" style="font-size:13px;opacity:.75"></span>
+            <span style="font-size:12px;opacity:.55">클릭 = 완료 명령 복사 → 터미널에 붙여넣기</span>
+          </div>
+          <div id="mtLotList" style="margin:10px 0 0"></div>
+        </div>
+        <div id="mtCount" class="mt-count"></div>
+        <div id="mtList"></div>
+      </div>
+    </div>
+    <div id="p_daylog" class="panel">
+      <iframe id="f_daylog" src="daylog.html" style="width:100%;height:calc(100vh - 150px);border:0;border-radius:12px"></iframe>
+    </div>
+    <div id="p_timeline" class="panel">
+      <iframe id="f_timeline" src="timeline.html" style="width:100%;height:calc(100vh - 150px);border:0;border-radius:12px"></iframe>
+    </div>
+    <div id="p_dispatch" class="panel">
+      <div class="d-wrap">
+        <h2>⚡ Claude 디스패치 <span style="font-size:13px;color:#9fb0d0">(폰에서 바로 작업)</span></h2>
+        <p class="sub">버튼을 누르면 작업용 프롬프트가 <b>자동 복사</b>되고 Claude가 열립니다. Claude 입력창에 <b>붙여넣기(길게 눌러 붙여넣기)</b> → 실행 → 결과를 복사해 아래 <b>Blogger 글쓰기</b>로 붙여 발행하세요.</p>
+        <div id="dspKpi" class="kpi-grid"></div>
+
+        <div class="card">
+          <h3>① 고단가 글 초안 만들기</h3>
+          <p>주제만 넣으면 제목 공식·소제목·정확성 점검까지 포함한 작성 프롬프트를 만듭니다.</p>
+          <label>오늘 글 주제 / 키워드</label>
+          <input id="topic" placeholder="예: 연말정산 환급 / 종합소득세 / 트래블카드 / 양산 통도 맛집">
+          <button class="btn go" onclick="dispatch('post')">프롬프트 복사 + Claude 열기</button>
+          <button class="btn alt" onclick="onlyCopy('post')">프롬프트만 복사</button>
+        </div>
+
+        <div class="card">
+          <h3>② 오늘의 글감 3개 추천</h3>
+          <p>40~60대 고단가 키워드로 오늘 쓸 글감 3개와 제목을 추천받습니다(기존 글과 중복 제외).</p>
+          <button class="btn go" onclick="dispatch('ideas')">프롬프트 복사 + Claude 열기</button>
+          <button class="btn alt" onclick="onlyCopy('ideas')">프롬프트만 복사</button>
+        </div>
+
+        <div class="card">
+          <h3>③ OSMU 재가공 / 지식인 답변</h3>
+          <p>구글 글을 네이버·쓰레드로 변환하거나, 지식인 답변 초안을 요청합니다. (글 내용/질문을 함께 붙여넣어 보내세요)</p>
+          <button class="btn alt" onclick="dispatch('osmu')">OSMU 변환 요청</button>
+          <button class="btn alt" onclick="dispatch('qa')">지식인 답변 요청</button>
+        </div>
+
+        <div class="card">
+          <h3>📝 게시 — Blogger 초안 생성(API)</h3>
+          <p>작성한 글 HTML 파일을 <b>Blogger 초안</b>으로 바로 올립니다(<code>publish-post</code>). <b>기본은 초안</b>이며 미리보기 확인 후 사람이 발행합니다(라이브는 <code>--publish</code>).</p>
+          <button class="btn go" onclick="dispatchPublish()">🤖 Claude에게 맡기기 (초안 생성 프롬프트)</button>
+          <button class="btn alt" onclick="copyPublish()">📋 게시 명령 복사</button>
+          <p class="note">· <b>명령(PC)</b>: <b>python studio/blogger.py publish-post --code &lt;코드&gt; --file posts/&lt;글_HTML.txt&gt;</b> → 제목·라벨은 DB 코드에서 자동, 초안 생성.<br>
+          · <b>먼저 확인</b>: <code>--dry-run</code>을 붙이면 제목·라벨·본문길이만 확인(게시 안 함). 확인 후 빼고 실행.<br>
+          · <b>라이브 발행</b>은 <code>--publish</code> 명시(미지정 시 항상 초안). 초안은 Blogger에서 미리보기 후 게시.</p>
+        </div>
+
+        <div class="card">
+          <h3>⚙️ 운영 루틴 — 트렌드 갱신 → 배포</h3>
+          <p>두 줄 명령(<b>트렌드 수집 + 배포</b>)을 한 번에. 브라우저는 PC 명령을 직접 못 돌리니 아래 중 하나로 실행하세요.</p>
+          <button class="btn go" onclick="dispatchRoutine()">🤖 Claude에게 맡기기 (프롬프트 복사)</button>
+          <button class="btn alt" onclick="copyRoutine()">📋 터미널 명령 복사</button>
+          <p class="note">· <b>가장 빠름</b>: PC에서 <b>C:\lifeinfo\update_trends.bat</b> 더블클릭 → 갱신+배포 한 방.<br>
+          · <b>Claude에게 맡기기</b>: 복사된 프롬프트를 <b>Claude Code(데스크톱 앱)</b>에 붙여넣으면 트렌드를 갱신해 줍니다(배포 push는 직접).<br>
+          · <b>터미널 명령 복사</b>: 명령창(cmd)에 붙여넣고 Enter.</p>
+        </div>
+
+        <div class="card">
+          <h3>🚀 커밋·배포 — 한 번에</h3>
+          <p>오늘 작업(글·문서·콘솔 변경)을 <b>소스 백업 커밋 + 콘솔 배포</b>까지 한 번에. 브라우저는 PC 명령을 직접 못 돌리니 아래 중 하나로 실행하세요.</p>
+          <button class="btn go" onclick="dispatchDeploy()">🤖 Claude에게 맡기기 (프롬프트 복사)</button>
+          <button class="btn alt" onclick="copyDeploy()">📋 터미널 명령 복사</button>
+          <p class="note">· <b>가장 빠름</b>: PC에서 <b>C:\lifeinfo\커밋배포.bat</b> 더블클릭 → 메시지 입력(엔터=기본) → 커밋+배포 한 방.<br>
+          · <b>터미널 명령 복사</b>: 명령창(cmd)에 붙여넣고 Enter.<br>
+          · <b>Claude에게 맡기기</b>: 복사된 프롬프트를 <b>Claude Code(데스크톱 앱)</b>에 붙여넣으면 커밋·배포를 진행합니다(push는 로그인 필요).</p>
+        </div>
+
+        <div class="card">
+          <h3>🟢 네이버 발행 — 브라우저 자동화</h3>
+          <p>네이버 글쓰기 <b>API는 2020년 종료</b>돼 자동게시는 불가합니다. 대신 ①PC에서 <b>네이버 글쓰기 패키지</b>를 만들고(붙여넣기용) ②<b>Claude+Chrome</b>으로 글쓰기 화면을 조작합니다. <b>게시는 항상 승인 후.</b></p>
+          <button class="btn go" onclick="dispatchNaver()">🤖 Claude에게 맡기기 (브라우저 자동화 프롬프트)</button>
+          <button class="btn alt" onclick="copyNaverDraft()">📋 패키지 생성 명령 복사</button>
+          <p class="note">· <b>패키지 생성(PC)</b>: <b>python -m studio.pipeline naver-draft --code &lt;코드&gt; --file &lt;네이버용 변형본&gt; --open</b> → 제목·변형본·관련글·태그가 클립보드에 복사되고 글쓰기 창이 열립니다. 붙여넣기 한 번.<br>
+          · <b>변형본이 없으면</b> 먼저 위 ③ <b>OSMU 변환</b>으로 네이버용을 만든 뒤 <code>--file</code>로 넣으세요(구글 원문 그대로 금지=저품질).<br>
+          · 게시 후 URL: <b>naver-link --code &lt;코드&gt; --url &lt;URL&gt;</b> → 콘솔 연계도구 교차링크에 입력.</p>
+        </div>
+
+        <div class="card">
+          <h3>🛡️ 댓글 대응 — 검증·답변 초안</h3>
+          <p>부정견해·사실오류 댓글을 <b>웹·유튜브로 정밀검증</b>해 출처 단 답변 초안과 메일을 만듭니다. <b>게시는 항상 승인 후</b>(자동 반박 금지).</p>
+          <button class="btn go" onclick="dispatchComments()">🤖 Claude에게 맡기기 (프롬프트 복사)</button>
+          <p class="note">복사된 프롬프트를 <b>Claude Code(데스크톱 앱)</b>에 붙여넣으면 → 최근 댓글 점검 → 검증 리포트 + 답변 초안 2종 → <b>Gmail 초안</b>으로 받아봅니다. 댓글 게시·삭제는 건별 확인 후 진행.</p>
+        </div>
+
+        <div class="card">
+          <h3>🔍 색인 — 서치콘솔 색인 점검·요청</h3>
+          <p>구글 <b>서치콘솔</b>에서 신규글이 색인됐는지 확인하고, 안 된 글은 <b>색인 생성을 요청</b>합니다. 색인 요청은 공식 API가 없어(브라우저 1클릭이 한계) <b>Claude+Chrome</b>으로 진행합니다.</p>
+          <button class="btn go" onclick="dispatchIndex()">🤖 Claude에게 맡기기 (색인 점검·요청 프롬프트)</button>
+          <a class="btn alt" href="https://search.google.com/search-console?resource_id=https://lifeinfo8975.blogspot.com/" target="_blank" rel="noopener">🔎 서치콘솔 URL 검사 열기</a>
+          <button class="btn alt" onclick="copyIndexInspect()">📋 색인상태 조회 명령 복사 (API)</button>
+          <p class="note">· <b>색인상태 자동 표시(API)</b>: PC에서 <b>python studio/searchconsole.py inspect</b> 실행 → <code>index_status.json</code> 생성 → deploy 하면 <b>모니터링 탭 '🔍 색인 현황'</b>에 글별 ✓/✗ 표시. (최초 1회 <code>searchconsole.py auth</code> 동의 + GCP에서 'Search Console API' 사용설정)<br>
+          · <b>Claude에게 맡기기</b>: 복사된 프롬프트를 <b>Claude Code</b>에 붙여넣으면 → DB 최근글을 GSC URL 검사로 점검 → '리디렉션 오류'는 <b>실시간 테스트</b>로 과거데이터(stale) 여부 판별 → 미색인 글 색인 요청(하루 ~10건).<br>
+          · <b>일괄 경로</b>: <b>sitemap.xml</b>(65편 전체)이 기본 색인 경로 — 개별 URL 요청은 신규글 가속용 보조입니다. sitemap이 '가져올 수 없음'이면 재제출.<br>
+          · <b>한계</b>: 색인 '요청'은 자동 API 불가(JobPosting/Broadcast 전용) → 사람/Claude 브라우저 1클릭. 결과는 며칠 뒤 반영.</p>
+        </div>
+
+        <div class="card">
+          <h3>🚀 바로가기 (발행·관리)</h3>
+          <p>Claude가 만든 글을 여기서 발행하고 상태를 확인하세요.</p>
+          <div class="links">
+            <a class="go" href="https://www.blogger.com/blog/posts/4026928033017788339" target="_blank" rel="noopener">✍️ Blogger 글쓰기</a>
+            <a href="https://lifeinfo8975.blogspot.com/" target="_blank" rel="noopener">🌐 내 블로그</a>
+            <a href="https://lifeinfo8975.blogspot.com/p/blog-page_15.html" target="_blank" rel="noopener">🗂️ 카테고리</a>
+            <a class="ad" href="https://adsense.google.com/adsense/u/0/pub-3606922238918518/home" target="_blank" rel="noopener">💰 애드센스</a>
+            <a href="https://www.blogger.com/blog/stats/4026928033017788339" target="_blank" rel="noopener">📈 방문 통계</a>
+            <a href="https://search.google.com/search-console?resource_id=https://lifeinfo8975.blogspot.com/" target="_blank" rel="noopener">🔍 서치콘솔</a>
+            <a href="https://www.threads.com/@magsori8975" target="_blank" rel="noopener">🧵 쓰레드</a>
+          </div>
+        </div>
+
+        <div class="out" id="out"></div>
+        <div class="note">⚠️ 지원금·세금·대출·연금 글은 발행 전 공식 사이트(복지로·홈택스·정부24·공단)에서 최신 수치 확인 필수.<br>💡 썸네일은 PC에서 deploy.bat 한 번이면 배포됩니다.</div>
+      </div>
+    </div>
+
+    <div id="p_nav" class="panel">
+      <div class="d-wrap">
+        <h2>🗺️ 운영 네비게이터 <span style="font-size:13px;color:#9fb0d0">전체 흐름 한눈에</span></h2>
+        <p class="sub">매일의 운영 루프와 각 에이전트의 <b>목표·상태</b>입니다. <b>카드/단계를 누르면 해당 도구로 바로 이동</b>합니다. (출처: <code>LIFEINFO_메커니즘_플로우차트.md</code>)</p>
+        <div id="navKpi" class="kpi-grid"></div>
+
+        <div class="card">
+          <h3>🔄 매일 운영 루프 <span style="font-size:11px;color:#9fb0d0;font-weight:400">— 위에서 아래로, 끝나면 다시 글감으로</span></h3>
+          <div class="flow" id="flowBox"></div>
+        </div>
+
+        <h3 class="nav-sec">🤖 에이전트 — 목표 · 상태 <span style="font-size:11px;color:#9fb0d0;font-weight:400">(누르면 이동)</span></h3>
+        <div class="agrid" id="agentBox"></div>
+
+        <h3 class="nav-sec">⏳ 자격증명 대기 / 외부 연동</h3>
+        <div class="agrid" id="blockBox"></div>
+        <div class="note" style="color:#9fb0d0">💡 상태 배지: <b style="color:#06d6a0">LIVE</b> 작동중 · <b style="color:#9fb0d0">수기</b> 수동기록 · <b style="color:#ffd166">설계만</b> 자격증명 대기. 흐름·이력은 <code>LIFEINFO_메커니즘_플로우차트.md</code>에 누적됩니다.</div>
+      </div>
+    </div>
+
+    <div id="p_about" class="panel">
+      <div class="d-wrap">
+        <h2>ℹ️ 생활정보 모음 소개</h2>
+        <p class="sub">정부지원금·세금·연금·건강보험·생활행정·여행처럼 <b>‘몰라서 손해 보기 쉬운’ 정보</b>를 누구나 바로 행동할 수 있게 쉽고 정확하게 정리하는 블로그입니다.</p>
+
+        <div class="card">
+          <h3>어떤 블로그인가요?</h3>
+          <p>복잡한 제도와 흩어진 공식 정보를 한곳에 모아 <b>신청·조회·발급·계산</b>까지 실제로 끝낼 수 있게 안내합니다. 어려운 행정 용어 대신 자격·금액·신청기간·신청방법을 표와 단계별 순서로 풀어 드립니다.</p>
+        </div>
+
+        <div class="card">
+          <h3>누구에게 도움이 되나요?</h3>
+          <p>특히 <b>40~60대</b> 독자가 자주 찾는 주제를 중심으로 다룹니다. 지원금을 챙기려는 분, 세금·연금을 정확히 알고 싶은 분, 가족의 혜택을 대신 알아보는 분 모두에게 길잡이가 되고자 합니다.</p>
+        </div>
+
+        <div class="card">
+          <h3>다루는 분야</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+            <span style="background:#2BC4B0;color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px">정부지원</span>
+            <span style="background:#4D9DE0;color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px">세금·금융</span>
+            <span style="background:#E76F51;color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px">건강·보험</span>
+            <span style="background:#2EB67D;color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px">생활·행정</span>
+            <span style="background:#4361C9;color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px">IT·디지털</span>
+            <span style="background:#7C5CE0;color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px">해외여행</span>
+            <span style="background:#15A371;color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px">국내여행</span>
+            <span style="background:#E0A82E;color:#1b1400;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px">우리동네</span>
+            <span style="background:#C9455E;color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px">경제·이슈</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>우리의 약속</h3>
+          <p>· <b>정확성 우선</b> — 가능한 한 공식 출처(.go.kr)로 수치·기간 확인<br>
+          · <b>투명한 기준</b> — 글마다 ‘정보 기준일·출처’ 표기<br>
+          · <b>빠른 수정</b> — 변경·오류 제보 시 신속 반영</p>
+        </div>
+
+        <div class="note">운영자: 이상곤 · 문의는 각 글의 댓글 또는 운영자 프로필로 남겨 주세요.</div>
+      </div>
+    </div>
+
+    <div id="p_trends" class="panel">
+      <div class="d-wrap">
+        <h2>📰 구글뉴스 트렌드 글감 <span style="font-size:12px;color:#9fb0d0" id="trendFresh">—</span></h2>
+        <p class="sub">카테고리별 <b>지금 이슈</b>를 확인하고 판단하세요 — <b>🔗 원문</b>(뉴스 열기) · <b>🔎 발행판단</b>(원문 확인 후 블로그 적합성·중복·팩트검증 따져 발행 추천/보류/부적합 판정) · <b>✍️ 작성</b>(바로 글 작성). 각 버튼이 프롬프트를 복사하고 Claude를 엽니다.</p>
+        <div id="trendKpi" class="kpi-grid"></div>
+        <div id="trendBox"><p class="note">불러오는 중…</p></div>
+      </div>
+    </div>
+
+    <iframe id="f_search" data-src="search.html"></iframe>
+    <iframe id="f_categories" data-src="categories.html"></iframe>
+    <iframe id="f_generator" data-src="generator.html"></iframe>
+    <iframe id="f_osmu" data-src="osmu.html"></iframe>
+    <iframe id="f_jisikin" data-src="jisikin.html"></iframe>
+    <iframe id="f_naverstats" data-src="naverstats.html"></iframe>
+    <iframe id="f_dashboard" data-src="dashboard.html"></iframe>
+    <iframe id="f_ctrl" data-src="monitor.html"></iframe>
+    <iframe id="f_progress" data-src="progress.html"></iframe>
+    <iframe id="f_batch" data-src="batch.html"></iframe>
+    <iframe id="f_approval" data-src="approval.html"></iframe>
+    <iframe id="f_temp" data-src="temp.html"></iframe>
+    <iframe id="f_pendosmu" data-src="pending_osmu.html"></iframe>
+    <iframe id="f_naverfix" data-src="naverfix.html"></iframe>
+    <iframe id="f_orders" data-src="orders.html"></iframe>
+    <iframe id="f_chkmon" data-src="chk_monitor.html"></iframe>
+    <iframe id="f_reports" data-src="reports.html"></iframe>
+    <iframe id="f_incidents" data-src="incidents.html"></iframe>
+    <iframe id="f_opsguide" data-src="opsguide.html"></iframe>
+    <iframe id="f_idxboard" data-src="index_board.html"></iframe>
+    <iframe id="f_gsc" data-src="gsc.html"></iframe>
+    <iframe id="f_seo" data-src="seo.html"></iframe>
+    <iframe id="f_adsense" data-src="adsense.html"></iframe>
+    <iframe id="f_adsensecheck" data-src="adsensecheck.html"></iframe>
+    <iframe id="f_comments" data-src="comments.html"></iframe>
+  </div>
+
+  <div class="copied" id="copied">복사됨! Claude에 붙여넣기 하세요</div>
+
+<script src="cp_clip.js"></script>
+<script>
+  var nav=document.getElementById('nav');
+  /* v2(2026-10-02): batch.json(1.2MB)이 첫 화면에서 2번 내려받아지던 것을 1번으로 — 같은 요청을 공유 */
+  (function(){var of=window.fetch,P=null;window.fetch=function(u){if(typeof u==='string'&&u.indexOf('batch_view.json')===0){if(!P)P=of.apply(window,arguments);return P.then(function(r){return r.clone();});}return of.apply(window,arguments);};})();
+  var iframes=['ctrl','search','categories','generator','osmu','jisikin','naverstats','dashboard','progress','batch','approval','temp','pendosmu','naverfix','orders','reports','chkmon','idxboard','gsc','seo','adsense','adsensecheck','incidents','opsguide','comments'];
+  // 12-23 CP 결재 cp-public-remove-1223 — batch·orders·reports 화면은 PC(localhost·127.0.0.1·file)에서만 연다.
+  //    공개 주소에서는 data-src 를 떼고 안내만 넣는다. 그 파일을 부르지 않으므로 404 가 안 뜬다.
+  var CP_PC=location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  if(!CP_PC) ['batch','orders','reports'].forEach(function(n){
+    var f=document.getElementById('f_'+n); f.removeAttribute('data-src');
+    f.srcdoc='<meta charset="utf-8"><body style="margin:0;padding:40px 16px;background:#0f1626;color:#e8edf7;font:700 16px/1.7 sans-serif;text-align:center">PC에서만 볼 수 있습니다</body>';
+  });
+  // data-t → 그 탭이 속한 그룹(data-g). leafrow 의 data-group 과 맞춰 스스로 유도한다.
+  var TAB_GROUP={};
+  document.querySelectorAll('.leafrow').forEach(function(row){
+    row.querySelectorAll('button[data-t]').forEach(function(b){ TAB_GROUP[b.dataset.t]=row.dataset.group; });
+  });
+  // 🔴 iframe 캐시 무효화 (2026-08-30 실제 사고)
+  //    approval.html 을 고쳐 배포했는데 **사장님 화면은 옛 화면 그대로**였다.
+  //    iframe src 에 버전이 없어 브라우저가 캐시본을 계속 썼다. 화면 안의
+  //    "30초마다 자동 새로고침" 은 **데이터(fetch)** 만 다시 받지 HTML 은 안 받는다.
+  //    → 탭을 열 때 최신을 받는다. 단 **1분 안에 다시 열면 그대로 둔다** —
+  //      탭을 오갈 때마다 리로드하면 스크롤·펼침 상태가 날아가고 느려진다.
+  var _fload={};
+  function freshFrame(n){
+    var f=document.getElementById('f_'+n); if(!f) return;
+    var now=Date.now();
+    if(_fload[n] && now-_fload[n] < 60000) return;
+    if(!f.dataset.base) f.dataset.base=String(f.getAttribute('src')||f.getAttribute('data-src')||'').split('?')[0];
+    if(!f.dataset.base) return;
+    f.src=f.dataset.base+'?t='+now;
+    _fload[n]=now;
+  }
+  function selectTab(b){
+    var t=b.dataset.t;
+    document.querySelectorAll('.leafrow button').forEach(function(x){x.classList.toggle('active',x===b);});
+    iframes.forEach(function(n){document.getElementById('f_'+n).classList.toggle('show',n===t);});
+    freshFrame(t);
+    document.getElementById('p_dispatch').classList.toggle('show',t==='dispatch');
+    document.getElementById('p_nav').classList.toggle('show',t==='nav');
+    document.getElementById('p_about').classList.toggle('show',t==='about');
+    document.getElementById('p_trends').classList.toggle('show',t==='trends');
+    document.getElementById('p_mytasks').classList.toggle('show',t==='mytasks');
+    if(t==='trends')loadTrends();
+    localStorage.setItem('console.tab', t);
+  }
+  function selectGroup(g, opts){
+    opts=opts||{};
+    document.querySelectorAll('.grouptab').forEach(function(x){x.classList.toggle('active',x.dataset.g===g);});
+    document.querySelectorAll('.leafrow').forEach(function(row){row.classList.toggle('hide',row.dataset.group!==g);});
+    localStorage.setItem('console.group', g);
+    if(opts.autoLeaf){
+      // 그룹을 눌러서 들어왔는데 그 안에 활성 탭이 하나도 없으면(다른 그룹 탭만
+      // active 였던 상태) 첫 leaf 를 자동으로 열어준다 — 빈 화면 방지.
+      var row=document.querySelector('.leafrow[data-group="'+g+'"]');
+      var hasActive=row&&row.querySelector('button.active');
+      if(row&&!hasActive){ selectTab(row.querySelector('button[data-t]')); }
+    }
+  }
+  nav.addEventListener('click',function(e){
+    var gb=e.target.closest('.grouptab');
+    if(gb){ selectGroup(gb.dataset.g, {autoLeaf:true}); return; }
+    var b=e.target.closest('.leafrow button'); if(!b)return;
+    selectGroup(TAB_GROUP[b.dataset.t]);
+    selectTab(b);
+  });
+  // 점검 모니터 알림을 누르면 그 탭으로 이동한다(2026-11-05 설계도 TO3 — chk_monitor.html 이 postMessage 로 요청, 같은 출처만).
+  window.addEventListener('message',function(e){
+    if(e.origin!==location.origin||!e.data||e.data.chkmon!=='open')return;
+    var b=document.querySelector('.leafrow button[data-t="chkmon"]');
+    if(b){ selectGroup(TAB_GROUP.chkmon); selectTab(b); }
+  });
+  // 새로고침해도 마지막으로 보던 그룹·탭을 기억한다(2026-08-13, 스크롤/탐색 반복 줄이기).
+  (function(){
+    var savedTab=localStorage.getItem('console.tab');
+    if(savedTab && TAB_GROUP[savedTab]){
+      var btn=document.querySelector('.leafrow button[data-t="'+savedTab+'"]');
+      if(btn){ selectGroup(TAB_GROUP[savedTab]); selectTab(btn); }
+    }
+  })();
+
+  /* ---------- 🙋 내가 할 일 (2026-08-12 사용자 지시 — 별도 탭, progress.html 아님) ----------
+     진실원=webapp/watch.json(owner=user, state!=done). 체크는 localStorage 전용(비지속) —
+     같은 관례를 progress.html '내가 할 일' 섹션과 공유(거기 있던 것을 요청에 따라 여기로 이전). */
+  (function(){
+    function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+    function mtChecked(){try{return JSON.parse(localStorage.getItem('mytask_checked')||'{}');}catch(e){return {};}}
+    window.mtToggle=function(el,id){
+      var s=mtChecked();
+      if(el.checked) s[id]=true; else delete s[id];
+      localStorage.setItem('mytask_checked', JSON.stringify(s));
+      var row=el.closest('.mtrow'); if(row) row.classList.toggle('done', el.checked);
+    };
+    function render(items){
+      var today=new Date().toISOString().slice(0,10);
+      var checked=mtChecked();
+      var mine=(items||[]).filter(function(w){return w.owner==='user'&&w.state!=='done';})
+        .sort(function(a,b){return (a.due||'9999').localeCompare(b.due||'9999');});
+      // 2026-08-13: 운영관리 탭과 같은 KPI 카드 형식으로 통일(문장 한 줄 대신 숫자 카드).
+      var overN=mine.filter(function(w){return w.due&&w.due<today;}).length;
+      var todayN=mine.filter(function(w){return w.due===today;}).length;
+      var doneN=mine.filter(function(w){return checked[w.id];}).length;
+      document.getElementById('mtCount').innerHTML='<div class="kpi-grid">'
+        +'<div class="kpi'+(mine.length?'':' ok')+'"><div class="kv">'+mine.length+'</div><div class="kl">전체 할 일</div></div>'
+        +'<div class="kpi'+(overN?' bad':' ok')+'"><div class="kv">'+overN+'</div><div class="kl">기한 지남</div></div>'
+        +'<div class="kpi'+(todayN?' warn':' ok')+'"><div class="kv">'+todayN+'</div><div class="kl">오늘 마감</div></div>'
+        +'<div class="kpi ok"><div class="kv">'+doneN+'</div><div class="kl">체크 완료</div></div>'
+        +'</div>';
+      if(!mine.length){
+        document.getElementById('mtList').innerHTML='<div class="mtempty">🎉 지금 사용자가 할 일 없음</div>';
+        return;
+      }
+      document.getElementById('mtList').innerHTML=mine.map(function(w){
+        var overdue=w.due&&w.due<today, isToday=w.due===today;
+        var dueLab=w.due?(isToday?'오늘':(overdue?esc(w.due)+' 지남':esc(w.due))):'';
+        var ck=checked[w.id]?' checked':'', doneCls=checked[w.id]?' done':'';
+        return '<label class="mtrow'+doneCls+'">'
+          +'<input type="checkbox" class="mtchk"'+ck+' onchange="mtToggle(this,\''+esc(w.id)+'\')">'
+          +'<span class="mtbody"><span class="mtwhat">'+esc(w.what||'')+'</span>'
+          +(dueLab?'<span class="mtdue'+(overdue?' over':'')+'">⏰ '+dueLab+'</span>':'')
+          +(w.cmd?'<span class="mtcmd">▸ '+esc(w.cmd)+'</span>':'')
+          +'</span></label>';
+      }).join('');
+    }
+    fetch('watch.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;})
+      .then(function(j){render(j&&j.items);})
+      .catch(function(){document.getElementById('mtList').innerHTML='<div class="mtempty">불러오기 실패</div>';});
+
+    /* 🧹 직접 처리할 묶음 — batch.json 중 담당이 사장님/사용자인 미완료 배치.
+       진실원은 batch.json 하나다(새 상태파일을 만들지 않는다).
+       체크가 아니라 '완료 명령 복사' — 정적 페이지는 데이터를 못 고친다. */
+    window.mtLotCopy=function(bid,code,el){
+      var cmd='python -m studio.batchboard mark --id '+bid+' --code '+code+' --state done --note "완료"';
+      cpCopy(cmd,function(){el.textContent='복사됨 ✓';setTimeout(function(){el.textContent='완료 명령 복사';},1600);},
+        function(){window.prompt('복사하세요',cmd);});
+    };
+    fetch('batch_view.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;})
+      .then(function(j){
+        var B=(j&&j.batches)||{}, lots=[];
+        Object.keys(B).forEach(function(bid){
+          var b=B[bid]; if(b.frozen) return;
+          var who=String(b.owner||'');
+          if(who.indexOf('사장님')<0 && who.indexOf('사용자')<0) return;
+          var its=b.items||[];
+          var left=its.filter(function(x){return x.state!=='done'&&x.state!=='skip';});
+          if(!left.length) return;
+          lots.push({id:bid,title:b.title||'',left:left,total:its.length});
+        });
+        if(!lots.length) return;
+        var totL=0,totA=0;
+        lots.forEach(function(L){totL+=L.left.length;totA+=L.total;});
+        document.getElementById('mtLotWrap').style.display='';
+        document.getElementById('mtLotPct').textContent=
+          '남은 '+totL+' / '+totA+' ('+Math.round(100*(totA-totL)/(totA||1))+'% 완료)';
+        document.getElementById('mtLotList').innerHTML=lots.map(function(L){
+          var pct=Math.round(100*(L.total-L.left.length)/(L.total||1));
+          var rows=L.left.slice(0,5).map(function(x){
+            var note=esc(String(x.note||''));
+            var url=(String(x.note||'').match(/https?:\/\/\S+/)||[''])[0];
+            return '<div class="mtrow" style="cursor:default">'
+              +'<span class="mtbody">'
+              +'<span class="mtwhat"><b>'+esc(x.code||'')+'</b> '+esc(String(x.title||'').slice(0,52))+'</span>'
+              +(url?'<a class="mtcmd" href="'+esc(url)+'" target="_blank" rel="noopener">▸ '+esc(url)+'</a>':
+                    (note?'<span class="mtcmd">'+note.slice(0,110)+'</span>':''))
+              +'<span class="mtdue" style="cursor:pointer;color:#7ee0c9" '
+              +'onclick="mtLotCopy(\''+esc(L.id)+'\',\''+esc(x.code||'')+'\',this)">완료 명령 복사</span>'
+              +'</span></div>';
+          }).join('');
+          return '<div style="margin:0 0 16px">'
+            +'<div style="font-size:13.5px;font-weight:700;margin:0 0 6px">'+esc(L.title)
+            +' <span style="opacity:.6;font-weight:400">— 남은 '+L.left.length+' / '+L.total+'</span></div>'
+            +'<div style="height:8px;background:#232c44;border-radius:6px;overflow:hidden;margin:0 0 10px">'
+            +'<div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#4D9DE0,#3ddc97)"></div></div>'
+            +rows
+            +(L.left.length>5?'<div class="mtnote">… 외 '+(L.left.length-5)+'건 · 전체 목록: '
+              +'<code>python -m studio.batchboard order --id '+esc(L.id)+'</code></div>':'')
+            +'</div>';
+        }).join('');
+      }).catch(function(){});
+
+    /* 🗓️ 오늘 진행 계획 — batch.json 의 today<MMDD>. 진행바 + 담당별 색.
+       체크박스가 아니라 '완료 명령 복사' 다. 정적 페이지는 데이터를 못 고치므로,
+       고칠 수 있는 곳(터미널)으로 넘겨준다. */
+    var OWN={'[사장님]':['🙋 사장님','#3ddc97'],'[이과장]':['이과장','#4D9DE0'],
+             '[인스타':['인스타 세션','#e08b1e'],'[관제탑]':['관제탑','#9b8cf5']};
+    function ownerOf(t){for(var k in OWN){if((t||'').indexOf(k)===0)return OWN[k];}return ['기타','#7b8aa8'];}
+    var CIRC='⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮';
+    function circ(c){var n=parseInt(c,10);return (n>=0&&n<CIRC.length)?CIRC[n]:c;}
+    window.mtCopyDone=function(bid,code,el){
+      var cmd='python -m studio.batchboard mark --id '+bid+' --code '+code+' --state done --note "<실측>"';
+      cpCopy(cmd,function(){
+        el.dataset.msg='📋 복사됨 — 터미널에 붙여넣기';
+      },function(){ window.prompt('아래를 복사해 터미널에 붙여넣으세요', cmd); });
+      var b=el.querySelector('.mtpmsg'); if(b){b.textContent='📋 복사됨 — 터미널에 붙여넣고 새로고침';}
+    };
+    var td=new Date(), bid='today'+String(td.getMonth()+1).padStart(2,'0')+String(td.getDate()).padStart(2,'0');
+    fetch('batch_view.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;}).then(function(j){
+      var b=j&&j.batches&&j.batches[bid]; if(!b||!b.items||!b.items.length) return;
+      var its=b.items, done=its.filter(function(x){return x.state==='done'||x.state==='skip';}).length;
+      var pct=Math.round(100*done/its.length);
+      document.getElementById('mtPlanWrap').style.display='';
+      document.getElementById('mtPlanPct').textContent=done+' / '+its.length+' ('+pct+'%)';
+      document.getElementById('mtPlanBar').style.width=pct+'%';
+      var open=its.filter(function(x){return x.state!=='done'&&x.state!=='skip';});
+      var fin =its.filter(function(x){return x.state==='done'||x.state==='skip';});
+      document.getElementById('mtLeftN').textContent='('+open.length+')';
+      document.getElementById('mtDoneN').textContent='('+fin.length+')';
+      // 담당별 배지 — 누구에게 몇 건 남았는지 한 줄로
+      var cnt={};
+      open.forEach(function(x){var o=ownerOf(x.title);cnt[o[0]]=(cnt[o[0]]||0)+1;});
+      document.getElementById('mtPlanBadges').innerHTML=Object.keys(cnt).map(function(k){
+        var col=(Object.keys(OWN).map(function(z){return OWN[z];}).filter(function(v){return v[0]===k;})[0]||['','#7b8aa8'])[1];
+        return '<span style="display:inline-block;margin:0 6px 0 0;font-size:12px;font-weight:700;color:'+col
+          +';border:1px solid '+col+'55;background:'+col+'12;border-radius:20px;padding:2px 10px">'+esc(k)+' '+cnt[k]+'</span>';
+      }).join('')||'<span style="opacity:.5;font-size:12px">남은 일 없음 🎉</span>';
+      // 좌: 담당별로 묶어 — 사장님이 맨 위(내 것부터 보인다)
+      var ORD=['🙋 사장님','이과장','인스타 세션','관제탑','기타'], html='';
+      ORD.forEach(function(name){
+        var g=open.filter(function(x){return ownerOf(x.title)[0]===name;});
+        if(!g.length) return;
+        var col=ownerOf(g[0].title)[1];
+        html+='<div class="mtown" style="color:'+col+'">'+esc(name)+' · '+g.length+'</div>';
+        html+=g.map(function(x){
+          var ico=x.state==='doing'?'🔄':(x.state==='blocked'?'🚫':'⬜');
+          var t=esc(String(x.title||'').split(']').slice(1).join(']').trim()||x.title||'');
+          return '<div class="mtrow" style="border-left:3px solid '+col+';padding:7px 10px;margin:0 0 5px;'
+            +'border-radius:8px;background:#16203a;'+(x.state==='blocked'?'opacity:.55;':'cursor:pointer;')+'" '
+            +(x.state==='blocked'?'':'onclick="mtCopyDone(\'' + bid + '\',\'' + esc(x.code) + '\',this)"')+'>'
+            +'<span style="margin-right:5px">'+ico+'</span><b>'+circ(x.code)+'</b> '+t
+            +(x.note?'<div style="font-size:11.5px;opacity:.55;margin-top:3px;line-height:1.45">'+esc(String(x.note).slice(0,120))+'</div>':'')
+            +'<div class="mtpmsg" style="font-size:12px;color:#3ddc97;margin-top:3px"></div></div>';
+        }).join('');
+      });
+      document.getElementById('mtPlanList').innerHTML=html||'<div class="mtempty">🎉 남은 일 없음</div>';
+      // 우: 완료 — 무엇을 얻었나(note)가 핵심
+      document.getElementById('mtPlanDone').innerHTML=fin.map(function(x){
+        var o=ownerOf(x.title), sk=x.state==='skip';
+        var t=esc(String(x.title||'').split(']').slice(1).join(']').trim()||x.title||'');
+        return '<div style="border-left:3px solid '+(sk?'#7b8aa8':'#3ddc97')+';padding:7px 10px;margin:0 0 5px;'
+          +'border-radius:8px;background:#141d33;opacity:.9">'
+          +'<span style="margin-right:5px">'+(sk?'⏭️':'✅')+'</span><b>'+circ(x.code)+'</b> '
+          +'<span style="text-decoration:line-through;opacity:.65">'+t+'</span>'
+          +'<span style="font-size:11px;color:'+o[1]+';margin-left:6px">'+esc(o[0])+'</span>'
+          +(x.note?'<div style="font-size:11.5px;opacity:.6;margin-top:3px;line-height:1.45">'+esc(String(x.note).slice(0,140))+'</div>':'')
+          +'</div>';
+      }).join('')||'<div class="mtempty">아직 지운 것이 없습니다</div>';
+    }).catch(function(){});
+  })();
+
+  /* ---------- 🗺️ 네비게이터 (LIFEINFO_메커니즘_플로우차트.md 의 화면 구현) ---------- */
+  function goTab(t){var b=document.querySelector('nav button[data-t="'+t+'"]');if(b)b.click();}
+
+  /* 🚨 크롤 경고띠 — '구글이 우리 글을 가져가고 있는가'를 첫 화면에서 바로 보이게.
+     색인 여부보다 앞선 질문이다: 못 가져가면 발행도 보강도 색인요청도 전부 헛돈다.
+     정상이면 아무것도 그리지 않는다 — 늘 떠 있는 경고는 곧 벽지가 된다. */
+  (function(){
+    /* 🔴 REDIRECT_ERROR 는 뺐다 (2026-08-04). 블로거가 모바일 요청을 ?m=1 로 302 보내서
+       생기는 표시 오류이고 저절로 왔다 간다(Blogger 커뮤니티 Product Expert 답변,
+       support.google.com/blogger/thread/377434077). 이걸로 띠를 띄우면 거의 매일 붉고,
+       그러면 진짜 이상이 났을 때 아무도 안 본다. */
+    var FAIL={SERVER_ERROR:1,NOT_FOUND:1,ACCESS_DENIED:1,ACCESS_FORBIDDEN:1,
+      BLOCKED_ROBOTS_TXT:1,BLOCKED_4XX:1,INTERNAL_CRAWL_ERROR:1,INVALID_URL:1,SOFT_404:1};
+    fetch('index_status.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;})
+    .then(function(j){
+      if(!j||!j.posts) return;
+      var rows=[];
+      for(var c in j.posts){
+        var v=j.posts[c], lc=(v.lastCrawl||'').slice(0,10);
+        if(lc) rows.push({code:c, crawl:lc, fetch:v.fetch||''});
+      }
+      rows.sort(function(a,b){return a.crawl<b.crawl?1:(a.crawl>b.crawl?-1:0);});
+      var recent=rows.slice(0,12), fail=0, last='';
+      recent.forEach(function(r){ if(FAIL[r.fetch]){fail++; if(!last)last=r.crawl;} });
+      if(!fail) return;                       // 정상이면 조용히 아무것도 안 한다
+      var el=document.getElementById('crawlAlert');
+      el.innerHTML='<div style="background:#3a1f1f;border-bottom:1px solid #7a3a3a;color:#ffb3b3;'
+        +'padding:10px 16px;font-size:13.5px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">'
+        +'<b>🔴 구글이 우리 글을 가져가지 못하고 있다</b>'
+        +'<span style="color:#e59a9a">최근 크롤 '+recent.length+'편 중 실패 '+fail+'편 · 마지막 실패 '+last+'</span>'
+        +'<span style="color:#e59a9a">이 상태에서는 발행·보강·색인요청이 전부 헛돈다</span>'
+        +'<button id="caGo" style="margin-left:auto;background:#7a3a3a;border:1px solid #a05555;'
+        +'color:#ffe0e0;border-radius:7px;padding:5px 12px;cursor:pointer;font-size:12.5px">색인관리에서 보기 →</button>'
+        +'</div>';
+      document.getElementById('caGo').addEventListener('click',function(){ goTab('gsc'); });
+    }).catch(function(){});
+  })();
+  function goDispatch(fn){goTab('dispatch');if(fn)setTimeout(function(){try{fn();}catch(e){}},80);}
+
+  /* 📊 디스패치 상단 KPI — 2026-08-13 사용자 지시: 다른 그룹(운영관리)과 같은
+     대시보드 형식으로. 오늘 페이스·발행대기·미결을 숫자로 먼저 보여준다. */
+  (function(){
+    var el=document.getElementById('dspKpi'); if(!el) return;
+    Promise.all([
+      fetch('pace.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+      fetch('queue.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+      fetch('pending.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
+    ]).then(function(res){
+      var pace=res[0]||{}, queue=res[1]||{}, pend=res[2]||{};
+      var today=pace.count||0, hard=pace.hard||2;
+      var qn=(queue.items||[]).length;
+      var pc=pend.counts||{};
+      el.innerHTML=
+        '<div class="kpi'+(today>=hard?' bad':today>0?' warn':' ok')+'"><div class="kv">'+today+' <small style="font-size:13px;color:#9fb0d0">/ '+hard+'</small></div><div class="kl">오늘 발행</div></div>'
+        +'<div class="kpi'+(qn>0?' warn':' ok')+'"><div class="kv">'+qn+'</div><div class="kl">발행 대기</div></div>'
+        +'<div class="kpi'+((pc.index_pending||0)>0?' warn':' ok')+'"><div class="kv">'+(pc.index_pending||0)+'</div><div class="kl">색인 대기</div></div>'
+        +'<div class="kpi ok"><div class="kv">'+(pc.total||0)+'</div><div class="kl">전체 발행글</div></div>';
+    }).catch(function(){});
+  })();
+  // 일일 운영 루프 (클릭 → 해당 도구)
+  var FLOW=[
+    {t:'📰 글감 발굴',d:'구글뉴스 트렌드에서 오늘 쓸 주제 고르기',go:function(){goTab('trends');}},
+    {t:'✍️ 글 작성',d:'주제 입력 → 제목공식·내부링크·검증 포함 초안 프롬프트',go:function(){goTab('dispatch');}},
+    {t:'🎨 자산 생성',d:'썸네일·버튼·영상 (PC: studio 파이프라인 / 현황은 모니터링)',go:function(){goTab('dashboard');}},
+    {t:'🗂️ DB·배포',d:'lifeinfo_db.txt 레코드 추가 → update_trends.bat / deploy.bat',go:function(){goDispatch(function(){copyRoutine();});}},
+    {t:'📝 발행',d:'publish-post로 Blogger 초안 생성 → 미리보기 후 발행',go:function(){goDispatch(function(){dispatchPublish();});}},
+    {t:'🔁 OSMU 확산',d:'네이버·쓰레드·지식인으로 재가공',go:function(){goTab('osmu');}},
+    {t:'🔍 색인 점검',d:'색인관리 탭 — 상태 확인 + ?m=1 색인요청 + 로그',go:function(){goTab('gsc');}},
+    {t:'🔧 배치보드',d:'여러 편을 도는 긴 작업의 진척·현재 단계·최근 활동 (studio/batchboard.py)',go:function(){goTab('batch');}},
+    {t:'📡 모니터링',d:'발행·품질·성과·채널 현황 + 연계 도구',go:function(){goTab('dashboard');}},
+    {t:'🛡️ 댓글·대응',d:'부정·오류 댓글 검증 → 출처 단 답변 초안 → Gmail',go:function(){goDispatch(function(){dispatchComments();});}}
+  ];
+  // 에이전트 레지스트리 (목표·상태)
+  var AGENTS=[
+    {ic:'📰',name:'트렌드 글감',st:'live',gl:'매일 이슈 기반 글감 공급',meta:'글감 탭 · studio trends',go:function(){goTab('trends');}},
+    {ic:'✍️',name:'글 작성·글감추천',st:'live',gl:'고단가 글 초안(제목공식·내부링크·검증)',meta:'디스패치 ①②',go:function(){goTab('dispatch');}},
+    {ic:'📝',name:'발행(초안 자동)',st:'live',gl:'publish-post로 Blogger 초안 생성(기본 초안·미리보기 후 발행)',meta:'디스패치 📝 · studio blogger publish-post',go:function(){goDispatch(function(){dispatchPublish();});}},
+    {ic:'🎨',name:'자산 스튜디오',st:'live',gl:'썸네일·버튼·영상·로고를 코드로 생성',meta:'PC: studio.pipeline',go:function(){goTab('dashboard');}},
+    {ic:'🔁',name:'OSMU 확산',st:'live',gl:'구글 글을 네이버·쓰레드용으로 재가공',meta:'OSMU 탭',go:function(){goTab('osmu');}},
+    {ic:'🟢',name:'네이버 발행',st:'live',gl:'API 종료 → 반자동 패키지 + 브라우저 자동화로 게시',meta:'디스패치 🟢 · studio naver-draft',go:function(){goTab('dispatch');}},
+    {ic:'❓',name:'지식인 답변',st:'live',gl:'도움 우선 답변 + 자연스러운 글 링크',meta:'지식인 탭',go:function(){goTab('jisikin');}},
+    {ic:'🔗',name:'연계 도구',st:'live',gl:'관련글 내부링크+채널 교차링크로 체류↑',meta:'모니터링 → 연계도구',go:function(){goTab('dashboard');}},
+    {ic:'📡',name:'모니터링',st:'live',gl:'발행·품질·자산·성과·채널 한눈에',meta:'모니터링 탭',go:function(){goTab('dashboard');}},
+    {ic:'🛡️',name:'댓글 대응',st:'live',gl:'부정·오류 댓글 정밀검증→출처 단 초안',meta:'디스패치 🛡️ → Gmail',go:function(){goDispatch(function(){dispatchComments();});}},
+    {ic:'🔍',name:'색인 점검',st:'live',gl:'색인상태 확인 + ?m=1 색인요청(클린 URL은 302로 불가) + 요청 로그',meta:'색인관리 탭 · searchconsole.py inspect · gsc_log',go:function(){goTab('gsc');}},
+    {ic:'🔎',name:'검색·분류',st:'live',gl:'발행 글 탐색(검색/카테고리 트리)',meta:'검색·분류 탭',go:function(){goTab('search');}},
+    {ic:'💰',name:'애드센스 수익·승인',st:'live',gl:'수익·승인상태 자동조회(로컬 전용) + 매일 승인 자동확인',meta:'PC: adsense.py status/fetch · 작업스케줄러 매일 9시(adsense_watch)',go:function(){window.open('https://adsense.google.com/adsense/u/0/pub-3606922238918518/home','_blank','noopener');}},
+    {ic:'✏️',name:'수기 기록',st:'man',gl:'채널 지표·OSMU 추적·주간 KPI 누적',meta:'모니터링 내 카드(이 기기 저장)',go:function(){goTab('dashboard');}}
+  ];
+  var BLOCKED=[];  // 자격증명 대기 트랙 없음(애드센스 연결 완료, 네이버는 반자동+브라우저)
+  function renderNav(){
+    // 2026-08-13: 운영관리 탭과 같은 KPI 카드로 에이전트 현황을 먼저 보여준다.
+    var nk=document.getElementById('navKpi');
+    if(nk){
+      var liveN=AGENTS.filter(function(a){return a.st==='live';}).length;
+      var manN=AGENTS.filter(function(a){return a.st==='man';}).length;
+      nk.innerHTML=
+        '<div class="kpi ok"><div class="kv">'+liveN+'</div><div class="kl">🟢 LIVE 에이전트</div></div>'
+        +'<div class="kpi'+(manN?' warn':' ok')+'"><div class="kv">'+manN+'</div><div class="kl">✏️ 수기 기록</div></div>'
+        +'<div class="kpi'+(BLOCKED.length?' bad':' ok')+'"><div class="kv">'+BLOCKED.length+'</div><div class="kl">⏳ 자격증명 대기</div></div>'
+        +'<div class="kpi ok"><div class="kv">'+FLOW.length+'</div><div class="kl">🔄 운영 루프 단계</div></div>';
+    }
+    var f=document.getElementById('flowBox');if(!f||f.dataset.done)return;f.dataset.done='1';
+    FLOW.forEach(function(s,i){
+      var d=document.createElement('div');d.className='fstep';
+      d.innerHTML='<span class="fn">'+(i+1)+'</span><span class="fb"><span class="ft">'+s.t+'</span><span class="fd">'+s.d+'</span></span><span class="fgo">›</span>';
+      d.onclick=s.go;f.appendChild(d);
+      if(i<FLOW.length-1){var a=document.createElement('div');a.className='farrow';a.textContent='↓';f.appendChild(a);}
+    });
+    var lp=document.createElement('div');lp.className='farrow';lp.innerHTML='↺ 다시 글감으로';f.appendChild(lp);
+    var ab=document.getElementById('agentBox');
+    AGENTS.forEach(function(a){
+      var stTxt=a.st==='live'?'LIVE':(a.st==='man'?'수기':'설계만');
+      var c=document.createElement('div');c.className='acard'+(a.st==='man'?' man':'');
+      c.innerHTML='<h4>'+a.ic+' '+a.name+'<span class="st '+a.st+'">'+stTxt+'</span></h4>'+
+        '<p class="gl">'+a.gl+'</p><p class="meta">▸ '+a.meta+'</p>';
+      c.onclick=a.go;ab.appendChild(c);
+    });
+    var bb=document.getElementById('blockBox');
+    if(!BLOCKED.length){
+      var ok=document.createElement('div');ok.className='acard';ok.style.cursor='default';
+      ok.innerHTML='<h4>✅ 대기 중인 자격증명 없음<span class="st live">완료</span></h4>'+
+        '<p class="gl">모든 트랙 연결됨 — 애드센스 자동조회 연결(승인 검토중), 네이버는 반자동+브라우저로 운영.</p>';
+      bb.appendChild(ok);
+    }
+    BLOCKED.forEach(function(a){
+      var c=document.createElement('div');c.className='acard blk';
+      c.innerHTML='<h4>'+a.ic+' '+a.name+'<span class="st plan">설계만</span></h4>'+
+        '<p class="gl">'+a.gl+'</p><p class="blkwhy">⏳ '+a.why+'</p>';
+      bb.appendChild(c);
+    });
+  }
+  renderNav();
+
+  var CAT_URL="https://lifeinfo8975.blogspot.com/p/blog-page_15.html";
+  function buildPrompt(kind){
+    var topic=(document.getElementById('topic').value||'(주제 입력)').trim();
+    if(kind==='post'){
+      return "당신은 한국 수익형 블로그 '생활정보 모음'의 작가입니다. 아래 주제로 블로그 글을 써주세요.\n\n"+
+      "주제: "+topic+"\n타겟: 40~60대\n\n요구사항:\n"+
+      "1) 제목은 [메인 키워드]+[연관 검색어]+[숫자/총정리] 공식으로.\n"+
+      "2) 도입부 2~3문장(검색 의도 자극) + 소제목 4개 + 각 소제목 본문.\n"+
+      "3) 지원금·세금·대출·연금이면 자격/금액/신청기간/방법을 정확히, '발행 전 공식 사이트에서 최신 확인' 안내 포함.\n"+
+      "4) 체류시간↑ 위한 내부 연계: 카테고리 페이지("+CAT_URL+")에서 같은 분야 관련글 2~3개를 골라 본문 중간(자연스러운 맥락)과 끝 '함께 보면 좋은 글'에 내부링크+버튼으로 연결(앵커텍스트는 관련글 제목).\n"+
+      "5) 🔴 수치는 1차 출처(.go.kr 보도자료·법령·고시)로만. 못 찾으면 그 항목을 빼라 — 뉴스·블로그 2차 출처로 대체 금지. 인용할 땐 출처와 기준연도를 함께 적는다.\n"+
+      "6) 🔴 원본가치(V0): 계산예시·판단형 비교·탈락/거절 사유·함정 중 1개 이상을 실질로 넣는다. 공식 안내 재정리만이면 발행 보류다.\n"+
+      "7) 독자가 먼저 묻는 것은 '얼마인가·언제까지인가·나는 되는가' 다. 그 답이 첫 화면에 보여야 한다.\n"+
+      "결과는 블로그스팟 HTML 본문(.lsg 양식: 카테고리 pill+목차+CTA버튼+표+마무리+관련글)으로 바로 붙여넣을 수 있게 정리해줘.\n\n"+
+      "[발행] 🔴 라이브 발행은 **GitHub Actions publish.yml 하나뿐**이다(2026-08-03 확정). 터미널·Desktop 직접 발행은 코드가 막는다 — `publish-post --publish` 를 쓰지 마라.\n"+
+      "순서: 초안을 루트에 `<제목>_글_HTML.txt` 로 저장 → `python -m studio.pubqueue add` 로 큐 적재 → 이부장 V0 검사 → **사장님 발행 승인(⑦ go 도장)** → Actions 실행.\n"+
+      "너는 본문을 주고 발행 절차는 안내만 해라.";
+    }
+    if(kind==='ideas'){
+      return "수익형 블로그 '생활정보 모음'(40~60대 타겟)에 오늘 쓸 고단가 글감 3개를 추천해줘.\n"+
+      "분야: 정부지원금/금융·대출·연금/건강·보험/세금/생활·행정/여행/지역(양산·통도) 맛집 중 골고루, 행동요구형(신청·조회·발급·계산) 위주.\n"+
+      "각 글감마다: 제목(제목 공식 적용) + 왜 지금 좋은지 한 줄 + 핵심 소제목 3개.\n"+
+      "★중복 방지: 이미 발행한 글은 카테고리 페이지("+CAT_URL+")에 정리돼 있으니 그 목록과 겹치지 않는 새 주제로 추천해줘.";
+    }
+    if(kind==='osmu'){
+      return "아래 블로그스팟 글을 네이버와 쓰레드로 재가공해줘.\n\n"+
+      "🔴 네이버 — **요약본 금지**(2026-07-30). 원문의 표·계산예시·주의사항을 실질적으로 다 담아, 그 글만 보고도 따라 할 수 있게. 표는 마크다운 파이프(|)가 아니라 '⭐ 항목 : 값' 불릿으로(네이버는 파이프 표를 렌더링 못 한다).\n"+
+      "🔴 네이버 제목은 블로그스팟 제목을 복사하지 말 것 — [통념 반박]? + [실검색어] + [반전 결론] 형태로. 같은 제목은 중복문서 신호다.\n"+
+      "🔴 쓰레드·인스타 — **블로그스팟 링크와 네이버 링크를 둘 다** 넣는다(2026-09-09). 링크 없는 글은 유입이 끊긴다(실측: 쓰레드→네이버 5%).\n"+
+      "🔴 순서는 발행 → 네이버 → 인스타 → 쓰레드(맨 뒤). 쓰레드는 게시 후 수정이 안 된다.\n\n"+
+      "[여기에 블로그스팟 글 내용과 원본 URL을 붙여넣으세요]\n주제 참고: "+topic;
+    }
+    if(kind==='qa'){
+      return "네이버 지식인 답변 초안을 만들어줘. 질문에 진짜 도움이 되는 답을 먼저 쓰고, 마지막에 내 블로그 글 링크 1개를 자연스럽게(광고처럼 보이지 않게).\n\n[여기에 지식인 질문과 내 블로그 글 제목/URL을 붙여넣으세요]\n주제 참고: "+topic;
+    }
+    return '';
+  }
+  function toast(){var c=document.getElementById('copied');c.style.display='block';setTimeout(function(){c.style.display='none';},2200);}
+  function showOut(txt){var o=document.getElementById('out');o.style.display='block';o.textContent=txt;}
+  function onlyCopy(kind){var p=buildPrompt(kind);cpCopy(p,toast);showOut(p);}
+  function dispatch(kind){
+    var p=buildPrompt(kind);
+    cpCopy(p,function(){toast();});
+    showOut(p);
+    window.open('https://claude.ai/new','_blank','noopener');
+  }
+
+  /* ---------- ⚙️ 운영 루틴 (트렌드 갱신 → 배포) ---------- */
+  var ROUTINE_CMD='cd /d C:\\lifeinfo && python -m studio.pipeline trends && deploy.bat';
+  function copyRoutine(){
+    cpCopy(ROUTINE_CMD,toast);
+    showOut('터미널(cmd)에 붙여넣고 Enter:\n\n'+ROUTINE_CMD);
+  }
+  function dispatchRoutine(){
+    var p="생활정보 모음 운영 루틴을 실행해줘.\n\n"+
+      "1) C:\\lifeinfo 에서 `python -m studio.pipeline trends` 실행 → 구글뉴스 트렌드 글감 갱신.\n"+
+      "2) webapp/trends.txt 의 fetched_at 이 방금 시각으로 갱신됐고 카테고리별 항목이 수집됐는지 확인해 알려줘.\n"+
+      "3) 끝나면 deploy.bat 실행(배포 push)을 안내해줘. push는 내가 직접 한다.";
+    cpCopy(p,toast);
+    showOut('이 프롬프트를 Claude Code(데스크톱 앱)에 붙여넣으세요:\n\n'+p);
+  }
+  /* ---------- 🚀 커밋·배포 (커밋배포.bat) ---------- */
+  var DEPLOY_CMD='cd /d C:\\lifeinfo && 커밋배포.bat';
+  function copyDeploy(){
+    cpCopy(DEPLOY_CMD,toast);
+    showOut('터미널(cmd)에 붙여넣고 Enter:\n\n'+DEPLOY_CMD);
+  }
+  function dispatchDeploy(){
+    var p="생활정보 모음 — 오늘 작업을 커밋·배포해줘.\n\n"+
+      "1) C:\\lifeinfo 소스 변경 전체를 git add -A 후 커밋(메시지=오늘 작업 요약) → origin main 으로 push.\n"+
+      "2) 이어서 deploy.bat 으로 콘솔·썸네일·자산을 배포 저장소(C:\\lifeinfo-deploy)에 복사·커밋·push 하도록 안내.\n"+
+      "3) 변경 없으면 커밋 생략. push에 로그인이 필요하면 알려줘. (가장 빠른 방법은 커밋배포.bat 더블클릭)";
+    cpCopy(p,toast);
+    showOut('이 프롬프트를 Claude Code(데스크톱 앱)에 붙여넣으세요:\n\n'+p);
+  }
+  /* ---------- 🟢 네이버 발행 (API 종료 → 반자동 + 브라우저 자동화) ---------- */
+  var NAVER_DRAFT_CMD='cd /d C:\\lifeinfo && python -m studio.pipeline naver-draft --code <코드> --file osmu/<네이버용_변형본.txt> --open';
+  function copyNaverDraft(){
+    cpCopy(NAVER_DRAFT_CMD,toast);
+    showOut('터미널(cmd)에 붙여넣고 <코드>·<파일>만 바꿔 Enter:\n\n'+NAVER_DRAFT_CMD+
+      '\n\n예) python -m studio.pipeline naver-draft --code D2-03 --file osmu/네이버용_K패스.txt --open');
+  }
+  function dispatchNaver(){
+    var p="생활정보 모음 — 네이버 블로그에 글을 발행해줘. (가드레일: 게시 전 반드시 내 승인)\n\n"+
+      "전제: 네이버 글쓰기 API는 2020년 종료 → 브라우저 자동화로 진행. Chrome에 네이버 로그인 세션 + claude-in-chrome 확장 연결 필요.\n"+
+      "1) 발행할 글 코드를 받으면 PC에서 `python -m studio.pipeline naver-draft --code <코드> --file <네이버용 변형본>` 로 패키지 생성(변형본 없으면 OSMU 변환부터). 구글 원문 그대로 금지(저품질).\n"+
+      "2) 네이버 글쓰기 화면을 열어 제목·본문(변형본) 붙여넣기 + 카테고리 선택 + 이미지 1장(thumbs_naver) 추가.\n"+
+      "3) 게시 전 미리보기를 내게 확인받고, 승인하면 발행.\n"+
+      "4) 발행 후 URL을 `python -m studio.pipeline naver-link --code <코드> --url <URL>` 로 기록 안내.\n\n"+
+      "원칙: 하루 1~2개·사람 속도(비정상탐지 회피), 외부링크는 글당 1개(맨 아래), 모든 게시는 건별 승인.";
+    cpCopy(p,toast);
+    showOut('이 프롬프트를 Claude Code(데스크톱 앱)에 붙여넣으세요:\n\n'+p);
+  }
+  /* ---------- 📝 발행 (Blogger API 초안 생성 — studio/blogger.py publish-post) ---------- */
+  var PUBLISH_CMD='cd /d C:\\lifeinfo && python studio/blogger.py publish-post --code <코드> --file posts/<글_HTML.txt> --dry-run';
+  function copyPublish(){
+    cpCopy(PUBLISH_CMD,toast);
+    showOut('터미널(cmd)에 붙여넣고 <코드>·<파일>만 바꿔 Enter (먼저 --dry-run으로 확인):\n\n'+PUBLISH_CMD+
+      '\n\n· 확인되면 --dry-run 빼고 실행 → 초안 생성\n· 라이브 발행은 끝에 --publish 추가(미지정 시 항상 초안)\n예) python studio/blogger.py publish-post --code A2-07 --file posts/풍수해보험_글_HTML.txt');
+  }
+  function dispatchPublish(){
+    var p="생활정보 모음 — 작성한 글을 Blogger 초안으로 올려줘. (가드레일: 기본 초안, 라이브 발행은 내 승인 후 --publish)\n\n"+
+      "1) 완성한 본문 HTML을 `posts/<코드>_글_HTML.txt`(예: posts/풍수해보험_글_HTML.txt)로 저장.\n"+
+      "2) python studio/blogger.py publish-post --code <코드> --file <그 파일> --dry-run 으로 제목·라벨·본문길이 확인.\n"+
+      "3) 이상 없으면 --dry-run 빼고 실행 → Blogger 초안 생성(제목·라벨은 DB 코드에서 자동).\n"+
+      "4) 생성된 편집/미리보기 URL을 내게 주고, 미리보기 렌더(빈 글 아님) 확인 후 내가 '게시'를 누른다(승인 시 --publish).\n"+
+      "5) 이어서 DB 레코드 추가 → validate_db → deploy(6~8단계)로 콘솔·카테고리까지 반영.\n\n"+
+      "원칙: 기본 초안 유지(무인 라이브 게시 금지), 외부 행동은 건별 승인.";
+    cpCopy(p,toast);
+    showOut('이 프롬프트를 Claude Code(데스크톱 앱)에 붙여넣으세요:\n\n'+p);
+  }
+  function dispatchComments(){
+    var p="생활정보 모음 블로그 댓글을 점검·대응해줘. (가드레일: 게시 전 반드시 내 승인)\n\n"+
+      "1) 최근 댓글 수집: Blogger 댓글 피드(lifeinfo8975.blogspot.com/feeds/comments/default?alt=json)로 신규 댓글 읽기. (네이버는 Chrome 확장 연결돼 있으면 관리화면에서 읽기)\n"+
+      "2) 분류: 각 댓글을 [호평/질문/부정견해/사실오류/악성·스팸]으로 라벨. 부정견해·사실오류만 대응 대상.\n"+
+      "3) 정밀검증: 대상 댓글 주장을 웹·유튜브로 조사(WebSearch/WebFetch/deep-research)해 사실/부분사실/오류 판정 + 1차 출처(.go.kr 등)·기준일 첨부.\n"+
+      "4) 산출: 댓글별 검증 리포트 + 답변 초안 2종(공손·보완형 / 팩트·간결형, 싸우지 않는 톤, 출처 1개 자연 삽입).\n"+
+      "5) 전달: 결과를 [메일 가림] Gmail 초안으로 저장(발송 X). 댓글 게시·삭제는 내가 승인한 것만 브라우저로 진행.\n\n"+
+      "원칙: 검증 안 된 자동 반박 금지, 정확성 우선(출처 없으면 게시 안 함), 악성·명예훼손성은 반박 대신 삭제/숨김/무대응 제안.";
+    cpCopy(p,toast);
+    showOut('이 프롬프트를 Claude Code(데스크톱 앱)에 붙여넣으세요:\n\n'+p);
+  }
+  /* ---------- 🔍 색인 (서치콘솔 색인 점검·요청 — Claude+Chrome) ---------- */
+  var INDEX_INSPECT_CMD='cd /d C:\\lifeinfo && python studio/searchconsole.py inspect';
+  function copyIndexInspect(){
+    cpCopy(INDEX_INSPECT_CMD,toast);
+    showOut('터미널(cmd)에 붙여넣고 Enter (색인상태 조회 → index_status.json):\n\n'+INDEX_INSPECT_CMD+
+      '\n\n· 최초 1회: python studio/searchconsole.py auth (브라우저 동의, webmasters.readonly)\n'+
+      '· GCP(lifeinfo-adsense)에서 \'Google Search Console API\' 사용설정 필요\n'+
+      '· 조회 후 deploy 하면 모니터링 탭 \'🔍 색인 현황\'에 글별 ✓/✗ 반영\n'+
+      '· 최근 N편만: python studio/searchconsole.py inspect --limit 15');
+  }
+  function dispatchIndex(){
+    var p="생활정보 모음 — 구글 서치콘솔 색인을 점검하고 ?m=1 방식으로 색인 요청을 진행해줘. (검증된 SOP, 2026-07-01)\n\n"+
+      "⚠️ 핵심: 클린 URL은 검사 시 모바일 302(?m=1) 때문에 '리디렉션 오류' → 색인 불가. 색인 요청은 반드시 URL 끝에 ?m=1 붙인 주소로 한다.\n"+
+      "1) python studio/searchconsole.py inspect 로 전체 색인상태 조회(→ index_status.json, deploy 시 콘솔 반영).\n"+
+      "2) 미색인·미요청 글은 콘솔 '🔍 색인관리' 탭에서 [GSC 검사(?m=1)] 버튼으로 ?m=1 주소 복사 → GSC 검사창 붙여넣기 → 실제 URL 테스트 → '색인 생성 요청'. 하루 약 10건 한도.\n"+
+      "3) 요청한 글은 python studio/gsc_log.py add <코드…> 로 로그 누적 → deploy(색인관리 탭 '📋 기록' 자동 완료).\n"+
+      "4) 결과 요약: 색인/전체, 새로 요청한 글, 남은 미요청 글.\n\n"+
+      "원칙: 색인 '요청' 자체는 자동화 불가(브라우저 1클릭), 클린 URL로 요청 금지(302로 실패), 하루 10건 한도 준수, 진행 관리는 색인관리(gsc) 탭 기준.";
+    cpCopy(p,toast);
+    showOut('이 프롬프트를 Claude Code(데스크톱 앱)에 붙여넣으세요:\n\n'+p);
+  }
+
+  /* ---------- 📰 트렌드 글감 (trends.txt = 구글뉴스 RSS 수집물) ---------- */
+  var _trendsLoaded=false;
+  function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function freshLabel(iso){
+    if(!iso)return '';
+    var d=new Date(iso.replace(' ','T')), h=Math.round((Date.now()-d.getTime())/3600000);
+    if(isNaN(h))return '';
+    return '· 기준: '+(h<1?'1시간 이내':(h<24?h+'시간 전':Math.round(h/24)+'일 전'))+(h>=24?' (새로고침 권장)':'');
+  }
+  function trendWrite(title){
+    document.getElementById('topic').value=title;     // 디스패치 주제칸 채움
+    dispatch('post');                                  // 기존 흐름 재사용(프롬프트=내부링크+채널연계 포함)
+  }
+  // 🔎 발행 판단: 원문 확인 → 블로그 적합성·중복·고단가·팩트검증 평가 → 발행 추천/보류/부적합 판정(아직 글은 안 씀)
+  function buildJudgePrompt(title,url){
+    return "당신은 한국 수익형 블로그 '생활정보 모음'(40~60대 타깃)의 편집장입니다. 아래 트렌드 주제를 '우리 블로그로 발행할 가치가 있는지' 먼저 판단해주세요. (이 단계에서는 아직 본문을 쓰지 마세요.)\n\n"+
+    "주제: "+title+"\n"+(url?("원문(구글뉴스): "+url+"\n"):"")+
+    "\n판단 절차:\n"+
+    "1) 원문과 최신 자료를 웹에서 확인해 사실관계·시의성을 파악.\n"+
+    "2) 블로그 DNA 적합성 평가: (a) 행동요구형·정보성·how-to로 바꿀 수 있는가(단순 속보·가십·정치공방·경기결과는 부적합) (b) 40~60대에게 실용적인가 (c) 광고 단가 높은 분야(지원금·금융·건강·세금·여행·구독 등)에 붙는가 (d) 공식 1차 출처로 수치·자격·기준일을 검증할 수 있는가 (e) 이미 발행한 글("+CAT_URL+")과 중복되지 않는가.\n"+
+    "3) 결론을 맨 앞에: 【발행 추천 / 보류 / 부적합】 중 하나 + 3줄 이내 근거.\n"+
+    "4) '발행 추천'이면: 제목 공식([메인 키워드]+[연관 검색어]+[숫자/총정리]) 적용 제목안 1개 + 어떤 정보성 앵글로 바꿀지 + 핵심 소제목 3개.\n\n"+
+    "내가 발행하기로 하면 그때 본문 작성으로 진행해줘. (라이브 발행은 사람이 최종 승인)";
+  }
+  function trendJudge(title,url){
+    document.getElementById('topic').value=title;      // 판단 통과 시 바로 '작성'으로 이어가기 쉽게
+    var p=buildJudgePrompt(title,url);
+    cpCopy(p,toast);
+    showOut(p);
+    window.open('https://claude.ai/new','_blank','noopener');
+  }
+  // 트렌드 항목 공통 액션: 🔗 원문 · 🔎 발행판단 · ✍️ 작성
+  function trendActions(row,title,url){
+    if(url){
+      var a=document.createElement('a'); a.href=url; a.target='_blank'; a.rel='noopener';
+      a.className='btn alt'; a.style.cssText='width:auto;margin:0;padding:7px 9px;font-size:12px;white-space:nowrap;text-decoration:none;display:inline-block'; a.textContent='🔗 원문';
+      row.appendChild(a);
+    }
+    var bj=document.createElement('button'); bj.className='btn go'; bj.style.cssText='width:auto;margin:0;padding:7px 11px;font-size:12px;white-space:nowrap'; bj.textContent='🔎 발행판단';
+    bj.onclick=function(){trendJudge(title,url);};
+    row.appendChild(bj);
+    var bw=document.createElement('button'); bw.className='btn alt'; bw.style.cssText='width:auto;margin:0;padding:7px 9px;font-size:12px;white-space:nowrap'; bw.textContent='✍️ 작성';
+    bw.onclick=function(){trendWrite(title);};
+    row.appendChild(bw);
+  }
+  function loadTrends(){
+    if(_trendsLoaded)return; _trendsLoaded=true;
+    fetch('trends.txt?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+      document.getElementById('trendFresh').textContent=freshLabel(d.fetched_at);
+      // 2026-08-13: 운영관리 탭과 같은 KPI 카드로 요약을 먼저 보여준다.
+      var cats=d.categories||[], hotN=(d.hot||[]).length;
+      var itemN=cats.reduce(function(s,c){return s+((c.items||[]).length);},0);
+      var kEl=document.getElementById('trendKpi');
+      if(kEl) kEl.innerHTML=
+        '<div class="kpi'+(hotN?' warn':' ok')+'"><div class="kv">'+hotN+'</div><div class="kl">🔥 핫이슈</div></div>'
+        +'<div class="kpi ok"><div class="kv">'+itemN+'</div><div class="kl">전체 후보</div></div>'
+        +'<div class="kpi ok"><div class="kv">'+cats.length+'</div><div class="kl">카테고리</div></div>';
+      var box=document.getElementById('trendBox'); box.innerHTML='';
+      // 🔥 핫이슈
+      if(d.hot&&d.hot.length){
+        var hc=document.createElement('div'); hc.className='card';
+        hc.innerHTML='<h3>🔥 지금 가장 많이 다뤄지는 이슈</h3>';
+        d.hot.forEach(function(h){
+          var row=document.createElement('div'); row.style.cssText='display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin:8px 0;font-size:13px';
+          row.innerHTML='<span style="flex:1;min-width:180px;color:#cdd8ee"><b style="color:#ffd166">#'+esc(h.keyword)+'</b> '+esc(h.title)+' <span style="color:#9fb0d0">· '+esc(h.cat)+'</span></span>';
+          trendActions(row,h.title,h.url); hc.appendChild(row);
+        });
+        box.appendChild(hc);
+      }
+      // 카테고리별
+      d.categories.forEach(function(c){
+        var card=document.createElement('div'); card.className='card';
+        var head='<h3>'+esc(c.label)+'</h3>';
+        if(!c.fetchable){
+          card.innerHTML=head+'<p class="note" style="margin:0">개인화 항목이라 자동 수집이 안 됩니다. 구글뉴스 앱/웹에서 직접 확인하세요.</p>';
+          box.appendChild(card); return;
+        }
+        if(c.angle)head+='<p style="margin:0 0 8px;color:#7fc1ff;font-size:12px">💡 블로그 각도: '+esc(c.angle)+'</p>';
+        card.innerHTML=head;
+        if(!c.items||!c.items.length){
+          card.innerHTML+='<p class="note" style="margin:0">'+(c.error?'수집 오류':'표시할 항목이 없습니다')+'</p>';
+          box.appendChild(card); return;
+        }
+        c.items.forEach(function(it){
+          var row=document.createElement('div'); row.style.cssText='display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin:7px 0;font-size:13px;border-top:1px solid #22304e;padding-top:7px';
+          row.innerHTML='<span style="flex:1;min-width:180px;color:#e8edf7">'+esc(it.title)+(it.source?' <span style="color:#9fb0d0;font-size:11px">· '+esc(it.source)+'</span>':'')+'</span>';
+          trendActions(row,it.title,it.url); card.appendChild(row);
+        });
+        box.appendChild(card);
+      });
+    }).catch(function(){
+      _trendsLoaded=false;
+      document.getElementById('trendBox').innerHTML='<p class="note">트렌드를 불러올 수 없습니다. PC에서 <b>python -m studio.pipeline trends</b> 실행 후 deploy.bat 하면 채워집니다.</p>';
+    });
+  }
+
+  // 📅 오늘 날짜 + 🔄 데이터 갱신 시각 (2026-10-05 사장님 지시)
+  //    갱신 시각은 결재함 데이터(approval_m.json generated — approvalcount 가 굽는다)와
+  //    하네스 점검(health.json checked_at). 2시간 넘게 안 바뀌면 빨갛게.
+  (function(){
+    var W='일월화수목금토';
+    function pad(n){return (n<10?'0':'')+n;}
+    function today(){
+      var d=new Date();
+      document.getElementById('cpToday').textContent='📅 오늘 '+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())
+        +'('+W[d.getDay()]+') '+pad(d.getHours())+':'+pad(d.getMinutes());
+    }
+    function age(s){ var t=new Date(String(s).replace(' ','T')).getTime(); return isNaN(t)?null:(Date.now()-t)/60000; }
+    function fmt(s){ return String(s||'').replace('T',' ').slice(5,16); }
+    function data(){
+      Promise.all([
+        fetch('approval_m.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).catch(function(){return {};}),
+        fetch('health.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).catch(function(){return {};})
+      ]).then(function(v){
+        var a=v[0].generated, h=v[1].checked_at, el=document.getElementById('cpData');
+        var parts=[], stale=false;
+        if(a){ parts.push('결재 데이터 '+fmt(a)); if(age(a)>120) stale=true; }
+        if(h){ parts.push('하네스 점검 '+fmt(h)); }
+        el.textContent='🔄 '+(parts.length?parts.join(' · '):'데이터 갱신 시각을 못 읽음');
+        el.className=stale?'stale':'';
+        if(stale) el.textContent+=' (2시간 넘게 안 바뀜)';
+      });
+    }
+    today(); data();
+    setInterval(today,30000); setInterval(data,60000);
+  })();
+
+  // 🚨 사장님 몫 새 항목 알림 (2026-10-05 사장님: "조치사항이 발생하면 이를 나에게 알려, 빠른 조치할 수 있도록")
+  //    판정은 결재 서버의 /api/view/approval(누르실 결재) + /api/view/pending(사장님 조치) — CP 화면과 같은 출처.
+  //    30초마다 확인 → 처음 보는 항목이 생기면 ①빨간 띠 ②탭 제목 ③소리 ④윈도 알림(켜신 경우).
+  //    본 항목은 이 브라우저에 기억(localStorage) — 서버가 꺼져 있으면 아무것도 하지 않는다.
+  (function(){
+    var BASES=['http://127.0.0.1:8011','http://localhost:8011'], KEY='cp_seen_boss_ids', TITLE=document.title;
+    var bell=document.getElementById('cpBellBtn'), box=document.getElementById('cpAlert');
+    function seen(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } }
+    function save(a){ try{ localStorage.setItem(KEY, JSON.stringify(a)); }catch(e){} }
+    function bellOn(){ return ('Notification' in window) && Notification.permission==='granted'; }
+    function paintBell(){ if(bellOn()){ bell.classList.add('on'); bell.textContent='🔔 알림 켜짐'; } }
+    bell.onclick=function(){ if(!('Notification' in window)){ bell.textContent='🔕 이 브라우저는 알림 불가'; return; }
+      Notification.requestPermission().then(paintBell); };
+    paintBell();
+    function beep(){ try{ var c=new (window.AudioContext||window.webkitAudioContext)(), o=c.createOscillator(), g=c.createGain();
+      o.frequency.value=880; g.gain.value=0.08; o.connect(g); g.connect(c.destination); o.start(); setTimeout(function(){o.stop();c.close();},350); }catch(e){} }
+    async function get(path){
+      for(var i=0;i<BASES.length;i++){
+        try{ var ac=new AbortController(), to=setTimeout(function(){ac.abort();},2500);
+          var r=await fetch(BASES[i]+path+'?t='+Date.now(),{cache:'no-store',signal:ac.signal}); clearTimeout(to);
+          if(r.ok) return await r.json(); }catch(e){}
+      }
+      return null;
+    }
+    async function tick(){
+      var ap=await get('/api/view/approval'), pe=await get('/api/view/pending');
+      if(!ap || !pe) return;
+      var items={};
+      (ap.items||[]).forEach(function(x){ items[x.id]={what:x.what||x.id, tab:'approval', tag:'결재'}; });
+      (pe.actions||[]).forEach(function(x){ items[x.id]={what:x.what||x.id, tab:'pendosmu', tag:'조치'}; });
+      var ids=Object.keys(items), old=seen();
+      if(old===null){ save(ids); return; }               // 처음 켰을 땐 지금 있는 것을 기준으로 삼는다
+      var fresh=ids.filter(function(i){ return old.indexOf(i)<0; });
+      save(old.filter(function(i){ return ids.indexOf(i)>=0; }).concat(fresh));
+      var pend=JSON.parse(sessionStorage.getItem('cp_alert_pend')||'[]').filter(function(i){ return items[i]; });
+      fresh.forEach(function(i){ if(pend.indexOf(i)<0) pend.push(i); });
+      sessionStorage.setItem('cp_alert_pend', JSON.stringify(pend));
+      if(fresh.length){
+        beep();
+        if(bellOn()){ try{ var n=new Notification('CP · 사장님 몫 새 항목 '+fresh.length+'건',
+          {body:fresh.map(function(i){ return '['+items[i].tag+'] '+String(items[i].what).replace(/<[^>]+>/g,'').slice(0,60); }).join(' / '), tag:'cp-boss', requireInteraction:true});
+          n.onclick=function(){ window.focus(); goTab(items[fresh[0]].tab); n.close(); }; }catch(e){} }
+      }
+      render(pend, items);
+    }
+    function render(pend, items){
+      if(!pend.length){ box.hidden=true; document.title=TITLE; return; }
+      document.title='🔴('+pend.length+') '+TITLE;
+      box.innerHTML='🚨 새로 생긴 사장님 몫 '+pend.length+'건 — '
+        +pend.map(function(i){ var x=items[i]; return '<button type="button" data-tab="'+x.tab+'">['+x.tag+'] '
+          +String(x.what).replace(/<[^>]+>/g,'').replace(/[<>&]/g,'').slice(0,40)+'</button>'; }).join('')
+        +'<button type="button" class="sec" data-ok="1">확인함</button>';
+      box.hidden=false;
+      box.querySelectorAll('button').forEach(function(b){ b.onclick=function(){
+        if(b.dataset.tab) goTab(b.dataset.tab);
+        if(b.dataset.ok){ sessionStorage.setItem('cp_alert_pend','[]'); render([], items); } }; });
+    }
+    tick(); setInterval(tick, 30000);
+  })();
+
+  // 🔑 역할 배지 (2026-09-01 사장님 지시: "누가 뭘 기록했고 … 관리자 권한도 부여해")
+  // 정적 공개본(github.io)에는 studio/approve_server.py 가 없어 fetch 가 실패한다 —
+  // 그래서 기본은 읽기 전용이고, localhost 결재서버가 응답할 때만(=approval.html 과
+  // 같은 판정) 🔑 관리자(사장님) 로 바뀐다. approval.html 의 findServer() 와 같은
+  // 포트 목록·판정 로직을 그대로 따른다(같은 서버를 두 화면이 다르게 판정하면 안 된다).
+  (async function(){
+    var el = document.getElementById('roleBadge');
+    if(!el) return;
+    var ports=[8011,8012,8013];
+    for(var i=0;i<ports.length;i++){
+      try{
+        // 🔴 타임아웃 (2026-09-03) — 휴대폰엔 127.0.0.1 이 없다. 없으면 브라우저
+        //    기본 타임아웃(수십 초)까지 매달린다. approval.html 과 같은 자리다.
+        var _ac=new AbortController(); var _to=setTimeout(function(){_ac.abort();},1200);
+        var r = await fetch('http://127.0.0.1:'+ports[i]+'/api/ping?t='+Date.now(),
+                            {cache:'no-store', signal:_ac.signal});
+        clearTimeout(_to);
+        if(!r.ok) continue;
+        var d = await r.json();
+        if(d && d.ok && d.role==='admin'){
+          el.className='admin'; el.textContent='🔑 관리자(사장님)';
+          return;
+        }
+      }catch(e){}
+    }
+    el.className='ro'; el.textContent='👁 읽기 전용';
+  })();
+</script>
+<script>
+/* 📲 홈 화면에 추가 — 안드로이드 크롬은 beforeinstallprompt 로 설치창을 직접 띄운다.
+   아이폰·앱 안 브라우저(카톡 등)·조건 미충족은 안내문. 폰 폭에서만 보인다(CSS). */
+(function(){
+  try{
+    var btn=document.getElementById('cpInstallBtn'), help=document.getElementById('cpInstallHelp');
+    if(!btn||!help) return;
+    var ua=navigator.userAgent||'';
+    if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true) return;
+    var isIOS=/iPhone|iPad|iPod/.test(ua);
+    var inApp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|; wv\)/i.test(ua);
+    var isAndroid=/Android/i.test(ua);
+    var CHROME='intent://magsori-wq.github.io/lifeinfo-console/index.html#Intent;scheme=https;package=com.android.chrome;end';
+    var deferred=null;
+    function show(){ btn.classList.add('on'); }
+    function fill(){
+      help.textContent='';
+      var p=document.createElement('div'), t;
+      if(inApp&&isAndroid) t='지금은 앱(카톡 등) 안의 간이 브라우저라 홈 화면 추가가 안 됩니다. 아래 버튼으로 크롬을 연 뒤, 크롬에서 「📲 홈 화면에 추가」를 다시 누르세요.';
+      else if(inApp) t='지금은 앱 안의 간이 브라우저입니다. 공유(⋯) 버튼 → 「Safari로 열기」 후 사파리 공유 버튼(□↑) → 「홈 화면에 추가」를 누르세요.';
+      else if(isIOS) t='아이폰은 사파리에서만 됩니다. 아래 공유 버튼(□↑) → 「홈 화면에 추가」를 누르세요. 크롬이면 사파리로 열어 주세요.';
+      else t='크롬 오른쪽 위 ⋮ → 「홈 화면에 추가」 또는 「앱 설치」를 누르세요. 이미 설치했다면 홈 화면의 CP 아이콘으로 여세요. 지우고 다시 추가하면 새 아이콘이 보입니다.';
+      p.textContent=t; help.appendChild(p);
+      if(inApp&&isAndroid){
+        var a=document.createElement('a'); a.href=CHROME; a.id='cpOpenChrome'; a.textContent='🌐 크롬으로 열기';
+        a.style.cssText='display:inline-block;margin-top:8px;padding:10px 16px;border-radius:10px;background:#4d9de0;color:#fff;font-weight:800;text-decoration:none';
+        help.appendChild(a);
+      }
+    }
+    window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; show(); });
+    window.addEventListener('appinstalled',function(){ deferred=null; btn.classList.remove('on'); help.hidden=true; });
+    if(isIOS||inApp){ show(); fill(); help.hidden=false; }          // 앱 안·아이폰은 처음부터 안내를 펼친다
+    else setTimeout(function(){ if(!deferred) show(); },2500);       // 설치 이벤트가 안 오면 크롬 메뉴 안내로 폴백
+    btn.addEventListener('click',function(){
+      if(deferred){
+        var d=deferred; deferred=null;
+        d.prompt();
+        if(d.userChoice&&d.userChoice.then) d.userChoice.then(function(r){ if(r&&r.outcome==='accepted') btn.classList.remove('on'); });
+        return;
+      }
+      if(help.hidden){ fill(); help.hidden=false; } else help.hidden=true;
+    });
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
