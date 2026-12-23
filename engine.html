@@ -957,9 +957,9 @@ function renderLanes(s){
   /* 종류 이름은 approvalcount 의 옛 번호(⑦발행승인)를 열쇠로 쓴다 — 보일 때만 8단계 번호로(12-23, 결재함과 같게) */
   const stepNo=k=>String(k||"").replace("⑦발행승인","⑥발행승인").replace("⑧발행실행","⑦발행실행").replace("③글감승인","②글감승인");
   if(apl)apl.innerHTML=`<div class="lh">🖊 전자결재 — 사장님 차례 ${ap.length}건 <a class="apo" href=${hq("approval.html")}>결재함 열기 ↗</a></div>`+
-    (ap.length?ap.map(x=>`<a class="cp am apr" href=${hq("approval.html#c-"+x.id)}><b>${esc(stepNo(x.kind))} ${esc(x.id)}</b>${esc(x.what||"")}<div class="nt">${x.by?"올린이 "+esc(x.by):""}${x.waited?" · "+esc(x.waited):""} · 결재함에서 열기 →</div></a>`).join("")
+    (ap.length?ap.map(x=>`<a class="cp am apr" href=${hq("approval.html#c-"+x.id)}><b>${esc(x.stage||stepNo(x.kind))} ${esc(x.id)}</b>${esc(x.what||"")}<div class="nt">${x.by?"올린이 "+esc(x.by):""}${x.waited?" · "+esc(x.waited):""} · 결재함에서 열기 →</div></a>`).join("")
       :`<div class="cp ok">결재할 것 없음 — 결재함이 비어 있습니다</div>`)+
-    (apRun.length?`<div class="cp ok">⏳ 승인 끝 · 실행 대기 ${apRun.length}건<div class="nt">${apRun.map(x=>esc(x.id)+(x.waited?" ("+esc(x.waited)+")":"")).join(" · ")}</div></div>`:"");
+    (apRun.length?`<div class="cp ok">⏳ 승인 끝 · 실행 대기 ${apRun.length}건<div class="nt">${apRun.map(x=>esc((x.stage?x.stage+" ":"")+x.id)+(x.waited?" ("+esc(x.waited)+")":"")).join(" · ")}</div></div>`:"");
   document.getElementById("drvLane").innerHTML=
     `<div class="lh">🏭 생산자 — 오늘 누가 무엇을 만들었나</div>`+(s.producers||[]).map(p=>`<div class="cp ok"><b>🏭 ${esc(p.who)}</b>${esc(p.made||"")}${(p.codes||[]).length?`<div class="nt">${(p.codes||[]).map(esc).join(" · ")}</div>`:""}</div>`).join("")+
     `<div class="lh">🚗 운전자 — 마디를 움직이는 쪽</div>`+
@@ -1239,7 +1239,7 @@ addEventListener("hashchange",()=>{hashDone="";goHashEng()});setInterval(goHashE
 /* ---------- 화면 낡음 방어(11-20 maint1120phone4) — 사장님 폰이 05:00 전 화면을 그대로 보고 「안 고쳐졌다」 고 오해한 사고 ----------
    ① 「마지막 갱신」 항상 표시 · 3분 넘게 낡으면 노란 띠(10분이면 빨강) ② 탭이 다시 보일 때 즉시 갱신 · 3분 넘게 숨었으면 reload · 페이지 복원(pageshow persisted)이면 reload
    ③ BUILD(bake 가 engine.html 내용 해시를 박는다) ≠ engine_build.txt 면 reload(10분 안 2회까지, 그래도 다르면 캐시 안내 띠) */
-const BUILD="9674c25e8272";let hiddenAt=0,buildStuck="";
+const BUILD="b28f1b7bc742";let hiddenAt=0,buildStuck="";
 const STALE_SEC=180,STALE_RED_SEC=600;
 function pad2(n){return String(n).padStart(2,"0")}
 function freshTick(){

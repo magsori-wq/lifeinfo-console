@@ -513,13 +513,19 @@
   //    → 탭을 열 때 최신을 받는다. 단 **1분 안에 다시 열면 그대로 둔다** —
   //      탭을 오갈 때마다 리로드하면 스크롤·펼침 상태가 날아가고 느려진다.
   var _fload={};
+  // 🔴 주소에 있던 쿼리(?ops=1 — 이부장 결재)는 남긴다. 새로 고침 표시(t=·v=)와 # 뒤만 뗀 주소를 base 로 둔다(12-24)
+  function baseUrl(u){
+    var p=String(u||'').split('#')[0].split('?');
+    var q=(p[1]||'').split('&').filter(function(x){return x&&!/^[tv]=/.test(x);}).join('&');
+    return p[0]+(q?'?'+q:'');
+  }
   function freshFrame(n){
     var f=document.getElementById('f_'+n); if(!f) return;
     var now=Date.now();
     if(_fload[n] && now-_fload[n] < 60000) return;
-    if(!f.dataset.base) f.dataset.base=String(f.getAttribute('src')||f.getAttribute('data-src')||'').split('?')[0];
+    if(!f.dataset.base) f.dataset.base=baseUrl(f.getAttribute('src')||f.getAttribute('data-src'));
     if(!f.dataset.base) return;
-    f.src=f.dataset.base+'?t='+now;
+    f.src=f.dataset.base+(f.dataset.base.indexOf('?')<0?'?':'&')+'v='+now;
     _fload[n]=now;
   }
   function selectTab(b){

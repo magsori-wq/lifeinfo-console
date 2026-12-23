@@ -126,7 +126,8 @@ async function load(){
         j('view_topic.json').then(function(v){return v||j('topicprop.json');}),
         j('view_v0.json').then(function(v){return v||j('v0check.json');}),j('lifeinfo_db.txt'),j('session_state.json'),j('approval_m.json'),
         j('batch_view.json').then(function(v){return v||j('batch.json');}),
-        j('aside_orders.json')]);
+        j('aside_orders.json'),j('flow.json')]);
+  var STG=(a[10]||{}).stages||{};   // 단계 이름은 화면이 적지 않는다 — studio/poststage.label_for 한 곳(12-24)
   var P=a[0]||{},PR=a[1]||{},Q=arr(a[2]),T=arr(a[3]),V=arr(a[4]),DB=a[5]||{posts:[]},SS=a[6]||{};
   var v0={}; V.forEach(function(x){v0[x.code]=x;});
 
@@ -185,7 +186,7 @@ async function load(){
       var v=v0[q.code];
       return '<div class="row"><span class="c">'+esc(q.code)+'</span>'
         +'<span class="t">'+esc(String(q.title||'').slice(0,30))+'</span>'
-        +'<span class="pill '+(q.go?'p-go':'p-no')+'">'+(q.go?'⑥승인':v&&v.verdict==='fail'?'⑤V0 반려':'대기')+'</span>'
+        +'<span class="pill '+(q.go?'p-go':'p-no')+'">'+esc(STG[q.code]||'미확인')+(!q.go&&v&&v.verdict==='pass'?' 대기':'')+'</span>'
         +'<span class="pill '+(v&&v.verdict==='pass'?'p-go':'p-no')+'">'
         +(v?(v.verdict==='pass'?'V0✓':'V0✕'):'V0-')+'</span></div>';}).join('')
     : '<p class="none">발행 대기 없음.</p>';
