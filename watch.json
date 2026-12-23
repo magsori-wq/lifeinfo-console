@@ -63948,9 +63948,11 @@
    "due": "2026-12-23",
    "cmd": "git -C C:/lifeinfo merge-tree --write-tree main maint/1223-reform",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "15:3x H1-61 4채널 확인 뒤 maint/1223-reform 병합 7b0448231·문서 수정안 적용 커밋. 일시중지 브랜치는 검수 불합격으로 미병합, budget 은 다음"
   },
   {
    "id": "verify-budget-1223",
@@ -63995,9 +63997,11 @@
    "cmd": "python -m studio.topicprop table",
    "owner": "claude",
    "kind": "action",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "15:37 E3-15·A2-48 pick, C1-31 drop(근거 미달), B2-37 포함 글감 카드 3건 결재함 등록"
   },
   {
    "id": "xlink-h161",
@@ -64006,9 +64010,11 @@
    "due": "2026-12-23",
    "cmd": "python studio/blogger.py crosslink --code H1-61",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "naver-link",
-   "sid": "7a0489fd"
+   "sid": "7a0489fd",
+   "done_at": "2026-12-23",
+   "result": "crosslink 반영·라이브 확인 — 네이버·인스타·쓰레드 링크 3개 확인(12-23 15:33)"
   },
   {
    "id": "cp-remodel-stage1-1223",
@@ -64031,6 +64037,17 @@
    "owner": "claude",
    "state": "todo",
    "by": "threads-link",
+   "sid": "7a0489fd"
+  },
+  {
+   "id": "gsc-h161-retry-1223",
+   "added": "2026-12-23",
+   "what": "H1-61 색인요청 할당량 초과(12-23 15:4x) — 다시 요청",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.asiderun index --url https://lifeinfo8975.blogspot.com/2026/12/2027-1-7-11-12-23-17.html",
+   "owner": "claude",
+   "state": "todo",
+   "by": "세션:7a0489fd",
    "sid": "7a0489fd"
   }
  ]
