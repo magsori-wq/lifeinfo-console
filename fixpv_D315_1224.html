@@ -1,0 +1,189 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D3-15 수정 미리보기</title></head><body style="max-width:760px;margin:0 auto;padding:12px;overflow-wrap:anywhere"><div style="background:#fff3cd;border:2px solid #d97706;border-radius:10px;padding:12px 16px;margin:0 0 16px;font:15px/1.7 'Malgun Gothic',sans-serif;color:#222"><b>D3-15 수정 미리보기 (라이브에 아직 반영 안 됨)</b><br><b>바뀌는 곳</b><ul style="padding-left:20px;margin:6px 0"><li>유예 날짜: 2026년 11월 30일 → <b>2027년 11월 30일</b></li><li>삭제: 남은 일수 표시(D-21, 21일)</li><li>5절 주의 상자: 「11월 30일 이후는 지금 알 수 없습니다」 → <b>「유예는 면제가 아닙니다」</b></li><li>맨 위에 수정 알림 한 문단 추가, 공식 자료에 2026.11.30 보도자료 링크 추가</li><li>함께 보면 좋은 글의 D3-11 제목 교체 (D3-11 제목을 먼저 고쳐야 맞음)</li><li>제목·검색설명·대표 이미지: 변경 없음</li></ul>근거: <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791329">소방청 보도자료 2026-11-30</a></div>
+<style>
+.lsg{max-width:720px;margin:0 auto;font-size:17px;line-height:1.85;color:#222;word-break:keep-all}
+.lsg .cat{display:inline-block;background:#2EB67D;color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:10px}
+.lsg h2{font-size:23px;margin:34px 0 14px;padding-left:12px;border-left:5px solid #2EB67D;line-height:1.35}
+.lsg h3{font-size:18px;margin:22px 0 10px}
+.lsg p{margin:0 0 14px}
+.lsg ul,.lsg ol{margin:0 0 16px;padding-left:22px}
+.lsg li{margin:6px 0}
+.lsg .toc{background:#f4f7fc;border:1px solid #e0e8f4;border-radius:12px;padding:16px 20px;margin:18px 0 26px}
+.lsg .toc b{display:block;font-size:14px;color:#1b6fc2;margin-bottom:8px}
+.lsg .toc a{display:block;color:#2a4a73;text-decoration:none;padding:4px 0;font-size:15px}
+.lsg .sum{background:#fff8e6;border:1px solid #f0dca8;border-radius:12px;padding:14px 20px;margin:18px 0 22px}
+.lsg .sum b{display:block;font-size:14px;color:#b8860b;margin-bottom:8px}
+.lsg .sum li{margin:6px 0;list-style:none}
+.lsg .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 16px}
+.lsg table{border-collapse:collapse;width:100%;font-size:15px}
+.lsg th,.lsg td{border:1px solid #e2e8f2;padding:10px 12px;text-align:center}
+.lsg th{background:#fbeeea}
+.lsg .tip{background:#eefaf4;border:1px solid #b8ead3;border-radius:12px;padding:14px 18px;margin:16px 0}
+.lsg .tip b{color:#06956a}
+.lsg .end{background:#fff8e6;border:1px solid #ffe2a8;border-radius:12px;padding:16px 20px;margin-top:24px}
+.lsg .gov{background:#eef4fc;border:1px solid #c8ddf3;border-radius:12px;padding:14px 20px;margin-top:22px}
+.lsg .gov b{display:block;font-size:14px;color:#1b6fc2;margin-bottom:8px}
+.lsg .gov a{display:block;color:#1b4f86;text-decoration:none;padding:6px 0;font-size:15px;font-weight:700}
+.lsg .src{background:#eef6ef;border:1px solid #cfe6d2;border-radius:12px;padding:14px 18px;margin-top:22px;font-size:14px;line-height:1.7;color:#33503a}
+.lsg .src b{display:block;font-size:14px;color:#2e7d4f;margin-bottom:6px}
+.lsg .src a{color:#1b6fc2;text-decoration:none;font-weight:600}
+.lsg .rel{background:#f4f7fc;border:1px solid #e0e8f4;border-radius:12px;padding:14px 20px;margin-top:22px}
+.lsg .rel b{display:block;font-size:14px;color:#2EB67D;margin-bottom:8px}
+.lsg .rel a{display:block;color:#2a4a73;text-decoration:none;padding:5px 0;font-size:15px;font-weight:600}
+.lsg .tags{margin-top:18px;font-size:14px;color:#5a6472}
+.lsg .top{display:inline-block;font-size:13px;color:#8a97ab;text-decoration:none;margin:2px 0 6px}
+/* dstyle:v1 D */
+.lsg mark{background:#fff3a3;padding:0 3px;border-radius:3px}
+.lsg .warn{background:#fff3f3;border:1px solid #f6cccc;border-radius:12px;padding:14px 20px;margin:16px 0}
+.lsg .warn b{display:block;color:#c0392b;margin-bottom:6px}
+.lsg .quiet{border-left:3px solid #c7d0d6;padding:10px 16px;margin:16px 0;background:#f7f8f9}
+.lsg .quiet b{display:block;color:#5a6570;margin-bottom:6px;font-size:14px}
+.lsg .badge{display:inline-block;background:#2EB67D;color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:10px;margin-right:6px;vertical-align:middle}
+.lsg .keyline{font-size:18px;font-weight:700;color:#145238;border-left:4px solid #2EB67D;padding:4px 0 4px 12px;margin:14px 0}
+.lsg .bigwrap{background:#e7f7ef;border:2px solid #2EB67D;border-radius:14px;padding:18px 20px;margin:18px 0 22px;text-align:center}
+.lsg .bigwrap .lab{display:block;font-size:14px;color:#1c6b49;font-weight:700;margin-bottom:4px}
+.lsg .bigwrap .num{display:block;font-size:30px;font-weight:800;color:#145238;line-height:1.3}
+.lsg .bigwrap .cap{display:block;font-size:14px;color:#2a6b4e;margin-top:6px;line-height:1.6}
+.lsg .ladder{margin:16px 0;padding:10px 16px;background:#f7f8f9;border-left:3px solid #c7d0d6}
+.lsg .ladder .step{margin:10px 0}
+.lsg .ladder .lab{display:block;font-size:14px;font-weight:700;color:#1c6b49}
+.lsg .ladder .bar{display:block;height:10px;background:#2EB67D;border-radius:5px;margin:4px 0}
+.lsg .ladder .cap{display:block;font-size:14px;color:#2a6b4e;line-height:1.6}
+/* /dstyle:v1 */
+</style>
+<div style="text-align:center;margin:0 0 18px"><img alt="소방시설 외관점검표 세대점검용, 21칸 &#8730; 이렇게 합니다" loading="lazy" src="https://magsori-wq.github.io/lifeinfo-console/thumbs/472_fire_checklist.png" style="max-width:100%;height:auto;border-radius:10px"></div>
+<div class="lsg" id="top">
+<div class="quiet"><b>수정 알림 &#183; 2026년 12월 24일</b>이 글은 처음에 세대점검 과태료 유예가 2026년 11월 30일까지라고 안내했습니다. 그 뒤 소방청이 2026년 11월 30일 보도자료로 유예를 2027년 11월 30일까지 1년 연장해, 날짜와 관련 설명을 고쳤습니다. 유예 중에도 세대점검 의무는 그대로입니다. 출처: <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791329">소방청 보도자료</a></div>
+<span class="cat">생활&#183;행정</span>
+<p>아파트 관리사무소에서 받은 &#12300;소방시설 외관점검표(세대점검용)&#12301;는 <b>점검 항목 21칸마다 &#12300;정상&#183;불량&#183;해당없음&#12301; 중 하나에 &#8730;</b> 하는 한 장짜리 서식입니다. 소방시설 설치 및 관리에 관한 법률 시행규칙 별지 제36호서식(2025년 12월 1일 개정본)과 별표 3 제6호를 <b>2026년 11월 9일 국가법령정보센터에서 직접 열어</b> 칸을 하나씩 옮겼습니다. 서식에는 &#12300;&#8730;표를 합니다&#12301;라는 한 줄 말고 작성 요령이 없어서, 이 글은 어떤 칸이 있는지와 그 칸을 읽는 법에 집중했습니다. <b>제출 기한과 제출 방법은 법령 원문에 없어</b>, 우리 단지 공지를 따라야 합니다. 별표 3 제6호는 세대별 점검방법의 대상을 &#12300;공동주택(아파트등으로 한정한다)&#12301;이라고 적었고, <b>빌라나 단독주택에 같은 점검표를 써야 하는지는 확인하지 못했습니다.</b></p>
+
+<div class="bigwrap"><span class="lab">외관점검표(세대점검용) &#183; 별지 제36호서식 2025.12.1 개정본</span><span class="num">21칸 &#183; 칸마다 &#8730; 1개</span><span class="cap">선택지는 &#12300;정상 &#183; 불량 &#183; 해당없음&#12301; &#183; 과태료 부과 유예는 2027년 11월 30일까지(점검 의무는 그대로)</span></div>
+
+<div class="sum">&#9989; 정리
+<ul>
+<li>점검 항목은 <b>모두 21칸</b>: 소화기 5 &#183; 자동확산소화기 2 &#183; 주거용주방자동소화장치 2 &#183; 스프링클러 1 &#183; 감지기 1 &#183; 가스누설경보기 1 &#183; 완강기 3 &#183; 내림식 사다리 2 &#183; 대피공간 2 &#183; 경량칸막이 2</li>
+<li>칸마다 <b>&#12300;정상 / 불량 / 해당없음&#12301; 중 하나</b>에 &#8730; &#8212; 서식 윗부분에는 대상명&#183;점검자&#183;동호수&#183;점검일&#183;전화번호를 적습니다</li>
+<li>입주민이 직접 점검했다면 결과를 <b>관리자에게 제출</b>하고, 관리자는 세대별 점검현황을 <b>2년간 보관</b>합니다</li>
+<li>세대점검 주기는 <b>2년</b>이고, 점검 안 한 경우의 과태료는 시행령 별표 10 기준 <b>50만 원</b>(부과 유예 2027년 11월 30일까지) &#8212; 입주민과 관리자 중 <b>누구에게 부과되는지는 확인하지 못했습니다</b></li>
+<li>확인 못 한 것 &#8212; 점검표 제출 기한&#183;제출 방법, 설비가 있는지 없는지 판단하는 기준, 새 과태료 부과 기준과 시행 시기</li>
+</ul></div>
+
+<div class="toc"><b>📑 목차</b><a href="#sec1">1. 서식 윗부분 &#8212; 무엇을 적고 누가 &#8730; 하나</a><a href="#sec2">2. 21칸 전부 &#8212; 설비별 점검 내용 표</a><a href="#sec3">3. 정상&#183;불량&#183;해당없음 &#8212; 우리 집이 이렇다면 몇 칸을 보나</a><a href="#sec4">4. 칸에 안 맞거나 빠진 내용은 비고란에</a><a href="#sec5">5. 다 쓴 뒤 &#8212; 제출&#183;보관&#183;과태료 유예</a><a href="#sec6">6. 헷갈리기 쉬운 곳</a></div>
+
+<h2 id="sec1">1. 서식 윗부분 &#8212; 무엇을 적고 누가 &#8730; 하나</h2>
+<p>서식 맨 위에는 &#12300;&#8251; [ ]에는 해당되는 곳에 &#8730;표를 합니다&#12301;라는 안내가 있고, 그 아래에 적는 칸이 다섯 개 있습니다.</p>
+<div class="tw"><table>
+<tr><th>칸</th><th>서식 문구</th></tr>
+<tr><td>대상명</td><td>OO아파트</td></tr>
+<tr><td>점검자</td><td>&#9633; 입주자 &#9633; 소방안전관리자 (인)</td></tr>
+<tr><td>동호수</td><td>동 호</td></tr>
+<tr><td>점검일</td><td>년 월 일</td></tr>
+<tr><td>전화번호</td><td>(빈칸)</td></tr>
+</table></div>
+<p>시행규칙 별표 3 제6호 마목은 입주민이 <mark>점검서식에 따라 스스로 점검하거나, 관리자 또는 관리업자가 대신 점검하게 할 수 있다</mark>고 적었습니다. 그래서 점검자 칸에 입주자와 소방안전관리자 두 가지가 있습니다.</p>
+<a class="top" href="#top">&#9650; 맨 위로</a>
+
+<h2 id="sec2">2. 21칸 전부 &#8212; 설비별 점검 내용 표</h2>
+<p>아래는 별지 제36호서식의 점검 내용 문구를 그대로 옮긴 표입니다. 각 줄 끝에 &#12300;&#9633; 정상 &#9633; 불량 &#9633; 해당없음&#12301;이 붙어 있고, 줄마다 하나에만 &#8730; 합니다.</p>
+<div class="tw"><table>
+<tr><th>설비</th><th>세부</th><th>점검 내용 (서식 원문)</th></tr>
+<tr><td rowspan="10">소화설비</td><td rowspan="5">소화기 (5칸)</td><td>손쉽게 사용할 수 있는 장소에 설치 여부</td></tr>
+<tr><td>용기 변형ㆍ손상ㆍ부식 여부</td></tr>
+<tr><td>안전핀 체결 여부</td></tr>
+<tr><td>지시압력계의 정상 여부</td></tr>
+<tr><td>수동식 분말소화기 내용연수(10년) 적정 여부</td></tr>
+<tr><td rowspan="2">자동확산소화기 (2칸)</td><td>설치상태 및 외형의 변형ㆍ손상ㆍ부식 여부</td></tr>
+<tr><td>지시압력계의 정상 여부</td></tr>
+<tr><td rowspan="2">주거용주방자동소화장치 (2칸)</td><td>소화약제용기 지시압력계의 정상 여부</td></tr>
+<tr><td>수신부의 전원표시등 정상 점등 여부</td></tr>
+<tr><td>스프링클러 (1칸)</td><td>헤드 변형ㆍ손상ㆍ부식 유무</td></tr>
+<tr><td rowspan="2">경보설비</td><td>자동화재탐지설비 (1칸)</td><td>감지기 변형ㆍ손상ㆍ탈락 여부</td></tr>
+<tr><td>가스누설경보기 (1칸)</td><td>전원표시등 정상 점등 여부</td></tr>
+<tr><td rowspan="5">피난설비</td><td rowspan="3">완강기 (3칸)</td><td>피난기구 위치 적정성 여부</td></tr>
+<tr><td>완강기 외형의 변형ㆍ손상ㆍ부식 여부</td></tr>
+<tr><td>설치 여부 및 장애물로 인한 피난 지장 여부</td></tr>
+<tr><td rowspan="2">피난구용 내림식 사다리 (2칸)</td><td>피난기구 위치 표지 및 사용방법 표지 유무</td></tr>
+<tr><td>설치 여부 및 장애물로 인한 피난 지장 여부</td></tr>
+<tr><td rowspan="4">기타설비</td><td rowspan="2">대피공간 (2칸)</td><td>방화문(방화구획)의 적정 여부</td></tr>
+<tr><td>적치물(쌓아놓은 물건)로 인한 피난 장애 여부</td></tr>
+<tr><td rowspan="2">경량칸막이 (2칸)</td><td>정보를 포함한 표지 부착 여부</td></tr>
+<tr><td>적치물(쌓아놓은 물건)로 인한 피난 장애 여부</td></tr>
+</table></div>
+<div class="keyline">5 + 2 + 2 + 1 + 1 + 1 + 3 + 2 + 2 + 2 = 21칸</div>
+<a class="top" href="#top">&#9650; 맨 위로</a>
+
+<h2 id="sec3">3. 정상&#183;불량&#183;해당없음 &#8212; 우리 집이 이렇다면 몇 칸을 보나</h2>
+<p>서식에는 &#12300;소방시설이 있다/없다&#12301;를 나누는 칸이 따로 없고, 모든 줄에 &#12300;해당없음&#12301;이 선택지로 있습니다. 설비가 설치돼 있는지 판단하는 기준은 서식 원문에 없어서, 설치 여부는 우리 단지 관리사무소 안내를 따라야 합니다. 아래는 이해를 돕기 위한 <b>가상 사례</b>입니다.</p>
+<div class="tip"><b>🧮 가상 사례 &#8212; 세대 유형 3가지로 본 &#12300;실제로 &#8730; 할 칸&#12301;</b><br>
+설비가 없는 칸의 합 = 해당없음 칸, 21 &#8722; 해당없음 = 실점검 칸입니다. 칸 수는 서식(소화기 5 &#183; 자동확산소화기 2 &#183; 주방자동소화장치 2 &#183; 스프링클러 1 &#183; 감지기 1 &#183; 가스누설경보기 1 &#183; 완강기 3 &#183; 내림식 사다리 2 &#183; 대피공간 2 &#183; 경량칸막이 2)에서만 가져왔습니다.</div>
+<div class="tw"><table>
+<tr><th>가상 세대</th><th>없는 설비</th><th>해당없음</th><th>실점검</th></tr>
+<tr><td>A 전부 있음</td><td>없음</td><td>0칸</td><td>21칸</td></tr>
+<tr><td>B 완강기&#183;내림식 사다리&#183;스프링클러&#183;자동확산소화기&#183;주방자동소화장치 없음</td><td>3 + 2 + 1 + 2 + 2</td><td>10칸</td><td>11칸 (소화기 5 &#183; 감지기 1 &#183; 가스누설경보기 1 &#183; 대피공간 2 &#183; 경량칸막이 2)</td></tr>
+<tr><td>C 소화기&#183;감지기&#183;가스누설경보기만 있음</td><td>21 &#8722; (5 + 1 + 1)</td><td>14칸</td><td>7칸</td></tr>
+</table></div>
+<p>어느 유형이든 서식은 21칸 모두 선택지 하나에 &#8730; 하도록 만들어져 있어, 설비가 없는 칸에도 &#12300;해당없음&#12301; 칸이 따로 마련돼 있습니다. 위 세 유형은 이해를 돕기 위한 가상 사례이고 실제 세대의 설비는 다를 수 있습니다.</p>
+<p>같은 세대에서 소화기 안전핀이 빠져 있다면 &#12300;안전핀 체결 여부&#12301; 줄은 &#12300;불량&#12301;, 지시압력계가 정상 범위면 &#12300;정상&#12301;으로 각각 &#8730; 합니다. 이것도 가상 사례이며, 불량일 때 어떻게 고치라는 절차는 서식에 적혀 있지 않습니다.</p>
+<a class="top" href="#top">&#9650; 맨 위로</a>
+
+<h2 id="sec4">4. 칸에 안 맞거나 빠진 내용은 비고란에</h2>
+<p>서식 아래쪽 비고에는 이렇게 적혀 있습니다. 비고란에는 <mark>특정소방대상물의 위치ㆍ구조ㆍ용도 및 소방시설의 상황 등이 이 표의 항목대로 기재하기 곤란하거나 이 표에서 누락된 사항</mark>을 적습니다.</p>
+<ul>
+<li>21칸에 없는 설비가 우리 집에 있거나, 항목 문구로는 상태를 설명하기 어려울 때 적는 자리입니다.</li>
+<li>무엇을 적어야 한다는 예시는 서식에 없어서, 적을 내용이 있으면 관리사무소에 한 번 물어보고 쓰는 편이 안전합니다.</li>
+</ul>
+<a class="top" href="#top">&#9650; 맨 위로</a>
+
+<h2 id="sec5">5. 다 쓴 뒤 &#8212; 제출&#183;보관&#183;과태료 유예</h2>
+<div class="ladder">
+<div class="step"><span class="lab">&#9312; 관리자 &#8594; 입주민: 점검표 사전 배부 + 점검 동영상 안내</span><span class="bar" style="width:100%"></span><span class="cap">별표 3 제6호 라목 &#8212; 소방청 또는 한국소방시설관리협회 홈페이지의 세대별 점검 동영상을 시청하도록 안내</span></div>
+<div class="step"><span class="lab">&#9313; 입주민: 직접 점검하거나 관리자&#183;관리업자에게 대행</span><span class="bar" style="width:70%"></span><span class="cap">마목 &#8212; 입주민이 스스로 점검한 경우 결과를 관리자에게 제출</span></div>
+<div class="step"><span class="lab">&#9314; 관리자: 세대별 점검현황을 2년간 보관</span><span class="bar" style="width:45%"></span><span class="cap">아목 &#8212; 입주민 부재 등으로 못 한 세대 현황도 포함해 자체점검이 끝난 날부터 2년</span></div>
+</div>
+<p>점검 주기는 같은 호 가목이 <b>2년 주기로 모든 세대</b>라고 정했습니다. 2026년 11월에 점검했다면 다음 주기는 2028년 11월 무렵이라는 계산이 되지만, <b>주기가 도래하는 시점이 곧 제출 기한은 아닙니다.</b> 제출 기한은 법령 원문에 없기 때문입니다.</p>
+<div class="tw"><table>
+<tr><th>항목</th><th>내용</th><th>근거</th></tr>
+<tr><td>과태료</td><td>세대별 자체점검을 하지 않은 경우 50만 원(부과 대상은 확인 못 함)</td><td>시행령 별표 10(2026.10.2 시행)</td></tr>
+<tr><td>부과 유예</td><td>2027년 11월 30일까지</td><td>소방청 보도자료 2026.11.30</td></tr>
+<tr><td>점검 주기</td><td>2년</td><td>시행규칙 별표 3 제6호 가목</td></tr>
+</table></div>
+<div class="warn"><b>&#9888;&#65039; 유예는 면제가 아닙니다</b>유예 기간에는 점검하지 않은 세대에 과태료를 부과하지 않지만 점검 의무는 그대로입니다. 2027년 12월 이후의 부과 방침은 확인하지 못했습니다. 자세한 날짜와 과태료 감경은 기존 글을 참고하세요.</div>
+<a class="top" href="#top">&#9650; 맨 위로</a>
+
+<h2 id="sec6">6. 헷갈리기 쉬운 곳</h2>
+<ul>
+<li><b>소화기 내용연수 칸</b> &#8212; 서식은 &#12300;수동식 분말소화기 내용연수(10년) 적정 여부&#12301;로 10년을 기준으로 적었습니다. 제조연도를 어디서 확인하는지는 서식에 없습니다.</li>
+<li><b>대피공간&#183;경량칸막이</b> &#8212; 두 설비 모두 &#12300;적치물(쌓아놓은 물건)로 인한 피난 장애 여부&#12301;가 한 줄씩 있습니다. 대피공간이나 경량칸막이 앞에 물건을 쌓아 두었다면 이 두 줄에서 걸립니다.</li>
+<li><b>오래된 서식</b> &#8212; 서식이 2025년 12월 1일에 개정됐고, 종전 서식은 시행 후 6개월간 개정 서식과 함께 쓸 수 있다는 경과조치(부칙 제3조)가 있었습니다. 시행일(2025년 12월 1일)로부터 6개월인 2026년 6월 초가 지났으니 지금은 개정본이 기준입니다. 종전 서식이 몇 칸이었는지는 확인하지 못했습니다.</li>
+<li><b>&#12300;해당없음&#12301;은 대충 &#8730; 하는 칸이 아닙니다</b> &#8212; 설비가 있는데 확인이 귀찮아 해당없음에 &#8730; 하면 점검표의 의미가 없어집니다.</li>
+</ul>
+<a class="top" href="#top">&#9650; 맨 위로</a>
+
+<div class="warn"><b>&#9888;&#65039; 확인하지 못한 것 &#8212; 추측으로 채우지 않았습니다</b>
+<ul>
+<li>빌라&#183;단독주택에 이 점검표를 써야 하는지 &#8212; 별표 3 제6호는 &#12300;공동주택(아파트등으로 한정)&#12301;이라고만 적었습니다</li>
+<li>점검표 제출 기한과 제출 방법(서면&#183;앱&#183;게시) &#8212; 시행규칙 별표 3 제6호와 별지 제36호서식 어디에도 없습니다</li>
+<li>설비가 설치돼 있는지 판단하는 기준 &#8212; 서식 원문에 없습니다</li>
+<li>불량으로 &#8730; 했을 때 처리 절차 &#8212; 서식에 없습니다</li>
+<li>과태료를 입주민과 관리자 중 누구에게 부과하는지 &#8212; 법 제61조 본문을 열어 보지 못했고, 시행령 별표 10은 &#12300;세대별 자체점검을 하지 않은 경우&#12301;만 적었습니다</li>
+<li>새 과태료 부과 기준과 시행 시기, 이행계획서 같은 유예 조건 &#8212; 2026년 11월 30일 보도자료에는 제도를 개선하겠다는 계획만 있고 유예 조건 언급은 없습니다</li>
+</ul></div>
+
+<div class="gov"><b>🏛&#65039; 공식 자료 바로가기</b>
+<a href="https://www.law.go.kr/LSW/lsBylInfoPLinkR.do?lsiSeq=291409&amp;bylNo=0036&amp;bylBrNo=00&amp;bylCls=BE&amp;bylEfYd=20261019">&#9656; 국가법령정보센터 &#8212; 별지 제36호서식 소방시설 외관점검표(세대 점검용)</a>
+<a href="https://www.law.go.kr/LSW/lsBylInfoPLinkR.do?lsiSeq=291409&amp;bylNo=0003&amp;bylBrNo=00&amp;bylCls=BE&amp;bylEfYd=20261019">&#9656; 국가법령정보센터 &#8212; 시행규칙 별표 3(자체점검 시 준수사항)</a>
+<a href="https://www.law.go.kr/LSW/lsBylInfoPLinkR.do?lsiSeq=290451&amp;bylNo=0010&amp;bylBrNo=00&amp;bylCls=BE&amp;bylEfYd=20261002">&#9656; 국가법령정보센터 &#8212; 시행령 별표 10(과태료의 부과기준)</a>
+<a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791329">&#9656; 소방청 보도자료 &#8212; 아파트 세대점검 제도 개선&#183;과태료 유예 2027년 11월까지 연장(2026.11.30)</a>
+<a href="https://www.nfa.go.kr/nfa/news/pressrelease/press/?boardId=bbs_0000000000000010&amp;mode=view&amp;cntId=2801&amp;category=&amp;pageIdx=">&#9656; 소방청 보도자료 &#8212; 공동주택 세대점검 과태료 부과 유예 1년 연장(2025.12.19)</a></div>
+<div class="src"><b>📌 정보 기준&#183;출처</b>점검표 21칸과 비고 문구는 시행규칙 별지 제36호서식(2025년 12월 1일 개정)을, 점검 주기&#183;점검서식 배부&#183;제출&#183;2년 보관은 시행규칙 별표 3 제6호(2026년 10월 19일 시행)를 2026년 11월 9일에 직접 열어 확인했습니다. 과태료 50만 원은 시행령 별표 10(2026년 10월 2일 시행)을 2026년 11월 1일에 열어 확인한 내용이고, 유예 2027년 11월 30일은 소방청 보도자료(2026년 11월 30일)를 2026년 12월 24일에 확인한 내용입니다. 가상 사례의 칸 수는 본 글의 계산입니다.</div>
+<div class="end"><b>&#9989; 마무리</b><p style="margin:6px 0 0">세대점검용 외관점검표는 21칸이고, 칸마다 정상&#183;불량&#183;해당없음 중 하나에 &#8730; 하면 됩니다. 설비가 없는 칸에도 &#12300;해당없음&#12301; 선택지가 마련돼 있으며, 제출 기한과 방법은 법령에 없으니 단지 공지가 기준입니다. 과태료 부과 유예는 2027년 11월 30일까지지만 점검 의무는 그대로이니, 점검표를 받으셨다면 공지부터 확인하세요.</p></div>
+<div class="rel"><b>📎 함께 보면 좋은 글</b>
+<a href="https://lifeinfo8975.blogspot.com/2026/11/11-30-50.html">&#9656; 아파트 세대점검 과태료 유예 2027년 11월 30일까지 &#8212; 점검 의무는 그대로</a>
+<a href="https://lifeinfo8975.blogspot.com/2026/09/2026-10.html">&#9656; 가정용 소화기 내용연수 확인 방법 총정리 (2026 분말소화기 10년&#183;아파트도 해당)</a></div>
+<div class="tags">#소방시설외관점검표 #세대점검용 #아파트소방점검 #외관점검표작성 #세대점검</div>
+<div id="ymyl-disclaimer" style="font-size:13px;color:#666;line-height:1.6;margin-top:18px">&#8251; 이 글은 AI 도구의 도움을 받아 작성한 뒤 글쓴이가 공식 원문과 대조해 확인했습니다. 본 글은 정보 제공용이며 법률 상담이 아닙니다. 점검표 제출 방법과 과태료 부과는 소방청&#183;관할 소방서&#183;관리사무소 안내에 따르니 공식 안내로 확인하세요.</div>
+<div id="post-byline" style="border-top:1px solid #e5e7eb;margin-top:28px;padding-top:12px;font-size:13px;color:#666;line-height:1.6;">글쓴이 <b>이상곤</b> &#183; 별지 제36호서식과 시행규칙 별표 3 제6호를 2026년 11월 9일 국가법령정보센터에서 직접 열람해 21칸을 옮겼습니다. 3절의 세대 유형별 칸 수 계산은 본 글의 가정입니다.</div>
+
+<div class="rel"><b>🔗 다른 채널에서도 보기</b><a href="https://blog.naver.com/magsori8975/224469741875" rel="noopener" target="_blank">&#9656; 네이버 블로그 &#8212; &#12300;소방시설 외관점검표 세대점검용 &#8212; 21칸, 이렇게 &#8730; 해요&#12301;</a><a href="https://www.threads.com/@magsori8975/post/Dffai_1ATWD" rel="noopener" target="_blank">&#9656; 쓰레드 &#8212; 핵심만 짧게 보기</a><a href="https://www.instagram.com/magsori8975/p/DffZsvFE7V8/" rel="noopener" target="_blank">&#9656; 인스타그램 &#8212; 카드로 한눈에 보기</a></div>
+</div>
+
+</body></html>
