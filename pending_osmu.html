@@ -137,6 +137,7 @@ async function fallbackPending(){
   var q=await j('queue.json'), db=await j('lifeinfo_db.txt'), w=await j('watch.json');
   // 🔴 확산 순서(seq)는 osmu_text.json 이 정한다 — 화면이 따로 세지 않는다
   try{ window.__OSMUTEXT__ = await j('osmu_text.json'); }catch(e){}
+  try{ window.__V0__ = await j('v0check.json'); }catch(e){}
   // 🤖 에이전트 실행 현황 — studio/agentwatch.py 가 굽는다(없으면 패널이 안 뜬다)
   try{ window.__AGENTS__ = await j('agents.json'); }catch(e){}
   try{ window.__TOPICPROP__ = await j('topicprop.json'); }catch(e){}
@@ -196,6 +197,18 @@ function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(m){
   return {'&':'&amp;','<':'&lt;','>':'&gt;'}[m];});}
 function toast(m){var t=document.getElementById('tst');t.textContent=m;
   t.classList.add('on');setTimeout(function(){t.classList.remove('on');},1600);}
+// 원고 검수(V0) 불합격 사유 — 결재함 카드를 올리지 않으므로 여기서 전문을 보인다(2026-12-23, 10-05 「반려하면 CP에 기록·사유」).
+//    진실원은 v0check.json 한 곳. 배지도 같은 곳을 본다(읽기 전용 화면은 서버가 v0 를 안 준다).
+function v0Rec(code){
+  return (((window.__V0__||{}).items)||[]).filter(function(x){return x.code===code;})[0]||null;
+}
+function v0Why(code){
+  var r=v0Rec(code);
+  if(!r || r.verdict!=='fail') return '';
+  return '<div class="v0why" style="margin:6px 0;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#f0928a">'
+    +'V0 불합격'+(r.fails>1?' '+r.fails+'회째':'')+' · '+esc(r.by||'?')+' · '+esc(String(r.at||'').slice(0,16).replace('T',' '))
+    +'\n'+esc(r.why||'')+'</div>';
+}
 function j(f){return fetch(f+'?t='+Date.now()).then(function(r){return r.ok?r.json():null;})
   .catch(function(){return null;});}
 
@@ -469,6 +482,7 @@ function fileChip(path, label, isImg, exists){
   //    폴백에서만 읽고 있어서 서버 모드 카드가 **블로그스팟 제목**을 보여줬다 —
   //    B4-16 이 네이버에 원문 제목으로 게시된 원인이다(C안 위반).
   if(!window.__OSMUTEXT__){ try{ window.__OSMUTEXT__ = await j('osmu_text.json'); }catch(e){} }
+  try{ window.__V0__ = await j('v0check.json'); }catch(e){}
 
   function render(D){
   var cnt={done:0,ready:0,todo:0};
@@ -635,13 +649,15 @@ function fileChip(path, label, isImg, exists){
   // ① 글 발행 대기
   var pb=(D.publish||[]);
   H+=pane('📢','글 발행 대기',pb.length+'건', pb.length? pb.map(function(q){
+      var v0=q.v0||(v0Rec(q.code)||{}).verdict;
       return '<div class="card l-'+q.light+'"><div class="hd">'
         +'<span class="lt lt-'+q.light+'"></span>'
         +'<span class="ttl">'+esc(String(q.title||'').slice(0,40))+'</span>'
         +'<span class="code">'+esc(q.code)+'</span>'
         +'<span class="badge '+(q.go?'b-ok':'b-wait')+'">'+(q.go?'⑦승인':'승인대기')+'</span>'
-        +'<span class="badge '+(q.v0==='pass'?'b-ok':'b-wait')+'">'
-        +(q.v0?(q.v0==='pass'?'V0✓':'V0✕'):'V0-')+'</span></div>'
+        +'<span class="badge '+(v0==='pass'?'b-ok':'b-wait')+'">'
+        +(v0?(v0==='pass'?'V0✓':'V0✕'):'V0-')+'</span></div>'
+        +v0Why(q.code)
         +'<div class="files">'+chips(q.files)+'</div></div>';}).join('')
     : '<p class="none">✅ 발행 대기 없음.</p>');
 
@@ -963,6 +979,7 @@ function _repoll(){
       //    실제로 A2-16 이 01:09 에 보류됐는데 01:20 화면에는 "승인됨" 으로 남아 있었고,
       //    관제탑은 "파일은 맞다" 고 우겼다. **사장님이 보시는 화면이 진실이다.**
       try{ window.__TOPICPROP__ = await j('topicprop.json'); }catch(e){}
+      try{ window.__V0__ = await j('v0check.json'); }catch(e){}
       // 🤖 에이전트 실행 현황도 매번 다시 읽는다(11-01 사장님 「에이전트실행 자동업데이트 되고있나?」 — 첫 로드 때만 읽어 열어 둔 화면은 옛 목록이었다)
       try{ window.__AGENTS__ = await j('agents.json'); }catch(e){}
       // 🎨 네이버 서식 미적용 — studio/naverfmt.py 가 **직접 돌릴 때만** 굽는다.

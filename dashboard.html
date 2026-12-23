@@ -137,6 +137,15 @@
   .link-tools .rl .pc{display:inline-block;font-size:9px;font-weight:800;color:#04221a;padding:1px 6px;border-radius:9px;margin-right:6px;vertical-align:middle}
   .copybox{background:#0c1220;border:1px solid #2a3a5e;border-radius:8px;padding:9px;font-size:11px;color:#9fb0d0;font-family:monospace;white-space:pre-wrap;word-break:break-all;max-height:108px;overflow:auto;margin:8px 0 6px}
   .cbtn{cursor:pointer;border:none;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:800;background:#4d9de0;color:#fff;font-family:inherit}
+  /* 12-23 폰(412px)에서 화면이 옆으로 넘쳤다 — 넓은 것은 그 칸 안에서만 가로로 민다 */
+  @media(max-width:700px){
+    body{overflow-wrap:anywhere}
+    .cards,.kform{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .links{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .chan-grid{grid-template-columns:minmax(0,1fr)}
+    .sect{overflow-x:auto}
+    .sect select{max-width:100%}
+  }
 </style>
 </head>
 <body>

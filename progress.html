@@ -376,7 +376,10 @@ if(tpItems.length){
    +'<div class="cnt" style="margin-top:10px;opacity:.7">'
      +'다른 화면 — <a href="approval.html" style="color:#7fb8e8">전자결재</a>(글감 승인·조치·보고) · '
      +'<a href="pending_osmu.html" style="color:#7fb8e8">미결사항</a>(4채널 확산·발행 대기) · '
-     +'<a href="batch.html" style="color:#7fb8e8">배치보드</a>(지시서·세션)</div>'
+     // 12-23 cp-public-remove-1223 — 배치보드 화면은 PC 에만 있다. 공개 주소에서는 링크 대신 안내
+     +((location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))
+       ?'<a href="'+['batch','html'].join('.')+'" style="color:#7fb8e8">배치보드</a>(지시서·세션)</div>'
+       :'배치보드(지시서·세션)는 PC에서만 볼 수 있습니다</div>')
    +'<div class="upd" id="upd"></div>';
   tick();
 }

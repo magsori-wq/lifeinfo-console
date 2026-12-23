@@ -74,10 +74,16 @@
         if (btn) btn.click();
         if (f) {
           var base = f.dataset.base || String(f.getAttribute('data-src') || '').split('?')[0];
-          f.src = base + '?t=' + Date.now() + hash;
+          if (base) f.src = base + '?t=' + Date.now() + hash;   // 공개 주소의 CP 는 data-src 를 떼고 안내만 보인다
         }
         if (!btn && !f) throw 0;
-      } catch (e) { location.href = (tab === 'orders' ? 'orders.html' : 'reports.html') + hash; }
+      } catch (e) {
+        // 12-23 cp-public-remove-1223 — orders·reports 화면은 PC 에만 있다(공개 주소에서 404 대신 안내)
+        if (!(location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))) {
+          alert('PC에서만 볼 수 있습니다'); return;
+        }
+        location.href = (tab === 'orders' ? 'orders.html' : 'reports.html') + hash;
+      }
     },
     live: function (urls, onChange) {
       var tags = {};

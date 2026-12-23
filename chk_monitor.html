@@ -99,15 +99,20 @@ var saved=null;try{saved=JSON.parse(get(KEY)||"null");}catch(e){}
 var slots=(saved&&saved.length===4)?saved:DEFAULT.slice();
 var grid=document.getElementById("grid");
 function url(i){return SRC[i][0]+"?t="+Date.now();}
+/* 12-23 cp-public-remove-1223: batch·orders·reports 는 PC(localhost·127.0.0.1·file)에만 있다. 공개 주소에서는 부르지 않고 안내만 */
+var CP_PC=location.protocol==="file:"||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+function blocked(f){return !CP_PC&&/^(batch|orders|reports)\.html$/.test(f);}
+var PC_NOTE='<meta charset="utf-8"><body style="margin:0;padding:40px 16px;background:#0f1626;color:#e8edf7;font:700 16px/1.7 sans-serif;text-align:center">PC에서만 볼 수 있습니다</body>';
 function build(){
   grid.innerHTML="";
   slots.forEach(function(si,n){
     var d=document.createElement("div");d.className="slot";
     var h='<div class="sh"><select data-n="'+n+'">';
     SRC.forEach(function(s,i){h+='<option value="'+i+'"'+(i===si?' selected':'')+'>'+s[1]+'</option>';});
-    h+='</select><a target="_blank" rel="noopener" href="'+SRC[si][0]+'">새 탭 ↗</a></div><iframe></iframe>';
+    var no=blocked(SRC[si][0]);
+    h+='</select>'+(no?'':'<a target="_blank" rel="noopener" href="'+SRC[si][0]+'">새 탭 ↗</a>')+'</div><iframe></iframe>';
     d.innerHTML=h;
-    d.querySelector("iframe").src=url(si);
+    if(no) d.querySelector("iframe").srcdoc=PC_NOTE; else d.querySelector("iframe").src=url(si);
     d.querySelector("select").onchange=function(e){slots[n]=+e.target.value;set(KEY,JSON.stringify(slots));build();};
     grid.appendChild(d);
   });
@@ -212,7 +217,7 @@ function renderDetail(){
   dp.innerHTML=h;
   document.getElementById("dpClose").onclick=function(){dp.hidden=true;};
   document.getElementById("dpRep").onclick=function(){reportNow(false);};
-  dp.querySelectorAll("a[data-h]").forEach(function(a){a.onclick=function(e){e.preventDefault();var f=a.dataset.h,ix=-1;SRC.forEach(function(s,j){if(s[0]===f)ix=j;});if(ix>=0){slots[0]=ix;set(KEY,JSON.stringify(slots));build();}else{window.open(f,"_blank");}};});
+  dp.querySelectorAll("a[data-h]").forEach(function(a){a.onclick=function(e){e.preventDefault();var f=a.dataset.h,ix=-1;SRC.forEach(function(s,j){if(s[0]===f)ix=j;});if(ix>=0){slots[0]=ix;set(KEY,JSON.stringify(slots));build();}else if(blocked(f)){alert("PC에서만 볼 수 있습니다");}else{window.open(f,"_blank");}};});
 }
 function openDetail(auto){dp.hidden=false;renderDetail();if(auto)reportNow(true);}
 // 11-28 정비: 공용 cpCopy(보안 컨텍스트 밖 폴백·실패 알림)로 — 직접 부르면 보안 컨텍스트 밖에서 무음 실패한다(falsepos 클립보드 폴백)
@@ -247,6 +252,6 @@ function paintBtn(){ab.textContent=alarmOn?"🔔 알람 켜짐 (끄려면 누르
 ab.onclick=function(){alarmOn=!alarmOn;set(ALARM_KEY,alarmOn?"1":"0");paintBtn();if(alarmOn){beep();try{if(window.Notification&&Notification.permission==="default")Notification.requestPermission();}catch(e){}}};
 paintBtn();refreshSig();setInterval(refreshSig,20000);
 /* 엔진 상황실·흐름도·결재함·보고는 자체 갱신이 없거나 달라서 5분마다 칸을 새로 받는다(체크리스트 화면은 자체 30초 갱신) */
-setInterval(function(){document.querySelectorAll(".slot").forEach(function(s){var sel=s.querySelector("select");var f=s.querySelector("iframe");var i=+sel.value;if(/^(engine|engine_flow|approval|reports)\.html$/.test(SRC[i][0]))f.src=url(i);});},300000);
+setInterval(function(){document.querySelectorAll(".slot").forEach(function(s){var sel=s.querySelector("select");var f=s.querySelector("iframe");var i=+sel.value;if(/^(engine|engine_flow|approval|reports)\.html$/.test(SRC[i][0])&&!blocked(SRC[i][0]))f.src=url(i);});},300000);
 </script>
 </body></html>

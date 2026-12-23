@@ -42,6 +42,8 @@
   .navgroups .grouptab.active{background:#1c2c4d;color:#fff;border-color:#4d9de0}
   .leafrow{display:flex;gap:6px;flex-wrap:wrap}
   .leafrow.hide{display:none}
+  .navgroups .navbreak{width:1px;align-self:stretch;background:#2a3a5e;margin:2px 4px}
+  .leafrow a.navlink{display:inline-flex;align-items:center;border:1px solid #2a3a5e;background:#16203a;color:#fff;border-radius:9px;padding:9px 13px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
   .stage{flex:1;position:relative;background:#0f1626;min-height:60vh}
   iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0f1626;display:none}
   iframe.show{display:block}
@@ -118,7 +120,7 @@
   .acard .meta{margin:6px 0 0;font-size:11px;color:#9fb0d0}
   .acard .blkwhy{margin:6px 0 0;font-size:11px;color:#ffd166;line-height:1.5}
   /* 📱 폰 전용(2026-10-19 사장님 "CP 를 핸드폰으로 최적화"). 이 블록 안에서만 바꾼다 — 데스크톱 렌더는 0 변경.
-     상단(제목·날짜·알림·그룹탭·세부탭)이 화면 30% 를 차지하던 것을 줄이고, 탭 줄은 한 줄 가로 스와이프. */
+     상단(제목·날짜·알림·그룹탭·세부탭)이 화면 30% 를 차지하던 것을 줄이고, 12-23 메뉴 개편 뒤 탭 줄은 넘치면 다음 줄로. */
   /* 📲 홈 화면에 추가 버튼(2026-10-19 사장님 "홈 화면에 추가 버튼 CP 화면에 넣어줘") — 기본은 숨김, 폰 폭에서만 보인다 */
   #cpInstallBtn{display:none}
   @media(max-width:700px){
@@ -128,17 +130,15 @@
     #cpDates{font-size:10.5px;gap:2px 8px;margin-top:2px}
     #cpBellBtn{min-height:28px;padding:2px 10px}
     #cpAlert{font-size:12px;padding:6px 10px}
-    nav{gap:4px}
-    .navgroups,.leafrow{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
-      scrollbar-width:none;gap:6px;padding-bottom:2px;overscroll-behavior-x:contain}
-    .navgroups::-webkit-scrollbar,.leafrow::-webkit-scrollbar{display:none}
-    .navgroups button,.leafrow button{flex:none;white-space:nowrap;min-height:40px}
+    nav{gap:4px;flex-basis:100%}   /* 12-23 브랜드 칸이 넓으면 nav 가 10px 로 눌렸다 — 폰에서는 한 줄을 다 쓴다 */
+    .navgroups,.leafrow{flex-wrap:wrap;gap:4px}
+    .navgroups button,.leafrow button,.leafrow a.navlink{flex:none;white-space:nowrap;min-height:36px}
     nav button{padding:8px 12px;font-size:13px}
-    .navgroups .grouptab{padding:7px 11px;font-size:12.5px}
+    .navgroups .grouptab{flex:1 1 auto;padding:7px 5px;font-size:12.5px}
+    .navgroups .navbreak{flex-basis:100%;width:auto;height:0;margin:0}
     .stage{min-height:0;min-height:calc(100vh - 150px);min-height:calc(100dvh - 150px)}
     .panel{padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
     .panel h2{font-size:18px}
-    #f_daylog,#f_timeline{height:calc(100vh - 150px)!important;height:calc(100dvh - 150px)!important}
     select,input,textarea{font-size:16px}
     .acard{padding:12px}
     #cpInstallBtn.on{display:inline-flex;align-items:center;gap:6px;width:max-content;min-height:40px;padding:6px 14px;margin:10px 12px 0;
@@ -155,82 +155,72 @@
            있도록" — 15개가 한 줄에 다 펼쳐져 있어 원하는 걸 찾으려면 계속 훑어야 했다.
            위(대분류 6개) → 아래(그 안의 실제 탭) 2단 구조로 묶는다. data-t 를 쓰는 기존
            패널/iframe 전환 로직은 그대로 두고, 어느 그룹에 속하느냐만 새로 씌운 것이다. -->
-      <!-- 2026-10-22 사장님 「CP에서 엔진상황실을 열 수 있도록 버튼」 — 어느 탭에 있든 보이게 맨 위 -->
-      <!-- 사장님 11-19 16:53 「2줄로 하지 말고 2분할」 — 한 줄에 같은 폭 두 칸 -->
+      <!-- 12-23 CP 결재 cp-menu5-1223: 사장님 메뉴 5개(오늘·글 진행·보고·성과·찾기) + 옆에 운영실·이대리·보관함.
+           화면 안의 내용은 그대로, 자리만 옮겼다. 옛 메뉴 = index_old.html(보관함). goTab()·다른 화면이
+           button[data-t] 를 찾아 누르므로 버튼은 지우지 말고 leafrow 안에서 옮기기만 한다. -->
+      <!-- 상황실 버튼 고정 줄: 사장님 10-22 지시(어느 탭에서나 보이게). 12-23 메뉴를 옮긴 뒤에도 맨 위에 둔다. -->
       <div id="engineRow" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px">
         <!-- 11-22 maint1122phonefx 임시: CP 앱(PWA)→엔진 버튼 경로에서만 폰 지도가 번졌다(사장님 답) — 방어판 ?safe=1 로 연다(방어판 띠 표시). 원복 = 두 href 에서 ?theme=dark&safe=1 삭제(engine.html / engine_aroma.html). 07:0x 같은 창으로 열기(target=_blank 제거 — PWA 가 _blank 를 커스텀 탭으로 열어 번졌다는 가설 시험, 원복=target="_blank" rel="noopener" 되돌림) -->
         <a href="engine.html?theme=dark&safe=1" id="engineBtn" style="flex:1 1 45%;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:6px 8px;border-radius:999px;background:#c62828;color:#fff;font-weight:700;text-decoration:none">🚨 엔진 상황실</a>
         <a href="engine_aroma.html?theme=dark&safe=1" id="aromaEngineBtn" style="flex:1 1 45%;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:6px 8px;border-radius:999px;background:#6a3fb5;color:#fff;font-weight:700;text-decoration:none">🧑‍💼 이대리 상황실</a>
       </div>
       <div class="navgroups" id="navgroups">
-        <button class="grouptab active" data-g="today">🙋 오늘 할 일</button>
-        <button class="grouptab" data-g="approval">📋 전자결재</button>
-        <!-- 11-30 16:44 사장님 「cp 상위탭에 에드센스승인점검탭」 (ac1130maint · 설계도 마디 AC) -->
-        <button class="grouptab" data-g="adcheck">✅ 애드센스 승인점검</button>
-        <button class="grouptab" data-g="manage">📊 운영 관리</button>
-        <button class="grouptab" data-g="content">✍️ 콘텐츠 제작</button>
-        <button class="grouptab" data-g="browse">🔎 탐색</button>
-        <button class="grouptab" data-g="monitor">📡 모니터링</button>
-        <button class="grouptab" data-g="info">🗺️ 안내</button>
+        <button class="grouptab active" data-g="today">🙋 오늘</button>
+        <button class="grouptab" data-g="posts">✍️ 글 진행</button>
+        <button class="grouptab" data-g="report">📢 보고</button>
+        <button class="grouptab" data-g="perf">📈 성과</button>
+        <button class="grouptab" data-g="find">🔎 찾기</button>
+        <span class="navbreak" aria-hidden="true"></span>
+        <button class="grouptab" data-g="ops">🛠 운영실</button>
+        <button class="grouptab" data-g="aroma">🧑‍💼 이대리</button>
+        <button class="grouptab" data-g="archive">🗄 보관함</button>
       </div>
       <div class="leafrow" data-group="today">
-        <button data-t="ctrl" class="active">🖥️ 관제</button>
+        <button data-t="approval" class="active">📋 결재함</button>
         <button data-t="mytasks">🙋 내가 할 일</button>
+      </div>
+      <div class="leafrow hide" data-group="posts">
+        <button data-t="pendosmu">🗂️ 글 진행</button>
+        <button data-t="progress">📋 발행대기</button>
+        <button data-t="ctrl">🖥️ 관제</button>
+      </div>
+      <div class="leafrow hide" data-group="report">
+        <button data-t="reports">📢 보고</button>
         <button data-t="daylog">📅 일자별 처리내역</button>
         <button data-t="timeline">🕐 변경 로그</button>
-        <button data-t="dispatch">⚡ 디스패치</button>
-        <button data-t="progress">📋 발행대기</button>
-        <button data-t="comments">💬 댓글 현황</button>
       </div>
-      <!-- 🔴 색인관리를 이 그룹 맨 앞에 둔다 (2026-08-04 근거 유지). "구글이 우리 글을
-           가져가고 있는가"는 발행·보강보다 먼저 봐야 할 질문이다. -->
-      <div class="leafrow hide" data-group="approval">
-        <button data-t="approval">📋 결재함</button>
-        <button data-t="pendosmu">🗂️ 미결사항</button>
-        <!-- 🎨 2026-10-06 사장님 "미결사항탭 오른쪽에 임시탭을 만들어 별도 화면으로 보내지 말고" — 네이버 서식 바꾸기(적용 체크 = 라이브 재측정) -->
-        <button data-t="naverfix">🎨 네이버 서식</button>
-        <!-- 🗒️ 임시탭: 2026-10-03 사장님 승인으로 메뉴에서 뺐다(08-28 내용에 한 달 멈춤). 진행은 결재함·미결사항에서 본다. -->
-        <button data-t="orders">📄 작업지시</button>
-        <button data-t="reports">📢 보고</button>
-        <!-- 🖥️ 2026-11-05 사장님 「한 화면으로 구성하여 화면 분할하여 CP 전자결재 하위탭에 만들어 모니터링」 — 점검 체크리스트·재점검·반영 감사·신호등 4분할 -->
-        <button data-t="chkmon">🖥️ 점검 모니터</button>
-      </div>
-      <div class="leafrow hide" data-group="adcheck">
-        <button data-t="adsensecheck">☑️ 수정 후보 작업 순서</button>
-      </div>
-      <div class="leafrow hide" data-group="manage">
+      <div class="leafrow hide" data-group="perf">
+        <button data-t="naverstats">📊 네이버통계</button>
         <button data-t="idxboard">🔍 색인 보드</button>
         <button data-t="gsc">🔍 색인관리</button>
-        <button data-t="batch">🔧 배치보드</button>
         <button data-t="seo">🔧 SEO점검</button>
+        <button data-t="adsensecheck">☑️ 애드센스 승인점검</button>
         <button data-t="adsense">📋 애드센스 승인</button>
-        <!-- 2026-08-23 사용자 지시: "내가 원치않은 이상현상은 운영콘솔에 기록하고
-             별도의 운영관리의 서브탭에 로그를 남기고 문제 발생시 로그분석" -->
-        <button data-t="incidents">🚨 이상현상</button>
-        <!-- 2026-08-30 사장님 지시: "오늘 정리한 것 결과 나오면 문서로 기록하고,
-             운영콘솔에 저장하여 운영관리 지침으로 사용해!"
-             🔴 이 화면은 파생이다 — 원본은 docs/운영관리지침_오탐과정리_2026-08-30.md 이고
-             `python tools/md2console.py <md> --out webapp/opsguide.html` 로 굽는다.
-             HTML 을 직접 고치면 다음 굽기에서 사라진다. -->
-        <button data-t="opsguide">📘 운영지침</button>
+        <button data-t="dashboard">📡 모니터링</button>
+        <button data-t="comments">💬 댓글 현황</button>
       </div>
-      <div class="leafrow hide" data-group="content">
+      <div class="leafrow hide" data-group="find">
+        <button data-t="search">🔎 검색</button>
+        <button data-t="categories">🗂️ 분류</button>
+      </div>
+      <div class="leafrow hide" data-group="ops">
+        <button data-t="orders">📄 작업지시</button>
+        <button data-t="batch">🔧 배치보드</button>
+        <button data-t="chkmon">🖥️ 점검 모니터</button>
+        <button data-t="lanes">👥 세션 지휘판</button>
+        <button data-t="naverfix">🎨 네이버 서식</button>
+      </div>
+      <div class="leafrow hide" data-group="archive">
+        <button data-t="dispatch">⚡ 디스패치</button>
         <button data-t="trends">📰 글감</button>
         <button data-t="generator">글 생성기</button>
         <button data-t="osmu">OSMU</button>
         <button data-t="jisikin">지식인</button>
-        <button data-t="naverstats">📊 네이버통계</button>
-      </div>
-      <div class="leafrow hide" data-group="browse">
-        <button data-t="search">🔎 검색</button>
-        <button data-t="categories">🗂️ 분류</button>
-      </div>
-      <div class="leafrow hide" data-group="monitor">
-        <button data-t="dashboard">📡 모니터링</button>
-      </div>
-      <div class="leafrow hide" data-group="info">
         <button data-t="nav">🗺️ 네비게이터</button>
         <button data-t="about">ℹ️ 소개</button>
+        <button data-t="incidents">🚨 이상현상</button>
+        <button data-t="opsguide">📘 운영지침</button>
+        <a class="navlink" href="index_old.html">↩ 옛 메뉴로 보기</a>
       </div>
     </nav>
   </div>
@@ -243,7 +233,7 @@
 
   <div id="cpInstallBar"><button id="cpInstallBtn" type="button">📲 홈 화면에 추가</button><div id="cpInstallHelp" hidden></div></div>
   <div class="stage">
-    <div id="p_mytasks" class="panel show">
+    <div id="p_mytasks" class="panel">
       <div class="d-wrap">
         <h2>🙋 내가 할 일</h2>
         <p class="sub">watch.json 에서 사용자(owner=user) 몫으로 등록된 미완료 항목입니다. 체크는 이 브라우저에만 저장됩니다(안 사라짐 방지) — 실제 완료 처리는 <code>watch.py done</code> 이 유일한 진실원입니다.</p>
@@ -287,12 +277,6 @@
         <div id="mtCount" class="mt-count"></div>
         <div id="mtList"></div>
       </div>
-    </div>
-    <div id="p_daylog" class="panel">
-      <iframe id="f_daylog" src="daylog.html" style="width:100%;height:calc(100vh - 150px);border:0;border-radius:12px"></iframe>
-    </div>
-    <div id="p_timeline" class="panel">
-      <iframe id="f_timeline" src="timeline.html" style="width:100%;height:calc(100vh - 150px);border:0;border-radius:12px"></iframe>
     </div>
     <div id="p_dispatch" class="panel">
       <div class="d-wrap">
@@ -471,6 +455,8 @@
       </div>
     </div>
 
+    <iframe id="f_daylog" data-src="daylog.html"></iframe>
+    <iframe id="f_timeline" data-src="timeline.html"></iframe>
     <iframe id="f_search" data-src="search.html"></iframe>
     <iframe id="f_categories" data-src="categories.html"></iframe>
     <iframe id="f_generator" data-src="generator.html"></iframe>
@@ -482,7 +468,6 @@
     <iframe id="f_progress" data-src="progress.html"></iframe>
     <iframe id="f_batch" data-src="batch.html"></iframe>
     <iframe id="f_approval" data-src="approval.html"></iframe>
-    <iframe id="f_temp" data-src="temp.html"></iframe>
     <iframe id="f_pendosmu" data-src="pending_osmu.html"></iframe>
     <iframe id="f_naverfix" data-src="naverfix.html"></iframe>
     <iframe id="f_orders" data-src="orders.html"></iframe>
@@ -496,6 +481,7 @@
     <iframe id="f_adsense" data-src="adsense.html"></iframe>
     <iframe id="f_adsensecheck" data-src="adsensecheck.html"></iframe>
     <iframe id="f_comments" data-src="comments.html"></iframe>
+    <iframe id="f_lanes" data-src="lanes.html"></iframe>
   </div>
 
   <div class="copied" id="copied">복사됨! Claude에 붙여넣기 하세요</div>
@@ -505,7 +491,15 @@
   var nav=document.getElementById('nav');
   /* v2(2026-10-02): batch.json(1.2MB)이 첫 화면에서 2번 내려받아지던 것을 1번으로 — 같은 요청을 공유 */
   (function(){var of=window.fetch,P=null;window.fetch=function(u){if(typeof u==='string'&&u.indexOf('batch_view.json')===0){if(!P)P=of.apply(window,arguments);return P.then(function(r){return r.clone();});}return of.apply(window,arguments);};})();
-  var iframes=['ctrl','search','categories','generator','osmu','jisikin','naverstats','dashboard','progress','batch','approval','temp','pendosmu','naverfix','orders','reports','chkmon','idxboard','gsc','seo','adsense','adsensecheck','incidents','opsguide','comments'];
+  var iframes=['ctrl','search','categories','generator','osmu','jisikin','naverstats','dashboard','progress','batch','approval','pendosmu','naverfix','orders','reports','chkmon','idxboard','gsc','seo','adsense','adsensecheck','incidents','opsguide','comments','daylog','timeline','lanes'];
+  // 12-23 CP 결재 cp-public-remove-1223 — batch·orders·reports 화면은 PC(localhost·127.0.0.1·file)에서만 연다.
+  //    공개 주소에서는 data-src 를 떼고 안내만 넣는다. 그 파일을 부르지 않으므로 404 가 안 뜬다.
+  var CP_PC=location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var PC_ONLY=['batch','orders','reports'];
+  if(!CP_PC) PC_ONLY.forEach(function(n){
+    var f=document.getElementById('f_'+n); f.removeAttribute('data-src');
+    f.srcdoc='<meta charset="utf-8"><body style="margin:0;padding:40px 16px;background:#0f1626;color:#e8edf7;font:700 16px/1.7 sans-serif;text-align:center">PC에서만 볼 수 있습니다</body>';
+  });
   // data-t → 그 탭이 속한 그룹(data-g). leafrow 의 data-group 과 맞춰 스스로 유도한다.
   var TAB_GROUP={};
   document.querySelectorAll('.leafrow').forEach(function(row){
@@ -550,11 +544,15 @@
       // active 였던 상태) 첫 leaf 를 자동으로 열어준다 — 빈 화면 방지.
       var row=document.querySelector('.leafrow[data-group="'+g+'"]');
       var hasActive=row&&row.querySelector('button.active');
-      if(row&&!hasActive){ selectTab(row.querySelector('button[data-t]')); }
+      // 공개 주소에서는 PC 전용이 아닌 첫 화면을 연다. PC 전용은 눌렀을 때만 안내가 뜬다.
+      var first=row&&Array.prototype.filter.call(row.querySelectorAll('button[data-t]'),
+        function(b){ return CP_PC||PC_ONLY.indexOf(b.dataset.t)<0; })[0];
+      if(first&&!hasActive){ selectTab(first); }
     }
   }
   nav.addEventListener('click',function(e){
     var gb=e.target.closest('.grouptab');
+    if(gb&&gb.dataset.g==='aroma'){ location.href=document.getElementById('aromaEngineBtn').getAttribute('href'); return; }
     if(gb){ selectGroup(gb.dataset.g, {autoLeaf:true}); return; }
     var b=e.target.closest('.leafrow button'); if(!b)return;
     selectGroup(TAB_GROUP[b.dataset.t]);
@@ -567,12 +565,13 @@
     if(b){ selectGroup(TAB_GROUP.chkmon); selectTab(b); }
   });
   // 새로고침해도 마지막으로 보던 그룹·탭을 기억한다(2026-08-13, 스크롤/탐색 반복 줄이기).
+  // 첫 화면은 「오늘」의 결재함. 새 메뉴를 처음 여는 한 번은 옛 메뉴에서 기억한 탭을 쓰지 않는다(12-23).
   (function(){
-    var savedTab=localStorage.getItem('console.tab');
-    if(savedTab && TAB_GROUP[savedTab]){
-      var btn=document.querySelector('.leafrow button[data-t="'+savedTab+'"]');
-      if(btn){ selectGroup(TAB_GROUP[savedTab]); selectTab(btn); }
-    }
+    var seen=localStorage.getItem('console.menu')==='5';
+    var t=seen?localStorage.getItem('console.tab'):null;
+    if(!t||!TAB_GROUP[t]||(!CP_PC&&PC_ONLY.indexOf(t)>=0)) t='approval';
+    localStorage.setItem('console.menu','5');
+    selectGroup(TAB_GROUP[t]); selectTab(document.querySelector('.leafrow button[data-t="'+t+'"]'));
   })();
 
   /* ---------- 🙋 내가 할 일 (2026-08-12 사용자 지시 — 별도 탭, progress.html 아님) ----------
@@ -587,10 +586,18 @@
       localStorage.setItem('mytask_checked', JSON.stringify(s));
       var row=el.closest('.mtrow'); if(row) row.classList.toggle('done', el.checked);
     };
+    // 「할 일」에서 빼는 기준 = studio/watch.py todo_exclusion 과 같다(일일 보고·상시 보고함·다시 볼 날이 안 된 것).
+    function todoExcluded(w,today){
+      if(w.kind==='approve') return false;
+      var id=String(w.id||'');
+      if(id.indexOf('tower-daily-')===0) return true;
+      if(id==='aside'||id==='followup') return true;
+      return w.state==='wait'&&String(w.due||'')>today;
+    }
     function render(items){
-      var today=new Date().toISOString().slice(0,10);
+      var d0=new Date(), today=new Date(d0.getTime()-d0.getTimezoneOffset()*60000).toISOString().slice(0,10);   // 이 PC 의 날짜
       var checked=mtChecked();
-      var mine=(items||[]).filter(function(w){return w.owner==='user'&&w.state!=='done';})
+      var mine=(items||[]).filter(function(w){return w.owner==='user'&&w.state!=='done'&&!todoExcluded(w,today);})
         .sort(function(a,b){return (a.due||'9999').localeCompare(b.due||'9999');});
       // 2026-08-13: 운영관리 탭과 같은 KPI 카드 형식으로 통일(문장 한 줄 대신 숫자 카드).
       var overN=mine.filter(function(w){return w.due&&w.due<today;}).length;

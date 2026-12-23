@@ -17,6 +17,11 @@
   header h1{margin:0;font-size:18px;font-weight:700;letter-spacing:-0.2px}
   header p{margin:5px 0 0;color:var(--sub);font-size:12px}
   .wrap{padding:16px 24px 40px;max-width:920px;margin:0 auto}
+  .asof{max-width:920px;margin:12px auto 0;padding:12px 16px;border-radius:10px;border:2px solid #cdeedd;background:var(--soft);color:#134d2e}
+  .asof b{display:block;font-size:22px;letter-spacing:-0.3px}
+  .asof span{font-size:12px}
+  .asof.old{background:#fff4c2;border-color:#e0b000;color:#6b5200}
+  .asof.stale{background:#fde4e4;border-color:#d93025;color:#a50e0e}
   .hero{background:var(--soft);border:1px solid #cdeedd;border-radius:10px;padding:14px 16px;margin-bottom:14px}
   .hero .h{font-size:13px;font-weight:700;color:var(--accent-dark);margin:0 0 6px}
   .hero .line{font-size:12.5px;margin:3px 0;color:#134d2e}
@@ -87,6 +92,7 @@
 </style>
 </head>
 <body>
+<div class="asof" id="asof" hidden></div>
 <header>
   <h1>📊 네이버 크리에이터 어드바이저 통계</h1>
   <p>글발행·제목 결정 시 참고 자료 — 사람이 옮겨 적은 데이터를 종합판단합니다.</p>
@@ -126,8 +132,30 @@ function sparkline(rows){
        + '</svg>';
 }
 
+// 「자료 기준일」 — 요약을 구운 시각(baked_at)이 아니라 원본에서 읽은 날짜. 7일부터 노랑, 14일부터 빨강.
+function asofState(day, now){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(day||''));
+  if(!m) return {cls:'stale', days:null};
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var days = Math.round((today - new Date(+m[1], +m[2]-1, +m[3])) / 86400000);
+  return {cls: days>=14 ? 'stale' : (days>=7 ? 'old' : ''), days: days};
+}
+function paintAsof(d){
+  var el = document.getElementById('asof');
+  var st = asofState(d.data_date, new Date());
+  var names = {keywords:'검색어', posts:'조회수 순위', visitors:'방문자', daily:'일별 조회'};
+  var each = Object.keys(d.data_dates||{}).map(function(k){ return (names[k]||k)+' '+d.data_dates[k]; });
+  if(d.source_latest) each.push('원본 마지막 기록 '+d.source_latest);
+  el.className = 'asof' + (st.cls ? ' '+st.cls : '');
+  el.innerHTML = '<b>' + (st.days==null ? '자료 기준일 확인 못 함'
+      : '자료 기준일 '+esc(d.data_date)+' · '+(st.days<=0 ? '오늘' : st.days+'일 지남')) + '</b>'
+    + '<span>' + esc(each.join(' · ')) + '</span>';
+  el.hidden = false;
+}
+
 function render(d){
   var w = document.getElementById('wrap');
+  paintAsof(d);
   var has = d.keywords || d.posts || d.visitors || d.daily;
   if(!has){
     w.innerHTML = '<div class="empty"><b>아직 입력된 데이터가 없습니다.</b><br><br>'
@@ -137,7 +165,7 @@ function render(d){
     return;
   }
 
-  var html = '<p class="meta">최근 반영 '+esc(d.baked_at||'?')+'</p>';
+  var html = '<p class="meta">요약 구운 시각 '+esc(d.baked_at||'?')+'</p>';
 
   // ── 🎯 종합판단 (최상단, 강조) ──────────────────────────────
   var heroLines = [];
@@ -281,9 +309,9 @@ function render(d){
 <script src="cp_live.js"></script>
 <script>
 // CP 마이그레이션 3단계(2026-10-03) — 이 화면은 손으로 쓴 화면이라 bake 생성기가 없다.
-// 데이터 자체(naver_analytics_summary.json 의 baked_at)를 기준 시각으로 쓴다.
-// 사장님이 화면을 보고 옮겨 적는 수동 입력이라 하루 1회면 정상 — 24시간을 임계로 둔다.
-window.CPLive && CPLive.init({ timestamp: { json: 'naver_analytics_summary.json', field: 'baked_at' }, staleHours: 24, poll: { url: 'naver_analytics_summary.json', intervalMs: 300000, tsField: 'baked_at', onData: render } });
+// 기준 시각 = 자료 날짜(data_date). 구운 시각(baked_at)을 쓰면 멈춘 원본이 오늘 것처럼 보인다.
+// 날짜만 있는 값이라 배지 「낡음」은 위 띠의 노란색과 같은 7일로 둔다.
+window.CPLive && CPLive.init({ timestamp: { json: 'naver_analytics_summary.json', field: 'data_date' }, staleHours: 24*7, poll: { url: 'naver_analytics_summary.json', intervalMs: 300000, tsField: 'data_date', onData: render } });
 </script>
 </body>
 </html>
