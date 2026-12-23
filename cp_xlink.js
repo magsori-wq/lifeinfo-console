@@ -107,8 +107,8 @@
         var f = P.getElementById('f_' + tab);
         if (btn) btn.click();
         if (f) {
-          var base = f.dataset.base || String(f.getAttribute('data-src') || '').split('?')[0];
-          if (base) f.src = base + '?t=' + Date.now() + hash;   // 공개 주소의 CP 는 data-src 를 떼고 안내만 보인다
+          var base = f.dataset.base || f.getAttribute('data-src') || '';   // 쿼리(?ops=1)는 남긴다(12-24)
+          if (base) f.src = base + (base.indexOf('?') < 0 ? '?' : '&') + 'v=' + Date.now() + hash;   // 공개 주소의 CP 는 data-src 를 떼고 안내만 보인다
         }
         if (!btn && !f) throw 0;
       } catch (e) {
