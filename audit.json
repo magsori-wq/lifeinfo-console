@@ -2,38 +2,6 @@
  "version": 1,
  "items": [
   {
-   "at": "2026-12-01T14:38:32",
-   "actor": "V0검사관",
-   "action": "v0check.fail",
-   "target": "C4-13",
-   "detail": "2차(diff 2b8cc1e77): 1차 반려 ①소제목 변주·228만 원 절 2번·목차 id 7개 일치 ③「평균·추산」 본문에서 삭제 — 둘 다 해소, 기계검사 4종 녹색(heading OK·layout 🔴0·dupcheck 🟢·bodydup 0.057). 남은 1건(새로 생긴 자기모순",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-01T14:40:54",
-   "actor": "사장님",
-   "action": "watch.done",
-   "target": "v0reject-c4-13",
-   "detail": "운영콘솔 전자결재함에서 사장님 승인",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-01T14:43:29",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "a320-publish-1201",
-   "detail": "A3-20 run 46582947524 success 14:26 · 라이브 확인 verify 에이전트 ✅",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-01T14:44:43",
-   "actor": "세션(CLI)",
-   "action": "topicprop.drop",
-   "target": "B2-31",
-   "detail": "특별이슈급 미달: 금융위 11-30 유튜브 보험광고 제재는 확정 사실이나 기한·시행일·금액 없음(원문 금액 미기재)·제재 대상은 설계사·대리점이라 독자 행동은 광고 확인법뿐 · 관심근거 1/3(naverkw '보험 광고심의필'만 자동완성, '유튜브 보험광고' 없음) · 같은 금융위·보험 분야 H1-50(판매수수료 상한) 이미 승인 (docflow 12-01)",
-   "via": "cli"
-  },
-  {
    "at": "2026-12-01T14:49:01",
    "actor": "V0검사관",
    "action": "v0check.fail",
@@ -16098,6 +16066,38 @@
    "action": "topicprop.drop",
    "target": "E3-17",
    "detail": "자동완성 검색어 없음(naverkw 01:52)·LG유플러스 멤버십 이용자만 해당·신규 제휴 공지 원문 미확보 — 근거는 docs/source_E-후보_20261224.md 에 보관",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-24T02:17:05",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "verify-shallowclone-1224",
+   "detail": "013594ad2 · 38f48003b 통과. 근거 = docs/검증_maint_20261224.md(모의 저장소로 썸네일 보존·재시도·강제 push 없음 확인), 12-24 02:0x 병합 뒤 코드로 test_shallow_clone_1224 11건 OK(검수 에이전트 실행). 실제 GitHub 러너에서는 아직 확인 안 함 → 다음 발행 때 watch publish-clone-time-1224 로 본다",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-24T02:18:58",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "verify-nwroundtrip-1224",
+   "detail": "c69094366 · d83f16d03 · db4a24612 통과. 근거 = docs/검증_maint_nwroundtrip_20261224.md(시험 10건·4건 OK). 병합 뒤 실제 게시 2회: 01:55 는 Aside 연결 끊김으로 실패(원인 미확정), 02:10 시도는 성공(D1-38, 네이버 224528705134 공개 확인)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-24T02:29:22",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "xlink-d138",
+   "detail": "교차링크 삽입, 라이브 200·네이버 주소 확인(12-24)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-24T02:29:58",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "verify-cpsafe-1224",
+   "detail": "8ae07c90a 병합·push 완료(40ecef41a, 02:29). 검수: 관련 시험 5종 104건 OK, 전체 855건 중 실패 3건은 본체만 푼 폴더에서도 같음(git 없는 폴더 탓으로 추정)이고 git 저장소에서 돌린 1차 검수에서는 통과. 옛 화면 요청의 승인·보류 판정 확인. 8011 응답 stale=false. 실제 결재 한 건은 아직 확인 안 함",
    "via": "cli"
   }
  ]

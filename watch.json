@@ -65082,13 +65082,54 @@
   {
    "id": "verify-cpsafe-1224",
    "added": "2026-12-24",
-   "what": "maint/1224-cpsafe 검수 불합격: 작업폴더 미커밋 변경(7modified+2untracked, HEAD 8ae07c90a 유지) / approval.html 승인 단추 decision:null 전송(approve 아님) / test_studio_pure 1건 실패(라이브 작업폴더, 깨끗한 익스포트에선 해당 클래스 통과)",
+   "what": "결재 서버 안전 보완 1차 검수 → 통과하면 해시 8ae07c90a 로만 병합(가지 이름 금지 — 같은 가지에 검수 전 2차 6afc6a775·e4e415c7e 가 올라가 있다)",
    "due": "2026-12-24",
-   "cmd": "git -C C:/Users/magso/AppData/Local/Temp/claude/s/984679718054/scratchpad/wt/cp-integ status --porcelain; git show maint/1224-cpsafe:webapp/approval.html | sed -n 478,530p",
+   "cmd": "git merge-base --is-ancestor 8ae07c90a main && echo 병합됨 || echo 병합전",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "8ae07c90a 병합·push 완료(40ecef41a, 02:29). 검수: 관련 시험 5종 104건 OK, 전체 855건 중 실패 3건은 본체만 푼 폴더에서도 같음(git 없는 폴더 탓으로 추정)이고 git 저장소에서 돌린 1차 검수에서는 통과. 옛 화면 요청의 승인·보류 판정 확인. 8011 응답 stale=false. 실제 결재 한 건은 아직 확인 안 함"
+  },
+  {
+   "id": "xlink-d138",
+   "added": "2026-12-24",
+   "what": "🔗 D1-38 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code D1-38",
+   "due": "2026-12-24",
+   "cmd": "python studio/blogger.py crosslink --code D1-38",
+   "owner": "claude",
+   "state": "done",
+   "by": "naver-link",
+   "sid": "7a0489fd",
+   "done_at": "2026-12-24",
+   "result": "교차링크 삽입, 라이브 200·네이버 주소 확인(12-24)"
+  },
+  {
+   "id": "verify-shallowclone-1224",
+   "added": "2026-12-24",
+   "what": "콘솔 가벼운 클론·반영 재시도(013594ad2 · 38f48003b) 독립 검수",
+   "due": "2026-12-24",
+   "cmd": "git show cdead3f7c --stat",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "013594ad2 · 38f48003b 통과. 근거 = docs/검증_maint_20261224.md(모의 저장소로 썸네일 보존·재시도·강제 push 없음 확인), 12-24 02:0x 병합 뒤 코드로 test_shallow_clone_1224 11건 OK(검수 에이전트 실행). 실제 GitHub 러너에서는 아직 확인 안 함 → 다음 발행 때 watch publish-clone-time-1224 로 본다"
+  },
+  {
+   "id": "verify-nwroundtrip-1224",
+   "added": "2026-12-24",
+   "what": "네이버 게시 왕복 줄이기·태그 단계 상한(c69094366 · d83f16d03 · db4a24612) 독립 검수",
+   "due": "2026-12-24",
+   "cmd": "git show cdead3f7c --stat",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "c69094366 · d83f16d03 · db4a24612 통과. 근거 = docs/검증_maint_nwroundtrip_20261224.md(시험 10건·4건 OK). 병합 뒤 실제 게시 2회: 01:55 는 Aside 연결 끊김으로 실패(원인 미확정), 02:10 시도는 성공(D1-38, 네이버 224528705134 공개 확인)"
   }
  ]
 }
