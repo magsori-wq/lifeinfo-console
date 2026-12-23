@@ -360,15 +360,15 @@ if(tpItems.length){
    //    ⚠️ 계산 코드(tpHtml·osmuLi·collabHtml 등)는 지우지 않았다 — 되돌릴 때 필요하고,
    //       안 그리면 비용도 0이다. **렌더에서만 뺐다.**
    +'<div class="div"></div>'
-   +'<div class="sec">📋 발행 대기<span class="auto">상세 = 미결사항 탭</span></div>'
+   +'<div class="sec">📋 발행 대기<span class="auto">상세 = 글 진행 탭</span></div>'
    // 🔴 오늘 발행량 배지(paceHtml)는 **남긴다** — 발행 절차의 게이트라서 이 화면 소관이다.
    //    승인 누르기 전에 보이는 것이 요점(2026-07-29 8편 몰아치기 사고 대응).
    +paceHtml
    +'<div class="cnt">'+(qItems.length
-       ? '발행 승인을 기다리는 글 <b>'+qItems.length+'편</b> — '
+       ? '발행을 기다리는 글 <b>'+qItems.length+'편</b> — '
          +qItems.map(function(x){return esc(x.code)+' '+esc(String(x.title||'').slice(0,26));}).join(' · ')
        : '발행 대기 없음.')
-     +' &nbsp;<a href="pending_osmu.html" style="color:#7fb8e8">미결사항에서 열기 →</a></div>'
+     +' &nbsp;<a href="pending_osmu.html" style="color:#7fb8e8">글 진행에서 열기 →</a></div>'
    +'<div class="div"></div>'
    +'<div class="sec">발행 진행 (글 1편 · '+STEPS.length+'단계, 확산 포함)<span class="auto">🤖 자동</span></div>'+pubHtml
    +'<div class="div"></div>'

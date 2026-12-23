@@ -185,7 +185,7 @@ async function load(){
       var v=v0[q.code];
       return '<div class="row"><span class="c">'+esc(q.code)+'</span>'
         +'<span class="t">'+esc(String(q.title||'').slice(0,30))+'</span>'
-        +'<span class="pill '+(q.go?'p-go':'p-no')+'">'+(q.go?'⑦승인':'대기')+'</span>'
+        +'<span class="pill '+(q.go?'p-go':'p-no')+'">'+(q.go?'⑥승인':v&&v.verdict==='fail'?'⑤V0 반려':'대기')+'</span>'
         +'<span class="pill '+(v&&v.verdict==='pass'?'p-go':'p-no')+'">'
         +(v?(v.verdict==='pass'?'V0✓':'V0✕'):'V0-')+'</span></div>';}).join('')
     : '<p class="none">발행 대기 없음.</p>';

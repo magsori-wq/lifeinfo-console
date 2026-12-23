@@ -515,7 +515,7 @@ function fileChip(path, label, isImg, exists){
     + '<span class="l">미준비<br>작업세션 차례</span></div>'
     + '<div class="sg g"><span class="lt lt-done"></span><span class="n">'
     + (D.publish||[]).filter(function(x){return x.go;}).length+'</span>'
-    + '<span class="l">⑦승인 완료<br>발행 가능</span></div>'
+    + '<span class="l">⑥승인 완료<br>발행 가능</span></div>'
     + '<div class="sg"><span class="n" style="color:#9fc9ee">'+(D.posts||[]).length+'</span>'
     + '<span class="l">후속 남은 글<br>OSMU 미완</span></div>';
 
@@ -673,7 +673,7 @@ function fileChip(path, label, isImg, exists){
         +'<span class="lt lt-'+q.light+'"></span>'
         +'<span class="ttl">'+esc(String(q.title||'').slice(0,40))+'</span>'
         +'<span class="code">'+esc(q.code)+'</span>'
-        +'<span class="badge '+(q.go?'b-ok':'b-wait')+'">'+(q.go?'⑦승인':'승인대기')+'</span>'
+        +'<span class="badge '+(q.go?'b-ok':'b-wait')+'">'+(q.go?'⑥승인':v0==='fail'?'⑤V0 반려':'승인대기')+'</span>'
         +'<span class="badge '+(v0==='pass'?'b-ok':'b-wait')+'">'
         +(v0?(v0==='pass'?'V0✓':'V0✕'):'V0-')+'</span></div>'
         +v0Why(q.code)

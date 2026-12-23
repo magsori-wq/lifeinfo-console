@@ -64712,6 +64712,39 @@
    "by": "이대리",
    "sid": "de614107",
    "preview": "aromapv_fix1223_titles.html"
+  },
+  {
+   "id": "maint-pub-order-1224",
+   "added": "2026-12-23",
+   "what": "공개 batch.json 의 지시서 원문(order 칸 512개, 12-23 22:57 공개 주소에서 확인)이 배포 뒤 0개인지 공개 주소에서 다시 잰다. 과거 기록에는 남아 있음(기록 삭제는 별도 카드)",
+   "due": "2026-12-24",
+   "cmd": "curl -s https://magsori-wq.github.io/lifeinfo-console/batch.json",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "cp-remodel-leftover-1224",
+   "added": "2026-12-23",
+   "what": "CP 리모델링 남은 것(12-23 23:01 이부장 실측): ①webapp/_http8000.log 46.9MB·.batch.json.*.tmp 2개(54.0·53.6MB)·.batch.html tmp 14.4MB 정리(깃 추적 안 함, 내용 확인 뒤 이관) ②권한 칸 빈 옛 지시서 10장+칸 없는 7장(18:41 수정 전 것) ③roles 의 단계 번호 옛 표기(글감 승인③·go도장⑦·V0⑥) ④naverstats.html 101행 옛 문구 ⑤통합검색 소개 글 705편 표기(실제 717) ⑥새 화면에서 결재 한 건 끝까지 처리 확인",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.batchboard show --id maint1223cp1",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "b455-decree-target-1230",
+   "added": "2026-12-23",
+   "what": "B4-55 「다주택자 양도세 중과 완화, 2027년 20%p→5%p」: 완화 대상 주택의 보유기간 등 요건은 시행령에 맡겨져 있고 라이브 글은 「확인하지 못했습니다」로 적혀 있다(12-23 원고에서 확인). 소득세법 시행령 개정안·공포가 나오면 source 에이전트로 확인해 라이브 보강(미리보기·사장님 승인)",
+   "due": "2026-12-30",
+   "cmd": "python -m studio.watch due",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
