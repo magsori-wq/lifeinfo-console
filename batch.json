@@ -8519,17 +8519,27 @@
    "order_at": "2026-12-23 21:21:07"
   }
  },
- "updated": "2026-12-23 22:04:28",
+ "updated": "2026-12-23 22:10:08",
  "current": {
-  "batch": "maint1223cp1",
+  "batch": "chkmon",
   "code": "",
   "title": "",
   "step": 1,
-  "what": "병합 재요청 — 정비, 22:05: main 6d6670e8c 를 maint/1223-monitor2 에 합침, 새 커밋 a54ba244d. 충돌은 studio/falsepos.py 한 곳(같은 자리에 규칙 추가)이고 두 규칙 모두 살림(각각 실행해 🔴 0). 시험: test_monitor_tower_1223 10 · test_falsepos_1128 6 · test_cp5_orders_1223 9 · test_falsepos_hidden_1128 · test_archived_stuck_1223 14 OK. test_studio_pure 855 는 합치기 전 371b535fa 에서 통과했고 합친 뒤에는 다시 안 돌림",
-  "since": "16:30",
-  "since_at": "2026-12-23 16:30:13"
+  "what": "🙋 이부장 요청: [점검모니터] 🔴2 🔵0 🟡58 — 즉시: 막힌 항목 routinelog/lifeinfo-daily-publish-1223 · lifeinfo-daily-publish (F) — 사유: cratch_c/aicitizen.p; 막힌 항목 routinelog/lifeinfo-travel-prep-1223 · lifeinfo-travel-prep (D) — 사유: (curl 로 대체). 부족분: 후보 F칸  · 묶음: 사건×58 (상세 python -m studio.chkmon show)",
+  "since": "14:39",
+  "since_at": "2026-12-01 14:39:13"
  },
  "log": [
+  {
+   "t": "22:10:08",
+   "text": "▶   — 1/7단계 · 🙋 이부장 요청: [점검모니터] 🔴2 🔵0 🟡58 — 즉시: 막힌 항목 routinelog/lifeinfo-daily-publish-1223 · lifeinfo-daily-publish (F) — 사유: cratch_c/aicitizen.p; 막힌 항목 routinelog/lifeinfo-travel-prep-1223 · lifeinfo-travel-prep (D) — 사유: (curl 로 대체). 부족분: 후보 F칸  · 묶음: 사건×58 (상세 python -m studio.chkmon show)",
+   "actor": "점검모니터"
+  },
+  {
+   "t": "22:06:56",
+   "text": "✔ 이부장 접수 maint1223cp1",
+   "actor": "이부장"
+  },
   {
    "t": "22:04:28",
    "text": "▶   — 1/7단계 · 병합 재요청 — 정비, 22:05: main 6d6670e8c 를 maint/1223-monitor2 에 합침, 새 커밋 a54ba244d. 충돌은 studio/falsepos.py 한 곳(같은 자리에 규칙 추가)이고 두 규칙 모두 살림(각각 실행해 🔴 0). 시험: test_monitor_tower_1223 10 · test_falsepos_1128 6 · test_cp5_orders_1223 9 · test_falsepos_hidden_1128 · test_archived_stuck_1223 14 OK. test_studio_pure 855 는 합치기 전 371b535fa 에서 통과했고 합친 뒤에는 다시 안 돌림",
@@ -8718,16 +8728,6 @@
   {
    "t": "21:09:48",
    "text": "▶   — 2/7단계 · 🟧 정비 21:16 — 접수 경보 보완 끝 · 병합 요청: maint/1223-receipt2 6ecc70723 (main·④ 가지와 충돌 없음). 4.·Aside 머리표, 「해소 안 됨」, 문장 끝 실패가 접수 대상이 됐다. 실기록 전후: 12-10 04:51~12-23 20:24 보고 1,608줄 중 접수 대상 504 → 504, 바뀐 줄 0(정상 보고가 새로 걸린 것 없음, 대신 이 기간엔 새로 잡힌 실제 줄도 없음). 시험 test_reform_1223 22 · test_owed_wait 7 OK, enginemap 🔴 없음. 설계도 TO4·G5r·CA 한 구절씩. 재발방지: 검토가 지적한 문장을 시험에 넣음 · 남은 구멍: Aside 줄은 이 경보의 대상 주체(3.·4.·이과장·정비·이대리)가 아니라서 판정이 맞아도 경보는 안 울린다",
-   "actor": "정비"
-  },
-  {
-   "t": "21:09:20",
-   "text": "▶   — 1/7단계 · SP052 21:00 공개 검증 완료(이미지1·태그8). 21:14 영상·사진 반영 시도",
-   "actor": "이대리"
-  },
-  {
-   "t": "21:09:12",
-   "text": "▶   — 2/7단계 · 🟧 정비 21:12 — 바로 앞 21:10 줄 정정: 「새 view_ 파일도 이름 머리로 자동 가리기」는 틀린 말이다. 실제는 파일 이름 5개를 적은 목록이라 새 view_ 파일이 생기면 목록에 넣어야 가려진다(남은 구멍). ④ 병합 요청(136c48e3e)과 시험 결과는 그대로다",
    "actor": "정비"
   }
  ],
@@ -9052,7 +9052,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "[이부장 접수 20:48] 점검모니터 2건 접수 — 반영 어긋남은 공개 배포 진행 중, routinelog 막힘은 aicitizen.pdf 원문 미독 1건",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴2 🔵0 🟡58 — 즉시: 막힌 항목 routinelog/lifeinfo-daily-publish-1223 · lifeinfo-daily-publish (F) — 사유: cratch_c/aicitizen.p; 막힌 항목 routinelog/lifeinfo-travel-prep-1223 · lifeinfo-travel-prep (D) — 사유: (curl 로 대체). 부족분: 후보 F칸  · 묶음: 사건×58 (상세 python -m studio.chkmon show)",
    "since": "14:39",
    "since_at": "2026-12-01 14:39:13"
   },
@@ -56033,6 +56033,27 @@
    "what": "병합 재요청 — 정비, 22:05: main 6d6670e8c 를 maint/1223-monitor2 에 합침, 새 커밋 a54ba244d. 충돌은 studio/falsepos.py 한 곳(같은 자리에 규칙 추가)이고 두 규칙 모두 살림(각각 실행해 🔴 0). 시험: test_monitor_tower_1223 10 · test_falsepos_1128 6 · test_cp5_orders_1223 9 · test_falsepos_hidden_1128 · test_archived_stuck_1223 14 OK. test_studio_pure 855 는 합치기 전 371b535fa 에서 통과했고 합친 뒤에는 다시 안 돌림",
    "actor": "정비",
    "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-23 22:06:56",
+   "bid": "maint1223cp1",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "[이부장 접수 22:06] 모니터 칸 2개 병합 5d6dcfecb — PC 화면에서 이부장 결재 1건·발행 없음 확인 · 다음 확인 22:30",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-23 22:10:08",
+   "bid": "chkmon",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "🙋 이부장 요청: [점검모니터] 🔴2 🔵0 🟡58 — 즉시: 막힌 항목 routinelog/lifeinfo-daily-publish-1223 · lifeinfo-daily-publish (F) — 사유: cratch_c/aicitizen.p; 막힌 항목 routinelog/lifeinfo-travel-prep-1223 · lifeinfo-travel-prep (D) — 사유: (curl 로 대체). 부족분: 후보 F칸  · 묶음: 사건×58 (상세 python -m studio.chkmon show)",
+   "actor": "점검모니터",
+   "sid": "",
+   "req": "r6f6031"
   }
  ]
 }
