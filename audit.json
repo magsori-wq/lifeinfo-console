@@ -2,62 +2,6 @@
  "version": 1,
  "items": [
   {
-   "at": "2026-12-01T13:56:45",
-   "actor": "이부장",
-   "action": "pubqueue.retitle",
-   "target": "A3-20",
-   "detail": "국민연금 보험료율 2027 10.0% — 월급 300만 원이면 월 7,500원 더 → 국민연금 보험료율 2027년 10.0% — 2025년보다 월 1만 5천원 더(월급 300만 원)",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-01T13:59:53",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "c126-thumb-before-approval-1201",
-   "detail": "13:59 deploy.bat 완료 · github.io 590_manual_therapy_2027.png 200·30,017바이트(새판) 확인 · V0 3차 통과 → 발행 결재 가능",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-01T14:00:02",
-   "actor": "사장님",
-   "action": "pubqueue.go",
-   "target": "C1-26",
-   "detail": "",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-01T14:01:14",
-   "actor": "사장님",
-   "action": "watch.done",
-   "target": "v0reject-a3-20",
-   "detail": "운영콘솔 전자결재함에서 사장님 승인",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-01T14:04:03",
-   "actor": "사장님",
-   "action": "topicprop.approve",
-   "target": "G3-40",
-   "detail": "",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-01T14:04:07",
-   "actor": "사장님",
-   "action": "topicprop.approve",
-   "target": "C4-13",
-   "detail": "",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-01T14:07:08",
-   "actor": "V0검사관",
-   "action": "v0check.fail",
-   "target": "G1-41",
-   "detail": "원본가치는 통과(D-day 계산·검산, 신청 판단표 4x3=12팀, 방문일 비교, 함정 4개; 금지항목 산복·59일·18회·콘서트 본문 0건, 운영시간 인스타 기준 표기, 사진 캡션·CC BY-SA 4.0 확인). 반려 사유는 1차 출처와 어긋나는 사실 4건이고, 이 4곳만 고치면 통과",
-   "via": "cli"
-  },
-  {
    "at": "2026-12-01T14:08:43",
    "actor": "V0검사관",
    "action": "v0check.pass",
@@ -16098,6 +16042,62 @@
    "action": "watch.done",
    "target": "cp3-difflog-1223",
    "detail": "3일 비교 대신 과거 21일 1,331시점 재생 비교로 바꿈(결재 목록 불일치 0, 작업 창 보고). 8011 새 코드 확인: api/view/approval 에 todo 있음 21:11",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T22:17:26",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "maint-verify-monitor2-1224",
+   "detail": "12-23 22:16 공개 주소에서 확인: 모니터 이부장 결재 1건·반려 1건 = 결재함 1 + 반려 1, 사장님 결재 2건 = 2건, 「지금 도는 발행 없음」. 본체에서 test_monitor_tower_1223 재실행",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T22:17:28",
+   "actor": "세션(CLI)",
+   "action": "topicprop.drop",
+   "target": "H1-63",
+   "detail": "시행일이 금융위·재정경제부 원문에 없음 — 독자가 언제부터 쓰는지 답할 수 없다. 시행일이 공고되면 A/B 칸으로 다시 제안",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T22:18:46",
+   "actor": "세션(CLI)",
+   "action": "topicprop.recode",
+   "target": "F4-58",
+   "detail": "→ F3-16 항공 유류할증료 글은 F3 칸(F3-09·F3-15 선례)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T22:18:54",
+   "actor": "세션(CLI)",
+   "action": "topicprop.recode",
+   "target": "G4-21",
+   "detail": "→ G3-46 G4 는 음식 칸 — 축제는 G3 여행·문화",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T22:20:57",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "fuel-prep1223-cand4",
+   "detail": "22:15 3. 4건 등록, 이부장 선별 3건 pick(F3-16·H1-62·G3-46)·1건 제외(H1-63 시행일 없음). 02:00 상정 모의 실행에 3건 포함 확인",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T22:21:14",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "verify-monitor2-1223",
+   "detail": "falsepos.py 충돌 해소 a54ba244d, 병합 5d6dcfecb, 공개 반영 0763f87db0 확인",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-23T22:21:27",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "cp-public-404-recheck-1223",
+   "detail": "배포 0763f87db0 뒤 170개 전부 404(이부장 22:13·정비 22:16 각각 확인)",
    "via": "cli"
   }
  ]

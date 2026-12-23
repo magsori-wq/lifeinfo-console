@@ -64424,9 +64424,9 @@
   {
    "id": "fable-review-1223-bundle",
    "added": "2026-12-23",
-   "what": "12-23 CP 리모델링 코드 커밋 묶음 사후 검토(페이블) · 아직 검토 안 함, 자정 발행 뒤 한 번에 — 3b4093e82 69f0a17a5 032a0fffb 2940f6294 00da44ff2 9d4dfd699 d7c48138c 14083e862 3ffe9584b a5c277e20 3ba6585a9 e6ab65911 6d67d6bb8 9dba34b5f 4f40655f0 b1d60c8b6 a7dbb4ad2 977fbe161 e01248276 1f0dd3f46 72de082c5 9971aa743 ad6052ded d468f381e e68c5010f bcd2ab80b f65b0c200 7722b63d2 50d039eca 2b920317e f8e4525bf 624a98c91 562dd001f 13d18c0cc c027f8b52 4526cb062 6e50140c1 518427ef3 e6b3d7e03 f75a9567e 0b6a26e3c 9ff465fed df4a05518 e6c3f6bbb a21adea34 56c6338d3 a0e6f460f dbc4158f4 3b3b81fd9 6806db5f1 6e90e6360 b7b134446 0b382a8fa 545d244d9 76f4e1fae 136c48e3e 9bff67055 31ce2192b e635a6069 4fd55f2fb 597406135 bc280890c 7b38b6bd4 0c7298621 371b535fa a54ba244d 5d6dcfecb",
+   "what": "12-23 CP 리모델링 코드 커밋 묶음 사후 검토(페이블) · 아직 검토 안 함, 자정 발행 뒤 한 번에 — 3b4093e82 69f0a17a5 032a0fffb 2940f6294 00da44ff2 9d4dfd699 d7c48138c 14083e862 3ffe9584b a5c277e20 3ba6585a9 e6ab65911 6d67d6bb8 9dba34b5f 4f40655f0 b1d60c8b6 a7dbb4ad2 977fbe161 e01248276 1f0dd3f46 72de082c5 9971aa743 ad6052ded d468f381e e68c5010f bcd2ab80b f65b0c200 7722b63d2 50d039eca 2b920317e f8e4525bf 624a98c91 562dd001f 13d18c0cc c027f8b52 4526cb062 6e50140c1 518427ef3 e6b3d7e03 f75a9567e 0b6a26e3c 9ff465fed df4a05518 e6c3f6bbb a21adea34 56c6338d3 a0e6f460f dbc4158f4 3b3b81fd9 6806db5f1 6e90e6360 b7b134446 0b382a8fa 545d244d9 76f4e1fae 136c48e3e 9bff67055 31ce2192b e635a6069 4fd55f2fb 597406135 bc280890c 7b38b6bd4 0c7298621 371b535fa a54ba244d 5d6dcfecb · 범위 확정(22:14): 2026-12-23 00:00 부터 5d6dcfecb 까지 studio·tools·webapp html/js 를 건드린 커밋 전부(171개, 화면 굽기만 한 커밋은 제외하고 본다). 6ecc70723 c447e1a59 a22a96ad6 2f393845f 포함",
    "due": "2026-12-24",
-   "cmd": "git log --since=2026-12-23 --oneline -- studio webapp/*.html webapp/*.js",
+   "cmd": "git log 5d6dcfecb --since='2026-12-23 00:00' --oneline -- studio tools webapp/*.html webapp/*.js",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
@@ -64464,9 +64464,11 @@
    "due": "2026-12-23",
    "cmd": "python studio/pubcopy.py leftover C:/lifeinfo-deploy",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "배포 0763f87db0 뒤 170개 전부 404(이부장 22:13·정비 22:16 각각 확인)"
   },
   {
    "id": "cps-restart-filelock-1223",
@@ -64532,9 +64534,11 @@
    "due": "2026-12-24",
    "cmd": "python -m unittest tests.test_monitor_tower_1223",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "정비",
-   "sid": "330b96b0"
+   "sid": "330b96b0",
+   "done_at": "2026-12-23",
+   "result": "12-23 22:16 공개 주소에서 확인: 모니터 이부장 결재 1건·반려 1건 = 결재함 1 + 반려 1, 사장님 결재 2건 = 2건, 「지금 도는 발행 없음」. 본체에서 test_monitor_tower_1223 재실행"
   },
   {
    "id": "maint-cp-badge-progress-1224",
@@ -64565,9 +64569,11 @@
    "due": "2026-12-23",
    "cmd": "git -C C:/lifeinfo merge-tree --write-tree main maint/1223-monitor2",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "falsepos.py 충돌 해소 a54ba244d, 병합 5d6dcfecb, 공개 반영 0763f87db0 확인"
   },
   {
    "id": "maint-cp-stuck-flicker-1224",
@@ -64575,6 +64581,74 @@
    "what": "정비 지시서 내기: 결재함을 연 직후 「막힘·멈춤 세션」이 24→4→3 으로 변함(12-23 22:05~22:06 PC 화면). 약 20초 뒤 맞는 값. 자료가 다 오기 전에는 「불러오는 중」으로 보이게 — 원인은 미확인",
    "due": "2026-12-24",
    "cmd": "python -m studio.cpstate --stuck",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "fuel-prep1223-cand4",
+   "added": "2026-12-23",
+   "what": "3. 이 F·엔터·G·H 후보 4건을 24:00 전에 등록했는지 확인(22:16 깨움, 17:01 거부 사유 해소)",
+   "due": "2026-12-23",
+   "cmd": "python -m studio.topicquota",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "22:15 3. 4건 등록, 이부장 선별 3건 pick(F3-16·H1-62·G3-46)·1건 제외(H1-63 시행일 없음). 02:00 상정 모의 실행에 3건 포함 확인"
+  },
+  {
+   "id": "cp-idx-count-1224",
+   "added": "2026-12-23",
+   "what": "색인 요청 수가 색인관리·색인 보드·미결 화면에서 같은지(12-23 549 대 544). 수정 가지 maint/cp3-idxcount, 23:00 까지 받아 병합·배포, 넘기면 12-24",
+   "due": "2026-12-24",
+   "cmd": "python -c \"from studio import gsc_log as g; print(g.request_counts())\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "maint-siren-repeat-1224",
+   "added": "2026-12-23",
+   "what": "정비 지시서: 12-23 18:15~18:21 같은 결재 카드(cp-stage5-remove-1223)로 사이렌이 1분마다 울림(boss_alarm.json). towertick 이 본 항목 저장을 놓친 것으로 추정(미확인) — 원인 측정·수정",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.batchboard show --id maint1223cp1",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "maint-monitor-firsttab-1224",
+   "added": "2026-12-23",
+   "what": "정비 지시서: 새 창에서 점검 모니터를 처음 열면 다른 탭을 눌러도 한 번 모니터로 돌아옴(CP 창 12-23 22:24 보고, 11-09 「새 결재가 생기면 모니터 탭 열기」가 첫 열기에도 작동)",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.batchboard show --id maint1223cp1",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-cp-remodel-1223",
+   "added": "2026-12-23",
+   "what": "CP 리모델링 1~5단계 완료기준 대조 ❌: S1 공개 batch·watch·batch_view 200, 옛문구 2건, 25MB 초과 _http8000.log / S2 closed_at 0·자동닫기 꺼짐·닫기 대상 462건 / S3 cpdiff 1일치·불일치 24행 / S4 이대리 결재 줄 없음 / S5 _autoorder 4개",
+   "due": "2026-12-23",
+   "cmd": "python -m studio.topicprop close-published ; python -m studio.cpview --diff --log ; curl -I https://magsori-wq.github.io/lifeinfo-console/batch.json",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "topic-autoclose-on-1226",
+   "added": "2026-12-23",
+   "what": "CP 2단계 남은 일: 글감 시험 판정(12-26) 뒤 발행된 글감 자동 닫기 켜기. 닫을 후보 462·제목 달라 볼 것 42(12-23 22:30 시험 실행). 순서: 20건 표본 확인 → close-published --yes → topicquota 전후 비교 → data/topic_close_off 제거",
+   "due": "2026-12-26",
+   "cmd": "python -m studio.topicprop close-published",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
