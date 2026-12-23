@@ -64997,6 +64997,29 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-maint1223cp1-1224",
+   "added": "2026-12-24",
+   "what": "maint/1224-nwroundtrip d83f16d03 검수 ❌: 태그 단계 tagNow 가 상자 존재 확인 없이 innerText 를 불러 상자 없을 때 대기 상한이 코드로 보장되지 않음(실측 미확인, 120초 판정 재지 못함)",
+   "due": "2026-12-24",
+   "cmd": "git show d83f16d03:studio/naverwrite.py | grep -n tagNow",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "approve-fix-sedae-1224",
+   "added": "2026-12-24",
+   "what": "세대점검 글 2편 날짜 고치기 승인 — D3-11 「아파트 세대점검 과태료 유예 11월 30일까지 — 50만 원, 뭘 하면 되나」 · D3-15 「소방시설 외관점검표 세대점검용, 21칸 √ 이렇게 합니다」. 유예가 2027년 11월 30일까지 1년 늘었는데 두 글은 아직 2026년 11월 30일로 적혀 있습니다. 미리보기 D3-11 https://magsori-wq.github.io/lifeinfo-console/fixpv_D311_1224.html · D3-15 https://magsori-wq.github.io/lifeinfo-console/fixpv_D315_1224.html 【권고】승인 【근거】소방청 2026-11-30 보도자료(korea.kr newsId=156791329), 미리보기 두 장 공개 주소 200 확인 【위험】라이브 글을 바꿉니다. 쓰레드는 고칠 수 없어 옛 날짜가 남고, 인스타는 캡션만 고칠 수 있습니다 【승인하면】블로그 두 글의 본문, D3-11 제목(「아파트 세대점검 과태료 유예 2027년 11월 30일까지 — 점검 의무는 그대로」)·썸네일·검색설명, 네이버 두 글의 제목·본문·대표 이미지, D3-11 인스타 캡션을 고칩니다. 주소는 그대로입니다",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.watch --id approve-fix-sedae-1224",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
