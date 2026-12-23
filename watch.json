@@ -64426,13 +64426,15 @@
   {
    "id": "fable-review-1223-bundle",
    "added": "2026-12-23",
-   "what": "12-23 CP 리모델링 코드 커밋 묶음 사후 검토(페이블) · 아직 검토 안 함, 자정 발행 뒤 한 번에 — 3b4093e82 69f0a17a5 032a0fffb 2940f6294 00da44ff2 9d4dfd699 d7c48138c 14083e862 3ffe9584b a5c277e20 3ba6585a9 e6ab65911 6d67d6bb8 9dba34b5f 4f40655f0 b1d60c8b6 a7dbb4ad2 977fbe161 e01248276 1f0dd3f46 72de082c5 9971aa743 ad6052ded d468f381e e68c5010f bcd2ab80b f65b0c200 7722b63d2 50d039eca 2b920317e f8e4525bf 624a98c91 562dd001f 13d18c0cc c027f8b52 4526cb062 6e50140c1 518427ef3 e6b3d7e03 f75a9567e 0b6a26e3c 9ff465fed df4a05518 e6c3f6bbb a21adea34 56c6338d3 a0e6f460f dbc4158f4 3b3b81fd9 6806db5f1 6e90e6360 b7b134446 0b382a8fa 545d244d9 76f4e1fae 136c48e3e 9bff67055 31ce2192b e635a6069 4fd55f2fb 597406135 bc280890c 7b38b6bd4 0c7298621 371b535fa a54ba244d 5d6dcfecb · 범위 확정(22:14): 2026-12-23 00:00 부터 5d6dcfecb 까지 studio·tools·webapp html/js 를 건드린 커밋 전부(171개, 화면 굽기만 한 커밋은 제외하고 본다). 6ecc70723 c447e1a59 a22a96ad6 2f393845f 포함 · 추가(23:23): 2872351d8 ada40cb23 f336c87c2 2c1cdfdc8 50e4f5ae5 1bcb9dcdc 81fade9db dcb0f0d10 6be6e51cb 5249aa44a e5be3840d",
+   "what": "12-23 CP 리모델링 코드 커밋 묶음 사후 검토(페이블) · 아직 검토 안 함, 자정 발행 뒤 한 번에 — 3b4093e82 69f0a17a5 032a0fffb 2940f6294 00da44ff2 9d4dfd699 d7c48138c 14083e862 3ffe9584b a5c277e20 3ba6585a9 e6ab65911 6d67d6bb8 9dba34b5f 4f40655f0 b1d60c8b6 a7dbb4ad2 977fbe161 e01248276 1f0dd3f46 72de082c5 9971aa743 ad6052ded d468f381e e68c5010f bcd2ab80b f65b0c200 7722b63d2 50d039eca 2b920317e f8e4525bf 624a98c91 562dd001f 13d18c0cc c027f8b52 4526cb062 6e50140c1 518427ef3 e6b3d7e03 f75a9567e 0b6a26e3c 9ff465fed df4a05518 e6c3f6bbb a21adea34 56c6338d3 a0e6f460f dbc4158f4 3b3b81fd9 6806db5f1 6e90e6360 b7b134446 0b382a8fa 545d244d9 76f4e1fae 136c48e3e 9bff67055 31ce2192b e635a6069 4fd55f2fb 597406135 bc280890c 7b38b6bd4 0c7298621 371b535fa a54ba244d 5d6dcfecb · 범위 확정(22:14): 2026-12-23 00:00 부터 5d6dcfecb 까지 studio·tools·webapp html/js 를 건드린 커밋 전부(171개, 화면 굽기만 한 커밋은 제외하고 본다). 6ecc70723 c447e1a59 a22a96ad6 2f393845f 포함 · 추가(23:23): 2872351d8 ada40cb23 f336c87c2 2c1cdfdc8 50e4f5ae5 1bcb9dcdc 81fade9db dcb0f0d10 6be6e51cb 5249aa44a e5be3840d 9df6d70a4 92844938d · 12-24 00:42 검토 시작(결과 docs/검토_페이블_CP리모델링_20261224.md)",
    "due": "2026-12-24",
-   "cmd": "git -C C:/lifeinfo log --oneline -5",
+   "cmd": "ls docs/검토_페이블_CP리모델링_20261224.md",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "검토 완료: docs/검토_페이블_CP리모델링_20261224.md 조건부, 결함 11건. 1·2·3·4·5번은 cp1013 지시(12-24 00:56), 나머지는 cp-approval-safe-1224 뒤 순서로"
   },
   {
    "id": "cp-public-tmp3-1223",
@@ -64648,7 +64650,7 @@
   {
    "id": "topic-autoclose-on-1226",
    "added": "2026-12-23",
-   "what": "CP 2단계 남은 일: 글감 시험 판정(12-26) 뒤 발행된 글감 자동 닫기 켜기. 닫을 후보 462·제목 달라 볼 것 42(12-23 22:30 시험 실행). 순서: 20건 표본 확인 → close-published --yes → topicquota 전후 비교 → data/topic_close_off 제거",
+   "what": "글감 자동 닫기 켤지 판단 — 켜도 화면·건수가 안 바뀐다(닫힌 표시를 읽는 코드가 없음, 페이블 12-24 실측). 읽는 쪽 연결이 먼저",
    "due": "2026-12-26",
    "cmd": "python -m studio.topicprop close-published",
    "owner": "claude",
@@ -64867,6 +64869,51 @@
    "due": "2026-12-24",
    "cmd": "python -m studio.batchboard show --id followup",
    "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "naverwrite-budget-1224",
+   "added": "2026-12-24",
+   "what": "네이버 게시 120초 끊김 재발 확인 — 12-24 02:30 정비 보고, 재개 뒤 D1-38·B4-55·F4-56 세 편이 끊김 없이 올라갔는지",
+   "due": "2026-12-26",
+   "cmd": "python -m studio.batchboard order --id maint1223cp1",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "d311-stale-1224",
+   "added": "2026-12-24",
+   "what": "D3-11 「아파트 세대점검 과태료 유예 11월 30일까지」 낡음 — 소방청 2026-11-30 보도자료 제목이 2027년 11월까지 연장(korea.kr newsId=156791329, 이부장 00:53 확인). 블로그·네이버 고침안을 만들어 결재함에 올린다",
+   "due": "2026-12-24",
+   "cmd": "ls docs/fix_D3-11_20261224.md",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "cp-approval-safe-1224",
+   "added": "2026-12-24",
+   "what": "결재 서버 안전 보완 — 1차 12-24 05:00, 2차 09:00(CP 창). 병합·재시작 뒤 다음 결재 한 건이 끝까지 가는지 확인. 이것이 끝나기 전에는 CP 리모델링 완료·자동 확인 켜기 금지",
+   "due": "2026-12-27",
+   "cmd": "python -m studio.batchboard order --id cp1013",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "approve-photos-g345-1224",
+   "added": "2026-12-24",
+   "what": "사진 3장 내려받기 승인 — G3-45 「광안리 카운트다운 2027」 썸네일 Gwangan_Bridge_seen_Marine_City_at_Night_02.jpg(1.4MB, 퍼블릭 도메인) · 인스타 표지 Korea-Busan-Gwangan_Bridge-03.jpg(5.4MB, 퍼블릭 도메인) · 쓰레드 첨부 Gwangan_Bridge_at_Night_from_Distance.jpg(3.7MB, CC BY 2.0), 출처 위키미디어 커먼즈. 【권고】승인 【근거】이부장이 세 장을 화면으로 직접 확인(모두 광안대교 야경, 얼굴 없음). 갖고 있는 광안대교·드론쇼 사진은 다른 글 썸네일에 이미 썼다 【위험】이번 행사 사진이 아니므로 「참고 사진」과 출처 표기 필요. 쓰레드용은 어두워 밝기 보정이 필요할 수 있다 【승인하면】 이과장이 내려받아 썸네일·카드를 만들고 원본가치 검사로 넘긴다. 승인 전 내려받기 0",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.watch --id approve-photos-g345-1224",
+   "owner": "user",
+   "kind": "approve",
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
