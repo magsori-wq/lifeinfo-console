@@ -63890,6 +63890,40 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-docfix-1223",
+   "added": "2026-12-23",
+   "what": "✅ 재검수: 네이버 쓰기 줄 curl·chrome 한정+결정표 위임, Blogger 절·기준목록 행·지침색인 행 삭제 확인 (지침색인.md:151 'L151' 포인터 잔존 1건)",
+   "due": "2026-12-24",
+   "cmd": "git apply --check docs/claude_md_docfix_1223.patch",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-reform-merge2-1223",
+   "added": "2026-12-23",
+   "what": "maint/1223-reform 인수검수 7항목 중 6개 ✅·전체시험 Ran 2380 OK(보고 1380 과 불일치)·enginemap 🔴0·merge-tree 충돌 없음 — 병합 가능, 단 보고 건수 정정 필요",
+   "due": "2026-12-24",
+   "cmd": "git log --oneline -3",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "approve-merge-docfix-1223",
+   "added": "2026-12-23",
+   "what": "정비 코드 병합 + 지침 문서 상충 수정 적용 【권고】승인 【근거】검수 합격 2건(전체 시험 2380건 OK · 문서 패치 재검수 합격) 【위험】H1-61 게시 중 코드가 바뀌지 않도록 게시가 끝난 뒤 실행. 지침 문서 일부 절이 삭제·수정됨 【무엇이 막혔나】채팅 승인을 받지 않기로 하여 실행 대기 【재승인하면 무엇이 실행되나】maint/1223-reform 을 main 에 병합하고 docs/claude_md_docfix_1223.patch 를 적용해 커밋",
+   "due": "2026-12-23",
+   "cmd": "git -C C:/lifeinfo apply --check docs/claude_md_docfix_1223.patch",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
