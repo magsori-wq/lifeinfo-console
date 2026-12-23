@@ -63317,9 +63317,11 @@
    "due": "2026-12-23",
    "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "미상",
-   "sid": ""
+   "sid": "",
+   "done_at": "2026-12-23",
+   "result": "09:55 deploy.bat 실행, 09:58 thumbs/705 github.io 200 확인, 카톡 보고"
   },
   {
    "id": "xlink-f125",
@@ -63345,6 +63347,17 @@
    "sid": "a7dca46f",
    "done_at": "2026-12-23",
    "result": "이부장 처리 — 사장님 결정 사항 아님. fixer 가 6항목 수정 착수, 재검사는 이부장이 추적(v0check fail 상태라 발행은 막혀 있음)"
+  },
+  {
+   "id": "fix-b455-v0-1223",
+   "added": "2026-12-23",
+   "what": "B4-55 V0 반려 수정 반영(장특공 미적용·예정신고 기한·지방이주 감면 요건·98조 양도일·입주권/분양권·추징 사유) + 근거 조문 발췌 보강. bodydup 신규·heading OK·layout 통과. 남음: V0 재검(작성자 아닌 v0)·커밋",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.layout --file 다주택양도세중과완화2027_글_HTML.txt && git grep -c '장기보유특별공제' -- 다주택양도세중과완화2027_글_HTML.txt",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
