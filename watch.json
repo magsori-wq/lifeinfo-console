@@ -64349,9 +64349,9 @@
   {
    "id": "publish-3-1224",
    "added": "2026-12-23",
-   "what": "00:05부터 이부장이 E3-15 한국사능력검정 → A2-48 농식품바우처 → B2-37 DSR 순서로 발행(사장님 12-23 17:34 승인). A2-48 은 aT 공지 383번 재확인 뒤. 끝나면 라이브 확인과 4채널 후속",
+   "what": "12-24 00:05부터 발행: E3-15 한국사능력검정시험 82회 → B2-37 DSR 소득 산정 2027 (둘 다 사장님 12-23 17:34 CP 승인·도장 원격 있음, 23:40 pubready 확인). A2-48 농식품바우처 2027 은 원고가 바뀌어 17:34 승인이 풀렸다 — 새 CP 결재 전에는 발행 금지",
    "due": "2026-12-24",
-   "cmd": "python -m studio.pubqueue list",
+   "cmd": "python -m studio.pubready --code E3-15",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
@@ -64360,13 +64360,13 @@
   {
    "id": "cp-midnight-1223",
    "added": "2026-12-23",
-   "what": "사장님 12-23 17:42 지시: CP 리모델링 1~5단계 오늘 자정까지 완료 — 단계별 결과를 사장님께 보고",
-   "due": "2026-12-23",
-   "cmd": "git log --oneline --since='2026-12-23 17:40' main | grep -i CP",
+   "what": "사장님 12-23 지시: CP 리모델링 5단계까지 자정까지 완료. 결과 = 배포는 23:33 끝, 완료 아님(27개 중 채움 12·일부 6·못 채움 5·대기 4, 23:38). 남은 것: 권한 칸 채우기·임시 파일 카드(12-24), 자동 닫기 켤지 판단(12-26), 결재 한 건 끝까지 확인, 일주일 중앙값. 대조표로 다시 세고 닫는다",
+   "due": "2026-12-26",
+   "cmd": "grep -c '^- ✅' docs/CP_리모델링_완료기준대조_20261223.md",
    "owner": "claude",
    "state": "todo",
-   "by": "세션:6451dd1a",
-   "sid": "6451dd1a"
+   "by": "이부장",
+   "sid": "a7dca46f"
   },
   {
    "id": "aroma-daily-1223",
@@ -64424,9 +64424,9 @@
   {
    "id": "fable-review-1223-bundle",
    "added": "2026-12-23",
-   "what": "12-23 CP 리모델링 코드 커밋 묶음 사후 검토(페이블) · 아직 검토 안 함, 자정 발행 뒤 한 번에 — 3b4093e82 69f0a17a5 032a0fffb 2940f6294 00da44ff2 9d4dfd699 d7c48138c 14083e862 3ffe9584b a5c277e20 3ba6585a9 e6ab65911 6d67d6bb8 9dba34b5f 4f40655f0 b1d60c8b6 a7dbb4ad2 977fbe161 e01248276 1f0dd3f46 72de082c5 9971aa743 ad6052ded d468f381e e68c5010f bcd2ab80b f65b0c200 7722b63d2 50d039eca 2b920317e f8e4525bf 624a98c91 562dd001f 13d18c0cc c027f8b52 4526cb062 6e50140c1 518427ef3 e6b3d7e03 f75a9567e 0b6a26e3c 9ff465fed df4a05518 e6c3f6bbb a21adea34 56c6338d3 a0e6f460f dbc4158f4 3b3b81fd9 6806db5f1 6e90e6360 b7b134446 0b382a8fa 545d244d9 76f4e1fae 136c48e3e 9bff67055 31ce2192b e635a6069 4fd55f2fb 597406135 bc280890c 7b38b6bd4 0c7298621 371b535fa a54ba244d 5d6dcfecb · 범위 확정(22:14): 2026-12-23 00:00 부터 5d6dcfecb 까지 studio·tools·webapp html/js 를 건드린 커밋 전부(171개, 화면 굽기만 한 커밋은 제외하고 본다). 6ecc70723 c447e1a59 a22a96ad6 2f393845f 포함 · 추가(23:23): 2872351d8 ada40cb23 f336c87c2 2c1cdfdc8 50e4f5ae5 1bcb9dcdc 81fade9db",
+   "what": "12-23 CP 리모델링 코드 커밋 묶음 사후 검토(페이블) · 아직 검토 안 함, 자정 발행 뒤 한 번에 — 3b4093e82 69f0a17a5 032a0fffb 2940f6294 00da44ff2 9d4dfd699 d7c48138c 14083e862 3ffe9584b a5c277e20 3ba6585a9 e6ab65911 6d67d6bb8 9dba34b5f 4f40655f0 b1d60c8b6 a7dbb4ad2 977fbe161 e01248276 1f0dd3f46 72de082c5 9971aa743 ad6052ded d468f381e e68c5010f bcd2ab80b f65b0c200 7722b63d2 50d039eca 2b920317e f8e4525bf 624a98c91 562dd001f 13d18c0cc c027f8b52 4526cb062 6e50140c1 518427ef3 e6b3d7e03 f75a9567e 0b6a26e3c 9ff465fed df4a05518 e6c3f6bbb a21adea34 56c6338d3 a0e6f460f dbc4158f4 3b3b81fd9 6806db5f1 6e90e6360 b7b134446 0b382a8fa 545d244d9 76f4e1fae 136c48e3e 9bff67055 31ce2192b e635a6069 4fd55f2fb 597406135 bc280890c 7b38b6bd4 0c7298621 371b535fa a54ba244d 5d6dcfecb · 범위 확정(22:14): 2026-12-23 00:00 부터 5d6dcfecb 까지 studio·tools·webapp html/js 를 건드린 커밋 전부(171개, 화면 굽기만 한 커밋은 제외하고 본다). 6ecc70723 c447e1a59 a22a96ad6 2f393845f 포함 · 추가(23:23): 2872351d8 ada40cb23 f336c87c2 2c1cdfdc8 50e4f5ae5 1bcb9dcdc 81fade9db dcb0f0d10 6be6e51cb 5249aa44a e5be3840d",
    "due": "2026-12-24",
-   "cmd": "git log 5d6dcfecb --since='2026-12-23 00:00' --oneline -- studio tools webapp/*.html webapp/*.js",
+   "cmd": "git -C C:/lifeinfo log --oneline -5",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
@@ -64755,9 +64755,11 @@
    "due": "2026-12-23",
    "cmd": "cd /c/lifeinfo; python -m studio.approvalcount; grep -n \"owner==='user'\" webapp/approval.html webapp/index.html webapp/pending_osmu.html; grep -n 반려 webapp/adsense_plan.json webapp/adsense.html",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "3단계 기준 재대조: 옛 번호 23:34 공개 결재함 0곳(e5be3840d·콘솔 7f8e9bdc0f), 반려 횟수는 화면 한 곳 8회·근거 목록 8건, 직접 세는 줄 967행은 일부 충족으로 대조표에 남김(515215371)"
   },
   {
    "id": "public-history-card-1224",
@@ -64784,13 +64786,37 @@
   {
    "id": "cp-stage-badge-nodraft-1224",
    "added": "2026-12-23",
-   "what": "결재함 이부장 몫 표에서 초안이 없는 글(G3-45 2027 카운트다운 부산 광안리)이 「⑤ V0」 로 나온다 — ④초안으로 보이게 CP 창에 지시. 낱말(발행·⑥승인·승인완료)도 poststage 한 곳 문구로 맞출지 같이 판단",
+   "what": "발행 뒤 CP 창 지시: 승인된 글(E3-15 한국사능력검정시험)이 결재함은 「⑦ 발행 실행」, 점검 모니터는 「⑥승인」으로 다르게 보임 → poststage 한 곳 문구로. (G3-45 딱지는 e5be3840d 로 해결, 23:34 공개 화면 확인)",
    "due": "2026-12-24",
    "cmd": "python -m studio.cpstate --list",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "cp-opsapv-query-1224",
+   "added": "2026-12-23",
+   "what": "CP 「이부장 결재」 메뉴가 일반 결재함으로 열림: index.html freshFrame 이 data-src 의 ?ops=1 을 떼어, 운영실 전용 명령·선별·제외 버튼(1ced23e81)이 메뉴로는 안 보인다. 쿼리를 남기도록 한 줄 수정 후 메뉴를 눌러 확인. 이부장 지시서로 12-24 발행 뒤",
+   "due": "2026-12-24",
+   "cmd": "grep -n \"split('?')\\[0\\]\" webapp/index.html",
+   "owner": "claude",
+   "state": "todo",
+   "expect": "주소에 ops=1 이 남는다",
+   "by": "세션:6451dd1a",
+   "sid": "6451dd1a"
+  },
+  {
+   "id": "aroma-am-sp-053-approve-1224",
+   "added": "2026-12-23",
+   "what": "【권고】AM-SP-053 프리미어리그 일정 18라운드 한국시간, 12월 30일 새벽 4시 30분 게시 승인 【근거】공식 일정 API 한국시간 환산·10경기 직접 대조, V0 3차 PASS 86/100(1차 76→2차 82→3차 86), crossdup 최대 0.50(SP-046, 각도: 라운드 전체표 vs 선수 단일), 홈판형, 사진·영상 없음 — 결재 뒤 사진 선정(임베드 없음: 공식 영상 oembed 200 미확인) 【위험】인기글 본문 정독·인플루언서 탭 미수행(제목만 조사), 도입 문장 일부 중복 경미",
+   "due": "2026-12-25",
+   "cmd": "start \"\" \"C:/naver-blog/aroma-mag/drafts/AM-SP-053_EPL18라운드일정.html\"",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "세션:2fbb255a",
+   "sid": "2fbb255a"
   }
  ]
 }
