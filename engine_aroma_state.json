@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24 03:45:24",
+ "at": "2026-12-24 03:45:48",
  "errors": [],
  "rows": [
   {
@@ -443,7 +443,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-24 03:45:01",
+   "last_at": "2026-12-24 03:45:31",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -1546,7 +1546,7 @@
   "today": "2026-12-24",
   "done_today": 0,
   "published_today": 0,
-  "boss_wait": 1,
+  "boss_wait": 0,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1562,7 +1562,7 @@
   "state": "미확인(aroma 발행챗 상태는 이 방이 읽는 길이 없다)"
  },
  "tower": {
-  "age_min": 1,
+  "age_min": 0,
   "lvl": "ok"
  },
  "units": [
@@ -1606,7 +1606,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 1건"
+   "state": "대기"
   }
  ],
  "suppliers": [
@@ -1639,27 +1639,19 @@
    ]
   }
  ],
- "approvals": [
-  {
-   "kind": "aroma",
-   "id": "aroma-photo-ok-1224",
-   "what": "【권고】12-24 게시분 4편 본문 사진 8장 내려받기 허락: Wikimedia Commons, 합계 약 16MB(SP-053 축구공·라커룸 /",
-   "by": "이대리",
-   "waited": ""
-  }
- ],
+ "approvals": [],
  "edits": [],
  "today_events": [
-  {
-   "code": "AM-BO-040",
-   "stage": "proc",
-   "at": "2026-12-24 00:06:12",
-   "src": "파일 수정 시각"
-  },
   {
    "code": "AM-PE-046",
    "stage": "proc",
    "at": "2026-12-24 00:07:26",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-BO-040",
+   "stage": "proc",
+   "at": "2026-12-24 00:06:12",
    "src": "파일 수정 시각"
   },
   {
@@ -1682,6 +1674,12 @@
   },
   {
    "code": "AM-DG-046",
+   "stage": "boss",
+   "at": "",
+   "src": "watch done_at(날짜뿐)"
+  },
+  {
+   "code": "aroma-photo-ok-1224",
    "stage": "boss",
    "at": "",
    "src": "watch done_at(날짜뿐)"
@@ -1720,7 +1718,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-24 03:45:01",
+     "chip": "2026-12-24 03:45:31",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
