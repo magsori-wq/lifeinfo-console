@@ -9397,8 +9397,10 @@
    "due": "2026-10-11",
    "cmd": "python -m studio.stallcheck && python -m studio.affiliate solo",
    "owner": "claude",
-   "state": "todo",
-   "by": "이부장 인계 및 시작"
+   "state": "done",
+   "by": "이부장 인계 및 시작",
+   "done_at": "2026-12-24",
+   "result": "12-24 06:58 14건으로 늘어 지시서 afflink1224(이과장, 기한 12-27)로 넘김"
   },
   {
    "id": "mem-find-orphan-1010",
@@ -65608,6 +65610,52 @@
    "sid": "a7dca46f",
    "done_at": "2026-12-24",
    "result": "f3b2ab5e3 verify ✅(Ran 10 OK) 병합 9d2a85f29"
+  },
+  {
+   "id": "afflink1224-result-1227",
+   "added": "2026-12-24",
+   "what": "지시서 afflink1224(상품 링크 정리) 읽힘·결과 확인",
+   "due": "2026-12-27",
+   "cmd": "python -m studio.batchboard order --id afflink1224",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "deploylock2-first-run-1224",
+   "added": "2026-12-24",
+   "what": "배포 잠금 보완(9d2a85f29) 뒤 첫 실제 배포: 정상 경로가 거절되지 않고 push 성공하는지 — 필요한 배포 때 확인(시험용 배포 금지)",
+   "due": "2026-12-26",
+   "cmd": "git -C C:/lifeinfo-deploy log -1 --oneline",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "afflink5-aside-0102",
+   "added": "2026-12-24",
+   "what": "Aside 재개 뒤 링크 5건 발급 지시(62644459 양말·11487427 비타민C·81290775 새꼬막·2714205019 감귤10kg, 128185381 온열안대는 발급됨=등록만) — 철 지났으면 버림",
+   "due": "2027-01-02",
+   "cmd": "python -m studio.stallcheck",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-afflink1224-1224",
+   "added": "2026-12-24",
+   "what": "afflink1224 상품 대조 보고 불합격: 고춧가루(7732009) 누락·suneung1102 판단 누락·128185381 기존 링크(batch.json) 미반영·tacaItemId 대조 불가(상품명 대조)",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.stallcheck; python -m studio.affiliate solo",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "①대조 인정: 중복 8(상품명 대조)·철 지남 2(고춧가루·수능떡 — ❌1·2 는 검수 지시에서 제가 빠뜨린 것)·발급 대상 4 + 온열안대 1은 발급됨(등록만). solo 기록에 tacaItemId 없음"
   }
  ]
 }
