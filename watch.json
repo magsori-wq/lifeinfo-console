@@ -63285,6 +63285,41 @@
    "sid": "a7dca46f",
    "done_at": "2026-12-23",
    "result": "09:30 수리 병합(a4075f344) → 대기 해제, F1-25 게시 재개 지시. 게시 결과는 10:32 크론에서 확인"
+  },
+  {
+   "id": "docflow-1223-0937",
+   "added": "2026-12-23",
+   "what": "B4-55 초안 지시 draft1223b455 를 이과장이 읽었는지·초안이 나왔는지 확인(나오면 V0). 완화 대상 주택 시행령 미확인",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.now",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-B4-55-1223",
+   "added": "2026-12-23",
+   "what": "docflow B4-55 검수 ❌: topicprop 에 pick 미기록(추천함 상태), 이과장 초안 시작 보류",
+   "due": "2026-12-23",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "09:46 이부장 대조: topicprop.json B4-55 state=picked(09:36:10) — ❌ 는 표의 「추천」 등급을 상태로 읽은 것. 나머지 (a)(c)(d) ✅ → 초안 착수 가능"
+  },
+  {
+   "id": "deploy-thumb-705",
+   "added": "2026-12-23",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(705_multi_home_cgt.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-23",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상",
+   "sid": ""
   }
  ]
 }
