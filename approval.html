@@ -1426,9 +1426,11 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
       var old = document.getElementById('cpvDiff'); if(old) old.remove();
       if(!view || !Array.isArray(view.ids)) return;     // 아직 구워진 적이 없다 — 조용히 넘어간다
       var vIds = view.ids.map(String).slice().sort();
-      if(vIds.join('\u0001') === screenIds.join('\u0001')) return;   // 일치 — 표시 안 함
+      var same = vIds.join('\u0001') === screenIds.join('\u0001');
       var onlyScreen = screenIds.filter(function(x){ return vIds.indexOf(x) < 0; });
       var onlyView = vIds.filter(function(x){ return screenIds.indexOf(x) < 0; });
+      sendDiff(view, same, onlyScreen, onlyView, vIds.length);
+      if(same) return;   // 일치 — 표시 안 함
       console.log('[cpview] approval 판정 불일치', {onlyScreen:onlyScreen, onlyView:onlyView,
         computed_at:view.computed_at, source_head:view.source_head});
       var d = document.createElement('div'); d.id = 'cpvDiff';
@@ -1438,10 +1440,26 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
       d.textContent = '⚠️ 판정 불일치 ' + (onlyScreen.length + onlyView.length) + '건(그림자, console 참고)';
       document.body.appendChild(d);
     }
+    // 비교 기록(CP 3단계) — 살아 있는 서버 값과 비교한 것만 보낸다(구운 값은 낡아서 가짜 불일치가 된다).
+    // 다르면 30초 자동 갱신 때(25초 이상 지난 뒤) 새 화면 목록으로 다시 비교한 것을 recheck=true 로 보낸다.
+    var live = null;
+    function sendDiff(view, same, onlyScreen, onlyView, viewN){
+      try{
+        if(view !== live) return;
+        var st = window._cpvRe || (window._cpvRe = {since:0, done:false});
+        var recheck = !!st.since && !st.done && Date.now() - st.since >= 25000;
+        if(recheck) st.done = true;
+        if(same){ st.since = 0; st.done = false; }
+        else if(!st.since) st.since = Date.now();
+        fetch(API+'/api/cpdiff',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({only_screen:onlyScreen, only_view:onlyView, screen_n:screenIds.length, view_n:viewN,
+            computed_at:view.computed_at||'', source_head:view.source_head||'', recheck:recheck})}).catch(function(){});
+      }catch(e){}
+    }
     var staticView = a[12] || null;
     if(SRV && API){
       fetch(API+'/api/view/approval?t='+Date.now()).then(function(r){ return r.ok ? r.json() : null; })
-        .catch(function(){ return null; }).then(function(v){ paintDiff(v || staticView); });
+        .catch(function(){ return null; }).then(function(v){ live = (v && Array.isArray(v.ids)) ? v : null; paintDiff(v || staticView); });
     } else {
       paintDiff(staticView);
     }
