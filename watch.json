@@ -64182,9 +64182,11 @@
    "due": "2026-12-24",
    "cmd": "python -m studio.batchboard order --id cp1013",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "2단계·4단계 카드 17:34 등록, 사장님 결재함 승인 확인(17:39). 5단계 화면 2개 삭제 카드는 나중에 묶어 올림"
   },
   {
    "id": "v0age-fix-1223",
@@ -64321,6 +64323,40 @@
    "state": "todo",
    "by": "에이전트",
    "sid": ""
+  },
+  {
+   "id": "publish-3-1224",
+   "added": "2026-12-23",
+   "what": "00:05부터 이부장이 E3-15 한국사능력검정 → A2-48 농식품바우처 → B2-37 DSR 순서로 발행(사장님 12-23 17:34 승인). A2-48 은 aT 공지 383번 재확인 뒤. 끝나면 라이브 확인과 4채널 후속",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.pubqueue list",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "cp-midnight-1223",
+   "added": "2026-12-23",
+   "what": "사장님 12-23 17:42 지시: CP 리모델링 1~5단계 오늘 자정까지 완료 — 단계별 결과를 사장님께 보고",
+   "due": "2026-12-23",
+   "cmd": "git log --oneline --since='2026-12-23 17:40' main | grep -i CP",
+   "owner": "claude",
+   "state": "todo",
+   "by": "세션:6451dd1a",
+   "sid": "6451dd1a"
+  },
+  {
+   "id": "aroma-daily-1223",
+   "added": "2026-12-23",
+   "what": "【권고】 aroma 일일보고(12-23) 확인·결재 — 발행 현황·내일 글감 추천·주요 알림. 【근거】 사장님 12-14 지시 「매일 18시 일일보고를 CP 로 올려 결재」. 【위험】 이 결재는 보고 접수·후보 방향 확인이며 글 발행 승인이 아님(발행은 글마다 따로 결재).",
+   "due": "2026-12-23",
+   "cmd": "승인: aroma-daily-1223",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "세션:c5c43a64",
+   "sid": "c5c43a64"
   }
  ]
 }
