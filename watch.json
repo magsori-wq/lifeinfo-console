@@ -64424,7 +64424,7 @@
   {
    "id": "fable-review-1223-bundle",
    "added": "2026-12-23",
-   "what": "12-23 CP 리모델링 코드 커밋 묶음 사후 검토(페이블) · 아직 검토 안 함, 자정 발행 뒤 한 번에 — 3b4093e82 69f0a17a5 032a0fffb 2940f6294 00da44ff2 9d4dfd699 d7c48138c 14083e862 3ffe9584b a5c277e20 3ba6585a9 e6ab65911 6d67d6bb8 9dba34b5f 4f40655f0 b1d60c8b6 a7dbb4ad2 977fbe161 e01248276 1f0dd3f46 72de082c5 9971aa743 ad6052ded d468f381e e68c5010f bcd2ab80b f65b0c200 7722b63d2 50d039eca 2b920317e f8e4525bf 624a98c91 562dd001f 13d18c0cc c027f8b52 4526cb062 6e50140c1 518427ef3 e6b3d7e03 f75a9567e 0b6a26e3c 9ff465fed df4a05518 e6c3f6bbb a21adea34 56c6338d3 a0e6f460f dbc4158f4 3b3b81fd9 6806db5f1 6e90e6360 b7b134446 0b382a8fa 545d244d9 76f4e1fae 136c48e3e 9bff67055 31ce2192b e635a6069 4fd55f2fb 597406135 bc280890c 7b38b6bd4 0c7298621 371b535fa a54ba244d 5d6dcfecb · 범위 확정(22:14): 2026-12-23 00:00 부터 5d6dcfecb 까지 studio·tools·webapp html/js 를 건드린 커밋 전부(171개, 화면 굽기만 한 커밋은 제외하고 본다). 6ecc70723 c447e1a59 a22a96ad6 2f393845f 포함",
+   "what": "12-23 CP 리모델링 코드 커밋 묶음 사후 검토(페이블) · 아직 검토 안 함, 자정 발행 뒤 한 번에 — 3b4093e82 69f0a17a5 032a0fffb 2940f6294 00da44ff2 9d4dfd699 d7c48138c 14083e862 3ffe9584b a5c277e20 3ba6585a9 e6ab65911 6d67d6bb8 9dba34b5f 4f40655f0 b1d60c8b6 a7dbb4ad2 977fbe161 e01248276 1f0dd3f46 72de082c5 9971aa743 ad6052ded d468f381e e68c5010f bcd2ab80b f65b0c200 7722b63d2 50d039eca 2b920317e f8e4525bf 624a98c91 562dd001f 13d18c0cc c027f8b52 4526cb062 6e50140c1 518427ef3 e6b3d7e03 f75a9567e 0b6a26e3c 9ff465fed df4a05518 e6c3f6bbb a21adea34 56c6338d3 a0e6f460f dbc4158f4 3b3b81fd9 6806db5f1 6e90e6360 b7b134446 0b382a8fa 545d244d9 76f4e1fae 136c48e3e 9bff67055 31ce2192b e635a6069 4fd55f2fb 597406135 bc280890c 7b38b6bd4 0c7298621 371b535fa a54ba244d 5d6dcfecb · 범위 확정(22:14): 2026-12-23 00:00 부터 5d6dcfecb 까지 studio·tools·webapp html/js 를 건드린 커밋 전부(171개, 화면 굽기만 한 커밋은 제외하고 본다). 6ecc70723 c447e1a59 a22a96ad6 2f393845f 포함 · 추가(23:23): 2872351d8 ada40cb23 f336c87c2 2c1cdfdc8 50e4f5ae5 1bcb9dcdc 81fade9db",
    "due": "2026-12-24",
    "cmd": "git log 5d6dcfecb --since='2026-12-23 00:00' --oneline -- studio tools webapp/*.html webapp/*.js",
    "owner": "claude",
@@ -64720,9 +64720,11 @@
    "due": "2026-12-24",
    "cmd": "curl -s https://magsori-wq.github.io/lifeinfo-console/batch.json",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "12-23 23:19 공개 batch.json 직접 셈: order 원문 0/79, order_hist 원문 0/435, 2.70MB. 병합 81fade9db, 배포 6b7de0de60(23:18). 과거 기록은 public-history-card-1224"
   },
   {
    "id": "cp-remodel-leftover-1224",
@@ -64752,6 +64754,28 @@
    "what": "CP 리모델링 완료 기준 실측 반려: 화면 직접 세기 코드 잔존(approval/index/pending_osmu), 애드센스 반려 8/5/4회, 옛 번호 ⑦승인류 잔존(approval 1125·1429, monitor 163)",
    "due": "2026-12-23",
    "cmd": "cd /c/lifeinfo; python -m studio.approvalcount; grep -n \"owner==='user'\" webapp/approval.html webapp/index.html webapp/pending_osmu.html; grep -n 반려 webapp/adsense_plan.json webapp/adsense.html",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "public-history-card-1224",
+   "added": "2026-12-23",
+   "what": "공개 저장소(lifeinfo-console) 과거 기록에 남은 지시서 원문·메일 주소를 지우는 결재 카드 준비 — 사장님 결정 ④(백업 뒤 지우기)가 있으나 되돌릴 수 없는 일이라 카드로 받는다. 먼저 잴 것: 용량·백업 위치·지운 뒤 다시 받아야 할 곳·깃허브에 남는 캐시. 12-23 23:12 사장님께 카드로 올리겠다고 말씀드림",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.watch due",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "cp-order-auth-fill-1224",
+   "added": "2026-12-23",
+   "what": "열린 지시서 27장 중 권한 칸이 비었거나 없는 17장 채우기(maint1206photo·maint1206tick·maint1207harness·maint1211root·maint1211usage·maint1213band·maint1217owed·maint1218net·maint1219govlist·maint1219naveredit·routinelog·adsense1130·aroma·aside·cp1013·fuel1030·maint1223cp1). 먼저 끝난 일은 끝남으로 정리하고 남는 것만 채운다. 이어서 cp-remodel-leftover-1224 의 임시 파일 삭제 카드",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.cpstate --list",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
