@@ -63858,12 +63858,12 @@
   {
    "id": "audit-docfix-1223",
    "added": "2026-12-23",
-   "what": "감사 문서상충 1223. 적용: docs/루틴공통절.md 2줄(항목 5·22) → routinesync --apply 필요(지금 어긋남 13건). 미적용·사장님 승인 대기: 항목 3·4·5·6·9·12·13일부·14·15·22 = CLAUDE.md·osmu/CLAUDE.md·지침색인·제목기준목록 패치 C:/lifeinfo/docs/claude_md_docfix_1223.patch (승인 뒤 git apply). 항목 16 안 고침",
+   "what": "감사 문서상충 1223. 적용: docs/루틴공통절.md 2줄(항목 5·22, 스테이징만·미커밋) → routinesync --apply 필요(지금 어긋남 13건). 미적용·사장님 승인 대기: 항목 3·4·5·6·9·12·13일부·14·15·22 = CLAUDE.md·osmu/CLAUDE.md·지침색인·제목기준목록 패치 C:/lifeinfo/docs/claude_md_docfix_1223.patch (승인 뒤 git apply). 항목 16 안 고침",
    "due": "2026-12-24",
-   "cmd": "git diff --stat",
+   "cmd": "git diff --stat HEAD -- docs/루틴공통절.md",
    "owner": "claude",
    "state": "todo",
-   "by": "이부장",
+   "by": "에이전트",
    "sid": "a7dca46f"
   },
   {
@@ -63874,6 +63874,19 @@
    "cmd": "python -m studio.osmu_manifest table --code H1-61",
    "owner": "user",
    "kind": "approve",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
+  },
+  {
+   "id": "verify-triage-1223",
+   "added": "2026-12-23",
+   "what": "분류 검수 ❌: 231건·11/23/197 합 맞음, 가 11건 증명 전부 일치. 나 항목 tower-daily-1219~1222 는 「사장님 읽음 확인만」 이라 했으나 watch 에 못 한 일·미실행·승인 대기 기록이 있음",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.watch due",
+   "owner": "claude",
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
