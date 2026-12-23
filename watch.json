@@ -64353,9 +64353,11 @@
    "due": "2026-12-24",
    "cmd": "python -m studio.pubready --code E3-15",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "E3-15 82-1-12.html·B2-37 dsr-2027-20.html 라이브 200·썸네일 200 (00:19·00:29)"
   },
   {
    "id": "cp-midnight-1223",
@@ -64672,9 +64674,11 @@
    "due": "2026-12-24",
    "cmd": "git -C C:/lifeinfo log --oneline -3 maint/1224-memindex",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "52797a22f·a97ef42ff 로 main 병합·push(00:31). 거절 문구 판정 직접 실행 3건 맞음. 실제 결재함에서 거절을 눌러 본 확인은 아직"
   },
   {
    "id": "phone-approve-2-1223",
@@ -64851,6 +64855,17 @@
    "what": "발행 run 「콘솔 저장소 클론」 단축 확인 — 고치기 전 4분32초~10분 이상(12-23~24). 정비 maint/1224-shallowclone 병합 뒤 첫 라이브 run 의 초를 잰다",
    "due": "2026-12-26",
    "cmd": "gh run list -R magsori-wq/lifeinfo-source --workflow publish.yml -L 3",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "followup-1224-order",
+   "added": "2026-12-24",
+   "what": "이과장 12-24 순서(E3-15·B2-37 검색설명 → D1-38·B4-55·F4-56 네이버 3시간 간격 → 초안 G3-45·F3-16·H1-62·G3-46·D1-39) 진행 확인. followup 배치 항목이 done 이라 화면에 안 뜰 수 있음 — 읽음 00:30:05 확인됨",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.batchboard show --id followup",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
