@@ -65067,6 +65067,28 @@
    "sid": "a7dca46f",
    "done_at": "2026-12-24",
    "result": "검수 통과 a97ef42ff·52797a22f — docs/검증_병합2건_20261224.md 최종 판정: 통과(test_reflectcheck Ran 38 OK, test_reject_stamp_1224 Ran 6 OK)"
+  },
+  {
+   "id": "postlock-wrap-verify-1224",
+   "added": "2026-12-24",
+   "what": "게시 자물쇠 보완(bc6f803e3) 검수 → 이대리에게 영향 안내 → 병합 결재 카드. 결재 서버 검수·D1-38 재시도 뒤에 시작",
+   "due": "2026-12-24",
+   "cmd": "git log -1 --oneline maint/1224-postlock",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-cpsafe-1224",
+   "added": "2026-12-24",
+   "what": "maint/1224-cpsafe 검수 불합격: 작업폴더 미커밋 변경(7modified+2untracked, HEAD 8ae07c90a 유지) / approval.html 승인 단추 decision:null 전송(approve 아님) / test_studio_pure 1건 실패(라이브 작업폴더, 깨끗한 익스포트에선 해당 클래스 통과)",
+   "due": "2026-12-24",
+   "cmd": "git -C C:/Users/magso/AppData/Local/Temp/claude/s/984679718054/scratchpad/wt/cp-integ status --porcelain; git show maint/1224-cpsafe:webapp/approval.html | sed -n 478,530p",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
