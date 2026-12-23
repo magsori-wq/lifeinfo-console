@@ -65412,9 +65412,11 @@
    "due": "2026-12-24",
    "cmd": "curl -s -o /dev/null -w \"%{http_code}\" https://magsori-wq.github.io/lifeinfo-console/thumbs/715_hpv9_2027.png",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "05:42 deploy.bat 완료(e86c7b2980) · 썸네일 712·713·715·716 github.io 200 확인 · 전체 723개 200"
   },
   {
    "id": "xlink-a530",
@@ -65447,9 +65449,11 @@
    "due": "2026-12-24",
    "cmd": "grep -n 환불 osmu/네이버용_평창송어축제2027.txt",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "검수 통과 2026-12-24: 평창송어 원고에 행사장 사정·천재지변 전액 환불 예외 확인(line 25)"
   },
   {
    "id": "verify-B2-37-1224",
@@ -65457,6 +65461,19 @@
    "what": "B2-37 네이버 원고 DSR 적용 대상 조건 누락: 라이브 「차주단위 DSR, 총대출액 1억 원 초과」 전제와 「40%를 모든 대출에 적용하면 안 됨」 경고 빠짐",
    "due": "2026-12-24",
    "cmd": "grep -n 1억 osmu/네이버용_DSR소득산정평균2027.txt",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "검수 통과 2026-12-24: DSR 원고 1억 원 초과 전제(line 17)와 40% 모든 대출 적용 경고 확인, 사례(line 24) 앞 위치, 쓰레드 40% 조건부(line 4), 캡션 40% 무언급"
+  },
+  {
+   "id": "verify-D1-39-1224",
+   "added": "2026-12-24",
+   "what": "D1-39 색인요청 미기록: webapp/gsc_requested.json 에 https://lifeinfo8975.blogspot.com/2026/12/5500-2027-1-28.html 없음(count 564)",
+   "due": "2026-12-24",
+   "cmd": "python -c \"import json;print('https://lifeinfo8975.blogspot.com/2026/12/5500-2027-1-28.html' in json.load(open('webapp/gsc_requested.json',encoding='utf-8'))['urls'])\"",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
