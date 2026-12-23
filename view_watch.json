@@ -1,1 +1,53 @@
-{"items":[{"id":"naver-comment-paste-1204","owner":"user","state":"todo","due":"2026-12-05","what":"네이버 블로그 댓글 답글 11건 붙여넣기 — 초안은 이부장 창(12-04 16:3x)에 있습니다. 급하지 않습니다","by":"이부장","cmd":"https://blog.naver.com/magsori8975 에서 해당 글 댓글의 「답글」에 붙여넣기"},{"id":"skill-package-desktop-1214","owner":"user","state":"todo","kind":"action","due":"2026-12-14","what":"【급하지 않음】Claude 앱 설정의 스킬 화면에서 lifeinfo-blog 을 새 파일 C:\\lifeinfo\\lifeinfo-blog.skill 로 교체. 【권고】여유 있을 때 1분. 【근거】11-10 원본 1줄 정정이 묶음 파일에 빠져 있어 12-12 20:50 다시 만듦(검사 통과). 【위험】안 바꾸면 앱의 스킬에 옛 1줄이 남음, 블로그에는 영향 없음","by":"이부장","cmd":"explorer /select,C:\\lifeinfo\\lifeinfo-blog.skill"},{"id":"aroma-editortab-close-1215","owner":"user","state":"todo","due":"2026-12-15","what":"Aside aroma 프로필에 남은 저장 안 한 네이버 편집 탭 1개 닫기 — 닫기만 하시면 끝(PE-028 수정 예행 때 남은 탭, 이대리 보고). 그 탭의 내용은 옛 예행본","by":"이부장","cmd":"Aside 앱 → aroma 프로필 → 저장 안 한 네이버 글 편집 탭 닫기"},{"id":"merge-postlock2-1222","owner":"user","state":"todo","kind":"action","due":"2026-12-23","what":"직접 실행: 게시 자물쇠 오탐 수정 병합(승인 버튼 말고 아래 명령을 PC에서) 【권고】병합. 급하지 않음 【근거】태그에 다른 글 주소 낱말이 있으면 게시가 잘못 막힙니다. 검수 시험 869건 통과·충돌 없음 【위험】자물쇠가 한 곳 느슨해집니다: 어떤 글의 주소 낱말이 태그 값에만 있는 게시 명령은 그 글 도장을 요구하지 않습니다. 안전장치라 이부장은 병합하지 않습니다","by":"이부장","cmd":"git -C C:/lifeinfo merge --no-ff maint/1222-postlock2 -m '[사장님] postlock2 병합'; git -C C:/lifeinfo push"},{"id":"afflink-20261224-1","owner":"user","state":"todo","kind":"approve","due":"2026-12-24","what":"🛒 제휴 링크 발급 요청 — 20261224-1. 상품: 한일의료기 원적외선 탄소매트 워셔블 전기장판, 싱글(100x180cm), 1개 (30,900원 · 리뷰 122 · 평점 4.6). 관련성: 겨울 한파 난방 수요 — 실검색 전기장판추천·전기장판파는곳 등 변형 다수(naverkw), 다나와 전기장판 검색 결과 노출(12-24 실측). . 전환신뢰 순(제휴상품_판정기준.md B안)으로 고른 것이고, 리뷰수는 판매량이 아니라 대리 지표입니다. 권고: 토스 쉐어링크는 수수료 10%로 쿠팡(~3%)보다 높습니다 — 같은 상품이 여러 채널에 있으면 수수료가 높은 쪽이 유리하나, 가격차가 크면 안 팔리므로 화면에서 함께 보고 정하십시오.","by":"이부장","cmd":"python -m studio.tosslink link 2666722843"}],"src_updated":"2026-12-24"}
+{
+ "items": [
+  {
+   "id": "naver-comment-paste-1204",
+   "owner": "user",
+   "state": "todo",
+   "due": "2026-12-05",
+   "what": "네이버 블로그 댓글 답글 11건 붙여넣기 — 초안은 이부장 창(12-04 16:3x)에 있습니다. 급하지 않습니다",
+   "by": "이부장",
+   "cmd": "https://blog.naver.com/magsori8975 에서 해당 글 댓글의 「답글」에 붙여넣기"
+  },
+  {
+   "id": "skill-package-desktop-1214",
+   "owner": "user",
+   "state": "todo",
+   "kind": "action",
+   "due": "2026-12-14",
+   "what": "【급하지 않음】Claude 앱 설정의 스킬 화면에서 lifeinfo-blog 을 새 파일 C:\\lifeinfo\\lifeinfo-blog.skill 로 교체. 【권고】여유 있을 때 1분. 【근거】11-10 원본 1줄 정정이 묶음 파일에 빠져 있어 12-12 20:50 다시 만듦(검사 통과). 【위험】안 바꾸면 앱의 스킬에 옛 1줄이 남음, 블로그에는 영향 없음",
+   "by": "이부장",
+   "cmd": "explorer /select,C:\\lifeinfo\\lifeinfo-blog.skill"
+  },
+  {
+   "id": "aroma-editortab-close-1215",
+   "owner": "user",
+   "state": "todo",
+   "due": "2026-12-15",
+   "what": "Aside aroma 프로필에 남은 저장 안 한 네이버 편집 탭 1개 닫기 — 닫기만 하시면 끝(PE-028 수정 예행 때 남은 탭, 이대리 보고). 그 탭의 내용은 옛 예행본",
+   "by": "이부장",
+   "cmd": "Aside 앱 → aroma 프로필 → 저장 안 한 네이버 글 편집 탭 닫기"
+  },
+  {
+   "id": "merge-postlock2-1222",
+   "owner": "user",
+   "state": "todo",
+   "kind": "action",
+   "due": "2026-12-23",
+   "what": "직접 실행: 게시 자물쇠 오탐 수정 병합(승인 버튼 말고 아래 명령을 PC에서) 【권고】병합. 급하지 않음 【근거】태그에 다른 글 주소 낱말이 있으면 게시가 잘못 막힙니다. 검수 시험 869건 통과·충돌 없음 【위험】자물쇠가 한 곳 느슨해집니다: 어떤 글의 주소 낱말이 태그 값에만 있는 게시 명령은 그 글 도장을 요구하지 않습니다. 안전장치라 이부장은 병합하지 않습니다",
+   "by": "이부장",
+   "cmd": "git -C C:/lifeinfo merge --no-ff maint/1222-postlock2 -m '[사장님] postlock2 병합'; git -C C:/lifeinfo push"
+  },
+  {
+   "id": "afflink-20261224-1",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "due": "2026-12-24",
+   "what": "🛒 제휴 링크 발급 요청 — 20261224-1. 상품: 한일의료기 원적외선 탄소매트 워셔블 전기장판, 싱글(100x180cm), 1개 ([값 가림]원 · 리뷰 [값 가림] · 평점 [값 가림]). 관련성: 겨울 한파 난방 수요 — 실검색 전기장판추천·전기장판파는곳 등 변형 다수(naverkw), 다나와 전기장판 검색 결과 노출(12-24 실측). . 전환신뢰 순(제휴상품_판정기준.md B안)으로 고른 것이고, 리뷰수는 판매량이 아니라 대리 지표입니다. 권고: 토스 쉐어링크는 수수료 10%로 쿠팡(~3%)보다 높습니다 — 같은 상품이 여러 채널에 있으면 수수료가 높은 쪽이 유리하나, 가격차가 크면 안 팔리므로 화면에서 함께 보고 정하십시오.",
+   "by": "이부장",
+   "cmd": "python -m studio.tosslink link 2666722843"
+  }
+ ],
+ "src_updated": "2026-12-24"
+}
