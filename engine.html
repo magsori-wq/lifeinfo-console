@@ -954,8 +954,10 @@ function renderLanes(s){
      판정은 approvalcount.rows() 한 곳(enginestate 가 approvals 로 싣는다) · 누르면 결재함 그 카드로. */
   const apAll=s.approvals||[],ap=apAll.filter(x=>x.act!==false),apRun=apAll.filter(x=>x.act===false);
   const apl=document.getElementById("apLane");
+  /* 종류 이름은 approvalcount 의 옛 번호(⑦발행승인)를 열쇠로 쓴다 — 보일 때만 8단계 번호로(12-23, 결재함과 같게) */
+  const stepNo=k=>String(k||"").replace("⑦발행승인","⑥발행승인").replace("⑧발행실행","⑦발행실행").replace("③글감승인","②글감승인");
   if(apl)apl.innerHTML=`<div class="lh">🖊 전자결재 — 사장님 차례 ${ap.length}건 <a class="apo" href=${hq("approval.html")}>결재함 열기 ↗</a></div>`+
-    (ap.length?ap.map(x=>`<a class="cp am apr" href=${hq("approval.html#c-"+x.id)}><b>${esc(x.kind)} ${esc(x.id)}</b>${esc(x.what||"")}<div class="nt">${x.by?"올린이 "+esc(x.by):""}${x.waited?" · "+esc(x.waited):""} · 결재함에서 열기 →</div></a>`).join("")
+    (ap.length?ap.map(x=>`<a class="cp am apr" href=${hq("approval.html#c-"+x.id)}><b>${esc(stepNo(x.kind))} ${esc(x.id)}</b>${esc(x.what||"")}<div class="nt">${x.by?"올린이 "+esc(x.by):""}${x.waited?" · "+esc(x.waited):""} · 결재함에서 열기 →</div></a>`).join("")
       :`<div class="cp ok">결재할 것 없음 — 결재함이 비어 있습니다</div>`)+
     (apRun.length?`<div class="cp ok">⏳ 승인 끝 · 실행 대기 ${apRun.length}건<div class="nt">${apRun.map(x=>esc(x.id)+(x.waited?" ("+esc(x.waited)+")":"")).join(" · ")}</div></div>`:"");
   document.getElementById("drvLane").innerHTML=

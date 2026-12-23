@@ -1149,7 +1149,7 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
         }
       }catch(e){}
       boss.push({act:'publish_run',c:q.code,t:q.title,
-      why:'⑧ 발행 대기 — 승인 완료('+String((q.go&&q.go.at)||'').slice(0,16).replace('T',' ')
+      why:'⑦ 발행 대기 — 승인 완료('+String((q.go&&q.go.at)||'').slice(0,16).replace('T',' ')
           +') · 실행만 남았다',
       waited:_waited, thumbU:!!TUND[q.code], affM:!!AFFM[q.code],
       // 🔴 2026-10-24 사장님 「올린이가 나야?」 — 올린이 = 원고를 큐에 올린 사람(q.by).
@@ -1248,11 +1248,12 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
   //    (2026-08-23 실제로 그렇게 넣었다가 발행 승인 카드가 화면에서 사라졌다).
   function ord(a){return (a in ORD)?ORD[a]:9;}
   boss.sort(function(x,y){return ord(x.act)-ord(y.act);});
-  var BADGE={publish_run:'🚀 ⑧ 발행 실행',publish_go:'⑦ 발행',topic_approve:'③ 글감',topic_card:'🗂 글감 카드',
+  // 🔴 카드의 단계 번호 = 8단계(LAB · studio/poststage) 번호 하나. 옛 번호(⑦승인·⑧실행)는 안쪽 종류 이름에만 남아 있다(12-23)
+  var BADGE={publish_run:'🚀 ⑦ 발행 실행',publish_go:'⑥ 발행 승인',topic_approve:'② 글감',topic_card:'🗂 글감 카드',
              watch_done:'🔧 조치',watch_approve:'🙋 승인',watch_blocked:'🚫 막힘',osmu:'📮 게시'};
   // 🔴 watch_done 문구는 "완료 처리"(=버튼이 일을 끝내는 것처럼 읽힘) 대신
   //    "이미 했으면 확인"(=사람이 실제로 끝낸 뒤 보고하는 것) 으로 — 2026-08-24 사장님 지적.
-  var LABEL={publish_go:'⑦ 발행 승인',topic_approve:'③ 글감 승인',topic_card:'✅ 이 글감 쓰기(초안 지시)',watch_approve:'🙋 승인합니다',watch_done:'☑ 조치 끝냈으면 확인'};
+  var LABEL={publish_go:'⑥ 발행 승인',topic_approve:'② 글감 승인',topic_card:'✅ 이 글감 쓰기(초안 지시)',watch_approve:'🙋 승인합니다',watch_done:'☑ 조치 끝냈으면 확인'};
   var BTN_CLS={watch_done:'confirm'};  // 나머지는 기존대로 승인 초록('ok')
   // 🔴 **읽자마자 무엇인지** — 2026-09-09 사장님 지적("읽고 확인하기가 어렵다").
   //    BADGE 는 8단계 번호(③⑦⑧)라 남겨 두되, 그 옆에 **사람 행동 문장**을 덧그린다.
@@ -1587,7 +1588,7 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
 
   // ② 이부장 결재 + 반려 — 한 칸에 묶는다(둘 다 관제탑 몫)
   var leeBody = (lee.length? lee.map(function(x){return '<div class="card wait"><div class="hd">'
-      +'<span class="who w-lee">'+(x.act==='topic_pick'?'② 선별':x.act==='osmu'?'📣 OSMU':x.act==='topic_card_wait'?'🗂 카드 상정 대기':'⑥ V0')+'</span>'
+      +'<span class="who w-lee">'+(x.act==='topic_pick'?'② 선별':x.act==='osmu'?'📣 OSMU':x.act==='topic_card_wait'?'🗂 카드 상정 대기':'⑤ V0')+'</span>'
       +'<span class="ttl">'+esc(x.t||'')+'</span>'
       +'<span class="code">'+esc(x.c)+'</span></div>'
       +(function(){var oc=ordChips(x);return oc?'<div class="ordrow">'+oc+'</div>':'';})()
