@@ -65359,9 +65359,11 @@
    "cmd": "git -C C:/lifeinfo-deploy ls-files thumbs/710_gwangalli_countdown.png",
    "owner": "claude",
    "batch": "maint1223cp1",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "06:33 병합 c84b8f764 — deploy.bat 이 결재 푸시와 같은 잠금. 실제 배포 때 첫 확인 남음"
   },
   {
    "id": "gostamp-push-fail-g3-46-12240436",
@@ -65519,6 +65521,52 @@
    "sid": "a7dca46f",
    "done_at": "2026-12-24",
    "result": "06:16 verify ✅(49a674e8d, 시험 6 OK) 병합 d6ba689ff — a1e1d31f1 지적 해소"
+  },
+  {
+   "id": "aroma-0800-posts-1224",
+   "added": "2026-12-24",
+   "what": "aroma-mag 예약 4편(08·12·17·21시) 공개 확인 + 수정 21편 표본 확인(이대리 06:17 보고)",
+   "due": "2026-12-24",
+   "cmd": "curl -s https://rss.blog.naver.com/aroma-mag.xml",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-maint1224-deploylock-0624",
+   "added": "2026-12-24",
+   "what": "maint/1224-deploylock 검수 ❌: deploy.bat LF 전용(CRLF 0, LF 205)",
+   "due": "2026-12-24",
+   "cmd": "python -c \"b=open('deploy.bat','rb').read();print(b.count(b'\\r\\n'),b.count(b'\\n'))\"",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "06:33 줄바꿈 지적은 오탐(저장본은 main 도 LF, 작업본 CRLF 205/205). 97ad24dcb·c08ccee37·c7f3eed1f 검수 통과, 병합 c84b8f764"
+  },
+  {
+   "id": "deploylock-first-run-1224",
+   "added": "2026-12-24",
+   "what": "병합 뒤 첫 deploy.bat 실행에서 잠금·단계 출력 확인",
+   "due": "2026-12-24",
+   "cmd": "cmd /c C:\\lifeinfo\\deploy.bat",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "woopo-camp-trial-1228",
+   "added": "2026-12-24",
+   "what": "우포늪 야영장 시범 예약 시각 · 정식 요금 적용일 · 비수기 주말 요금 1차 재확인 (docs/source_F-후보_20261224.md 확인 못 함 1~4)",
+   "due": "2026-12-28",
+   "cmd": "PYTHONIOENCODING=utf-8 python tools/aside_read.py https://www.cng.go.kr/upocamp.web --wait 6 --max 6000",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석",
+   "sid": "88de804b"
   }
  ]
 }
