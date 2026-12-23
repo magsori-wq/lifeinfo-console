@@ -65553,16 +65553,18 @@
    "due": "2026-12-24",
    "cmd": "cmd /c C:\\lifeinfo\\deploy.bat",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "06:40 deploy.bat 1회 정상(배포 커밋 a27b162dc0, 원격과 같음, BLOCKED 없음, 카테고리 723편·썸네일 723개 200)"
   },
   {
    "id": "woopo-camp-trial-1228",
    "added": "2026-12-24",
-   "what": "우포늪 야영장 시범 예약 시각 · 정식 요금 적용일 · 비수기 주말 요금 1차 재확인 (docs/source_F-후보_20261224.md 확인 못 함 1~4)",
-   "due": "2026-12-28",
-   "cmd": "PYTHONIOENCODING=utf-8 python tools/aside_read.py https://www.cng.go.kr/upocamp.web --wait 6 --max 6000",
+   "what": "우포늪 야영장 시범 신청 시각(12-28 몇 시: 예약하기 페이지 10시 표기 vs 예약안내 1일 9시 표기 충돌) · 정식 요금 적용일 · 시범 결제 적용 여부 1차 재확인 (docs/source_F-후보_20261224.md 확인 못 함 1~4)",
+   "due": "2026-12-27",
+   "cmd": "PYTHONIOENCODING=utf-8 python tools/aside_read.py https://www.cng.go.kr/04568/04584.web --wait 6 --max 6000",
    "owner": "claude",
    "state": "todo",
    "by": "3.분석",
