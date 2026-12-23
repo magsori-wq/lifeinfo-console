@@ -63807,9 +63807,11 @@
    "due": "2026-12-24",
    "cmd": "python -m studio.watch due",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "사장님 결정 항목 정리는 docs/CP_리모델링_사장님결정_20261223.md(결정 8가지)로 갈음 — 이부장이 16:02 전문 읽음. 실행은 각각 결재함 카드로만. 1단계 = cp-remodel-stage1-1223(미승인)"
   },
   {
    "id": "verify-nwfast-d9ea38d70-1223",
@@ -64026,9 +64028,11 @@
    "cmd": "python -m studio.batchboard show",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "운영콘솔 전자결재함에서 사장님 승인"
   },
   {
    "id": "xnaver-h161",
@@ -64055,7 +64059,7 @@
   {
    "id": "lee-1645-check-1223",
    "added": "2026-12-23",
-   "what": "16:45 이과장 보고 확인 — 네이버 원고 준비 편수·12-24 게시 순서·E3-15 초안, followup 15:46 덧붙임 읽음 여부",
+   "what": "17:30 이과장 보고 확인 — D1-38·B4-55 네이버 원고 보정(글자 수·되살린 섹션), E3-15 초안, H1-61 색인 재요청. 12-24 게시 순서 D1-38→B4-55→F4-56 (3시간 간격)",
    "due": "2026-12-23",
    "cmd": "python -m studio.batchboard show",
    "owner": "claude",
@@ -64069,6 +64073,17 @@
    "what": "개혁567·후속 독립 검증 ❌ 4건(b490dfe6c 773beefe9 828a37aa9 34e2c5cba 759b2e9fe): ①설계도 TO4 행이 아직 「보고 전부」— 코드는 🙋·⏸·막힘만(행 미갱신·692~693줄 글자 \\n) ②needs_receipt 가 「🔴 사고 보고·실패·거부·내 실수」 머리 보고를 접수 대상에서 뺌(막힘 낱말 없으면 REPORT_UNACKED 안 울림 — 12-20 B5-18 쓰레드 중복 게시 사고 보고 대입) ③점검 모니터 🔵만 있는 보고는 🙋 머리가 없어 요청 id·15분 백스톱 없음 + 최대 30분 지연(🔴 는 즉시 확인) ④시험 회차 후보 빈칸을 울리는 신호 없음(3. 충당 감시 없음). enginemap 🔴 없음",
    "due": "2026-12-24",
    "cmd": "python -m studio.enginemap",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "maint-verify-fail-1730-1223",
+   "added": "2026-12-23",
+   "what": "17:30 정비 needs_receipt 누락 수정·설계도 TO4 보고 확인 → verify 에이전트 검수 → 병합. 그 전까지는 순찰에서 문제 보고를 직접 읽는다. budget 병합 보류(문법 검사가 게시 자물쇠에 막힘)",
+   "due": "2026-12-23",
+   "cmd": "python -m studio.watch show verify-reform567-1223",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
