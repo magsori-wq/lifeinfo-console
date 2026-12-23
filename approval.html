@@ -1250,10 +1250,13 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
   function ord(a){return (a in ORD)?ORD[a]:9;}
   boss.sort(function(x,y){return ord(x.act)-ord(y.act);});
   // 🔴 카드의 단계 번호 = 8단계(LAB · studio/poststage) 번호 하나. 옛 번호(⑦승인·⑧실행)는 안쪽 종류 이름에만 남아 있다(12-23)
-  var BADGE={publish_run:'🚀 ⑦ 발행 실행',publish_go:'⑥ 발행 승인',topic_approve:'② 글감',topic_card:'🗂 글감 카드',
+  //    글의 단계 이름(발행 카드 둘)은 여기 적지 않는다 — flow.json stages(studio/poststage.label_for) 한 곳(12-24)
+  function stageText(c){ return (FLOW&&FLOW.stages&&FLOW.stages[c])||LAB[stepOf(c)-1]||'미확인'; }
+  var BADGE={publish_run:function(x){return '🚀 '+stageText(x.c);},publish_go:function(x){return stageText(x.c);},topic_approve:'② 글감',topic_card:'🗂 글감 카드',
              watch_done:'🔧 조치',watch_approve:'🙋 승인',watch_blocked:'🚫 막힘',osmu:'📮 게시'};
   // 🔴 watch_done 문구는 "완료 처리"(=버튼이 일을 끝내는 것처럼 읽힘) 대신
   //    "이미 했으면 확인"(=사람이 실제로 끝낸 뒤 보고하는 것) 으로 — 2026-08-24 사장님 지적.
+  function badgeOf(x){ var b=BADGE[x.act]; return typeof b==='function'?esc(b(x)):(b||'결재'); }
   var LABEL={publish_go:'⑥ 발행 승인',topic_approve:'② 글감 승인',topic_card:'✅ 이 글감 쓰기(초안 지시)',watch_approve:'🙋 승인합니다',watch_done:'☑ 조치 끝냈으면 확인'};
   var BTN_CLS={watch_done:'confirm'};  // 나머지는 기존대로 승인 초록('ok')
   // 🔴 **읽자마자 무엇인지** — 2026-09-09 사장님 지적("읽고 확인하기가 어렵다").
@@ -1323,7 +1326,7 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
   var bossBody = boss.length? boss.map(function(x,_i){return '<div class="card boss'+(x.done?' fin':'')+'" id="c-'+esc(x.c)+'"><div class="hd">'
       +(x.done?'<span class="num" style="background:#2f8f68">✓</span>'
               :'<span class="num">'+(_i+1)+'</span>')
-      +'<span class="who '+(x.done?'w-fin':'w-boss')+'">'+(x.done?'✅ 승인완료':(BADGE[x.act]||'결재'))+'</span>'
+      +'<span class="who '+(x.done?'w-fin':'w-boss')+'">'+(x.done?'✅ 승인완료':badgeOf(x))+'</span>'
       // 🔴 **누가 올렸는지** (2026-09-09 사장님 지시 "결재올릴때 누가 결재올렸는지
       //    알아야 하는게 기본이잖아?"). repWc() 와 같은 색 규칙 — 보고 패널·결재함이
       //    같은 색으로 읽힌다. 없으면(옛 항목·자동집계) 뱃지를 안 그린다.
@@ -1932,7 +1935,9 @@ function checkSelf(){
       if(_selfTag === null){ _selfTag = tag; return; }
       if(tag !== _selfTag){
         _selfTag = tag;
-        location.replace(location.pathname + '?t=' + Date.now());
+        // 있던 쿼리(?ops=1 — 이부장 결재)는 남기고 새로 고침 표시만 갈아 끼운다(12-24)
+        var keep = location.search.replace(/^\?/, '').split('&').filter(function(q){ return q && !/^[tv]=/.test(q); });
+        location.replace(location.pathname + '?' + keep.concat('v=' + Date.now()).join('&') + location.hash);
       }
     })
     .catch(function(){});
