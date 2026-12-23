@@ -63716,6 +63716,83 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "routine3-resume-1230",
+   "added": "2026-12-23",
+   "what": "루틴3(발행구) 재검토 — 12-23 결재로 끔. 켤지 판단",
+   "due": "2026-12-30",
+   "cmd": "python -m studio.routinehealth",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "routine12-pause-blocked-1223",
+   "added": "2026-12-23",
+   "what": "개혁② 루틴12 끄기 — 자동 모드 검사 거부(12-23 13:5x). 사장님 채팅 「루틴12 꺼」 또는 앱 토글 대기. 다음 실행 12-24 07:08",
+   "due": "2026-12-23",
+   "cmd": "python -m studio.routinehealth",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "reform3-trial-1226",
+   "added": "2026-12-23",
+   "what": "개혁③ 3일 시험 판정 — 기준: 루틴 2·4·6 각 3회차 추천 1편씩 · 3. 이 후보 칸(회차당 A·B / F·엔터·G·H / C·D·E)을 그날 24:00 안에 채운 수. 결과를 사장님께 보고(유지·되돌리기)",
+   "due": "2026-12-26",
+   "cmd": "python -m studio.topicquota",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "fix-reform-trial-docs-1223",
+   "added": "2026-12-23",
+   "what": "CP 결재 reform-choice-1223 문서 반영: 루틴 2·4·6 SKILL.md 위·절 안에 3일 시험 블록, docs/루틴공통절.md, CLAUDE.md C1~C5. routinesync 어긋남 0 · validate_db FAIL 0. 남음: 커밋, 12-26 판정 뒤 블록 걷어내기(reform3-trial-1226)",
+   "due": "2026-12-24",
+   "cmd": "python tools/routinesync.py",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-reform3-1223",
+   "added": "2026-12-23",
+   "what": "인수검사 1-5 중 판정 기록(시험블록·routinesync·diff·topicquota·장부)",
+   "due": "2026-12-26",
+   "cmd": "python tools/routinesync.py",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "reform3-first-run-1223",
+   "added": "2026-12-23",
+   "what": "개혁③ 첫 실회차 확인(루틴4 21:09 → 00:06 루틴6 → 09:00 루틴2): routinelog 줄 blocked+추천 1 · fuel1030 에 충당 줄 · 3. 이 읽음(read_info, 안 읽었으면 깨움) · --for 등록 수락 · 🙋 ack",
+   "due": "2026-12-23",
+   "cmd": "python -m studio.topicquota",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "reform-complete-report-1223",
+   "added": "2026-12-23",
+   "what": "👤 사장님 직접 지시 12-23 14:06: 「완료되면 완료보고하고, 텍스트파일로 만들어줘! 완료 알림을 음성으로」 — 개혁 ②(루틴12) 결정·④ 알림 코드(정비)가 끝나면 docs/완료보고_개혁_20261223.txt 갱신·SendUserFile·음성(Heami)",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.watch due",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
