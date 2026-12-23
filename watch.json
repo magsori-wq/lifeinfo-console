@@ -64263,9 +64263,11 @@
    "due": "2026-12-23",
    "cmd": "curl -s https://magsori-wq.github.io/lifeinfo-console/naver_analytics.json -r 0-100",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "21:22 배포 뒤 공개본에서 수익 금액·메일·전화 0건(정비 21:32 재확인, 이부장도 19개 주소 메일·전화 확인). 메일 든 임시 파일 1개는 cp-public-tmp3-1223 카드로 분리"
   },
   {
    "id": "v0reject-b2-37",
@@ -64288,9 +64290,11 @@
    "due": "2026-12-23",
    "cmd": "python -m studio.cpview --diff --log",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "3일 비교 대신 과거 21일 1,331시점 재생 비교로 바꿈(결재 목록 불일치 0, 작업 창 보고). 8011 새 코드 확인: api/view/approval 에 todo 있음 21:11"
   },
   {
    "id": "e315-yogang-1228",
@@ -64446,6 +64450,30 @@
    "what": "test_cp3_judge_1223 TestScreensUseOneJudge.test_deployed_with_the_screens FAIL: orders.html 이 배포 폴더 목록에 없음(acf452edc)",
    "due": "2026-12-23",
    "cmd": "cd /c/lifeinfo && python -m unittest tests.test_cp3_judge_1223",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-23",
+   "result": "시험의 옛 전제(orders.html 공개) 정정 bf3ee3cc0 병합. 작업 창 보고: 19건 OK"
+  },
+  {
+   "id": "cp-public-404-recheck-1223",
+   "added": "2026-12-23",
+   "what": "공개 저장소 170개 삭제(1c243a416c) 뒤 다음 배포·자동 push 가 지난 다음 404 재확인",
+   "due": "2026-12-23",
+   "cmd": "python studio/pubcopy.py leftover C:/lifeinfo-deploy",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "cps-restart-filelock-1223",
+   "added": "2026-12-23",
+   "what": "8000 화면 서버가 아직 옛 코드로 돈다 — 다음 PC 재시작·로그오프 뒤 data/cpserver.log 에 새 「기동」 줄이 생겼는지 확인(파일 잠김 수리 c447e1a59 가 그때부터 적용). 그 전에는 8000 탭을 열어 두지 않는다",
+   "due": "2026-12-26",
+   "cmd": "python -I -c \"print(open('data/cpserver.log',encoding='utf-8',errors='replace').read()[-600:])\"",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
