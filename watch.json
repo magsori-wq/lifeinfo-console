@@ -65782,9 +65782,12 @@
    "cmd": "【권고】「완료」 = PC에 백업하고 백업이 열리는지 확인한 뒤, 과거 기록을 새 기록 1개로 바꾸고 사이트·썸네일 확인 결과를 보고 【근거】12-23 결정 4번. 공개 저장소 현재본에는 메일 주소 0건(08:34), 원본 저장소는 비공개. 측정 메모는 PC docs/측정_공개이력정리_20261224.md 【위험】백업 말고는 되돌릴 수 없음. 이미 받아 간 사본은 회수 못 함. 옛 기록 주소가 GitHub에 한동안 남을 수 있음(범위 확인 못 함). 교체 중 배포가 잠시 멈춤",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "c-cand3-suga-2027-20261224",
@@ -65938,11 +65941,14 @@
    "due": "2026-12-24",
    "cmd": "【권고】완료(승인) — 인스타 표지·쓰레드에 글마다 다른 사진을 쓰기 위한 4장 【근거】파일 4개: Salamanca Market July 2017(8.1MB)·Southside Farmers Market November 2025(4.5MB)·Leipziger Strasse 232 Baugeruest 2022(9.3MB)·Wurzener Strasse 56 Rohbau 2018(6.1MB), 출처 commons.wikimedia.org 【위험】해외 사진이라 「참고 사진」 표기 필요 · 시장 사진에 사람이 보임 · 미리보기 https://magsori-wq.github.io/lifeinfo-console/photopv_A248_D139_1224.html (http://127.0.0.1:8000/photopv_A248_D139_1224.html)",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
    "batch": "followup",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "topic-pick-noon-1224",
@@ -65964,11 +65970,14 @@
    "due": "2026-12-26",
    "cmd": "【권고】 완료(승인) 【근거】 정비 시험 통과, 바뀌는 곳은 숫자 한 자리뿐이고 자리를 못 찾으면 아무것도 바꾸지 않음(독립 검수 중 — 불합격이면 병합하지 않음) 【위험】 공개 블로그 페이지 글이 자동으로 바뀜. 되돌리려면 해당 코드를 빼고 숫자를 다시 적어야 함",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
    "batch": "maint1223cp1",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "searchcount-merge-1224",
@@ -66026,6 +66035,39 @@
    "state": "todo",
    "by": "미상",
    "sid": ""
+  },
+  {
+   "id": "stamp-fail-photos-a248-d139-1224",
+   "added": "2026-12-24",
+   "what": "결재 도장 실패 photos-a248-d139-1224(결재함 approve-photos-a248-d139-1224) — 결재 기록 확인 못 함: 카드가 아직 안 닫혔다(state=todo) · 승인인지 거절인지 확인하지 못해 도장을 찍지 않았다",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.approve_server restamp photos-a248-d139-1224",
+   "owner": "claude",
+   "state": "todo",
+   "by": "결재서버",
+   "sid": ""
+  },
+  {
+   "id": "f316-index-1224",
+   "added": "2026-12-24",
+   "what": "F3-16 2027년 1월 에어서울 유류할증료 — 색인 생성 요청(오늘 할당량 초과라 F4-56 재시도 때 함께)",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.asiderun index --url https://lifeinfo8975.blogspot.com/2026/12/2027-1-2-900-1-31.html",
+   "owner": "claude",
+   "state": "todo",
+   "by": "세션:7a0489fd",
+   "sid": "7a0489fd"
+  },
+  {
+   "id": "verify-soloitem-fable-1224",
+   "added": "2026-12-24",
+   "what": "검수 합격(조건부) — 464f37114·19abe5f85 (병합 cff39c1ee), 보완 권고 3건은 정비",
+   "due": "2026-12-24",
+   "cmd": "git log -1 cff39c1ee",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
