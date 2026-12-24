@@ -789,7 +789,8 @@ function alerts(s,g){
   const A=[];const add=(lv,what,min,node,code,x)=>A.push({lv,what,min,node,code,since:x&&x.since,why:x&&x.why,todo:x&&x.todo,owner:x&&x.owner});
   RM.alab.forEach(([k,lab])=>{
     g[k].forEach(x=>{if(x.lvl==="red")add("rd",`${lab} 멈춤 ${x.code} ${x.title||""}`,x.min,k,x.code,x);else if(x.lvl==="amber")add("am",`${lab} 지연 ${x.code} ${x.title||""}`,x.min,k,x.code,x)});
-    if(g[k].length>=3)add("am",`병목 — ${lab}에 ${g[k].length}건 쌓임`,maxMin(g[k]),k)});
+    const q=g[k].filter(x=>!x.hold);   /* 자정 발행·접속 전처럼 정해진 기다림은 병목이 아니다(설계도 TO11) */
+    if(q.length>=3)add("am",`병목 — ${lab}에 ${q.length}건 쌓임`,maxMin(q),k)});
   g.osmu.forEach(x=>{if(x.lvl==="amber")add("am",`4채널 미완(어제 이전 발행) ${x.code}`,null,"hub",x.code)});
   (s.incidents||[]).forEach(i=>{if(i.kind==="wake_dead"||i.kind==="promise_late")add("rd",i.what,i.min,"top",null,i)});   /* 설계도 WW */
   const as=s.aside||{};if(as.lvl==="red")add("rd","Aside 멈춤 — "+(as.state||""),null,"hub");
@@ -831,9 +832,9 @@ function render(s){
   else{al.className="";al.textContent=""}
   const nlv={};A.forEach(a=>{nlv[a.node]=(nlv[a.node]==="rd"||a.lv==="rd")?"rd":"am"});
   const info={topic:g.topic,proc:g.proc,boss:g.boss,pub:g.pub},lim=s.limit||{};
-  MAIN.forEach(([k])=>{const n=document.getElementById("nd-"+k),a=info[k],m=maxMin(a);
+  MAIN.forEach(([k])=>{const n=document.getElementById("nd-"+k),a=info[k],wt=a.length&&a.every(x=>x.hold),m=maxMin(a.filter(x=>!x.hold));   /* 정해진 기다림은 「최장 N시간」으로 세지 않는다 */
     n.setAttribute("class","nd"+(a.length?" live":"")+(nlv[k]?" "+nlv[k]:""));
-    let t2=a.length?(a.length+"건"+(m!=null?" · 최장 "+fmtMin(m):"")):"비어 있음";
+    let t2=a.length?(a.length+"건"+(wt?" · ⏳ 정해진 기다림":m!=null?" · 최장 "+fmtMin(m):"")):"비어 있음";
     /* ⛽ 연료 계기(사장님 10-23 「발행 끝나면 연료 끊겨 엔진이 서는 것 아니냐」) — ① 글감 마디에 재고/하한 */
     if(k==="topic"&&s.fuel&&s.fuel.min!=null){t2="⛽ 재고 "+s.fuel.stock+"/"+s.fuel.min+(s.fuel.stock===0?" 연료 없음":"")+" · "+t2;
       if(s.fuel.lvl!=="ok")n.setAttribute("class",n.getAttribute("class")+" "+(s.fuel.lvl==="red"?"rd":"am"))}
@@ -1094,7 +1095,7 @@ function whyHtml(x){
 function rowHtml(x,extra){
   const u=urlsFor(x.code);
   return `<li class="${x.lvl==="red"?"rd":x.lvl==="amber"?"am":""}" data-code="${esc(x.code)}"><span class="c">${esc(x.code)}</span> ${esc(x.title||"")}<div class="w">${esc(x.who||"")}${extra||""}${affBadge(x.code)}${x.min!=null?` · <span class="m" data-min="${x.min}">경과 ${fmtMin(x.min)}</span>`:""}</div>`+
-   `<div class="dtl"><b>${esc(x.code)}</b> · ${esc(x.title||"")} <a class="apo" href=${hq("approval.html#c-"+x.code)}>🖊 결재함에서 보기</a><br>누가: ${esc(x.who||"-")}<br>상태: ${x.lvl==="red"?"🚨 멈춤":x.lvl==="amber"?"⚠ 지연":"정상 진행"}${x.min!=null?" · 서 있은 지 "+fmtMin(x.min):""}${u?"<br>게시된 곳: "+u:"<br>게시된 곳: 아직 없음"}</div>${whyHtml(x)}</li>`}
+   `<div class="dtl"><b>${esc(x.code)}</b> · ${esc(x.title||"")} <a class="apo" href=${hq("approval.html#c-"+x.code)}>🖊 결재함에서 보기</a><br>누가: ${esc(x.who||"-")}<br>상태: ${x.lvl==="red"?"🚨 멈춤":x.lvl==="amber"?"⚠ 지연":x.hold?"⏳ 정해진 기다림 — 지연 아님":"정상 진행"}${x.min!=null?" · 서 있은 지 "+fmtMin(x.min):""}${u?"<br>게시된 곳: "+u:"<br>게시된 곳: 아직 없음"}</div>${whyHtml(x)}</li>`}
 /* 본사 방의 결재·조치 건수 — engine_state 의 boss_wait(둘을 합친 값)가 아니라 approvalcount 가 구운 approval_m.json 을 그대로 쓴다 */
 function bossKpi(B){
   if(!B||typeof B.count!=="number")return `<span class="am">결재 대기 <b>미확인</b></span>`;
@@ -1102,11 +1103,11 @@ function bossKpi(B){
   return `<span class="${B.count?"am":"ok"}">결재 대기 <b>${B.count}</b></span><span class="${B.action_count?"am":"ok"}">조치 <b>${act}</b></span>`;
 }
 function renderText(s,g){
-  const k=s.kpi||{},tw=s.tower||{},as=s.aside||{},cnt=k.incidents_by_code||{},inc=(s.incidents||[]).length;
+  const k=s.kpi||{},tw=s.tower||{},as=s.aside||{},live=(s.incidents||[]).filter(i=>i.kind!=="unverified_code"),inc=live.length,cv=(s.incidents||[]).length-inc;   /* 검증 안 된 커밋은 화면 숫자에서만 따로 센다 */
   document.getElementById("kp").innerHTML=
    `<span class="ok">오늘 완결 <b>${k.done_today||0}</b></span><span class="ok">오늘 발행 <b>${k.published_today||0}</b></span>`+
    (ROOM_ID==="main"?bossKpi(BOSS):`<span class="${k.boss_wait?"am":"ok"}">결재 대기 <b>${k.boss_wait||0}</b></span>`)+
-   `<span class="${inc?(cnt[0]||cnt[1]?"rd":"am"):"ok"}">열린 사건 <b>${inc}</b></span>`+
+   `<span class="${inc?(live.some(i=>i.p<=1)?"rd":"am"):"ok"}">열린 사건 <b>${inc}</b></span>`+(cv?`<span class="am">코드 검증 대기 <b>${cv}</b></span>`:"")+
    `<span class="${tw.age_min==null||tw.age_min>=15?"rd":tw.age_min<5?"ok":"am"}">감시 <b>${tw.age_min==null?"?":(tw.age_min<5?"생존":tw.age_min+"분")}</b></span>`+
    `<span class="${as.lvl==="red"?"rd":as.lvl==="amber"?"am":"ok"}">Aside <b>${as.unknown?"미확인":as.busy?"일함":(as.lvl==="red"?"멈춤":"대기")}</b></span>`+
    (()=>{const m=((s.affiliate||{}).summary)||{};if(m.links==null)return "";
@@ -1165,7 +1166,7 @@ function goAlert(){
 function renderStrip(s){
   const inc=s.incidents||[],un=s.units||[];const keep=document.getElementById("strip").open;
   const cv=inc.filter(i=>i.kind==="unverified_code"),live=inc.filter(i=>i.kind!=="unverified_code");   /* 설계도 WY — 묶는 것은 화면에서만 */
-  document.getElementById("ssum").textContent=`🚨 열린 사건 ${inc.length}건 · 유닛 ${un.length}개 (펼치기)`;
+  document.getElementById("ssum").textContent=`🚨 열린 사건 ${live.length}건${cv.length?" · 코드 검증 대기 "+cv.length+"건":""} · 유닛 ${un.length}개 (펼치기)`;
   document.getElementById("sbody").innerHTML=
    `<h3>사건</h3><ul>${inc.length?live.map(i=>`<li class="c${i.p}"><b>코드${i.p}</b> ${esc(i.what)}${i.min!=null?" · "+fmtMin(i.min):""}${whyHtml(i)}</li>`).join("")+(cv.length?`<li class="c3"><details><summary>코드 검증 안 됨 ${cv.length}건 — 이부장 차례(누르면 목록)</summary>${cv.map(i=>`<div class="fd2">${esc(i.what)}</div>`).join("")}</details></li>`:""):"<li>✅ 열린 사건 없음</li>"}</ul>`+
    `<h3>유닛</h3><ul>${un.map(u=>`<li class="${u.lvl==="red"?"c1":u.lvl==="amber"?"c2":""}"><b>${esc(u.who)}</b> ${esc(u.state)}${u.jobs!=null?" · 지시 "+u.jobs+"건":""}${u.last_min!=null?" · 마지막 소식 "+fmtMin(u.last_min)+" 전":""}${u.cur?"<br><span class=\"meta\">지금: "+esc(u.cur)+"</span>":""}</li>`).join("")}</ul>`+
@@ -1246,7 +1247,7 @@ addEventListener("hashchange",()=>{hashDone="";goHashEng()});setInterval(goHashE
 /* ---------- 화면 낡음 방어(11-20 maint1120phone4) — 사장님 폰이 05:00 전 화면을 그대로 보고 「안 고쳐졌다」 고 오해한 사고 ----------
    ① 「마지막 갱신」 항상 표시 · 3분 넘게 낡으면 노란 띠(10분이면 빨강) ② 탭이 다시 보일 때 즉시 갱신 · 3분 넘게 숨었으면 reload · 페이지 복원(pageshow persisted)이면 reload
    ③ BUILD(bake 가 engine.html 내용 해시를 박는다) ≠ engine_build.txt 면 reload(10분 안 2회까지, 그래도 다르면 캐시 안내 띠) */
-const BUILD="1ecc5c3b2942";let hiddenAt=0,buildStuck="";
+const BUILD="19bed62e58a4";let hiddenAt=0,buildStuck="";
 const STALE_SEC=180,STALE_RED_SEC=600;
 function pad2(n){return String(n).padStart(2,"0")}
 function freshTick(){
