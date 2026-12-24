@@ -66296,9 +66296,11 @@
    "cmd": "【권고】 Aside 앱을 완전히 종료한 뒤 다시 실행하고 「완료」를 눌러 주십시오(창을 닫아도 아이콘이 남으면 거기서도 종료). 【근거】 15:28 점검에서 빈 탭도 응답이 없었습니다. 브라우저를 쓰는 작업이 17:00 마감 전에 멈춰 있습니다. 【위험】 Aside 에 열어 둔 화면(CP 포함)이 닫힙니다. 켠 뒤 다시 열면 됩니다.",
    "owner": "user",
    "kind": "action",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "15:51·15:52 브라우저 점검 ok — 재시작 요청 취소(복구 원인은 확인 안 함)"
   },
   {
    "id": "deploy-cp-after1700-1224",
@@ -66340,6 +66342,17 @@
    "what": "A5-32 발행 직전 확정 고시 재대조 — 확정됐거나 12-28 이후 발행이면 문구 수정 후 재검수",
    "due": "2026-12-25",
    "cmd": "python -m studio.pubready --code A5-32",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "toss-link-7-1224",
+   "added": "2026-12-24",
+   "what": "승인된 상품 7건 토스 링크 미발급 — 17시 뒤 담당 지시",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.stallcheck",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
