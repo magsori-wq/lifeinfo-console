@@ -67122,9 +67122,11 @@
    "due": "2026-12-25",
    "cmd": "curl -s -A Mozilla/5.0 \"https://blog.naver.com/PostView.naver?blogId=magsori8975&logNo=224529946245\" | grep -o se-module-oglink | wc -l",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이과장",
-   "sid": "7a0489fd"
+   "sid": "7a0489fd",
+   "done_at": "2026-12-25",
+   "result": "이부장 01:28 결정: 게시된 글은 수정하지 않음(글자 링크 정상·대가성 문구 맨 앞). 카드 보완은 정비 12-27까지"
   },
   {
    "id": "xlink-g345",
@@ -67147,6 +67149,30 @@
    "state": "todo",
    "by": "threads-link",
    "sid": "7a0489fd"
+  },
+  {
+   "id": "g345-index-retry-1225",
+   "added": "2026-12-25",
+   "what": "G3-45 색인 생성 요청(01:20 할당량 초과 — 09:13 재시도 때 함께)",
+   "due": "2026-12-25",
+   "cmd": "python -m studio.asiderun index --url https://lifeinfo8975.blogspot.com/2026/12/2027-23-50-1.html",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장",
+   "sid": "7a0489fd"
+  },
+  {
+   "id": "block-recur-04-2026w52",
+   "added": "2026-12-25",
+   "what": "[막힘 재발] 네이버 사진 붙여넣기 — 7일 안 11번째(직전 12-24 09:29 D3-11) · 이번 G3-45 · 건별 처치 말고 원인 수정 지시",
+   "due": "2026-12-25",
+   "cmd": "python -m studio.blockrecur report --show \"네이버 사진 붙여넣기\"",
+   "owner": "claude",
+   "state": "done",
+   "by": "towertick 자동(막힘 재발)",
+   "sid": "",
+   "done_at": "2026-12-25",
+   "result": "12-25 01:28 확인: 이번 G3-45 는 사진 실패가 아니라 제휴 카드 미표시(분류 낱말 오검). 카드·분류 수정은 정비 maint1223cp1 덧붙임(12-27). 사진·120초 끊김은 naverwrite-budget-1224(12-26) 로 추적"
   }
  ]
 }
