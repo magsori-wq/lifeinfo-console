@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25 00:19:58",
+ "at": "2026-12-25 00:20:47",
  "errors": [],
  "rows": [
   {
@@ -17,6 +17,23 @@
    "stage": "boss_wait",
    "label": "결재 대기",
    "detail": "aroma-am-bo-041-approve-1225",
+   "no_preview": false
+  },
+  {
+   "code": "AM-DG-047",
+   "approvals": [
+    {
+     "id": "aroma-am-dg-047-approve-1225",
+     "state": "todo",
+     "kind": "approve",
+     "at": "2026-12-25"
+    }
+   ],
+   "title": "CES2027한국시간",
+   "last_file_at": "2026-12-25 00:13",
+   "stage": "boss_wait",
+   "label": "결재 대기",
+   "detail": "aroma-am-dg-047-approve-1225",
    "no_preview": false
   },
   {
@@ -52,15 +69,6 @@
    "label": "결재 대기",
    "detail": "aroma-am-sp-054-approve-1225",
    "no_preview": false
-  },
-  {
-   "code": "AM-DG-047",
-   "approvals": [],
-   "title": "CES2027한국시간",
-   "last_file_at": "2026-12-25 00:13",
-   "stage": "draft",
-   "label": "초안",
-   "detail": "1개 파일"
   }
  ],
  "old_inflight": [],
@@ -467,7 +475,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-25 00:19:50",
+   "last_at": "2026-12-25 00:20:21",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -547,32 +555,31 @@
  },
  "open_requests": [],
  "nodes": {
-  "draft": [
-   {
-    "code": "AM-DG-047",
-    "title": "CES2027한국시간",
-    "min": 6,
-    "lvl": "ok"
-   }
-  ],
+  "draft": [],
   "v0": [],
   "boss": [
    {
     "code": "AM-BO-041",
     "title": "디즈니플러스1월신작",
-    "min": 6,
+    "min": 7,
+    "lvl": "ok"
+   },
+   {
+    "code": "AM-DG-047",
+    "title": "CES2027한국시간",
+    "min": 7,
     "lvl": "ok"
    },
    {
     "code": "AM-PE-047",
     "title": "서울새해카운트다운",
-    "min": 6,
+    "min": 7,
     "lvl": "ok"
    },
    {
     "code": "AM-SP-054",
     "title": "KBL올스타팬투표",
-    "min": 6,
+    "min": 7,
     "lvl": "ok"
    }
   ],
@@ -1583,7 +1590,7 @@
   "today": "2026-12-25",
   "done_today": 0,
   "published_today": 0,
-  "boss_wait": 3,
+  "boss_wait": 4,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1599,7 +1606,7 @@
   "state": "미확인(aroma 발행챗 상태는 이 방이 읽는 길이 없다)"
  },
  "tower": {
-  "age_min": 0,
+  "age_min": 1,
   "lvl": "ok"
  },
  "units": [
@@ -1643,7 +1650,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 3건"
+   "state": "결재 대기 4건"
   }
  ],
  "suppliers": [
@@ -1699,10 +1706,23 @@
    "what": "【권고】「서울 새해 카운트다운 2027 장소 5곳, 가장 늦게 끝나는 곳은?」 12-25 17:00 게시(공연·연예, 홈판형). 【근거】V0 2",
    "by": "이대리",
    "waited": ""
+  },
+  {
+   "kind": "aroma",
+   "id": "aroma-am-dg-047-approve-1225",
+   "what": "【권고】「CES 2027 일정 한국시간, 삼성·LG 발표는 몇 시에 볼까」 12-25 21:00 게시(디지털 콘텐츠·여가, 홈판형). 【근거】V",
+   "by": "이대리",
+   "waited": ""
   }
  ],
  "edits": [],
  "today_events": [
+  {
+   "code": "AM-DG-047",
+   "stage": "proc",
+   "at": "2026-12-25 00:13:24",
+   "src": "파일 수정 시각"
+  },
   {
    "code": "AM-SP-054",
    "stage": "proc",
@@ -1711,12 +1731,6 @@
   },
   {
    "code": "AM-BO-041",
-   "stage": "proc",
-   "at": "2026-12-25 00:13:24",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-DG-047",
    "stage": "proc",
    "at": "2026-12-25 00:13:24",
    "src": "파일 수정 시각"
@@ -1761,7 +1775,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-25 00:19:50",
+     "chip": "2026-12-25 00:20:21",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
