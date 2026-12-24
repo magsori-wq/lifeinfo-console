@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated": "2026-12-25 07:53:16",
- "src_updated": "2026-12-25 07:53:14",
+ "generated": "2026-12-25 07:56:04",
+ "src_updated": "2026-12-25 07:56:02",
  "src_batches": 174,
  "batches": {
   "v0inject": {
@@ -5319,9 +5319,9 @@
   "maint1223cp1": {
    "title": "정비 — CP 리모델링 1단계",
    "owner": "정비",
-   "order_at": "2026-12-25 07:32:59",
+   "order_at": "2026-12-25 07:55:42",
    "order": "·",
-   "order_len": 30852,
+   "order_len": 31123,
    "order_hist_n": 20,
    "items": [
     {
@@ -6010,7 +6010,7 @@
    "since": "22:18"
   },
   "pccheck": {
-   "what": "07:53 TPM 검증: ①Get-Tpm·tpmtool 둘 다 0x80284001 ②드라이버 id15 '복구불가' 05:54:47 ③증명 id1040 '핵심부품 실패'(12-22 11:05엔 id1038 통과·1025 준비완료) ④id1026 자동준비 실패 18회 ⑤id17 오류 12-25 이전 0건(로그 11-27부터 보존). 단 부팅 05:54:36 id24711 = TPM으로 BitLocker 해제 성공 → 부팅 직후 Windows 단계에서 고장. 강제종료 원인 = 03:35:52 전원 변경(id105)→03:40:43 배터리 위험 수준(id524)→Windows 자동 종료(정상 종료, 크래시 아님). 지금 AC 연결·잔량 18,367mWh(79%) 정체. 배터리 리포트 실패(0x65b)",
+   "what": "🙋 이부장 요청(👤 사장님 직접 지시 07:55 「이부장에게 알리고 정비에 지시하도록」): 정비에 B안(시험 임시폴더 누수 정리) 지시서 부탁드립니다. 실측 07:5x: TEMP tmp* 20,844개 남음 · 최근 2시간 새로 445개(시간당 약 200: 00시138·02시165·03시328·06시225·07시202) = 아직 새고 있음. 최근 300개 내용 유형: [threads]79 · [data,webapp]33 · [apispend.json,source_x.md]12 · [kakao_token.json]10 · [.git,webapp]10 · [batch.json]10. maint1207harness A안은 12-07 verify 합격·'이어서 B안' 뒤 B안 커밋 기록을 못 찾음(tests/test_studio_pure.py 최근 커밋 중 없음). 요청: mkdtemp/TemporaryDirectory 정리(addCleanup) + 남은 tmp* 정리 방법(사장님 승인 후) · 완료 판정 = 하루 새 tmp* 0에 가깝게",
    "since": "13:18"
   },
   "draftb421": {
@@ -6561,7 +6561,7 @@
    "since": "07:36"
   }
  },
- "src_sha1": "1d0eb4a78dd9649fa99c77d115edd8a8da3b01d2",
+ "src_sha1": "b3f5da0bcfa3d4f70d100fab723314eabe15653e",
  "st": {
   "v0inject": "frozen",
   "routinelog": "block",
@@ -6637,7 +6637,7 @@
   "draft1223e223": "closed",
   "draft1223e315": "closed",
   "draft1223a248": "closed",
-  "maint1223cp1": "doing",
+  "maint1223cp1": "unread",
   "draft1223b237": "closed",
   "pub1223e315": "closed",
   "pub1223b237": "closed",
@@ -6672,9 +6672,9 @@
   "draft1225d140": "doing"
  },
  "st_counts": {
-  "unread": 0,
+  "unread": 1,
   "block": 2,
-  "doing": 23,
+  "doing": 22,
   "done": 2,
   "closed": 58,
   "frozen": 22
