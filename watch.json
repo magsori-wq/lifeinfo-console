@@ -64615,9 +64615,11 @@
    "due": "2026-12-24",
    "cmd": "python -c \"from studio import gsc_log as g; print(g.request_counts())\"",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "10:18 verify 판정: 색인 보드 558 = 색인관리 558(파일 계산, 화면 렌더 미확인). 미결 화면은 이 숫자를 표시하지 않아 비교 대상 아님. 색인관리가 따로 세는 것은 정비 maint1223cp1 ⑤로 이월"
   },
   {
    "id": "maint-siren-repeat-1224",
@@ -65917,9 +65919,11 @@
    "due": "2026-12-24",
    "cmd": "python -m studio.v0check list",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "10:01 v0 재검 🟢, verify 검수 합격(gate 통과·썸네일 200·막힘은 ⑦ 승인뿐), 결재함에 A2-59 발행 승인 카드"
   },
   {
    "id": "approve-photos-a248-d139-1224",
@@ -65931,6 +65935,30 @@
    "state": "todo",
    "kind": "approve",
    "batch": "followup",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "topic-pick-noon-1224",
+   "added": "2026-12-24",
+   "what": "12:00 이후 — 3. 후보 도착분(A5-32·E4-27·H1-64) 선별, 글감 카드 상정, 폰 결재함 반영 배포(발행 run 없을 때)",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "approve-searchcount-1224",
+   "added": "2026-12-24",
+   "what": "🔢 블로그 통합검색 소개 글의 편수 자동 맞춤 — 지금 「705편」, 실제 발행 글 수와 다름. 승인하시면 배포 때마다 그 숫자 한 곳만 실제 편수로 바뀝니다 · 권고: 완료(승인)",
+   "due": "2026-12-26",
+   "cmd": "【권고】 완료(승인) 【근거】 정비 시험 통과, 바뀌는 곳은 숫자 한 자리뿐이고 자리를 못 찾으면 아무것도 바꾸지 않음(독립 검수 중 — 불합격이면 병합하지 않음) 【위험】 공개 블로그 페이지 글이 자동으로 바뀜. 되돌리려면 해당 코드를 빼고 숫자를 다시 적어야 함",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "batch": "maint1223cp1",
    "by": "이부장",
    "sid": "a7dca46f"
   }
