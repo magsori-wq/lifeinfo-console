@@ -66163,10 +66163,12 @@
    "due": "2026-12-26",
    "cmd": "이부장 창에 답하기: 다시 시도할지 여부",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "batch": "cp1013",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "이과장이 14:02 승인 사진으로 F4-60 썸네일·초안 반영(437f13cdf) — 전달 막힘 해소, 답 필요 없음"
   },
   {
    "id": "approve-merge-watchlock-1224",
@@ -66213,6 +66215,18 @@
    "what": "상황판 굽기 시간 수리 병합 효과 확인(16시 이후 순찰에서 tick 시간 초과가 사라졌는지)",
    "due": "2026-12-24",
    "cmd": "tail -20 data/_tick_phase.log",
+   "owner": "claude",
+   "state": "todo",
+   "batch": "maint1223cp1",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "watchlock-effect-1224",
+   "added": "2026-12-24",
+   "what": "결재 서버 안전 보완 병합 뒤 결재 1건이 정상 기록되는지 확인",
+   "due": "2026-12-25",
+   "cmd": "git log --oneline -5 --grep 결재:",
    "owner": "claude",
    "state": "todo",
    "batch": "maint1223cp1",
