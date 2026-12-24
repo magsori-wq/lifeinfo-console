@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated": "2026-12-25 06:47:47",
- "src_updated": "2026-12-25 06:47:44",
+ "generated": "2026-12-25 07:10:55",
+ "src_updated": "2026-12-25 07:10:50",
  "src_batches": 174,
  "batches": {
   "v0inject": {
@@ -6003,7 +6003,7 @@
    "since": "22:18"
   },
   "pccheck": {
-   "what": "👤 사장님 직접 지시: 「A+B 진행」(12-07 13:16, PC 점검 세션 창) · 🙋 이부장: 정비 지시서 요청 — A) run_checks.py: 시험 묶음은 studio/·tests/·tools/·validate_db.py·run_checks.py 코드가 지난 통과 뒤 바뀐 턴에만 실행(해시 스탬프, 실패 시엔 다음 턴도 재실행), DB 검사·정보 검사는 매 턴 유지, 하루 1회는 변경 없어도 강제 실행 · B) tests/test_studio_pure.py 의 tempfile.mkdtemp 누수(102곳 중 정리 55곳) addCleanup(shutil.rmtree) 일괄 보강 — 특히 9795줄 r.git 시험. 하네스 설정(settings) 변경 없음. 근거: 24h 턴 415회×62.5초≈7.2시간·코드커밋 27건·%TEMP% tmp* 79,732개. 완료 판정: 적용 뒤 24h 시험 실행 횟수·%TEMP% tmp* 증가 수 재측정(PC 점검 세션이 측정)",
+   "what": "🔴 07:07 PC점검: 마지막 종료 12-25 03:40 = winlogon 전원끄기(SYSTEM, 사유코드 0x500ff, Kernel-Power 41·BSOD 덤프 없음) → 05:54 부팅. TPM 오류 확인(Get-Tpm 0x80284001, TPM id17 명령실패 07:06 연속). BitLocker C: 보호 켜짐·100%·보호기=TPM+복구암호. 위험: 다음 부팅에 TPM 이 키를 못 풀면 복구키 화면. 🙋 이부장 요청: 사장님께 '재부팅·종료 전 복구키(ID 6B3FBD9A) 확보 확인' 결재함·카톡. 디스크 여유 07:05 244GB(06:4x 79.6GB에서 급변동 — 원인 미확정)",
    "since": "13:18"
   },
   "draftb421": {
@@ -6241,7 +6241,7 @@
    "since": "11:07"
   },
   "followup": {
-   "what": "라이브 정정 지문(06:14 본문 무변경) fp=B2-12:6d1cc95b5896(보증기관 출연금 반영 상한 문장 정정) · fp=B4-49:417eecee75d4(공포 전→12월 22일 공포 확정) · fp=B4-17:f8b7385ea2ef(2027 시행→2029년 1월, 국세 20%) · fp=B4-29:f37876438259(유예 추진→2년 유예 확정, 당시 기록 표시). 국세청 누리집 06:13 재확인: HTTP 200, 2027 기준 문구 3곳 · 새 승인 카드 대기",
+   "what": "06:52 확인: approve-live4-1225 결재 전(라이브 무변경) · H1-60 네이버는 Aside 인증 오류로 미착수(원고 1차 정리만) · H1-65 썸네일 재제작·제휴 기록 진행 중",
    "since": "01:55",
    "code": "D5-17"
   },
@@ -6542,11 +6542,11 @@
    "since": "00:53"
   },
   "draft1225f461": {
-   "what": "📋 복창: F4-61 초안(국립공원 기록 대회 2027-01-01 제한, 1차 출처 재확인·사례 1개·제휴 결정·dupcheck·bodydup·pubqueue add) · 안 하는 것: 승인·V0·발행, 미확인 신청 절차 기재 · 끝나면 초안 경로와 게이트 결과를 mark · 읽은 공통규칙 판본 2026-12-24",
+   "what": "F4-61 큐 적재·커밋 63d1a1361(V0 대기) · dupcheck 🟡 F4-14 관련각도 · bodydup 0.051 · layout ✅ · heading OK · 사진=F4-56 승인분(북한산) 봉우리 자름 · 상품: affiliate none 예정(네이버 커넥트 검색은 Aside 복구 뒤)",
    "since": "03:18"
   }
  },
- "src_sha1": "d0829917461bf165d4bc4dbfeb35bfe306c516a8",
+ "src_sha1": "f7dceb30bd2e7f801ddc3d3a9dbad85a79dfc8a4",
  "st": {
   "v0inject": "frozen",
   "routinelog": "block",
