@@ -66175,11 +66175,14 @@
    "due": "2026-12-26",
    "cmd": "【권고】 완료(승인) 【근거】 정비 시험 통과, 독립 검수 합격(관련 시험 467건 통과, 본체와 충돌 없음) 【위험】 낮음. 드물게 대기 시간이 넘으면 경고 한 줄만 남고 지나감. 문제가 있으면 되돌림 커밋으로 원래대로",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
    "batch": "maint1223cp1",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "merge-gatelock-hand-1224",
@@ -66201,6 +66204,18 @@
    "cmd": "git merge-tree --write-tree main maint/1224-searchcount",
    "owner": "claude",
    "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "headcache-effect-1224",
+   "added": "2026-12-24",
+   "what": "상황판 굽기 시간 수리 병합 효과 확인(16시 이후 순찰에서 tick 시간 초과가 사라졌는지)",
+   "due": "2026-12-24",
+   "cmd": "tail -20 data/_tick_phase.log",
+   "owner": "claude",
+   "state": "todo",
+   "batch": "maint1223cp1",
    "by": "이부장",
    "sid": "a7dca46f"
   }

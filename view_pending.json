@@ -1,6 +1,6 @@
 {
- "computed_at": "2026-12-24 13:36:34",
- "source_head": "f9b81d4eb4fb",
+ "computed_at": "2026-12-24 14:04:38",
+ "source_head": "005b29f667f8",
  "ids": [
   "A2-48",
   "A2-59",
@@ -18,6 +18,7 @@
   "E4-27",
   "F3-16",
   "F4-57",
+  "F4-60",
   "G1-19",
   "G3-45",
   "G3-46",
@@ -1005,8 +1006,8 @@
   {
    "code": "B2-38",
    "title": "주담대 이자 소득공제, 2027년 이자부터 본인이 살아야 받습니다",
-   "go": false,
-   "v0": null,
+   "go": true,
+   "v0": "pass",
    "files": [
     {
      "label": "초안 주담대이자공제실거주2027_글_HTML.txt",
@@ -1027,13 +1028,13 @@
      "exists": true
     }
    ],
-   "light": "todo"
+   "light": "ready"
   },
   {
    "code": "E4-27",
    "title": "U+멤버십 클룩 할인, 1월부터 호텔 7% — 45만 원 아래는 제외",
    "go": false,
-   "v0": null,
+   "v0": "fail",
    "files": [
     {
      "label": "초안 유플러스멤버십클룩2027_글_HTML.txt",
@@ -1050,6 +1051,33 @@
     {
      "label": "썸네일(네이버)",
      "path": "thumbs_naver/721_uplus_klook.png",
+     "img": true,
+     "exists": true
+    }
+   ],
+   "light": "todo"
+  },
+  {
+   "code": "F4-60",
+   "title": "창녕 우포늪 야영장 1월 시범 무료 — 12월 28일부터 예약",
+   "go": false,
+   "v0": null,
+   "files": [
+    {
+     "label": "초안 우포늪야영장시범_글_HTML.txt",
+     "path": "우포늪야영장시범_글_HTML.txt",
+     "img": false,
+     "exists": true
+    },
+    {
+     "label": "썸네일",
+     "path": "thumbs/718_upo_camp.png",
+     "img": true,
+     "exists": true
+    },
+    {
+     "label": "썸네일(네이버)",
+     "path": "thumbs_naver/718_upo_camp.png",
      "img": true,
      "exists": true
     }
@@ -1100,6 +1128,14 @@
   }
  ],
  "actionsFuture": [
+  {
+   "id": "merge-gatelock-hand-1224",
+   "what": "게시 자물쇠 보완 병합 — 사장님 손으로(이부장은 하지 않음). F3-16 네이버 게시가 이 병합을 기다림(12-25 09:00)",
+   "due": "2026-12-25",
+   "cmd": "PowerShell: git -C C:\\lifeinfo merge --no-ff maint/1224-gatelock -m \"[사장님] 게시 자물쇠 보완 병합\"",
+   "state": "todo",
+   "kind": "action"
+  },
   {
    "id": "blocked-f460-relay-1224",
    "what": "F4-60 우포늪 사진 승인분을 이과장에게 전달하는 지시서 덧붙임이 자동 검사에 막힘(13:26). 다시 시도하지 않았음. 승인 기록은 남아 있음. 급하지 않음(예약 시작 12-28)",
