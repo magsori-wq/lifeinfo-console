@@ -66794,9 +66794,12 @@
    "cmd": "【권고】완료(승인) — 썸네일이 있어야 초안을 결재함에 올릴 수 있습니다 【근거】commons.wikimedia.org 파일 3개(크기·라이선스는 후보 문서에 적힌 위키미디어 정보): ①Flight departure board at Canberra Airport, November 2022.jpg 3.2MB CC BY-SA 4.0 ②TV remote control in hand.jpg 8.5MB CC BY-SA 4.0 ③TV remote control in hand 20170128.jpg 9.5MB CC BY-SA 4.0 【위험】그림은 아직 아무도 열어 보지 않았습니다(받은 뒤 눈으로 확인). 방송 화면·출연자 사진이 아니라서 「참고 사진」 표기가 들어갑니다",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-25",
+   "result": "사장님 채팅 「승인: approve-photos-h165-1224 (사진 3장 내려받기 승인 — H1-65 톡파원 ) (폰 탭 03:00)」 03:01 — 이부장 회수 · 폰 승인 회수(이부장 CLI)",
+   "decision": "approve"
   },
   {
    "id": "verify-talkwon-1224",
@@ -67241,6 +67244,17 @@
    "owner": "user",
    "state": "todo",
    "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "stamp-fail-photos-h165-1224",
+   "added": "2026-12-25",
+   "what": "결재 도장 실패 photos-h165-1224(결재함 approve-photos-h165-1224) — 승인됨 · 지시서 배치 없음: photos-h165-1224 · 승인은 유효한데 어느 지시서로 보낼지 모른다. 카드에 --batch 를 적고 재도장하거나, 지시서가 필요 없는 결재면 닫는다",
+   "due": "2026-12-25",
+   "cmd": "python -m studio.approve_server restamp photos-h165-1224",
+   "owner": "claude",
+   "state": "todo",
+   "by": "결재서버",
    "sid": "a7dca46f"
   }
  ]
