@@ -73,7 +73,7 @@
   <div class="cards">
     <div class="card"><div class="k">전체 글</div><div class="v" id="cTot">–</div></div>
     <div class="card"><div class="k">색인됨</div><div class="v" id="cIdx" style="color:#06d6a0">–</div></div>
-    <div class="card"><div class="k">요청완료(체크)</div><div class="v" id="cReq" style="color:#7fc1ff">–<small id="cReqPct"></small></div></div>
+    <div class="card"><div class="k">요청한 글</div><div class="v" id="cReq" style="color:#7fc1ff">–<small id="cReqPct"></small></div></div>
     <div class="card"><div class="k">미색인·미요청</div><div class="v" id="cTodo" style="color:#ffd166">–</div></div>
     <div class="bar"><i id="reqBar"></i></div>
   </div>
@@ -253,7 +253,7 @@
   var PROP_DASH='https://search.google.com/search-console?resource_id='+encodeURIComponent(RESOURCE);
   var LSKEY='gsc_req_v1';
   var CAT={A:'#2BC4B0',B:'#4D9DE0',C:'#E76F51',D:'#2EB67D',E:'#4361C9',F:'#7C5CE0',G:'#E8A33D'};
-  var req=load(), all=[], filt='all', logGen='';
+  var req=load(), all=[], filt='all', logGen='', reqPosts=null;
   var dPosts={}, blogId='', descGen='', dfilt='all';
 
   function load(){try{return JSON.parse(localStorage.getItem(LSKEY)||'{}');}catch(e){return {};}}
@@ -361,11 +361,13 @@
     fetch('index_status.json?t='+Date.now()).then(function(r){return r.ok?r.json():{posts:{}};}).catch(function(){return {posts:{}};}),
     fetch('gsc_requested.json?t='+Date.now()).then(function(r){return r.ok?r.json():{urls:[]};}).catch(function(){return {urls:[]};}),
     fetch('seo_desc.json?t='+Date.now()).then(function(r){return r.ok?r.json():{posts:{}};}).catch(function(){return {posts:{}};}),
-    fetch('seo_desc_status.json?t='+Date.now()).then(function(r){return r.ok?r.json():{posts:{}};}).catch(function(){return {posts:{}};})
+    fetch('seo_desc_status.json?t='+Date.now()).then(function(r){return r.ok?r.json():{posts:{}};}).catch(function(){return {posts:{}};}),
+    fetch('pending.json?t='+Date.now()).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})
   ]).then(function(res){
     var db=res[0], idx=res[1]||{}, posts=idx.posts||{}, reqSet={};
     ((res[2]||{}).urls||[]).forEach(function(u){reqSet[u]=1;});
     logGen=(res[2]||{}).generated||'';
+    var rp=((res[5]||{}).counts||{}).requested_posts; reqPosts=(rp==null?null:rp);
     var plan=(res[3]||{}).posts||{}, dst=(res[4]||{});
     dPosts=dst.posts||{}; blogId=dst.blogId||''; descGen=dst.checked_at||'';
     document.getElementById('tag').textContent='점검: '+(idx.checked_at||'미점검');
@@ -419,11 +421,14 @@
     var tot=all.length;
     document.getElementById('cTot').textContent=tot;
     document.getElementById('cIdx').textContent=idxCnt;
-    document.getElementById('cReq').innerHTML=reqCnt+'<small id="cReqPct"> / '+tot+'</small>';
+    // 요청한 글 수는 여기서 세지 않는다 — studio/gsc_log.request_counts() 값(pending.json). 이 브라우저에만 체크한 것은 따로 적는다.
+    var extra=reqCnt-logCnt;
+    document.getElementById('cReq').innerHTML=(reqPosts==null?'–':reqPosts)+'<small id="cReqPct"> / '+tot+(extra>0?' · 이 브라우저 체크 +'+extra:'')+'</small>';
     document.getElementById('cTodo').textContent=todo;
-    document.getElementById('reqBar').style.width=(tot?Math.round(reqCnt/tot*100):0)+'%';
+    document.getElementById('reqBar').style.width=(tot&&reqPosts!=null?Math.round(reqPosts/tot*100):0)+'%';
     var ln=document.getElementById('logNote');
-    if(ln)ln.innerHTML='📋 요청 로그 기록 <b>'+logCnt+'</b>편은 <b>자동 완료</b>(체크 고정) · 나머지 <b>'+(tot-logCnt)+'</b>편은 <b>[미기록]</b> 필터로 확인 → 우선 요청 대상. <span style="color:#8a97ab">'+(logGen?'※ 로그 기준: '+esc(logGen)+' (이후 요청분은 gsc_log.py add → deploy 후 반영).':'※ 요청 로그 파일 없음 — gsc_log.py add로 누적하세요.')+'</span>';
+    var shown=(reqPosts==null?logCnt:reqPosts);
+    if(ln)ln.innerHTML='📋 요청 로그 기록 <b>'+shown+'</b>편은 <b>자동 완료</b>(체크 고정) · 나머지 <b>'+(tot-shown)+'</b>편은 <b>[미기록]</b> 필터로 확인 → 우선 요청 대상. <span style="color:#8a97ab">'+(logGen?'※ 로그 기준: '+esc(logGen)+' (이후 요청분은 gsc_log.py add → deploy 후 반영).':'※ 요청 로그 파일 없음 — gsc_log.py add로 누적하세요.')+'</span>';
   }
 
   document.getElementById('rows').addEventListener('change',function(e){
