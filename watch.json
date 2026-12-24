@@ -65852,6 +65852,61 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "topic-kakao-after-a259-1224",
+   "added": "2026-12-24",
+   "what": "A2-59 가 pubqueue 에 들어간 뒤 topicprop kakao 실행(그 전에 돌리면 검사 전 A2-59 가 글감승인 카드로 또 올라감) — B2-38 후보 카드용",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.pubqueue list",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "aroma-photo-retry-1224",
+   "added": "2026-12-24",
+   "what": "이대리 SP-052·BO-039 사진 삽입 10:37 재시도 결과 확인(실패면 Aside 새 탭 문제를 lifeinfo 게시에도 영향 있는지 점검)",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.batchboard order --id aroma",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "deploy-thumb-717",
+   "added": "2026-12-24",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(717_onnuri_2027.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-24",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상",
+   "sid": ""
+  },
+  {
+   "id": "verify-E3-15-1224",
+   "added": "2026-12-24",
+   "what": "인수검수 E3-15: 라이브·DB·검색설명·색인 ✅, 네이버·인스타·쓰레드 미게시(준비완료 상태), 교차링크 미확인 — 지시서 pub1223e315/pub1223b237/pub1224a248/pub1224d139",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.osmu_manifest table --code E3-15",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-A2-48-1224",
+   "added": "2026-12-24",
+   "what": "인수검수 A2-48: 라이브·DB·검색설명·색인 ✅, 네이버·인스타·쓰레드 미게시(준비완료 상태), 교차링크 미확인 — 지시서 pub1223e315/pub1223b237/pub1224a248/pub1224d139",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.osmu_manifest table --code A2-48",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
