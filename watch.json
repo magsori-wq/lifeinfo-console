@@ -66410,9 +66410,12 @@
    "cmd": "python -m studio.setgate",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "verify-naverfix-1224",
@@ -66448,10 +66451,13 @@
    "cmd": "승인: aroma-daily-1224",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "세션:6b6ae804",
    "sid": "6b6ae804",
-   "preview": "aromapv_daily_1224.html"
+   "preview": "aromapv_daily_1224.html",
+   "done_at": "2026-12-24",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "approve-photos-g119-b238-1224",
@@ -66461,9 +66467,12 @@
    "cmd": "【권고】완료(승인) — 두 글의 쓰레드·인스타를 올리려면 필요합니다(12-29 전) 【근거】commons.wikimedia.org 파일 4개(크기·라이선스는 위키미디어 정보로 확인): ①A snow day in Busan - panoramio.jpg 2.0MB CC BY-SA 3.0 ②Winter in Astana.JPG 1.1MB 퍼블릭 도메인 ③Apartments along the Suyeong River.jpg 5.9MB CC BY 2.0 ④Wide view of Nowon-gu Apartment buildings.jpg 1.5MB CC BY-SA 3.0 【위험】그림은 아직 아무도 열어 보지 않았습니다(받은 뒤 눈으로 확인). ②는 한국이 아니라 카자흐스탄 겨울 풍경이라 「참고 사진」 표기가 필요합니다",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "verify-searchcount-merge-1224",
@@ -66498,9 +66507,11 @@
    "due": "2026-12-24",
    "cmd": "grep -n \"_kd in (\" studio/towertick.py",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "수정 가지 066c26902 상위 모델 검증 합격(🔴 0, docs/verify_merges_1224_eve.md 5절) 뒤 09071fb3a 로 병합. INCIDENT_SIGNAL 확인·enginemap 🔴 없음"
   },
   {
    "id": "gostamp-push-fail-f4-60-12241844",
@@ -66544,6 +66555,65 @@
    "owner": "claude",
    "state": "todo",
    "by": "미상",
+   "sid": ""
+  },
+  {
+   "id": "stamp-fail-pause-only-blocked-1224",
+   "added": "2026-12-24",
+   "what": "결재 도장 실패 pause-only-blocked-1224(결재함 approve-pause-only-blocked-1224) — 승인됨 · 지시서 배치 없음: pause-only-blocked-1224 · 승인은 유효한데 어느 지시서로 보낼지 모른다. 카드에 --batch 를 적고 재도장하거나, 지시서가 필요 없는 결재면 닫는다",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.approve_server restamp pause-only-blocked-1224",
+   "owner": "claude",
+   "state": "todo",
+   "by": "결재서버",
+   "sid": ""
+  },
+  {
+   "id": "publish-after-midnight-e427-f460-h164-1225",
+   "added": "2026-12-24",
+   "what": "자정 뒤 발행 3편: E4-27 U+멤버십 클룩 할인 · F4-60 창녕 우포늪 야영장 · H1-64 징검다리론 (12-24 18:44 승인, 17시 지나 넘김)",
+   "due": "2026-12-25",
+   "cmd": "python -m studio.pubready --code E4-27",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-wakefix2-1224",
+   "added": "2026-12-24",
+   "what": "병합 09071fb3a 검증 기록",
+   "due": "2026-12-24",
+   "cmd": "git log -1 09071fb3a",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "09071fb3a = 066c26902 병합. 상위 모델 검증 합격(docs/verify_merges_1224_eve.md)"
+  },
+  {
+   "id": "verify-dayclock-fbd-1224",
+   "added": "2026-12-24",
+   "what": "fbd6c7875(17:00 알림) 검증 기록",
+   "due": "2026-12-24",
+   "cmd": "git log -1 fbd6c7875",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "fbd6c7875 은 07dcdf182 에 포함 — 페이블 검증 12-24 ✅(docs/verify_merges_1224_eve.md)"
+  },
+  {
+   "id": "stamp-fail-photos-g119-b238-1224",
+   "added": "2026-12-24",
+   "what": "결재 도장 실패 photos-g119-b238-1224(결재함 approve-photos-g119-b238-1224) — 승인됨 · 지시서 배치 없음: photos-g119-b238-1224 · 승인은 유효한데 어느 지시서로 보낼지 모른다. 카드에 --batch 를 적고 재도장하거나, 지시서가 필요 없는 결재면 닫는다",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.approve_server restamp photos-g119-b238-1224",
+   "owner": "claude",
+   "state": "todo",
+   "by": "결재서버",
    "sid": ""
   }
  ]
