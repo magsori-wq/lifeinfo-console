@@ -67173,6 +67173,29 @@
    "sid": "",
    "done_at": "2026-12-25",
    "result": "12-25 01:28 확인: 이번 G3-45 는 사진 실패가 아니라 제휴 카드 미표시(분류 낱말 오검). 카드·분류 수정은 정비 maint1223cp1 덧붙임(12-27). 사진·120초 끊김은 naverwrite-budget-1224(12-26) 로 추적"
+  },
+  {
+   "id": "d140-siryeong-1225",
+   "added": "2026-12-25",
+   "what": "D1-40 장애인등록증 재발급 수수료 조건부 후보 — 시행령 제20조의2 원문·지자체 실제 징수 확인 전 초안·발행 금지(이부장 12-25 00:36 답)",
+   "due": "2026-12-28",
+   "cmd": "python tools/aside_read.py --help",
+   "owner": "claude",
+   "state": "todo",
+   "note": 0,
+   "by": "3.분석",
+   "sid": "88de804b"
+  },
+  {
+   "id": "e-sontaejin-nol-recheck-1231",
+   "added": "2026-12-25",
+   "what": "NOL 손태진 2027 서울(상품 26016461) 예매 마감 필드 충돌(bookingEndTime 2027-01-09 11:00:59 vs 노출없음(전일 17시00분))·예매 버튼 상태 미확인·1인 매수 제한 미확인",
+   "due": "2026-12-31",
+   "cmd": "PYTHONIOENCODING=utf-8 python tools/aside_read.py \"https://nol.yanolja.com/ticket/products/26016461\" --wait 6 --max 6000",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석",
+   "sid": "88de804b"
   }
  ]
 }
