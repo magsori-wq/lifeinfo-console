@@ -65684,9 +65684,12 @@
    "cmd": "python -m studio.tosslink link 2666722843",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "2594964f"
+   "sid": "2594964f",
+   "done_at": "2026-12-24",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "toss-price-public-1224",
@@ -66009,6 +66012,17 @@
    "state": "done",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "autoorder-missing-C1-32",
+   "added": "2026-12-24",
+   "what": "발행 지시서 자동 발급 실패 — C1-32 (배치 pub1224c132 · LockTimeout: batch.json 잠금을 40초 안에 못 잡았다(C:\\lifeinfo\\data\\batch.lock)). 승인 도장은 유효하다. 지시서를 내고 담당을 깨울 것",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.batchboard order --id pub1224c132",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상",
+   "sid": ""
   }
  ]
 }
