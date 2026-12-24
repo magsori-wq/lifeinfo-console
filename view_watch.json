@@ -66,6 +66,16 @@
    "what": "승인: 공개 저장소의 과거 기록 정리 — 12-23 결정 4번(백업 뒤 지우기)의 실행 확인 (권고: 완료)",
    "by": "이부장",
    "cmd": "【권고】「완료」 = PC에 백업하고 백업이 열리는지 확인한 뒤, 과거 기록을 새 기록 1개로 바꾸고 사이트·썸네일 확인 결과를 보고 【근거】12-23 결정 4번. 공개 저장소 현재본에는 메일 주소 0건(08:34), 원본 저장소는 비공개. 측정 메모는 PC docs/측정_공개이력정리_20261224.md 【위험】백업 말고는 되돌릴 수 없음. 이미 받아 간 사본은 회수 못 함. 옛 기록 주소가 GitHub에 한동안 남을 수 있음(범위 확인 못 함). 교체 중 배포가 잠시 멈춤"
+  },
+  {
+   "id": "approve-d3-sedae-fp-1224",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "due": "2026-12-24",
+   "what": "세대점검 글 2편 블로그 고치기 — 다시 한 번 눌러 주십시오. 새벽에 승인하신 내용 그대로이고(파일 변경 없음), 처음 카드에 제가 내용 확인표(지문)를 안 넣어 반영 장치가 막았습니다. 바뀌는 것: D3-11 본문과 제목(→ 「아파트 세대점검 과태료 유예 2027년 11월 30일까지 — 점검 의무는 그대로」) · D3-15 본문. 유예 날짜 2026년 → 2027년 11월 30일. 미리보기 D3-11 https://magsori-wq.github.io/lifeinfo-console/fixpv_D311_1224.html · D3-15 https://magsori-wq.github.io/lifeinfo-console/fixpv_D315_1224.html 【권고】승인 【근거】소방청 2026-11-30 보도자료(korea.kr newsId=156791329) 【위험】라이브 글 2편을 바꿉니다. 네이버 2편은 이 뒤에 카드가 따로 올라옵니다(글마다 한 장).",
+   "by": "이부장",
+   "cmd": "python studio/blogger.py update-post --code D3-11 --file docs/fix_D3-11_body_20261224.html --title \"아파트 세대점검 과태료 유예 2027년 11월 30일까지 — 점검 의무는 그대로\"  fp=D3-11:f77efb69b51d  &&  python studio/blogger.py update-post --code D3-15 --file docs/fix_D3-15_body_20261224.html  fp=D3-15:d68f9b9fcff8"
   }
  ],
  "src_updated": "2026-12-24"
