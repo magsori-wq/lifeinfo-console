@@ -2,54 +2,6 @@
  "version": 1,
  "items": [
   {
-   "at": "2026-12-03T04:32:27",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-B4-01-recheck-1203",
-   "detail": "B4-01 ❌ → 재정정 지시 04:30 덧붙임",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-03T04:49:43",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-B4-01-1203",
-   "detail": "6항목 전부 ✅: 가업상속 예외 병기·가목 외 없음 / 제79조 1호 원문 취지 일치 / 확인하지 못했습니다 3곳 문의창구 병기, 전화번호 0 / 본문=JSON-LD, _after 반영 / before 대비 문장 삭제 0 / 수치 source 일치. 라이브 미확인",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-03T05:21:43",
-   "actor": "v0 에이전트(2차)",
-   "action": "v0check.fail",
-   "target": "C1-25",
-   "detail": "필수 1~13 반영 확인. 남은 1건: 76행 정리 상자가 의료급여 수급자에게 1~2회 본인부담 20%를 적용(원문·사례 D는 전액 지원). 건보 가입자와 의료급여·하위 20%를 갈라 쓰고 진료·상담료 표에 건강보험 기준 표시",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-03T05:32:52",
-   "actor": "V0검사관",
-   "action": "v0check.pass",
-   "target": "C1-25",
-   "detail": "2차 남은 필수(의료급여·하위20%에 20% 적용 오독) 해소: 건보 가입자(하위20% 제외)와 전액지원 대상을 갈라 씀. 원본가치 계산예시·판단형 비교·탈락·함정·가상사례 4건. 권장(미반영): 110행 건강보험 적용 → 공단 지원",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-03T05:33:24",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "v0reject-c1-25",
-   "detail": "V0 통과로 해소 — 검사자 V0검사관 · 2차 남은 필수(의료급여·하위20%에 20% 적용 오독) 해소: 건보 가입자(하위20% 제외)와 전액지원 대상을 갈라 씀. 원본가치 계산예시·판단형 비교·탈락·함정·가상사례 4건. 권장(미반영): 110행 건강보험 ",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-03T05:40:54",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "kakao-cards-1203",
-   "detail": "글감 카드 4건·C1-25 발행 카드가 결재함에 올라간 것 확인(approvalcount 05:40). B3-09 는 발행 완료로 제외",
-   "via": "cli"
-  },
-  {
    "at": "2026-12-03T06:18:48",
    "actor": "세션(CLI)",
    "action": "watch.done",
@@ -16123,6 +16075,55 @@
    "target": "confirm-backlog-1224",
    "detail": "발행 6건(B2-37·E3-15·A2-48·D1-39·F3-16·G1-19) 라이브 200·osmu_manifest 확인 후 끝남, fuel1030 확인. 상시 배치 followup 만 남김",
    "via": "cli"
+  },
+  {
+   "at": "2026-12-24T18:16:19",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "verify-searchcount-merge-1224",
+   "detail": "병합 51683bad2 = 검증한 브랜치 0e0fc1d27 을 손수정 없이 합친 것(git show --cc 0줄). 그 브랜치는 verify-searchcount-1224 상위 모델 검증 통과",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-24T18:33:41",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "verify-eve-fable-1224",
+   "detail": "페이블 검증 12-24 18:32: 6965a6fb8 ✅ · 07dcdf182 ✅(dc2adbd8f 포함) · 81bf78ca1 ❌1(towertick.py:3065, 정비 maint1223cp1 에 지시, 추적 verify-81bf78ca1-1224). 문서 docs/verify_merges_1224_eve.md",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-24T18:44:21",
+   "actor": "사장님",
+   "action": "pubqueue.go",
+   "target": "E4-27",
+   "detail": "",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-24T18:44:28",
+   "actor": "사장님",
+   "action": "pubqueue.go",
+   "target": "F4-60",
+   "detail": "",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-24T18:44:36",
+   "actor": "사장님",
+   "action": "pubqueue.go",
+   "target": "H1-64",
+   "detail": "",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-24T18:44:51",
+   "actor": "사장님",
+   "action": "watch.done",
+   "target": "approve-pause-only-blocked-1224",
+   "detail": "운영콘솔 전자결재함에서 사장님 승인",
+   "via": "cli",
+   "h": "6892589af129"
   }
  ]
 }

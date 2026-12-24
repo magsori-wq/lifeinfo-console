@@ -66327,9 +66327,12 @@
    "cmd": "【권고】 승인: 「막힌 건만 ⏸로 두고, 이미 지시받은 독립 작업은 계속한다. 발행 순서와 승인 관문은 그대로」. 【근거】 지금 규칙은 한 건이 막히면 그 담당의 다른 일까지 멈춥니다. 【위험】 막힌 건이 뒤로 밀릴 수 있어, 따로 남기고 이부장이 그 턴에 풉니다.",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "thumb-hsub-color-1224",
@@ -66461,6 +66464,87 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-searchcount-merge-1224",
+   "added": "2026-12-24",
+   "what": "병합 51683bad2 독립 검증 기록",
+   "due": "2026-12-24",
+   "cmd": "git show --cc 51683bad2",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "병합 51683bad2 = 검증한 브랜치 0e0fc1d27 을 손수정 없이 합친 것(git show --cc 0줄). 그 브랜치는 verify-searchcount-1224 상위 모델 검증 통과"
+  },
+  {
+   "id": "verify-eve-fable-1224",
+   "added": "2026-12-24",
+   "what": "페이블 검증 결과 받아 병합 3건(6965a6fb8·81bf78ca1·07dcdf182, 그 안의 dc2adbd8f 포함) 기록",
+   "due": "2026-12-24",
+   "cmd": "cat docs/verify_merges_1224_eve.md",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-24",
+   "result": "페이블 검증 12-24 18:32: 6965a6fb8 ✅ · 07dcdf182 ✅(dc2adbd8f 포함) · 81bf78ca1 ❌1(towertick.py:3065, 정비 maint1223cp1 에 지시, 추적 verify-81bf78ca1-1224). 문서 docs/verify_merges_1224_eve.md"
+  },
+  {
+   "id": "verify-81bf78ca1-1224",
+   "added": "2026-12-24",
+   "what": "[지시서 cp1013] 검증 불합격 1건 — 81bf78ca1(wakefix): towertick.py:3065 사건 종류 걸러내기 목록에 wake_dead·promise_late 가 없어 3095 줄의 WAKE_DEAD·DELIVERY_OVERDUE 변환이 닿지 않는다(설계도 WW 는 신호를 낸다고 적음). 12-24 18:22 engine_state 에 wake_dead 사건이 41분째 있는데 .tower_tick.json stall_seen 에 wake_dead 열쇠 0건. 상세 docs/verify_merges_1224_eve.md",
+   "due": "2026-12-24",
+   "cmd": "grep -n \"_kd in (\" studio/towertick.py",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "gostamp-push-fail-f4-60-12241844",
+   "added": "2026-12-24",
+   "what": "F4-60 go 도장 origin 미반영 — push 실패(발행 run 진행 중이면 pre-push 가 막는다): d99cc86eba0)\nerror: failed to push some refs to 'https://github.com/magsori-wq/lifeinfo-source.git'",
+   "due": "2026-12-24",
+   "cmd": "git push origin main && python -m studio.pubready --code F4-60",
+   "owner": "claude",
+   "state": "todo",
+   "by": "에이전트",
+   "sid": ""
+  },
+  {
+   "id": "gostamp-push-fail-h1-64-12241845",
+   "added": "2026-12-24",
+   "what": "H1-64 go 도장 origin 미반영 — push 실패(발행 run 진행 중이면 pre-push 가 막는다): d99cc86eba0)\nerror: failed to push some refs to 'https://github.com/magsori-wq/lifeinfo-source.git'",
+   "due": "2026-12-24",
+   "cmd": "git push origin main && python -m studio.pubready --code H1-64",
+   "owner": "claude",
+   "state": "todo",
+   "by": "에이전트",
+   "sid": ""
+  },
+  {
+   "id": "autoorder-missing-F4-60",
+   "added": "2026-12-24",
+   "what": "발행 지시서 자동 발급 실패 — F4-60 (배치 pub1224f460 · LockTimeout: batch.json 잠금을 40초 안에 못 잡았다(C:\\lifeinfo\\data\\batch.lock)). 승인 도장은 유효하다. 지시서를 내고 담당을 깨울 것",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.batchboard order --id pub1224f460",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상",
+   "sid": ""
+  },
+  {
+   "id": "autoorder-missing-H1-64",
+   "added": "2026-12-24",
+   "what": "발행 지시서 자동 발급 실패 — H1-64 (배치 pub1224h164 · LockTimeout: batch.json 잠금을 40초 안에 못 잡았다(C:\\lifeinfo\\data\\batch.lock)). 승인 도장은 유효하다. 지시서를 내고 담당을 깨울 것",
+   "due": "2026-12-24",
+   "cmd": "python -m studio.batchboard order --id pub1224h164",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상",
+   "sid": ""
   }
  ]
 }
