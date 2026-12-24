@@ -67000,7 +67000,8 @@
    "kind": "approve",
    "state": "todo",
    "by": "이대리",
-   "sid": "de614107"
+   "sid": "de614107",
+   "preview": "aromapv_AM-DG-047.html"
   },
   {
    "id": "verify-BO-041-1225",
@@ -67008,6 +67009,28 @@
    "what": "aroma BO-041 인수검사 ❌: V0 gate 차단(기록 없음, md 2차 PASS 90 은 있으나 장부 미기록). 승인 카드·미리보기 200·파일 있음",
    "due": "2026-12-25",
    "cmd": "python -m studio.v0check gate --code AM-BO-041",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-DG-047-1225",
+   "added": "2026-12-25",
+   "what": "aroma DG-047 인수검사 ❌: watch.json 에 aroma-am-dg-047-approve-1225 카드 없음. V0 gate 차단(장부 기록 없음)",
+   "due": "2026-12-25",
+   "cmd": "python -m studio.watch show --id aroma-am-dg-047-approve-1225; python -m studio.v0check gate --code AM-DG-047",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-PE-047-1225",
+   "added": "2026-12-25",
+   "what": "aroma PE-047 인수검사 ❌: V0 gate 차단(장부 기록 없음). md 최종 2차 REVISE 89 인데 카드는 재검 생략으로 승인 요청",
+   "due": "2026-12-25",
+   "cmd": "python -m studio.v0check gate --code AM-PE-047",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
