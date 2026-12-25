@@ -68223,9 +68223,11 @@
    "due": "2026-12-25",
    "cmd": "python -m studio.autoflow",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-25",
+   "result": "16:03 E4-27 네이버 게시(3분)·C1-33 문장 수정(94f15e9f0)·재검수 통과 확인"
   },
   {
    "id": "xlink-e427",
@@ -68246,10 +68248,13 @@
    "cmd": "【권고】완료(승인) — 두 네이버 글이 지금 법·보도자료와 다르게 남아 있습니다 【근거】B4-29 는 법률 제22151호(12-22 공포)로 가상자산 과세(국세)가 2029-01-01부터입니다. 새 제목 「가상자산 과세(국세) 2029년 확정 — 11월 '추진' 때 기록」, 문단 23곳과 대표 이미지를 바꿉니다. B2-12 「은행 대출금리 가산금리」는 적용 시점(2026-07-01 이후 체결·갱신)·교육세는 인상분만 등 15곳을 바꾸고 제목은 그대로입니다. 검수 통과. 전후 문장은 「원고 미리보기」에 있습니다 【위험】이미 게시한 글을 고칩니다(글 주소 그대로). 통째로 다시 붙이지 않고 문단만 바꾸며, 승인 뒤 이과장이 고칩니다",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
    "sid": "a7dca46f",
-   "preview": "https://magsori-wq.github.io/lifeinfo-console/pv_naver_fix2_1225.html"
+   "preview": "https://magsori-wq.github.io/lifeinfo-console/pv_naver_fix2_1225.html",
+   "done_at": "2026-12-25",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "stamp-fail-naver-taxfix-1225",
@@ -68283,6 +68288,17 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "autoorder-missing-C1-33",
+   "added": "2026-12-25",
+   "what": "발행 지시서 자동 발급 실패 — C1-33 (배치 pub1225c133 · LockTimeout: batch.json 잠금을 40초 안에 못 잡았다(C:\\lifeinfo\\data\\batch.lock)). 승인 도장은 유효하다. 지시서를 내고 담당을 깨울 것",
+   "due": "2026-12-25",
+   "cmd": "python -m studio.batchboard order --id pub1225c133",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상",
+   "sid": ""
   }
  ]
 }
