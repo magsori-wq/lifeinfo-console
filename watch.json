@@ -67361,9 +67361,12 @@
    "cmd": "반영 승인 지문: fp=B2-12:6d1cc95b5896 fp=B4-49:417eecee75d4 fp=B4-17:f8b7385ea2ef fp=B4-29:f37876438259 (본문 docs/live_fix_<코드>_20261225.html)",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-25",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "aside-auth-1225",
@@ -67775,6 +67778,50 @@
    ],
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "gostamp-push-fail-f4-61-12251235",
+   "added": "2026-12-25",
+   "what": "F4-61 go 도장 origin 미반영 — push 실패(발행 run 진행 중이면 pre-push 가 막는다): 117af5ed4a9)\nerror: failed to push some refs to 'https://github.com/magsori-wq/lifeinfo-source.git'",
+   "due": "2026-12-25",
+   "cmd": "git push origin main && python -m studio.pubready --code F4-61",
+   "owner": "claude",
+   "state": "todo",
+   "by": "에이전트",
+   "sid": ""
+  },
+  {
+   "id": "gostamp-push-fail-b4-56-12251235",
+   "added": "2026-12-25",
+   "what": "B4-56 go 도장 origin 미반영 — 커밋 실패: s, a git process\nmay have crashed in this repository earlier:\nremove the file manually to continue.",
+   "due": "2026-12-25",
+   "cmd": "git push origin main && python -m studio.pubready --code B4-56",
+   "owner": "claude",
+   "state": "todo",
+   "by": "에이전트",
+   "sid": ""
+  },
+  {
+   "id": "autoorder-missing-G1-20",
+   "added": "2026-12-25",
+   "what": "발행 지시서 자동 발급 실패 — G1-20 (배치 pub1225g120 · LockTimeout: batch.json 잠금을 40초 안에 못 잡았다(C:\\lifeinfo\\data\\batch.lock)). 승인 도장은 유효하다. 지시서를 내고 담당을 깨울 것",
+   "due": "2026-12-25",
+   "cmd": "python -m studio.batchboard order --id pub1225g120",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상",
+   "sid": ""
+  },
+  {
+   "id": "autoorder-missing-F4-61",
+   "added": "2026-12-25",
+   "what": "발행 지시서 자동 발급 실패 — F4-61 (배치 pub1225f461 · LockTimeout: batch.json 잠금을 40초 안에 못 잡았다(C:\\lifeinfo\\data\\batch.lock)). 승인 도장은 유효하다. 지시서를 내고 담당을 깨울 것",
+   "due": "2026-12-25",
+   "cmd": "python -m studio.batchboard order --id pub1225f461",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상",
+   "sid": ""
   }
  ]
 }
