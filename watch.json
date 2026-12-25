@@ -68520,6 +68520,19 @@
    "by": "세션:84ea9526",
    "sid": "84ea9526",
    "preview": "aromapv_daily_1225.html"
+  },
+  {
+   "id": "verify-f5fdbf3e8-1225",
+   "added": "2026-12-25",
+   "what": "[지시서 maint1223cp1] f5fdbf3e8 검수 ❌ 1건 — 지문만 적은 정정 카드가 여러 장일 때, 가장 최근 카드(승인이든 거절이든)의 본문 파일이 바뀌거나 지워지면 그 카드가 목록에서 빠지고 앞선 승인 카드(v1)가 대조 기준이 된다. 커밋 전에는 옛 초안 기준으로 막히던 숫자가 통과(시험 재현: v1 130만·v2 135만, 원고 130만 → 전 차단·후 통과). update-post 카드는 같은 상황에서 옛 초안(거부 쪽)으로 간다 — 「앞선 승인 카드로 되돌아가지 않는다」 규칙과 어긋남. 실제 카드 4편(B2-12·B4-17·B4-29·B4-49)의 지금 판정은 정상",
+   "due": "2026-12-25",
+   "cmd": "python -m unittest tests.test_fixbasis_1204 (고친 뒤: 최근 지문 카드의 파일이 바뀐 경우 approved_fix_basis 가 앞선 카드 id 를 돌려주지 않는 시험이 있어야 한다 — studio/asidequeue.py _newest_fix·_fp_fix)",
+   "owner": "claude",
+   "expect": "v2 파일 변경 시 기준 = None(옛 초안)",
+   "batch": "maint1223cp1",
+   "state": "todo",
+   "by": "인수검사관",
+   "sid": "a7dca46f"
   }
  ]
 }
