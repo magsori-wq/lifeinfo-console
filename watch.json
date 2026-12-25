@@ -68920,6 +68920,39 @@
    "kind": "approve",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-tmpcheck-1225",
+   "added": "2026-12-25",
+   "what": "임시폴더 점검 검수",
+   "due": "2026-12-25",
+   "cmd": "ls -d %TEMP%/tmp* | wc -l",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-maint1225tmp-1225",
+   "added": "2026-12-25",
+   "what": "시험 보완 검수",
+   "due": "2026-12-25",
+   "cmd": "git diff origin/main fa804c935 --stat",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "nightly1225-followup-1226",
+   "added": "2026-12-25",
+   "what": "밤 검증 12-25 지적 확인: 죽은 원본링크 원고 2개 · 교차링크 미적용 1편 · 검색설명 미입력 1편 · D1-40 수수료 원문 미확인",
+   "due": "2026-12-26",
+   "cmd": "python studio/selfcheck.py",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
