@@ -69326,6 +69326,17 @@
    "state": "todo",
    "by": "미상",
    "sid": ""
+  },
+  {
+   "id": "verify-D5-40-1226",
+   "added": "2026-12-26",
+   "what": "D5-40 검수 ❌: 2027-06-10 시행·2026-06-09 공포 1차 출처 미확인(law.go.kr lsRvsDocInfoR 404, DRF 검증실패) · 보드 fuel1030 에 D5-40 기록 없음(FUEL-3 done, FUEL-4/5 blocked)",
+   "due": "2026-12-26",
+   "cmd": "curl -s -A 'Mozilla/5.0' 'https://www.law.go.kr/DRF/lawSearch.do?target=law&type=XML&query=근로기준법' ; python -c \"import json;print(json.load(open('webapp/batch.json',encoding='utf-8'))['batches'])\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
