@@ -69334,6 +69334,19 @@
    "due": "2026-12-26",
    "cmd": "curl -s -A 'Mozilla/5.0' 'https://www.law.go.kr/DRF/lawSearch.do?target=law&type=XML&query=근로기준법' ; python -c \"import json;print(json.load(open('webapp/batch.json',encoding='utf-8'))['batches'])\"",
    "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-26",
+   "result": "법령 원문 확인: 2026-06-09 공포, 2027-06-10 시행. 분할 단위·일수는 대통령령 위임이라 초안에서 반차를 확정처럼 쓰지 않는다"
+  },
+  {
+   "id": "fix-e109-draft-1226",
+   "added": "2026-12-26",
+   "what": "E1-09 초안 사실 서술 3곳 보완(기존 옵션 안내·알뜰폰 표현·속도 구간). heading OK·layout 차단 0. 남은 것: 원본가치 재검사",
+   "due": "2026-12-27",
+   "cmd": "python -m studio.heading --file 데이터안심옵션_글_HTML.txt",
+   "owner": "claude",
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
