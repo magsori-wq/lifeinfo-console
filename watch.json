@@ -68336,7 +68336,7 @@
   {
    "id": "pubstall-20261225-1627",
    "added": "2026-12-25",
-   "what": "🚨 발행 멈춤 1편 — C1-33 담뱃갑 경고그림 바뀌었다 — 옛 그림이 아직(승인 16:17) · 언제부터: 16:17 · 까닭: 16:29 이부장이 남긴 막힘 기록(원문은 PC 화면) · 하실 일: 지금은 없습니다 — 17시가 지나 새 발행은 자정 뒤에 나갑니다 · 풀리면 이 카드는 저절로 닫힙니다",
+   "what": "🚨 발행 멈춤 1편 — C1-33 담뱃갑 경고그림 바뀌었다 — 옛 그림이 아직(승인 16:17) · 언제부터: 16:17 · 까닭: 16:29 이부장이 남긴 막힘 기록(원문은 PC 화면) · 발행 실행 기록을 조회하지 못함 · 하실 일: 지금은 없습니다 — 17시가 지나 새 발행은 자정 뒤에 나갑니다 · 풀리면 이 카드는 저절로 닫힙니다",
    "due": "2026-12-25",
    "cmd": "python -m studio.now",
    "owner": "user",
@@ -68579,9 +68579,11 @@
    "due": "2026-12-25",
    "cmd": "C:/Users/magso/AppData/Local/Aside/CLI/current/aside.exe host profiles",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-25",
+   "result": "19:07 Profile 0 connected 확인. 18:38 이후 크래시 보고 없음. 이과장에게 진행 지시"
   },
   {
    "id": "verify-65a4c06f4-1225",
@@ -68639,6 +68641,61 @@
    "state": "todo",
    "by": "결재서버",
    "sid": ""
+  },
+  {
+   "id": "stamp-fail-naver-a405-1225",
+   "added": "2026-12-25",
+   "what": "결재 도장 실패 naver-a405-1225(결재함 approve-naver-a405-1225) — 승인됨 · 지시서 배치 없음: naver-a405-1225 · 승인은 유효한데 어느 지시서로 보낼지 모른다. 카드에 --batch 를 적고 재도장하거나, 지시서가 필요 없는 결재면 닫는다",
+   "due": "2026-12-25",
+   "cmd": "python -m studio.approve_server restamp naver-a405-1225",
+   "owner": "claude",
+   "state": "todo",
+   "by": "결재서버",
+   "sid": ""
+  },
+  {
+   "id": "publish-after-midnight-1226",
+   "added": "2026-12-25",
+   "what": "0시 뒤 발행 C1-33, D1-41, H1-66, A4-11 순서(A4-11 은 A4-05 블로그 정정 확인 뒤)",
+   "due": "2026-12-26",
+   "cmd": "python -m studio.pubready --code C1-33",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "aside-timeout-f460-1950",
+   "added": "2026-12-25",
+   "what": "19:50 F4-60 네이버 게시 여부와 Aside 조작 상태 확인",
+   "due": "2026-12-25",
+   "cmd": "python -m studio.asidequeue list",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "naverparas-fulltest-1225",
+   "added": "2026-12-25",
+   "what": "F4-60 네이버 게시 뒤 문단 수정 브랜치(c1ba7e0ba) 전체 시험을 순차로 다시 실행, 워크트리 verify-naverparas-1225 재사용 후 제거",
+   "due": "2026-12-25",
+   "cmd": "git worktree list",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "toss-link-5-1226",
+   "added": "2026-12-25",
+   "what": "승인된 상품 5건(issue20261004, 20261010, 20261012, eyewarm1103, kkomak1126) 토스 링크 발급을 이과장에게 배정",
+   "due": "2026-12-26",
+   "cmd": "python -m studio.stallcheck",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
