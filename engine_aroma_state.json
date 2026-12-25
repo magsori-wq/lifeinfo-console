@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25 13:28:16",
+ "at": "2026-12-25 13:34:52",
  "errors": [],
  "rows": [
   {
@@ -194,8 +194,8 @@
   "total": 28
  },
  "share": {
-  "state": "active",
-  "label": "가동 — 최근 7일 안에 원고·결재 움직임(마지막 12-18 13:29)",
+  "state": "dormant",
+  "label": "휴면 — 최근 7일 원고·결재 움직임 없음",
   "drafts": [
    {
     "code": "AM-BO-034",
@@ -456,8 +456,8 @@
   "ledger_odd": 2
  },
  "threads": {
-  "state": "active",
-  "label": "가동 — 최근 7일 안에 원고·결재 움직임(마지막 12-18 13:29)"
+  "state": "dormant",
+  "label": "휴면 — 최근 7일 원고·결재 움직임 없음"
  },
  "consts": {
   "stall_min": 240,
@@ -471,7 +471,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-25 13:28:16",
+   "last_at": "2026-12-25 13:34:46",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -545,7 +545,7 @@
   "who": "이대리",
   "state": "대기",
   "jobs": 0,
-  "last_min": 66,
+  "last_min": 73,
   "cur": "이부장 ack rc67acd — [이부장 접수 12:22] 대",
   "lvl": "ok"
  },
@@ -559,25 +559,25 @@
    {
     "code": "AM-BO-041",
     "title": "seg1",
-    "min": 440,
+    "min": 446,
     "lvl": "amber"
    },
    {
     "code": "AM-DG-047",
     "title": "CES2027한국시간",
-    "min": 435,
+    "min": 442,
     "lvl": "amber"
    },
    {
     "code": "AM-PE-047",
     "title": "seg1",
-    "min": 437,
+    "min": 443,
     "lvl": "amber"
    },
    {
     "code": "AM-SP-054",
     "title": "KBL올스타팬투표",
-    "min": 438,
+    "min": 444,
     "lvl": "amber"
    }
   ],
@@ -656,8 +656,8 @@
     }
    ],
    "wait": [],
-   "state": "active",
-   "label": "가동"
+   "state": "dormant",
+   "label": "휴면"
   },
   "naver": {
    "done": [
@@ -1615,7 +1615,7 @@
   "state": "미확인(aroma 발행챗 상태는 이 방이 읽는 길이 없다)"
  },
  "tower": {
-  "age_min": 1,
+  "age_min": 0,
   "lvl": "ok"
  },
  "units": [
@@ -1623,7 +1623,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 66,
+   "last_min": 73,
    "cur": "이부장 ack rc67acd — [이부장 접수 12:22] 대",
    "lvl": "ok"
   },
@@ -1638,7 +1638,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 66,
+   "last_min": 73,
    "cur": "이부장 ack rc67acd — [이부장 접수 12:22] 대",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1698,15 +1698,15 @@
  "edits": [],
  "today_events": [
   {
-   "code": "AM-BO-041",
+   "code": "AM-DG-047",
    "stage": "proc",
-   "at": "2026-12-25 00:23:23",
+   "at": "2026-12-25 00:23:25",
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-PE-047",
+   "code": "AM-BO-041",
    "stage": "proc",
-   "at": "2026-12-25 00:23:24",
+   "at": "2026-12-25 00:23:23",
    "src": "파일 수정 시각"
   },
   {
@@ -1716,9 +1716,9 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-DG-047",
+   "code": "AM-PE-047",
    "stage": "proc",
-   "at": "2026-12-25 00:23:25",
+   "at": "2026-12-25 00:23:24",
    "src": "파일 수정 시각"
   },
   {
@@ -1779,7 +1779,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-25 13:28:16",
+     "chip": "2026-12-25 13:34:46",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1832,9 +1832,9 @@
    "rows": [
     {
      "head": "① 상태",
-     "chip": "가동",
-     "lvl": "ok",
-     "sub": "가동 — 최근 7일 안에 원고·결재 움직임(마지막 12-18 13:29)"
+     "chip": "휴면",
+     "lvl": "idle",
+     "sub": "휴면 — 최근 7일 원고·결재 움직임 없음"
     },
     {
      "head": "② 오늘 슬롯",
