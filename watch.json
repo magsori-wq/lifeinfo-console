@@ -67321,13 +67321,15 @@
   {
    "id": "fable-night-merges-1225",
    "added": "2026-12-25",
-   "what": "12-25 새벽 병합분(079b39e7c·12c85d5de·41d73d48f·c024db093·dbeff0bc9·ee682ffbc·1d9d03c46·0abdc0b80) + 승인 감시 tick(3f7e152cc·59c1c4a84, verify 합격·페이블 남음) 페이블 독립 검증 1회 묶음 — 시험 누출 수리(정비) 뒤에 맡김",
+   "what": "12-25 새벽 병합분 8건 + 승인 감시 tick(3f7e152cc·59c1c4a84·a46c150aa·88454420b) 페이블 독립 검증 — 10:28 맡김",
    "due": "2026-12-25",
    "cmd": "Agent verify(model fable) → docs/검증_페이블_1225_새벽병합.md",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-25",
+   "result": "13커밋 합격(실패 0·참고 3·못 잼 2), 관련 시험 114건 통과 — docs/검증_페이블_1225_새벽병합.md"
   },
   {
    "id": "deploy-thumb-724",
@@ -67692,6 +67694,63 @@
    "what": "A3-16 기초연금 글 보강 후보 — 2027년 1~3월 소급(1인당 9,090원) 반영 여부 확인. 라이브 수정은 미리보기·사장님 승인 뒤",
    "due": "2027-01-05",
    "cmd": "docs/source_A-기초연금2027소급_20261225.md 와 A3-16 라이브 본문 대조",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "b457-law-promulgation-check-1231",
+   "added": "2026-12-25",
+   "what": "B4-57(업무용 승용차 한도 2027) 후보 선별 보류 — 소득세법 개정의 공포일·시행일·적용 대상 원문 확인 뒤 글감 카드로 올릴지 결정",
+   "due": "2026-12-31",
+   "cmd": "docs/source_B-업무용승용차한도2027_20261225.md 의 미확인 3항목을 law.go.kr 로 재확인(source 에이전트) → python -m studio.topicprop pick --code B4-57",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "a-jarip-1000man-dup-1225",
+   "added": "2026-12-25",
+   "what": "자립정착금 1000만원 후보 탈락 — 기발행 A1-31 과 주제 중복, 1000만원 1차 원문 미확인(보도자료 156792393 본문 0자)",
+   "due": "2026-12-26",
+   "cmd": "python -m studio.dupcheck \"2027 보호종료 청소년 자립정착금 전국 시행\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석",
+   "sid": "88de804b"
+  },
+  {
+   "id": "a-crisis-hhh-src-1225",
+   "added": "2026-12-25",
+   "what": "A칸 위기가구 30만원 — 주제 중복(A2-38), 신규 탈락. A2-38 라이브 12-23 정정 반영 여부 재확인",
+   "due": "2026-12-25",
+   "cmd": "curl -s -A Mozilla/5.0 https://lifeinfo8975.blogspot.com/2026/11/30-2027.html | grep -o 800,200 | wc -l",
+   "owner": "claude",
+   "state": "todo",
+   "note": 0,
+   "by": "3.분석",
+   "sid": "88de804b",
+   "expect": "3 이상 (정정 안내 반영 상태)"
+  },
+  {
+   "id": "temp-leftover-cleanup-1228",
+   "added": "2026-12-25",
+   "what": "%TEMP% 시험 잔여 폴더 18,250개(약 7.2GB) 정리 — 누수 수리 병합 뒤 「24시간 지난 시험 흔적 폴더」 목록을 뽑아 사장님 승인 카드로(삭제는 승인 뒤)",
+   "due": "2026-12-28",
+   "cmd": "정비 지시: 목록 산출(삭제 없음) → 결재 카드",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "tick-review-notes-1228",
+   "added": "2026-12-25",
+   "what": "승인 감시 tick 검증 참고 3건 — 정비에 낮은 순위로 전달(썸네일 404 다건 때 결재함 등록이 시간 상한 밖 · 캐시 자식 재실행 간격 없음 · 알림 2종 등급 판단)",
+   "due": "2026-12-28",
+   "cmd": "docs/검증_페이블_1225_새벽병합.md 「참고」를 정비 지시서에 덧붙임",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
