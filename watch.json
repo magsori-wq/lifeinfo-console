@@ -67411,9 +67411,12 @@
    "cmd": "python -m studio.tosslink link 2636740529",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "c2890159"
+   "sid": "c2890159",
+   "done_at": "2026-12-25",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "fix-f461-v0notes-1225",
@@ -67821,6 +67824,17 @@
    "owner": "claude",
    "state": "todo",
    "by": "미상",
+   "sid": ""
+  },
+  {
+   "id": "stamp-fail-live4-1225",
+   "added": "2026-12-25",
+   "what": "결재 도장 실패 live4-1225(결재함 approve-live4-1225) — 승인됨 · 지시서 배치 없음: live4-1225 · 승인은 유효한데 어느 지시서로 보낼지 모른다. 카드에 --batch 를 적고 재도장하거나, 지시서가 필요 없는 결재면 닫는다",
+   "due": "2026-12-25",
+   "cmd": "python -m studio.approve_server restamp live4-1225",
+   "owner": "claude",
+   "state": "todo",
+   "by": "결재서버",
    "sid": ""
   }
  ]
