@@ -68590,13 +68590,13 @@
   {
    "id": "verify-65a4c06f4-1225",
    "added": "2026-12-25",
-   "what": "[지시서 maint1223cp1] 게시 자물쇠 보완 검수 불합격 1건(65a4c06f4)",
+   "what": "[지시서 maint1223cp1] 게시 자물쇠 보완 재검수 합격(24acd0399)",
    "due": "2026-12-25",
    "cmd": "python -m unittest tests.test_fixbasis_1204",
    "owner": "claude",
    "expect": "OK",
    "batch": "maint1223cp1",
-   "state": "todo",
+   "state": "done",
    "by": "인수검사관",
    "sid": "a7dca46f"
   },
@@ -68748,6 +68748,30 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-f406d7df1-1225",
+   "added": "2026-12-25",
+   "what": "상황실 안내 보완 검수 불합격 1건(f406d7df1)",
+   "due": "2026-12-25",
+   "cmd": "python -m unittest tests.test_cptruth_1225 tests.test_pubstall_1224",
+   "owner": "claude",
+   "expect": "OK",
+   "state": "todo",
+   "by": "인수검사관",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "sec-google-windows-login-1225",
+   "added": "2026-12-25",
+   "what": "Google 보안알림: 12-25 14:50·14:54(KST) [메일 가림] 에 'Windows 기기에서 새로 로그인' 2회(복구메일 magsori8975 사본 포함). 본인 PC(Claude/Aside 로그인 등)이면 완료, 아니면 myaccount.google.com/notifications 에서 '내가 아님' 후 비밀번호 변경. 메일: https://mail.google.com/mail/?authuser=[메일 가림]#all/thread-f:1885526118952734271",
+   "due": "2026-12-26",
+   "cmd": "myaccount.google.com/device-activity 에서 12-25 14:50 Windows 기기가 본인 PC 인지 확인",
+   "owner": "user",
+   "kind": "action",
+   "state": "todo",
+   "by": "세션:271e78d4",
+   "sid": "271e78d4"
   }
  ]
 }
