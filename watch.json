@@ -68402,6 +68402,41 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "fix-a411-v0r2-1225",
+   "added": "2026-12-25",
+   "what": "A4-11 V0 2차 반려 반영(커밋 4802419df·91b3b0956 푸시됨): 기준 밖 구간 2018.6.20~2019.10 · 경계 안내 · 표 날짜순 · 네 구간 · 공공기관 제거 · 7년 미만은 제도 이름 안으로 옮김. validate FAIL 0. 남은 것: V0 재판정",
+   "due": "2026-12-26",
+   "cmd": "python -c \"s=open('C:/lifeinfo/새도약기금대부업참여_글_HTML.txt',encoding='utf-8').read(); print([s.count(k) for k in ('2018년 6월 20일~2019년 10월','2018년 6월 20일~2020년 1월','네 구간','공공기관')])\"",
+   "owner": "claude",
+   "state": "todo",
+   "expect": "[2, 0, 1, 0]",
+   "by": "에이전트(fixer)",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "deploy-thumb-731",
+   "added": "2026-12-25",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(731_sontaejin_bonvoyage.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-25",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상",
+   "sid": ""
+  },
+  {
+   "id": "sec-google-newlogin-1225",
+   "added": "2026-12-25",
+   "what": "Google 보안알림: [메일 가림] 'Windows에서 새로 로그인함' 12-25 14:50·14:54 KST 2회 — 본인 로그인이면 완료, 아니면 myaccount.google.com 보안 활동 확인·비번 변경. 메일 https://mail.google.com/mail/?authuser=[메일 가림]#all/thread-f:1885526118952734271",
+   "due": "2026-12-26",
+   "cmd": "python -m studio.watch list --id sec-google-newlogin-1225",
+   "owner": "user",
+   "kind": "action",
+   "state": "todo",
+   "by": "세션:e2152e39",
+   "sid": "e2152e39"
   }
  ]
 }
