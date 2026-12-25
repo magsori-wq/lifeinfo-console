@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26 05:52:47",
+ "at": "2026-12-26 06:00:59",
  "errors": [],
  "rows": [
   {
@@ -12,11 +12,11 @@
      "at": "2026-12-26"
     }
    ],
-   "title": "서울재즈페스티벌2027",
-   "last_file_at": "2026-12-26 05:52",
+   "title": "seg1",
+   "last_file_at": "2026-12-26 05:53",
    "stage": "approved",
    "label": "승인됨(게시 전)",
-   "detail": "watch done + 커밋 5a7eadbcc"
+   "detail": "watch done + 커밋 da611544e"
   },
   {
    "code": "AM-BO-042",
@@ -488,7 +488,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-26 05:52:31",
+   "last_at": "2026-12-26 06:01:01",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -498,7 +498,7 @@
    "name": "AROMA_PUBLISH_STALL",
    "node": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖)",
    "last_at": "",
-   "src": "시각 저장 없음(진행 중 0건)",
+   "src": "시각 저장 없음(진행 중 1건)",
    "today_n": 0,
    "note": "",
    "at_node": "pub"
@@ -527,7 +527,7 @@
    "last_at": "",
    "src": "tick owed(aroma 건)",
    "today_n": null,
-   "note": "aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 3분째 (15분 넘으면 경보)",
+   "note": "aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 11분째 (15분 넘으면 경보)",
    "at_node": ""
   },
   {
@@ -560,10 +560,10 @@
  ],
  "unit": {
   "who": "이대리",
-  "state": "⏸ 대기(남의 차례)",
+  "state": "현장(진행)",
   "jobs": 0,
-  "last_min": 2,
-  "cur": "⏸ PE-048 승인(watch.json done) 확인, g",
+  "last_min": 4,
+  "cur": "[이부장 확인] 사장님 결재 확인: aroma-am-pe-04",
   "lvl": "ok"
  },
  "open_requests": [],
@@ -574,19 +574,19 @@
    {
     "code": "AM-BO-042",
     "title": "넷플릭스TOP10한국",
-    "min": 272,
+    "min": 280,
     "lvl": "ok"
    },
    {
     "code": "AM-DG-048",
     "title": "네이버플러스멤버십",
-    "min": 272,
+    "min": 280,
     "lvl": "ok"
    },
    {
     "code": "AM-SP-055",
     "title": "호주오픈2027일정",
-    "min": 272,
+    "min": 280,
     "lvl": "ok"
    }
   ],
@@ -594,9 +594,9 @@
   "publish": [
    {
     "code": "AM-PE-048",
-    "title": "서울재즈페스티벌2027 · ⚠️ 승인 시각 미상(커밋·처음 본 시각 없음 — 지연 판정 불가)",
-    "min": null,
-    "lvl": "amber"
+    "title": "seg1",
+    "min": 8,
+    "lvl": "ok"
    }
   ],
   "osmu": []
@@ -1650,10 +1650,10 @@
  "units": [
   {
    "who": "이대리",
-   "state": "⏸ 대기(남의 차례)",
+   "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 2,
-   "cur": "⏸ PE-048 승인(watch.json done) 확인, g",
+   "last_min": 4,
+   "cur": "[이부장 확인] 사장님 결재 확인: aroma-am-pe-04",
    "lvl": "ok"
   },
   {
@@ -1665,10 +1665,10 @@
  "drivers": [
   {
    "who": "이대리",
-   "state": "⏸ 대기(남의 차례)",
+   "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 2,
-   "cur": "⏸ PE-048 승인(watch.json done) 확인, g",
+   "last_min": 4,
+   "cur": "[이부장 확인] 사장님 결재 확인: aroma-am-pe-04",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
   },
@@ -1696,7 +1696,7 @@
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
    "ran": true,
-   "at": "05:52",
+   "at": "05:53",
    "today": 4,
    "lvl": "ok",
    "order": null,
@@ -1761,6 +1761,12 @@
    "src": "파일 수정 시각"
   },
   {
+   "code": "AM-PE-048",
+   "stage": "proc",
+   "at": "2026-12-26 00:41:55",
+   "src": "파일 수정 시각"
+  },
+  {
    "code": "AM-BO-042",
    "stage": "proc",
    "at": "2026-12-26 01:13:10",
@@ -1768,15 +1774,9 @@
   },
   {
    "code": "AM-PE-048",
-   "stage": "proc",
-   "at": "2026-12-26 00:41:55",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-PE-048",
    "stage": "boss",
-   "at": "",
-   "src": "watch done_at(날짜뿐)"
+   "at": "2026-12-26 05:55:08",
+   "src": "결재 커밋 시각"
   }
  ],
  "incidents": [],
@@ -1812,14 +1812,14 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-26 05:52:31",
+     "chip": "2026-12-26 06:01:01",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
      "head": "AROMA_PUBLISH_STALL",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖) · 출처 시각 저장 없음(진행 중 0건) · 오늘 0회"
+     "sub": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖) · 출처 시각 저장 없음(진행 중 1건) · 오늘 0회"
     },
     {
      "head": "AROMA_PUBLISH_RESOLVED",
@@ -1837,7 +1837,7 @@
      "head": "TOWER_OWED",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 3분째 (15분 넘으면 경보)"
+     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 11분째 (15분 넘으면 경보)"
     },
     {
      "head": "ASIDE_ALERT",
