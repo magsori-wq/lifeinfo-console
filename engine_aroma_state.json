@@ -1,42 +1,50 @@
 {
- "at": "2026-12-26 00:52:34",
+ "at": "2026-12-26 01:01:27",
  "errors": [],
  "rows": [
+  {
+   "code": "AM-PE-048",
+   "approvals": [
+    {
+     "id": "aroma-am-pe-048-approve-1226",
+     "state": "todo",
+     "kind": "approve",
+     "at": "2026-12-26"
+    }
+   ],
+   "title": "서울재즈페스티벌2027",
+   "last_file_at": "2026-12-26 00:58",
+   "stage": "boss_wait",
+   "label": "결재 대기",
+   "detail": "aroma-am-pe-048-approve-1226",
+   "no_preview": false
+  },
   {
    "code": "AM-BO-042",
    "approvals": [],
    "title": "넷플릭스TOP10한국",
-   "last_file_at": "2026-12-26 00:48",
-   "stage": "draft",
-   "label": "초안",
-   "detail": "1개 파일"
+   "last_file_at": "2026-12-26 00:59",
+   "stage": "v0",
+   "label": "V0 단계",
+   "detail": "_v0_AM-BO-042_20261226.md · 판정 미확인"
   },
   {
    "code": "AM-DG-048",
    "approvals": [],
    "title": "네이버플러스멤버십",
-   "last_file_at": "2026-12-26 00:41",
-   "stage": "draft",
-   "label": "초안",
-   "detail": "1개 파일"
-  },
-  {
-   "code": "AM-PE-048",
-   "approvals": [],
-   "title": "서울재즈페스티벌2027",
-   "last_file_at": "2026-12-26 00:41",
-   "stage": "draft",
-   "label": "초안",
-   "detail": "1개 파일"
+   "last_file_at": "2026-12-26 00:59",
+   "stage": "v0",
+   "label": "V0 단계",
+   "detail": "_v0_AM-DG-048_20261226.md · 판정 미확인"
   },
   {
    "code": "AM-SP-055",
    "approvals": [],
    "title": "호주오픈2027일정",
-   "last_file_at": "2026-12-26 00:41",
-   "stage": "draft",
-   "label": "초안",
-   "detail": "1개 파일"
+   "last_file_at": "2026-12-26 00:58",
+   "stage": "v0",
+   "label": "V0 단계",
+   "detail": "_v0_AM-SP-055_20261226.md · 판정 미확인"
   }
  ],
  "old_inflight": [],
@@ -457,7 +465,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-26 00:52:25",
+   "last_at": "2026-12-26 01:01:25",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -520,7 +528,7 @@
   {
    "name": "aromapv 자동 동기",
    "node": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사)",
-   "last_at": "2026-12-26 00:48",
+   "last_at": "2026-12-26 00:59",
    "src": "webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다)",
    "today_n": null,
    "note": "복사된 미리보기 253개",
@@ -531,40 +539,41 @@
   "who": "이대리",
   "state": "대기",
   "jobs": 0,
-  "last_min": 33,
+  "last_min": 42,
   "cur": "루틴10 점검 PASS 4/4 (결재 카드 4건은 미등록 — ",
   "lvl": "ok"
  },
  "open_requests": [],
  "nodes": {
-  "draft": [
+  "draft": [],
+  "v0": [
    {
     "code": "AM-BO-042",
     "title": "넷플릭스TOP10한국",
-    "min": 4,
+    "min": 2,
     "lvl": "ok"
    },
    {
     "code": "AM-DG-048",
     "title": "네이버플러스멤버십",
-    "min": 11,
-    "lvl": "ok"
-   },
-   {
-    "code": "AM-PE-048",
-    "title": "서울재즈페스티벌2027",
-    "min": 11,
+    "min": 2,
     "lvl": "ok"
    },
    {
     "code": "AM-SP-055",
     "title": "호주오픈2027일정",
-    "min": 11,
+    "min": 3,
     "lvl": "ok"
    }
   ],
-  "v0": [],
-  "boss": [],
+  "boss": [
+   {
+    "code": "AM-PE-048",
+    "title": "서울재즈페스티벌2027",
+    "min": 3,
+    "lvl": "ok"
+   }
+  ],
   "deploy": [],
   "publish": [],
   "osmu": []
@@ -1592,7 +1601,7 @@
   "today": "2026-12-26",
   "done_today": 0,
   "published_today": 0,
-  "boss_wait": 0,
+  "boss_wait": 1,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1616,7 +1625,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 33,
+   "last_min": 42,
    "cur": "루틴10 점검 PASS 4/4 (결재 카드 4건은 미등록 — ",
    "lvl": "ok"
   },
@@ -1631,7 +1640,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 33,
+   "last_min": 42,
    "cur": "루틴10 점검 PASS 4/4 (결재 카드 4건은 미등록 — ",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1652,7 +1661,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "대기"
+   "state": "결재 대기 1건"
   }
  ],
  "suppliers": [
@@ -1660,7 +1669,7 @@
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
    "ran": true,
-   "at": "00:48",
+   "at": "00:59",
    "today": 4,
    "lvl": "ok",
    "order": null,
@@ -1687,19 +1696,21 @@
    ]
   }
  ],
- "approvals": [],
+ "approvals": [
+  {
+   "kind": "aroma",
+   "id": "aroma-am-pe-048-approve-1226",
+   "what": "【권고】「서울재즈페스티벌 2027 블라인드 3일권 39만원, 작년보다 2만원 올랐다」(AM-PE-048, 공연·연예, 홈판형+검색형) 승인 시 ",
+   "by": "이대리",
+   "waited": ""
+  }
+ ],
  "edits": [],
  "today_events": [
   {
-   "code": "AM-BO-042",
+   "code": "AM-DG-048",
    "stage": "proc",
-   "at": "2026-12-26 00:47:57",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-SP-055",
-   "stage": "proc",
-   "at": "2026-12-26 00:40:53",
+   "at": "2026-12-26 00:58:02",
    "src": "파일 수정 시각"
   },
   {
@@ -1709,7 +1720,13 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-DG-048",
+   "code": "AM-BO-042",
+   "stage": "proc",
+   "at": "2026-12-26 00:59:00",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-SP-055",
    "stage": "proc",
    "at": "2026-12-26 00:40:53",
    "src": "파일 수정 시각"
@@ -1748,7 +1765,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-26 00:52:25",
+     "chip": "2026-12-26 01:01:25",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1790,7 +1807,7 @@
     {
      "head": "aromapv 자동 동기",
      "lvl": "ok",
-     "chip": "2026-12-26 00:48",
+     "chip": "2026-12-26 00:59",
      "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 253개"
     }
    ]
