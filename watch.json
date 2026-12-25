@@ -67640,9 +67640,11 @@
    "due": "2026-12-25",
    "cmd": "【권고】12-26 오전까지 Aside 가 복구되지 않으면 직접 붙여넣기. 복구되면 하지 않으셔도 됩니다 【근거】F4-60 신청 안내는 12월 27일, A5-32 의견 마감은 12월 28일 전에 올라가야 읽힙니다. 문서 docs/네이버_수동붙여넣기_F4-60_A5-32_20261225.md (검수 합격, 사진 4장 경로·태그 포함, PC 로컬 화면에서 본문 복사) 【위험】두 편은 3시간 간격으로 올려 주십시오. 늦으면 신청 기간 정보의 검색 유입이 줄어듭니다",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-25",
+   "result": "손 게시 불필요 — 카드 조건(게시 도구가 복구되면 하지 않아도 됨) 충족: 12-25 15:58 복구 확인, 16:03 네이버 게시 정상. F4-60·A5-32 는 네이버 RSS 에 없음을 확인, 이과장 게시로 전환"
   },
   {
    "id": "approve-photo-solo-20261224-1",
@@ -68082,9 +68084,11 @@
    "due": "2026-12-25",
    "cmd": "ls -t C:/lifeinfo/docs/naver_fix_*20261225*.md",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-25",
+   "result": "커밋 94f15e9f0 재검수 ✅(찾기 B4-29 23/23·B2-12 15/15), 결재 카드 approve-naver-fix2-1225 등록"
   },
   {
    "id": "maint-ordergate-1225",
@@ -68120,9 +68124,11 @@
    "due": "2026-12-25",
    "cmd": "git log --oneline -5 -- docs/naver_fix_B4-17_B4-49_20261225.md docs/naver_fix_B4-29_B2-12_20261225.md",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-25",
+   "result": "미리보기에 B4-49 관련 링크 문구 줄 반영해 다시 배포"
   },
   {
    "id": "deploy-thumb-729",
@@ -68242,6 +68248,28 @@
    "by": "이부장",
    "sid": "a7dca46f",
    "preview": "https://magsori-wq.github.io/lifeinfo-console/pv_naver_fix2_1225.html"
+  },
+  {
+   "id": "stamp-fail-naver-taxfix-1225",
+   "added": "2026-12-25",
+   "what": "결재 도장 실패 naver-taxfix-1225(결재함 approve-naver-taxfix-1225) — 승인됨 · 지시서 배치 없음: naver-taxfix-1225 · 승인은 유효한데 어느 지시서로 보낼지 모른다. 카드에 --batch 를 적고 재도장하거나, 지시서가 필요 없는 결재면 닫는다",
+   "due": "2026-12-25",
+   "cmd": "python -m studio.approve_server restamp naver-taxfix-1225",
+   "owner": "claude",
+   "state": "todo",
+   "by": "결재서버",
+   "sid": ""
+  },
+  {
+   "id": "stamp-fail-photo-solo-20261225",
+   "added": "2026-12-25",
+   "what": "결재 도장 실패 photo-solo-20261225(결재함 approve-photo-solo-20261225) — 승인됨 · 지시서 배치 없음: photo-solo-20261225 · 승인은 유효한데 어느 지시서로 보낼지 모른다. 카드에 --batch 를 적고 재도장하거나, 지시서가 필요 없는 결재면 닫는다",
+   "due": "2026-12-25",
+   "cmd": "python -m studio.approve_server restamp photo-solo-20261225",
+   "owner": "claude",
+   "state": "todo",
+   "by": "결재서버",
+   "sid": ""
   }
  ]
 }
