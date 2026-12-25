@@ -67914,6 +67914,55 @@
    "state": "wait",
    "by": "이과장",
    "sid": "7a0489fd"
+  },
+  {
+   "id": "fuel-pubrental-confirm-0105",
+   "added": "2026-12-25",
+   "what": "공적임대 빈주택 특례(3개월·5개월 공실, 무주택 소득·자산 무관) — 국토부 행정예고(12-24~1-4) 확정·시행일 확인 후 글감 등록 판단(3. 미등록 소재)",
+   "due": "2027-01-05",
+   "cmd": "curl -sL -A \"Mozilla/5.0\" https://www.korea.kr/news/policyNewsList.do | grep -o \"[^>]*공실[^<]*\"",
+   "owner": "claude",
+   "state": "todo",
+   "note": 115,
+   "by": "3.분석",
+   "sid": "88de804b"
+  },
+  {
+   "id": "naver-card-f460-a532-ready-1225",
+   "added": "2026-12-25",
+   "what": "F4-60·A5-32 네이버 직접 게시 카드(12-26)가 바로 게시 가능한 상태인지 확인 — naver-draft 가 C1-32 순서 관문에서 거부(이과장 13:53 보고)",
+   "due": "2026-12-25",
+   "cmd": "python -m studio.pipeline naver-draft --code C1-32",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-25",
+   "result": "카드는 도구가 아니라 검수 합격한 수동 문서(docs/네이버_수동붙여넣기_F4-60_A5-32_20261225.md)로 붙여넣는 방식 — naver-draft 순서 관문과 무관, 그대로 사용 가능"
+  },
+  {
+   "id": "fuel-forgotten-right-confirm-0115",
+   "added": "2026-12-25",
+   "what": "아동·청소년 잊힐 권리 법제화(개인정보위 추진방안 12-24) — 법 개정안 국회 제출·공포 확인 전에는 글감 등록 안 함(3. 미등록 소재)",
+   "due": "2027-01-15",
+   "cmd": "curl -sL -A \"Mozilla/5.0\" https://www.korea.kr/news/policyNewsList.do | grep -o \"[^>]*잊힐[^<]*\"",
+   "owner": "claude",
+   "state": "todo",
+   "note": 115,
+   "by": "3.분석",
+   "sid": "88de804b"
+  },
+  {
+   "id": "fuel-public-wage-budget-0115",
+   "added": "2026-12-25",
+   "what": "공공부문 비정규직 처우개선(적정임금 118%·공정수당 8.5~10%) — 2027 예산안 국회 의결 여부 확인 후 등록 판단(3. 미등록 소재)",
+   "due": "2027-01-15",
+   "cmd": "curl -sL -A \"Mozilla/5.0\" https://www.korea.kr/news/policyNewsList.do | grep -o \"[^>]*비정규직[^<]*\"",
+   "owner": "claude",
+   "state": "todo",
+   "note": 115,
+   "by": "3.분석",
+   "sid": "88de804b"
   }
  ]
 }
