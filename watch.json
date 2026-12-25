@@ -67890,6 +67890,17 @@
    "kind": "action",
    "by": "발행 멈춤 감시(자동)",
    "sid": ""
+  },
+  {
+   "id": "pccheck-pswindow-1225",
+   "added": "2026-12-25",
+   "what": "PowerShell 창 튀어오름 재발 여부 — 예약작업 2개 VBS 숨김 교체(13:10) 뒤 사장님 체감·17:00 mem_optimize 회차 확인",
+   "due": "2026-12-25",
+   "cmd": "powershell -c \"Get-ScheduledTaskInfo -TaskName mem_optimize_daily | Select LastRunTime,LastTaskResult\"",
+   "owner": "claude",
+   "state": "wait",
+   "by": "lifeinfo-ee",
+   "sid": "cf890880"
   }
  ]
 }
