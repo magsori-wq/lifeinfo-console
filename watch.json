@@ -68500,13 +68500,14 @@
   {
    "id": "verify-NWEP-1225",
    "added": "2026-12-25",
-   "what": "지시서 없음(설계도 NWEP·maint/1225-naverparas @ eb71e8b29) 검수 불합격 2건: ① 변이 36개 중 22개가 시험에 안 잡힘 — 문단 경로의 저장 뒤 판정 무시·저장 뒤 단계 카드 반환·글 번호=DB·사전 점검·문서 글 번호·문서 위치·주입 금지·링크 거부(실행 경로)·JS 커서/최종 대조/95초/구성요소 확인 ② 정정 문서 절 안 '---' 줄 뒤 항목이 문제 없이 빠진다(parse_fix_doc)",
-   "due": "2026-12-25",
-   "cmd": "python -m unittest tests.test_naverparas_1225",
+   "what": "[maint1223cp1] 게시 자물쇠 보완 — 검수 지적 반영 확인(상세는 PC 작업 기록)",
+   "due": "2026-12-26",
+   "cmd": "python -m studio.batchboard order --id maint1223cp1",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "expect": "보완 커밋 + 재검수 합격"
   },
   {
    "id": "aroma-daily-1225",
@@ -68524,15 +68525,28 @@
   {
    "id": "verify-f5fdbf3e8-1225",
    "added": "2026-12-25",
-   "what": "[지시서 maint1223cp1] f5fdbf3e8 검수 ❌ 1건 — 지문만 적은 정정 카드가 여러 장일 때, 가장 최근 카드(승인이든 거절이든)의 본문 파일이 바뀌거나 지워지면 그 카드가 목록에서 빠지고 앞선 승인 카드(v1)가 대조 기준이 된다. 커밋 전에는 옛 초안 기준으로 막히던 숫자가 통과(시험 재현: v1 130만·v2 135만, 원고 130만 → 전 차단·후 통과). update-post 카드는 같은 상황에서 옛 초안(거부 쪽)으로 간다 — 「앞선 승인 카드로 되돌아가지 않는다」 규칙과 어긋남. 실제 카드 4편(B2-12·B4-17·B4-29·B4-49)의 지금 판정은 정상",
-   "due": "2026-12-25",
-   "cmd": "python -m unittest tests.test_fixbasis_1204 (고친 뒤: 최근 지문 카드의 파일이 바뀐 경우 approved_fix_basis 가 앞선 카드 id 를 돌려주지 않는 시험이 있어야 한다 — studio/asidequeue.py _newest_fix·_fp_fix)",
+   "what": "[maint1223cp1] 게시 자물쇠 보완 — 검수 지적 반영 확인(상세는 PC 작업 기록)",
+   "due": "2026-12-26",
+   "cmd": "python -m studio.batchboard order --id maint1223cp1",
    "owner": "claude",
-   "expect": "v2 파일 변경 시 기준 = None(옛 초안)",
+   "expect": "보완 커밋 + 재검수 합격",
    "batch": "maint1223cp1",
    "state": "todo",
-   "by": "인수검사관",
+   "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "cleanup-wt-naverparas-1225",
+   "added": "2026-12-25",
+   "what": "검수 워크트리 verify-naverparas-1225 는 전체 시험(~18:26) 끝난 뒤 git worktree remove --force 로 정리, full2.log 끝의 Ran·rc 확인",
+   "due": "2026-12-25",
+   "cmd": "git -C C:/lifeinfo worktree list",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-25",
+   "result": "검수 에이전트가 정리 완료(git worktree list 에 verify-naverparas-1225 없음) · 전체 시험 Ran 3053 OK skipped=14 rc=0 (검수본 eb71e8b29 워크트리)"
   }
  ]
 }
