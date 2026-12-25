@@ -68165,6 +68165,17 @@
    "kind": "approve",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "pccheck-tpm-recur-1226",
+   "added": "2026-12-25",
+   "what": "TPM 재발 감시 — 12-25 15:33 재부팅 뒤 정상화. id15(복구불가)·id17 재발 여부",
+   "due": "2026-12-26",
+   "cmd": "powershell -c \"Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='Microsoft-Windows-TPM-WMI';Id=15,17;StartTime=(Get-Date).AddDays(-1)} -EA 0 | Measure\"",
+   "owner": "claude",
+   "state": "wait",
+   "by": "lifeinfo-ee",
+   "sid": "cf890880"
   }
  ]
 }
