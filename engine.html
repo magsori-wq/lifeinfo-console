@@ -583,7 +583,7 @@ const EDN={queue:"eq",draft:"ed",boss:"boss",naver:"ea",sns:"ea"};   /* edits[].
 function layout(vert){
   const L={vert,nodes:{},edges:[],vb:vert?[360,884]:[960,490],cell:vert?64:40,hub:null};
   if(!vert){
-    MAIN.forEach((m,i)=>{const cx=80+i*160,cy=214;L.nodes[m[0]]={k:m[0],name:m[1],cx,cy,w:140,h:120,rows:3,gx:cx,gy:cy-22,r:30}});
+    MAIN.forEach((m,i)=>{const cx=80+i*160,cy=214;L.nodes[m[0]]={k:m[0],name:m[1],cx,cy,w:140,h:120,rows:3,dy:16,gx:cx,gy:cy-22,r:30}});   /* dy = 운전자 표시(🚗) 아래 줄부터 글 번호 */
     TERM.forEach((m,i)=>{const cx=852,cy=58+i*112;L.nodes[m[0]]={k:m[0],name:m[1],cx,cy,w:176,h:76,rows:2,term:true,gx:cx-60,gy:cy-2,r:19,tx:cx-33}});
     L.hub={x:692,y:192};
     [80,250,600].forEach((cx,i)=>{const m=CRN[i],cy=410;L.nodes[m[0]]={k:m[0],name:m[1],cx,cy,w:140,h:100,rows:3,cr:true,gx:cx-46,gy:cy-22,r:16,tx:cx-24,x0:cx-60,cell:64,cols:2,y0:cy+18}});
@@ -675,7 +675,7 @@ function termFree(n,used){const x0=n.dx!=null?n.dx:n.cx-n.w/2+8,cols=Math.max(1,
 function cellPos(n,i){
   const x0=n.dx!=null?n.dx:n.cx-n.w/2+8,cols=Math.max(1,Math.floor((n.cx+n.w/2-x0-4)/G.cell));const col=i%cols,row=Math.floor(i/cols);
   if(row>=n.rows)return null;
-  return {x:x0+col*G.cell,y:n.cy+n.h/2+14+row*(G.vert?18:13)};
+  return {x:x0+col*G.cell,y:n.cy+n.h/2+14+(n.dy||0)+row*(G.vert?18:13)};
 }
 function edgePt(a,b,t){const p=document.getElementById("ed-"+a+"-"+b);if(!p)return {x:0,y:0};const q=p.getPointAtLength(p.getTotalLength()*t);return {x:q.x,y:q.y}}
 function nodeCenter(k){if(k==="hub")return G.hub;const n=G.nodes[k];return {x:n.gx,y:n.gy}}
@@ -885,7 +885,9 @@ function render(s){
       if(G.vert){const sum=tot>2&&i===1,hid=i>=(tot>2?2:3),px=n.cx-n.w/2+(n.cx>G.hub.x?26:6),py=n.cy-n.h/2-8-Math.min(i,1)*18;
         setDot(id,x.code,px,py,(x.lvl==="amber"?"am":"")+(hid?" hid":""),nodeCenter(src));
         const tx=dots[id]&&dots[id].g.querySelector("text");if(tx)tx.textContent=sum?"+"+(tot-1):x.code}
-      else{const q=edgePt(src,k,.55);setDot(id,x.code,q.x-4,q.y-4+i*14,x.lvl==="amber"?"am":"",nodeCenter(src))}}})});
+      else{const sum=tot>2&&i===1,hid=i>=2,q=edgePt(src,k,.55),px=Math.min(q.x-4,n.cx-n.w/2-42);   /* 12-26 PC 도 대표 1편 +「+N」 — 23편이 한 줄로 겹쳤다 */
+        setDot(id,x.code,px,q.y-4+Math.min(i,1)*14,(x.lvl==="amber"?"am":"")+(hid?" hid":""),nodeCenter(src),()=>{const c=dots[id]&&dots[id].g.querySelector("text");c&&c.textContent[0]==="+"?pickTerm(k):focusRow(x.code)});
+        const tx=dots[id]&&dots[id].g.querySelector("text");if(tx)tx.textContent=sum?"+"+(tot-1):x.code}}})});
   TERM.forEach(([k])=>{const n=G.nodes[k],L=((ch[k]||{}).done||[]).filter(x=>!inTransit.has(x.code)),fr=termFree(n,cnt[k]||0),sh=L.length>fr?Math.max(0,fr-1):L.length;   /* 11-27 (z) 넘치면 마지막 칸 「+N」 — 조용히 안 그려지는 칸 0 */
     L.slice(0,sh).forEach(x=>{const p=cellPos(n,slot(k));if(p)setDot("d|"+x.code+"|"+k,x.code,p.x,p.y,"dn"+(k!=="blog"?" "+exCls(x.who):""),null)});
     if(sh<L.length&&fr>0){const p=cellPos(n,slot(k)),N=L.length-sh;if(p)setDot("d+|"+k+"|"+N,"+"+N,p.x,p.y,"dn more",null,()=>pickTerm(k))}});
@@ -1247,7 +1249,7 @@ addEventListener("hashchange",()=>{hashDone="";goHashEng()});setInterval(goHashE
 /* ---------- 화면 낡음 방어(11-20 maint1120phone4) — 사장님 폰이 05:00 전 화면을 그대로 보고 「안 고쳐졌다」 고 오해한 사고 ----------
    ① 「마지막 갱신」 항상 표시 · 3분 넘게 낡으면 노란 띠(10분이면 빨강) ② 탭이 다시 보일 때 즉시 갱신 · 3분 넘게 숨었으면 reload · 페이지 복원(pageshow persisted)이면 reload
    ③ BUILD(bake 가 engine.html 내용 해시를 박는다) ≠ engine_build.txt 면 reload(10분 안 2회까지, 그래도 다르면 캐시 안내 띠) */
-const BUILD="3f4ed8ed40e3";let hiddenAt=0,buildStuck="";
+const BUILD="fa1c60e5cc6e";let hiddenAt=0,buildStuck="";
 const STALE_SEC=180,STALE_RED_SEC=600;
 function pad2(n){return String(n).padStart(2,"0")}
 function freshTick(){
