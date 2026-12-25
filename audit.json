@@ -2,70 +2,6 @@
  "version": 1,
  "items": [
   {
-   "at": "2026-12-03T17:56:52",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "affadd-verify-notify-1203",
-   "detail": "17:57 verify 합격 확인, followup·maint1203dup 지시서에 다음 순서 덧붙임",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-03T18:27:08",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "maint-v0gate-stale-1203",
-   "detail": "3b21b645c — v0check gate 가 V0·승인 뒤 원고 변경을 막음(publish-flow --file 대조). 시험 Ran 16 OK·전체 Ran 1456 OK(skipped=1). 지금 큐 4건 통과",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-03T18:37:24",
-   "actor": "사장님",
-   "action": "pubqueue.go",
-   "target": "H1-51",
-   "detail": "",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-03T18:38:01",
-   "actor": "사장님",
-   "action": "watch.done",
-   "target": "approve-f442-bcsearch-1203",
-   "detail": "운영콘솔 전자결재함에서 사장님 승인",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-03T19:33:19",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "affdisc-handcheck-1204",
-   "detail": "BS-1 cba979fc5 가 대가성 문구·위치를 코드로 검사 — verify 합격(12-03 19:30), 손 확인 불필요",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-03T21:29:10",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "fuel1030-f-h-g-entertain-2400",
-   "detail": "마감 접수 완료(이부장 21:28) — 후보 0건, 없음+막힌 경로로 닫음",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T00:07:27",
-   "actor": "세션(CLI)",
-   "action": "topicprop.drop",
-   "target": "C2-35",
-   "detail": "12-04 V0 반박 FAIL(v0 에이전트): 비용 설명 오류·원본가치 요소 0·C2-01 FAQ 와 핵심 중복. 새 글 대신 C2-01 보강 후보. 초안 파일은 보존",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T00:20:15",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "fix-watcharchive-date-1204",
-   "detail": "verify 검수 합격(TestWatchArchive 6·전체 파일 838 OK, validate FAIL 0). 보고의 'push 안 함'은 정정 — e071d5924 는 00:15:18 push 로 원격에 있음(실행 주체 미확인)",
-   "via": "cli"
-  },
-  {
    "at": "2026-12-04T00:56:41",
    "actor": "세션(CLI)",
    "action": "watch.done",
@@ -16143,6 +16079,73 @@
    "target": "cleanup-wt-naverparas-1225",
    "detail": "검수 에이전트가 정리 완료(git worktree list 에 verify-naverparas-1225 없음) · 전체 시험 Ran 3053 OK skipped=14 rc=0 (검수본 eb71e8b29 워크트리)",
    "via": "cli"
+  },
+  {
+   "at": "2026-12-25T18:22:29",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "cleanup-wt-f5fd-1225",
+   "detail": "워크트리 제거 확인(git worktree list 에 없음) · 전체 시험 Ran 3035 OK skipped=13 rc=0 (f5fdbf3e8)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-25T18:30:58",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "fix-a411-v0r2-1225",
+   "detail": "A4-11 V0 통과(커밋 8a639e282 17:15) · 결재함 상정 확인",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-25T18:49:10",
+   "actor": "사장님",
+   "action": "pubqueue.go",
+   "target": "A4-11",
+   "detail": "",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-25T18:49:18",
+   "actor": "사장님",
+   "action": "pubqueue.go",
+   "target": "D1-41",
+   "detail": "",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-25T18:49:23",
+   "actor": "사장님",
+   "action": "pubqueue.go",
+   "target": "H1-66",
+   "detail": "",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-25T18:49:37",
+   "actor": "사장님",
+   "action": "watch.done",
+   "target": "approve-naver-a405-1225",
+   "detail": "운영콘솔 전자결재함에서 사장님 승인",
+   "via": "cli",
+   "h": "9d39f193f2e5"
+  },
+  {
+   "at": "2026-12-25T18:49:47",
+   "actor": "사장님",
+   "action": "watch.done",
+   "target": "approve-naver-b417-edit-1225",
+   "detail": "운영콘솔 전자결재함에서 사장님 승인",
+   "via": "cli",
+   "h": "e2a8b75870b0"
+  },
+  {
+   "at": "2026-12-25T18:49:55",
+   "actor": "사장님",
+   "action": "watch.done",
+   "target": "aroma-daily-1225",
+   "detail": "운영콘솔 전자결재함에서 사장님 승인",
+   "via": "cli",
+   "h": "4d5375bdf166"
   }
  ]
 }

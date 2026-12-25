@@ -68376,10 +68376,13 @@
    "cmd": "【권고】완료(승인) — 지금 글이 지원 제외 대상을 반대로 안내합니다 【근거】글에는 직업·업종을 이유로 다르게 적용하지 않는다고 적혀 있으나, 금융위원회 2025년 10월 자료는 개인사업자의 업종이 사행성·유흥업으로 확인되는 채권을 지원에서 제외합니다. 블로그 2문장·네이버 1문장을 바꿉니다. 검수 통과. 전후 문장은 「원고 미리보기」에 있습니다 【위험】이미 게시한 글을 고칩니다(글 주소 그대로, 문단만 교체). 근거는 2025년 10월 자료이고 이후 변경 발표는 확인하지 못했습니다. 승인 뒤 이과장이 고칩니다",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
    "sid": "a7dca46f",
-   "preview": "https://magsori-wq.github.io/lifeinfo-console/pv_naver_a405_1225.html"
+   "preview": "https://magsori-wq.github.io/lifeinfo-console/pv_naver_a405_1225.html",
+   "done_at": "2026-12-25",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "naver-backlog-order-1226",
@@ -68412,10 +68415,12 @@
    "due": "2026-12-26",
    "cmd": "python -c \"s=open('C:/lifeinfo/새도약기금대부업참여_글_HTML.txt',encoding='utf-8').read(); print([s.count(k) for k in ('2018년 6월 20일~2019년 10월','2018년 6월 20일~2020년 1월','네 구간','공공기관')])\"",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "expect": "[2, 0, 1, 0]",
    "by": "에이전트(fixer)",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-25",
+   "result": "A4-11 V0 통과(커밋 8a639e282 17:15) · 결재함 상정 확인"
   },
   {
    "id": "deploy-thumb-731",
@@ -68448,10 +68453,13 @@
    "cmd": "【권고】완료(승인) 【근거】네이버 B4-17 에 「2027년 시행 확정」이 남아 있습니다(법은 2029-01-01). 새 내용·제목·대표 사진은 오늘 승인하신 그대로이고 원고는 그 뒤 바뀌지 않았습니다. 게시 도구가 카드에 실행 명령과 원고 지문을 요구해 한 장 더 올립니다 【위험】게시한 글의 본문 전체를 바꿉니다(글 주소 그대로). 도구가 다시 못 넣는 본문 사진이 있으면 저장 전에 멈춥니다. 실행(이과장): python -m studio.naverwrite --code B4-17 --edit --logno 224424342880 --approval approve-naver-b417-edit-1225 --title \"가상자산 소득세(국세) 2029년부터 확정, 세율 계산법\" --image thumbs_naver/288n_cryptotax.png · 지문 fp=B4-17:db1c8208883e",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
    "sid": "a7dca46f",
-   "preview": "https://magsori-wq.github.io/lifeinfo-console/pv_naver_taxfix_1225.html"
+   "preview": "https://magsori-wq.github.io/lifeinfo-console/pv_naver_taxfix_1225.html",
+   "done_at": "2026-12-25",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "deploy-thumb-732",
@@ -68517,10 +68525,13 @@
    "cmd": "승인: aroma-daily-1225",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "세션:84ea9526",
    "sid": "84ea9526",
-   "preview": "aromapv_daily_1225.html"
+   "preview": "aromapv_daily_1225.html",
+   "done_at": "2026-12-25",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "verify-f5fdbf3e8-1225",
@@ -68555,9 +68566,79 @@
    "due": "2026-12-25",
    "cmd": "git -C C:/lifeinfo worktree list",
    "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-25",
+   "result": "워크트리 제거 확인(git worktree list 에 없음) · 전체 시험 Ran 3035 OK skipped=13 rc=0 (f5fdbf3e8)"
+  },
+  {
+   "id": "aside-crash-f460-1906",
+   "added": "2026-12-25",
+   "what": "19:06 이후 Aside 연결(Profile 0) 확인 — F4-60 네이버 게시와 색인 6건 가능 여부 판정, 안 되면 사장님 보고",
+   "due": "2026-12-25",
+   "cmd": "C:/Users/magso/AppData/Local/Aside/CLI/current/aside.exe host profiles",
+   "owner": "claude",
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-65a4c06f4-1225",
+   "added": "2026-12-25",
+   "what": "[지시서 maint1223cp1] 게시 자물쇠 보완 검수 불합격 1건(65a4c06f4)",
+   "due": "2026-12-25",
+   "cmd": "python -m unittest tests.test_fixbasis_1204",
+   "owner": "claude",
+   "expect": "OK",
+   "batch": "maint1223cp1",
+   "state": "todo",
+   "by": "인수검사관",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "gostamp-push-fail-h1-66-12251849",
+   "added": "2026-12-25",
+   "what": "H1-66 go 도장 origin 미반영 — 커밋 실패: s, a git process\nmay have crashed in this repository earlier:\nremove the file manually to continue.",
+   "due": "2026-12-25",
+   "cmd": "git push origin main && python -m studio.pubready --code H1-66",
+   "owner": "claude",
+   "state": "todo",
+   "by": "에이전트",
+   "sid": ""
+  },
+  {
+   "id": "gostamp-push-fail-d1-41-12251849",
+   "added": "2026-12-25",
+   "what": "D1-41 go 도장 origin 미반영 — push 실패(발행 run 진행 중이면 pre-push 가 막는다): 88c6464cff0)\nerror: failed to push some refs to 'https://github.com/magsori-wq/lifeinfo-source.git'",
+   "due": "2026-12-25",
+   "cmd": "git push origin main && python -m studio.pubready --code D1-41",
+   "owner": "claude",
+   "state": "todo",
+   "by": "에이전트",
+   "sid": ""
+  },
+  {
+   "id": "autoorder-missing-D1-41",
+   "added": "2026-12-25",
+   "what": "발행 지시서 자동 발급 실패 — D1-41 (배치 pub1225d141 · LockTimeout: batch.json 잠금을 40초 안에 못 잡았다(C:\\lifeinfo\\data\\batch.lock)). 승인 도장은 유효하다. 지시서를 내고 담당을 깨울 것",
+   "due": "2026-12-25",
+   "cmd": "python -m studio.batchboard order --id pub1225d141",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상",
+   "sid": ""
+  },
+  {
+   "id": "stamp-fail-naver-b417-edit-1225",
+   "added": "2026-12-25",
+   "what": "결재 도장 실패 naver-b417-edit-1225(결재함 approve-naver-b417-edit-1225) — 승인됨 · 지시서 배치 없음: naver-b417-edit-1225 · 승인은 유효한데 어느 지시서로 보낼지 모른다. 카드에 --batch 를 적고 재도장하거나, 지시서가 필요 없는 결재면 닫는다",
+   "due": "2026-12-25",
+   "cmd": "python -m studio.approve_server restamp naver-b417-edit-1225",
+   "owner": "claude",
+   "state": "todo",
+   "by": "결재서버",
+   "sid": ""
   }
  ]
 }
