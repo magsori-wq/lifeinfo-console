@@ -68953,6 +68953,39 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "travel-prep-1225-expire-1226",
+   "added": "2026-12-25",
+   "what": "루틴4 12-25 회차 막힘 줄 닫기(24시간 지난 뒤 「미충족 종료」)",
+   "due": "2026-12-26",
+   "cmd": "python -m studio.batchboard mark --id routinelog --code lifeinfo-travel-prep-1225 --state skip --expired-to fuel1030 --note \"미충족 종료\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-tmpkakao-1225",
+   "added": "2026-12-25",
+   "what": "임시폴더 점검 검수 ③ kakao_token.json 개수 불일치(0 vs 76)",
+   "due": "2026-12-25",
+   "cmd": "find /c/Users/magso/AppData/Local/Temp/tmp* -maxdepth 4 -name kakao_token.json | wc -l",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-maint1225tmp-1225b",
+   "added": "2026-12-25",
+   "what": "testtmp 후 deploylock 시험 간헐 실패(after 1회 FAIL test_waits_for_approval_push_then_deploys_inside_lock, 재실행 OK)",
+   "due": "2026-12-25",
+   "cmd": "cd .claude/worktrees/m1225_after_arc && python -m unittest tests.test_deploylock_1224",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
