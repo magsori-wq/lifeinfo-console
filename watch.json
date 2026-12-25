@@ -68853,8 +68853,45 @@
    "due": "2026-12-25",
    "cmd": "python -m studio.topicprop table",
    "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-25",
+   "result": "3. 이 21:23 막힌 경로 보고(후보 5건 탈락·rec 0) — 다음 회차로 넘김, fuel1030 덧붙임 21:27"
+  },
+  {
+   "id": "merge-safe-rule-1226",
+   "added": "2026-12-25",
+   "what": "병합 도구 반입 뒤: 운영 지침에 「본체 병합은 safemerge 로만」 한 줄 넣을지 결재 카드 올리기",
+   "due": "2026-12-26",
+   "cmd": "python -m studio.approvalcount",
+   "owner": "claude",
    "state": "todo",
    "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-553deb2fd-1225",
+   "added": "2026-12-25",
+   "what": "병합 553deb2fd: 코드·시험 파일은 검수 합격본 32f8fb226 과 동일(git diff 로 확인), 다른 것은 설계도 1줄(본체 쪽)·engine.html BUILD 값뿐",
+   "due": "2026-12-25",
+   "cmd": "git diff --stat 32f8fb226 553deb2fd",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-25",
+   "result": "32f8fb226 검수 합격 기록(verify-32f8fb226-1225) + 병합 차이 2줄 확인"
+  },
+  {
+   "id": "verify-d2a0161a3-1225",
+   "added": "2026-12-25",
+   "what": "병합 도구 보완 검수 불합격 2건(d2a0161a3)",
+   "due": "2026-12-25",
+   "cmd": "python -m unittest tests.test_safemerge_1211",
+   "owner": "claude",
+   "state": "todo",
+   "by": "인수검사관",
    "sid": "a7dca46f"
   }
  ]
