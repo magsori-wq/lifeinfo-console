@@ -10338,17 +10338,22 @@
    "owner": "이과장"
   }
  },
- "updated": "2026-12-26 03:15:43",
+ "updated": "2026-12-26 05:49:31",
  "current": {
-  "batch": "fuel1030",
+  "batch": "aroma",
   "code": "",
   "title": "",
   "step": 1,
-  "what": "[이부장 확인 03:17] D칸 미충족 마감 확인 — topicprop 에 D 신규 0건, C4-25·E1-09 는 글감 카드 상정 상태",
-  "since": "14:37",
-  "since_at": "2026-12-01 14:37:53"
+  "what": "⏸ PE-048 승인(watch.json done) 확인, git 결재 커밋 없음 → 게시 대기. 이부장에게 결재 회수 기록 요청(12시 예약분)",
+  "since": "14:53",
+  "since_at": "2026-10-29 14:53:41"
  },
  "log": [
+  {
+   "t": "05:49:31",
+   "text": "▶   — 1/7단계 · ⏸ PE-048 승인(watch.json done) 확인, git 결재 커밋 없음 → 게시 대기. 이부장에게 결재 회수 기록 요청(12시 예약분)",
+   "actor": "이대리"
+  },
   {
    "t": "03:15:43",
    "text": "▶   — 1/7단계 · [이부장 확인 03:17] D칸 미충족 마감 확인 — topicprop 에 D 신규 0건, C4-25·E1-09 는 글감 카드 상정 상태",
@@ -10542,11 +10547,6 @@
   {
    "t": "23:51:29",
    "text": "▶   — 1/7단계 · 🙋 이대리: 루틴10 12-25 야간 초안 4편 완성(BO-042 V0 90·PE-048 88·DG-048 90·SP-055 86) — 결재 카드 4건 미등록: studio.watch add 가 postlock(studio/watch.py 검수 면제 밖)에 막힘. 카드 등록 필요 / 미리보기 aromapv_AM-*.html 4개는 생성·webapp 복사 완료",
-   "actor": "이대리"
-  },
-  {
-   "t": "23:50:33",
-   "text": "▶   — 1/7단계 · 12-26분 4편(BO-042·PE-048·SP-055·DG-048) 2차 V0 PASS 86~90, 야간 회차 작업 중(23:50). 중복 검수 안 함, 00:17 결과 점검",
    "actor": "이대리"
   }
  ],
@@ -10745,7 +10745,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "12-26 결재 카드 4건 모두 상정(BO-042 완결작 수 5→2편 정정 뒤 V0 PASS 86). 사장님 결재 대기",
+   "what": "⏸ PE-048 승인(watch.json done) 확인, git 결재 커밋 없음 → 게시 대기. 이부장에게 결재 회수 기록 요청(12시 예약분)",
    "since": "14:53",
    "since_at": "2026-10-29 14:53:41"
   },
@@ -12106,307 +12106,6 @@
   }
  ],
  "now_log": [
-  {
-   "ts": "2026-12-12 03:16:30",
-   "bid": "maint1212",
-   "code": "",
-   "title": "",
-   "owner": "정비",
-   "what": "✅ M1212-2 구현 끝(미푸시·병합은 이부장): maint/maint1212 cf2e06944 — to_clipboard 가 잠금 주인 아니면 거절 · held() 토큰 환경변수 · 한 줄 규격 python -m studio.asidelock run --who <이름> -- <명령>(못 잡으면 종료 3) 문서화(이대리 _pubtag.sh 에 붙이기는 이대리 몫) · 회귀규칙 _r_clipboard_turn_1212 · 설계도 마디 CB · enginemap 🔴 0 · 시험: tests.test_clipturn_1212 Ran 8 OK / 관련 21개 모듈 Ran 1114+ 중 실패는 기존 test_ignored·test_asideprofile.CallSiteTest(2)뿐 · watch clipboard-clash-1212(12-19) 등록, 02:35 원인 확인 못 함. 재발방지: 위 · 남은 구멍: 사람 손 붙여넣기, 이대리 게시 스크립트가 한 줄 규격을 쓰기 전까지 브라우저 Ctrl+C→V 구간",
-   "actor": "정비",
-   "sid": "330b96b0"
-  },
-  {
-   "ts": "2026-12-12 03:24:45",
-   "bid": "maint1212",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "이부장 ack r1df2c8 — [이부장 03:27] 이대리 회신 03:20 받아 정비 지시서에 반영(직접 쓰기는 clip_html.py 1개·겹침은 게시 스크립트 구간). 구현은 cf2e06944 검수 중",
-   "actor": "이부장",
-   "sid": "a7dca46f",
-   "ack": "r1df2c8"
-  },
-  {
-   "ts": "2026-12-12 03:24:52",
-   "bid": "aroma",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "이부장 ack r8b6a11 — [이부장 03:27] PE-034 게시 완료(224513105606)·검수 합격 확인",
-   "actor": "이부장",
-   "sid": "a7dca46f",
-   "ack": "r8b6a11"
-  },
-  {
-   "ts": "2026-12-12 03:50:06",
-   "bid": "maint1212",
-   "code": "",
-   "title": "",
-   "owner": "정비",
-   "what": "✅ 후속①② 구현 끝(미푸시·병합은 이부장): maint/maint1212 5498c9f79(위 99c1fdec5 포함, main b405f7f60 위). ①naver-draft 가 to_clipboard 거절 시 「서식본 동봉」 오표시·글자본 clip 폴백(이것도 클립보드를 덮어씀)을 막음 — 거절이면 「채우지 않았다」 표시 · 회귀규칙이 naver.py 가드까지 확인. ②공통절 4번 한정 줄 표식 <!-- 4번한정 --> · routinesync dry-run 어긋남 0(루틴 --apply 안 함) · 설계도 마디 RS4·회귀규칙 _r_routine_only4_1212. 시험: tests.test_clipturn_1212 Ran 10 OK · tests.test_routinesync_only4_1212 Ran 6 OK · naver·falsepos 관련 13개 모듈 Ran 980 중 실패는 기존 test_ignored 1건뿐 · enginemap 🔴 0. 푸시 후 mark",
-   "actor": "정비",
-   "sid": "330b96b0"
-  },
-  {
-   "ts": "2026-12-12 04:34:30",
-   "bid": "aroma",
-   "code": "",
-   "title": "",
-   "owner": "이대리",
-   "what": "04:40 clipexit-1212 반영: clip_html.py 클립보드 거절·실패 시 종료코드 1(adff809)",
-   "actor": "이대리",
-   "sid": "de614107"
-  },
-  {
-   "ts": "2026-12-12 04:38:50",
-   "bid": "maint1212",
-   "code": "",
-   "title": "",
-   "owner": "정비",
-   "what": "✅ 후속③ 구현 끝(미푸시·병합은 이부장): maint/maint1212 c9ea7536c (main 위 1커밋). 설계도 CB 범위(대상·대상 밖: threadsdraft·pipeline·insta_post·blogtree·wake·set_clip_image.ps1) 명시 · naver._clip 폴백 잠금 확인(변환 실패·예외 경로 포함) · naverwrite._exec 토큰 환경변수 · foreign_holder 전체 파일 비교 · take 낡은 잠금 삭제 경합 완화(rename 후 재확인) · 회귀규칙 실행형(mock 으로 _clip·to_clipboard 가 외부 프로세스 안 부름). 시험: tests.test_clipturn_1212 Ran 15 OK · asidelock·naverwrite·naverrich·naver·falsepos·asidequeue 관련 모듈 Ran 1237 중 실패는 기존 test_ignored·test_asideprofile.CallSiteTest(2)뿐 · enginemap 🔴 0. 남은 구멍: 대상 밖 경로(별도 판단) · 낡은 잠금 삭제 경합은 완화일 뿐 창이 0 은 아님. 푸시 후 mark",
-   "actor": "정비",
-   "sid": "330b96b0"
-  },
-  {
-   "ts": "2026-12-12 04:52:26",
-   "bid": "topicprop",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "✅ A1-34 글감 승인됨 — 초안 작성 차례",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-12 04:53:34",
-   "bid": "topicprop",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "✅ F4-48 글감 승인됨 — 초안 작성 차례",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-12 04:54:34",
-   "bid": "topicprop",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "✅ D5-30 글감 승인됨 — 초안 작성 차례",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-12 04:57:07",
-   "bid": "pub1212c424",
-   "code": "",
-   "title": "",
-   "owner": "이과장",
-   "what": "instagram 게시·기록 완료 — https://www.instagram.com/magsori8975/p/Dg0hkU9E1T2/ (naver-link 가 자동 보고) · 남음: 쓰레드",
-   "actor": "이과장",
-   "sid": "c36eea8e"
-  },
-  {
-   "ts": "2026-12-12 04:57:19",
-   "bid": "topicprop",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "✅ C4-25 글감 승인됨 — 초안 작성 차례",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-12 05:02:07",
-   "bid": "topicprop",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "✅ C4-22 글감 승인됨 — 초안 작성 차례",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-12 05:04:45",
-   "bid": "draft1212d135",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "이부장 ack rb20512 — [이부장 05:20] D1-35 V0 반려 접수 — 수정 지시서·2차 V0 진행 확인",
-   "actor": "이부장",
-   "sid": "a7dca46f",
-   "ack": "rb20512"
-  },
-  {
-   "ts": "2026-12-12 05:04:53",
-   "bid": "pub1212c424",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "이부장 ack r4fc3c4 — [이부장 05:20] C4-24 사진 승인 후 인스타·쓰레드 게시 완료(4채널 완결 osmu_manifest 실측) 접수",
-   "actor": "이부장",
-   "sid": "a7dca46f",
-   "ack": "r4fc3c4"
-  },
-  {
-   "ts": "2026-12-12 05:15:30",
-   "bid": "maint1212",
-   "code": "",
-   "title": "",
-   "owner": "정비",
-   "what": "✅ 후속④ 구현 끝(미푸시·병합은 이부장): maint/maint1212 f75ee6601 (main 위 1커밋). topicprop recode --code <옛> --to <새> [--why] [--yes] 신설 — 기본 dry-run. 거부: 새 코드가 제안함·DB·큐·지시서(항목·id 꼬리)에 있음 / 옛 코드 없음·제외·발행됨 / 형식 오류. 이동: 제안함 코드(state·src·dup·state_at 그대로, recoded_from 기록) + 지시서 제목·항목·지시문 + watch cmd. 배치 id·watch id 는 안 바꿈. 손으로 옮길 것(큐 카드·초안 코드후보 줄)은 목록 출력. 시험 tests.test_recode_1212 Ran 8 OK · topicprop·falsepos 관련 모듈 Ran 1103 중 실패는 기존 test_ignored 뿐 · enginemap 🔴 0. 샌드박스 dry-run: C4-25→C2-37 은 draft1212c425(title·items·order) 가 바뀌고 recode watch 는 설명이라 그대로로 나옴(D5-30→D1-36 도 같은 방식, 실행은 이부장). ⚠️ 정정: 후속③ 이 설계도 CB 행 본문을 지워 놓았던 것을 이번 커밋에서 원문+범위로 복원함(내 실수).",
-   "actor": "정비",
-   "sid": "330b96b0"
-  },
-  {
-   "ts": "2026-12-12 05:22:35",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "🙋 이부장 요청: [점검모니터] 🔴3 🔵2 🟡2 — 즉시: V0 지연 D1-35 군 경력증명서 8종, 12월 11일부터 정부24에서 발; 막힌 항목 routinelog/lifeinfo-daily-topics-1211 · lifeinfo-daily-topics (B) — 사유: 큐 중복 · 불법사금융 온라인신청=B5-; 막힌 항목 routinelog/lifeinfo-daily-publish-1212 · lifeinfo-daily-publish (F) — 사유: · D칸 D5-30. 막힌 경로: g; 사장님 ☑️조치 네이버 블로그 댓…",
-   "actor": "사람",
-   "sid": "",
-   "req": "r5d8662"
-  },
-  {
-   "ts": "2026-12-12 05:24:44",
-   "bid": "pub1212a134",
-   "code": "",
-   "title": "",
-   "owner": "이과장",
-   "what": "A1-34 발행 트리거 완료 run 48868490706 — 끝나면 syncorigin·라이브 확인",
-   "actor": "이과장",
-   "sid": "c36eea8e"
-  },
-  {
-   "ts": "2026-12-12 05:27:53",
-   "bid": "pub1212a134",
-   "code": "",
-   "title": "",
-   "owner": "이과장",
-   "what": "변경 전 라이브 스냅샷(revlog before)",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-12 05:28:38",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "이부장 ack r5d8662 — [이부장 접수 05:30] 점검모니터: D1-35 V0 3차 재검사 에이전트 진행(2차 보완 03:22 반영분), D5-30 코드 재배정은 정비 recode 도구 후 · 막힌 루틴 항목은 fuel1030 부족분 보고 흐름 · 사장님 몫 2건은 보류 · 답장 불필요",
-   "actor": "이부장",
-   "sid": "a7dca46f",
-   "ack": "r5d8662"
-  },
-  {
-   "ts": "2026-12-12 05:35:38",
-   "bid": "aroma",
-   "code": "",
-   "title": "",
-   "owner": "이대리",
-   "what": "SP-031 라이브 ▶·▣ 기호 — 사장님 12-12 결정: 그대로 두기, 장부 기록",
-   "actor": "이대리",
-   "sid": "de614107"
-  },
-  {
-   "ts": "2026-12-12 05:36:58",
-   "bid": "pub1212a134",
-   "code": "",
-   "title": "",
-   "owner": "이과장",
-   "what": "A1-34 라이브 발행 완료(run 48868490706 ✓, syncorigin 완료) https://lifeinfo8975.blogspot.com/2026/12/2027-3240.html — 다음: 네이버 원고→인스타→쓰레드·검색설명",
-   "actor": "이과장",
-   "sid": "c36eea8e"
-  },
-  {
-   "ts": "2026-12-12 05:40:04",
-   "bid": "aroma",
-   "code": "",
-   "title": "",
-   "owner": "이대리",
-   "what": "루틴10 지시서에 Aside 명령 꼴 한 줄 추가(사장님 12-12 승인)",
-   "actor": "이대리",
-   "sid": "de614107"
-  },
-  {
-   "ts": "2026-12-12 05:42:01",
-   "bid": "pub1212a134",
-   "code": "",
-   "title": "",
-   "owner": "이과장",
-   "what": "A1-34 네이버 원고(osmu/네이버용_학자금상환기준소득3240만원.txt)·전용 썸네일 643n 준비 완료, naver-draft 점검 통과(클립보드 복사). 🙋 이부장 요청: 네이버 게시 실행 주체 확인 — Aside 직접게시 스크립트가 최근 네이버 건에 없어 제가 임의로 게시하지 않았습니다. 지시 주시면 gate→게시→naver-link 이어갑니다. 그동안 D1-35·C4-22 진행",
-   "actor": "이과장",
-   "sid": "c36eea8e"
-  },
-  {
-   "ts": "2026-12-12 05:45:47",
-   "bid": "topicprop",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "✅ F4-48 글감 승인됨 — 초안 작성 차례",
-   "actor": "미상:7f63ce5e",
-   "sid": "7f63ce5e"
-  },
-  {
-   "ts": "2026-12-12 05:45:55",
-   "bid": "tower1031",
-   "code": "",
-   "title": "",
-   "owner": "이부장(관제탑)",
-   "what": "🙋 이부장 보고: 👤 사장님 직접 승인 — F4-48 유엔관광기구 최우수 관광마을 인제 하추리·상주 함창명주(루틴4 추천 칸 대체, 3. 등록). 출처 docs/source_문체부_인제하추리관광마을_20261211.md · 요금·기간 없음. 다음: pick·verify·pubqueue 판단은 이부장 몫",
-   "actor": "미상:7f63ce5e",
-   "sid": "7f63ce5e",
-   "req": "rc32aea"
-  },
-  {
-   "ts": "2026-12-12 05:47:49",
-   "bid": "tower1031",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "이부장 ack rc32aea — [이부장 접수 05:49] F4-48 승인은 사장님 폰 탭 04:49 원문으로 이미 기록(topicprop approved)·초안 지시서 draft1212f448 발급 완료, 3. 등록분과 같은 건 — 추가 조치 없음, 답장 불필요",
-   "actor": "이부장",
-   "sid": "a7dca46f",
-   "ack": "rc32aea"
-  },
-  {
-   "ts": "2026-12-12 05:47:58",
-   "bid": "aroma",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "이부장 ack rf12c7f — [이부장 접수 05:49] 12-07 이대리 보고(dg030 등 aroma 결재 커밋 확인) — 지사장 보고라 별도 조치 없음, 낡은 미접수를 정리함",
-   "actor": "이부장",
-   "sid": "a7dca46f",
-   "ack": "rf12c7f"
-  },
-  {
-   "ts": "2026-12-12 05:48:04",
-   "bid": "aroma",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "이부장 ack r435f88 — [이부장 접수 05:49] 12-07 이대리 보고 — 위와 같이 낡은 미접수 정리",
-   "actor": "이부장",
-   "sid": "a7dca46f",
-   "ack": "r435f88"
-  },
-  {
-   "ts": "2026-12-12 05:49:12",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "🙋 이부장 요청: [점검모니터] 🔴3 🔵2 🟡4 — 즉시: V0 지연 C4-22 GMO 완전표시제 12월 31일 시행 — 간장·물엿·식; 막힌 항목 routinelog/lifeinfo-daily-topics-1211 · lifeinfo-daily-topics (B) — 사유: 큐 중복 · 불법사금융 온라인신청=B5-; 막힌 항목 routinelog/lifeinfo-daily-publish-1212 · lifeinfo-daily-publish (F) — 사유: · D칸 D5-30. 막힌 경로: g; 사장님 ☑️조치 네이버 블로그 댓…",
-   "actor": "사람",
-   "sid": "",
-   "req": "rc40111"
-  },
   {
    "ts": "2026-12-12 05:51:15",
    "bid": "chkmon",
@@ -59024,6 +58723,17 @@
    "what": "[이부장 확인 03:17] D칸 미충족 마감 확인 — topicprop 에 D 신규 0건, C4-25·E1-09 는 글감 카드 상정 상태",
    "actor": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-26 05:49:30",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "이대리",
+   "what": "⏸ PE-048 승인(watch.json done) 확인, git 결재 커밋 없음 → 게시 대기. 이부장에게 결재 회수 기록 요청(12시 예약분)",
+   "actor": "이대리",
+   "sid": "de614107",
+   "req": "r17f7e2"
   }
  ]
 }
