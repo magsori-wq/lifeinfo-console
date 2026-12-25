@@ -68669,9 +68669,9 @@
   {
    "id": "aside-timeout-f460-1950",
    "added": "2026-12-25",
-   "what": "19:47 네이버 RSS 에 F4-60 없음. 정비 탭 시험 재측정(19:55 까지 회신) 확인, 통과면 이과장 게시 재개. 다음 확인 20:05",
+   "what": "20:25 F4-60 네이버 게시 — 사장님 Aside 재실행(aside-restart-1225) 대기, 완료 확인되면 정비 탭 시험 → 이과장 재개. 다음 확인 20:50",
    "due": "2026-12-25",
-   "cmd": "python -m studio.asidequeue list",
+   "cmd": "python -m studio.watch due",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
@@ -68774,6 +68774,29 @@
    "sid": "271e78d4",
    "done_at": "2026-12-25",
    "result": "중복 등록(sec-google-newlogin-1225 이 이미 있음) — 통합"
+  },
+  {
+   "id": "verify-a2f144240-1225",
+   "added": "2026-12-25",
+   "what": "상황실 안내 보완 재검수 불합격 1건(a2f144240)",
+   "due": "2026-12-25",
+   "cmd": "python -m unittest tests.test_cptruth_1225 tests.test_pubstall_1224",
+   "owner": "claude",
+   "expect": "OK",
+   "state": "todo",
+   "by": "인수검사관",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-32f8fb226-1225",
+   "added": "2026-12-25",
+   "what": "[지시서 maint1223cp1] 상황실 안내 보완 재검수 합격(32f8fb226)",
+   "due": "2026-12-25",
+   "cmd": "python -m unittest tests.test_cptruth_1225 tests.test_pubstall_1224",
+   "owner": "claude",
+   "state": "done",
+   "by": "인수검사관",
+   "sid": "a7dca46f"
   }
  ]
 }
