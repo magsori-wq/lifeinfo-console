@@ -68819,9 +68819,11 @@
    "cmd": "python -m studio.batchboard order --id maint1223cp1",
    "owner": "claude",
    "kind": "action",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-25",
+   "result": "병합 도구 반입 f4d0c344c (검수 합격 ad215d2db), 원격 반영"
   },
   {
    "id": "tmp-cleanup-card-1226",
@@ -68866,9 +68868,11 @@
    "due": "2026-12-26",
    "cmd": "python -m studio.approvalcount",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-25",
+   "result": "결재 카드 approve-merge-rule-1225 올림"
   },
   {
    "id": "verify-553deb2fd-1225",
@@ -68903,6 +68907,18 @@
    "owner": "claude",
    "state": "done",
    "by": "인수검사관",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "approve-merge-rule-1225",
+   "added": "2026-12-25",
+   "what": "🧩 운영 지침 한 줄 추가 — 본체 병합은 병합 전용 도구로만 — 권고: 승인",
+   "due": "2026-12-26",
+   "cmd": "【권고】승인 — 지침 「커밋은 경로를 지정해서」 절에 「본체 병합은 python tools/safemerge.py <브랜치> 로만 하고, 본체에서 git merge 는 하지 않는다」 한 줄을 넣습니다 【근거】도구를 오늘 반입했고 검수에 합격했습니다. 12-11·12-25 두 번, 병합 중에 저장 안 한 기록이 되돌아갔습니다 【위험】저장 안 한 파일과 겹치면 병합이 멈춰 손이 한 번 더 갑니다. 폴더 연결을 건 드문 경우는 도구가 못 막습니다(지금 그런 연결은 없습니다). 반려하시면 지침은 그대로입니다",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "by": "이부장",
    "sid": "a7dca46f"
   }
  ]
