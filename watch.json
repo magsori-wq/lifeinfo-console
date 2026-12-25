@@ -68001,9 +68001,11 @@
    "due": "2026-12-25",
    "cmd": "python -m studio.batchboard order --id live4fix1225",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-25",
+   "result": "검수 ①~④ 합격 → 결재함 카드 approve-naver-taxfix-1225 (B4-29·B2-12 네이버는 따로)"
   },
   {
    "id": "merge-pushguard-doc-1225",
@@ -68035,6 +68037,17 @@
    "what": "B4-56 네이버 원고 「내면」→「신청하면」 반영 확인(서식본 포함)",
    "due": "2026-12-25",
    "cmd": "grep -rn '5월 21일까지' C:/lifeinfo/osmu/네이버용_납부기한연장특별재난.txt C:/lifeinfo/osmu/_rich_B4-56.html",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-f460-card-1225",
+   "added": "2026-12-25",
+   "what": "F4-60 인스타 3번 카드 범위 과장 수정 확인(원고: 데크·글램핑·카라반 가운데 3분의 2)",
+   "due": "2026-12-25",
+   "cmd": "git -C C:/lifeinfo log -3 --format=%h%x09%s -- insta",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
