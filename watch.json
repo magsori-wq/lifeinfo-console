@@ -68835,9 +68835,11 @@
    "cmd": "python -m studio.batchboard order --id maint1225tmp",
    "owner": "claude",
    "kind": "action",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-26",
+   "result": "표본 검수 합격(tmp 17,569 · .git 만 있는 폴더 14,974). 삭제 카드는 temp-leftover-cleanup-1228 에서 올림, 승인 전 삭제 없음"
   },
   {
    "id": "verify-60c0297cc-1225",
@@ -68930,9 +68932,11 @@
    "due": "2026-12-25",
    "cmd": "ls -d %TEMP%/tmp* | wc -l",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-26",
+   "result": "4개 항목 모두 합격"
   },
   {
    "id": "verify-maint1225tmp-1225",
@@ -68974,9 +68978,11 @@
    "due": "2026-12-25",
    "cmd": "find /c/Users/magso/AppData/Local/Temp/tmp* -maxdepth 4 -name kakao_token.json | wc -l",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-26",
+   "result": "재측정 결과 정비 값과 일치(처음 0 은 측정 오류)"
   },
   {
    "id": "verify-maint1225tmp-1225b",
@@ -69088,7 +69094,8 @@
    "kind": "approve",
    "state": "todo",
    "by": "이대리",
-   "sid": "de614107"
+   "sid": "de614107",
+   "preview": "aromapv_AM-BO-042.html"
   }
  ]
 }
