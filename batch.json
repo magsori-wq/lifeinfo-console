@@ -10933,17 +10933,22 @@
    "owner": "이과장"
   }
  },
- "updated": "2026-12-26 14:08:16",
+ "updated": "2026-12-26 14:08:59",
  "current": {
-  "batch": "osmu1226",
+  "batch": "pccheck",
   "code": "",
-  "title": "",
-  "step": 1,
-  "what": "H1-65 네이버 14:06 게시 시도 실패(RESULT step=start, CDP Target.setAutoAttach 시간초과, 게시 안 됨 — RSS 0건 확인). 14:07 asideprobe health 실패. 14:23 health 정상일 때만 재시도. D5-40 발행 승인(14:02)은 pubready 「발행 트리거 가능」 확인, 발행 실행은 C4-25·E1-09·B4-58 과 함께 사장님 지시 대기",
-  "since": "06:51",
-  "since_at": "2026-12-26 06:51:25"
+  "title": "PC 점검 세션",
+  "step": 9,
+  "what": "14:0x Aside 탭 실측(listBrowserTabs, asidelock 잡고 읽기만): 열린 탭 5개뿐 — CP·네이버 글(U+멤버십 클룩, 게시된 글 보기)·Gmail·Blogger 글목록·이대리 상황실. 화면 프로세스 38개는 탭이 아니라 확장·내부 화면 → '탭이 많아 무겁다' 후보는 약함. ⚠️ 같은 시각 14:06 H1-65 네이버 게시가 CDP Target.setAutoAttach 시간초과로 실패 — 내 탭 조회(14:06~14:08)와 겹쳤을 수 있음, 확인 못 함. 정정: serena 는 studio/CLAUDE.md 에 studio 코드 작업용으로 지정돼 있어 '작업 무관' 아님",
+  "since": "13:18",
+  "since_at": "2026-10-24 13:18:24"
  },
  "log": [
+  {
+   "t": "14:08:58",
+   "text": "▶  PC 점검 세션 — 9/7단계 · 14:0x Aside 탭 실측(listBrowserTabs, asidelock 잡고 읽기만): 열린 탭 5개뿐 — CP·네이버 글(U+멤버십 클룩, 게시된 글 보기)·Gmail·Blogger 글목록·이대리 상황실. 화면 프로세스 38개는 탭이 아니라 확장·내부 화면 → '탭이 많아 무겁다' 후보는 약함. ⚠️ 같은 시각 14:06 H1-65 네이버 게시가 CDP Target.setAutoAttach 시간초과로 실패 — 내 탭 조회(14:06~14:08)와 겹쳤을 수 있음, 확인 못 함. 정정: serena 는 studio/CLAUDE.md 에 studio 코드 작업용으로 지정돼 있어 '작업 무관' 아님",
+   "actor": "미상:cf890880"
+  },
   {
    "t": "14:08:16",
    "text": "✅ daily-email-briefing-1226 완료 — daily-email-briefing (A)",
@@ -11138,11 +11143,6 @@
    "t": "12:51:53",
    "text": "▶  PC 점검 세션 — 9/7단계 · 루트 8글자 파일 1200개 원인 확정: 12-23 16:49:46~16:52:13 생성·전부 4바이트 내용 'blat'(=파이썬 tempfile 이 임시폴더 쓰기 가능 여부를 시험할 때 쓰고 바로 지우는 파일). 같은 시각 정비 세션(330b96b0)이 C:/lifeinfo 에서 읽기전용 모의실행 sim_run.py 를 6개 병렬로 돌렸고, 이 스크립트가 os.unlink·remove 를 막아(PermissionError 'SIM 막음') 시험 파일이 못 지워지고 남음. 정비가 16:53:21 TMP 를 scratchpad 로 돌리고 그 안 삭제를 허용해 이후 0개. 저장소 코드가 아니라 일회성 임시 스크립트 — 재발 경로 아님. 삭제는 사장님 승인 대기",
    "actor": "미상:cf890880"
-  },
-  {
-   "t": "12:49:50",
-   "text": "▶   — 1/7단계 · F4-60 네이버 정정 저장·라이브 확인(3문장 있음, 12:44 PostView). 카드 cmd 에는 --publish 가 없어 첫 실행은 저장 전에 멈춤 → --publish 붙여 1회. F4-61 쓰레드 게시 완료(Aside 새 탭 정상). 다음 14:07 H1-65 네이버",
-   "actor": "이과장"
   }
  ],
  "currents": {
@@ -11303,8 +11303,8 @@
    "batch": "pccheck",
    "code": "",
    "title": "PC 점검 세션",
-   "step": 1,
-   "what": "[이부장 접수 13:58] Aside 새 탭 오류 확인 보고(13:50) 접수 — 원인 미확정, 게시 전 asideprobe 정상일 때만 시작 유지. 답장 불필요",
+   "step": 9,
+   "what": "14:0x Aside 탭 실측(listBrowserTabs, asidelock 잡고 읽기만): 열린 탭 5개뿐 — CP·네이버 글(U+멤버십 클룩, 게시된 글 보기)·Gmail·Blogger 글목록·이대리 상황실. 화면 프로세스 38개는 탭이 아니라 확장·내부 화면 → '탭이 많아 무겁다' 후보는 약함. ⚠️ 같은 시각 14:06 H1-65 네이버 게시가 CDP Target.setAutoAttach 시간초과로 실패 — 내 탭 조회(14:06~14:08)와 겹쳤을 수 있음, 확인 못 함. 정정: serena 는 studio/CLAUDE.md 에 studio 코드 작업용으로 지정돼 있어 '작업 무관' 아님",
    "since": "13:18",
    "since_at": "2026-10-24 13:18:24"
   },
@@ -59902,6 +59902,16 @@
    "what": "H1-65 네이버 14:06 게시 시도 실패(RESULT step=start, CDP Target.setAutoAttach 시간초과, 게시 안 됨 — RSS 0건 확인). 14:07 asideprobe health 실패. 14:23 health 정상일 때만 재시도. D5-40 발행 승인(14:02)은 pubready 「발행 트리거 가능」 확인, 발행 실행은 C4-25·E1-09·B4-58 과 함께 사장님 지시 대기",
    "actor": "이과장",
    "sid": "7a0489fd"
+  },
+  {
+   "ts": "2026-12-26 14:08:57",
+   "bid": "pccheck",
+   "code": "",
+   "title": "PC 점검 세션",
+   "owner": "",
+   "what": "14:0x Aside 탭 실측(listBrowserTabs, asidelock 잡고 읽기만): 열린 탭 5개뿐 — CP·네이버 글(U+멤버십 클룩, 게시된 글 보기)·Gmail·Blogger 글목록·이대리 상황실. 화면 프로세스 38개는 탭이 아니라 확장·내부 화면 → '탭이 많아 무겁다' 후보는 약함. ⚠️ 같은 시각 14:06 H1-65 네이버 게시가 CDP Target.setAutoAttach 시간초과로 실패 — 내 탭 조회(14:06~14:08)와 겹쳤을 수 있음, 확인 못 함. 정정: serena 는 studio/CLAUDE.md 에 studio 코드 작업용으로 지정돼 있어 '작업 무관' 아님",
+   "actor": "미상:cf890880",
+   "sid": "cf890880"
   }
  ]
 }
