@@ -69828,10 +69828,12 @@
    "due": "2026-12-26",
    "cmd": "python -m studio.batchboard show",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "kind": "action",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-26",
+   "result": "14:20 선별 받음, 14:30 이부장 확정(올림 12). H1-65 네이버 14:22 게시 — 검수 중"
   },
   {
    "id": "claude-md-naver-rule-1226",
@@ -69855,6 +69857,39 @@
    "state": "todo",
    "by": "naver-link",
    "sid": "7a0489fd"
+  },
+  {
+   "id": "directpub-hold-1226",
+   "added": "2026-12-26",
+   "what": "직접 발행 기능은 보완·재확인 전까지 끈 상태 유지",
+   "due": "2026-12-28",
+   "cmd": "ls data/direct_publish_off",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "h165-insta-check-1226",
+   "added": "2026-12-26",
+   "what": "H1-65 인스타 게시 확정 확인 — 14:40 이과장 재조회, 다음 순찰에 결과 없으면 이과장 깨우기(재게시는 확정 전 금지)",
+   "due": "2026-12-26",
+   "cmd": "python -m studio.batchboard show",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-naverskip-1226",
+   "added": "2026-12-26",
+   "what": "네이버 제외 관문 보완 보고 → 재검수 → 병합 (정비 15:45 보고 예정)",
+   "due": "2026-12-26",
+   "cmd": "git log origin/main..origin/maint/1226-naverskip --oneline",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
