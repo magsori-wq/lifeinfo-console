@@ -1,6 +1,6 @@
 {
- "computed_at": "2026-12-26 17:06:32",
- "source_head": "c674d45731ee",
+ "computed_at": "2026-12-26 17:10:23",
+ "source_head": "4f6500fa0ee4",
  "ids": [
   "A2-48",
   "A2-59",
@@ -21,6 +21,7 @@
   "D1-40",
   "D1-41",
   "D3-27",
+  "D3-30",
   "D5-40",
   "E1-09",
   "E2-23",
@@ -1662,6 +1663,33 @@
     }
    ],
    "light": "todo"
+  },
+  {
+   "code": "D3-30",
+   "title": "리모델링 동의율 75%→70% 완화, 2027년 1월 신청부터",
+   "go": false,
+   "v0": null,
+   "files": [
+    {
+     "label": "초안 리모델링동의율완화2027_글_HTML.txt",
+     "path": "리모델링동의율완화2027_글_HTML.txt",
+     "img": false,
+     "exists": true
+    },
+    {
+     "label": "썸네일",
+     "path": "thumbs/739_remodel_consent.png",
+     "img": true,
+     "exists": true
+    },
+    {
+     "label": "썸네일(네이버)",
+     "path": "thumbs_naver/739_remodel_consent.png",
+     "img": true,
+     "exists": true
+    }
+   ],
+   "light": "todo"
   }
  ],
  "actions": [
@@ -1728,6 +1756,14 @@
    "what": "【급하지 않음】검수용 임시 폴더 2개(각 약 76MB) 남음 — 지우기가 막힘(12-25 02:45~02:57). 검수 끝난 뒤 지우시려면 이부장 창에 「검수 폴더 지워」",
    "due": "2026-12-27",
    "cmd": "git -C C:\\lifeinfo worktree remove --force C:\\lifeinfo\\.claude\\worktrees\\verify-mask5-1225 ; git -C C:\\lifeinfo worktree remove --force C:\\lifeinfo\\.claude\\worktrees\\verify-nwcard-1225",
+   "state": "todo",
+   "kind": "action"
+  },
+  {
+   "id": "mail-chatgpt-plus-payfail-1226",
+   "what": "ChatGPT Plus 구독 결제 실패(12-26 15:37 OpenAI 메일): 은행이 잔액 부족 통보, Plus 는 아직 활성. 어떻게: ChatGPT 설정→구독→결제수단 변경 또는 계좌 입금. 안 하면 Plus 해지·한도 제한. 원문 https://mail.google.com/mail/?authuser=[메일 가림]#all/thread-f:1885619640272964499",
+   "due": "2026-12-28",
+   "cmd": "python -m studio.watch list --id mail-chatgpt-plus-payfail-1226",
    "state": "todo",
    "kind": "action"
   },
