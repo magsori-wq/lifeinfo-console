@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27 05:02:58",
+ "at": "2026-12-27 05:21:48",
  "errors": [],
  "rows": [
   {
@@ -7,51 +7,48 @@
    "approvals": [
     {
      "id": "aroma-am-bo-043-approve-1226",
-     "state": "todo",
+     "state": "done",
      "kind": "approve",
-     "at": "2026-12-26"
+     "at": "2026-12-27"
     }
    ],
    "title": "두번째시그널최종화",
    "last_file_at": "2026-12-26 23:22",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-bo-043-approve-1226",
-   "no_preview": false
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 1e025366b"
   },
   {
    "code": "AM-DG-049",
    "approvals": [
     {
      "id": "aroma-am-dg-049-approve-1226",
-     "state": "todo",
+     "state": "done",
      "kind": "approve",
-     "at": "2026-12-26"
+     "at": "2026-12-27"
     }
    ],
    "title": "노션요금제",
    "last_file_at": "2026-12-26 23:28",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-dg-049-approve-1226",
-   "no_preview": false
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 1e025366b"
   },
   {
    "code": "AM-PE-049",
    "approvals": [
     {
      "id": "aroma-am-pe-049-approve-1226",
-     "state": "todo",
+     "state": "done",
      "kind": "approve",
-     "at": "2026-12-26"
+     "at": "2026-12-27"
     }
    ],
    "title": "빈필신년음악회2027",
    "last_file_at": "2026-12-26 23:31",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-pe-049-approve-1226",
-   "no_preview": false
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 1e025366b"
   },
   {
    "code": "AM-SP-056",
@@ -489,7 +486,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-27 05:02:47",
+   "last_at": "2026-12-27 05:21:29",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -499,7 +496,7 @@
    "name": "AROMA_PUBLISH_STALL",
    "node": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖)",
    "last_at": "",
-   "src": "시각 저장 없음(진행 중 0건)",
+   "src": "시각 저장 없음(진행 중 3건)",
    "today_n": 0,
    "note": "",
    "at_node": "pub"
@@ -528,15 +525,15 @@
    "last_at": "",
    "src": "tick owed(aroma 건)",
    "today_n": null,
-   "note": "aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음",
+   "note": "aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 1분째 (15분 넘으면 경보)",
    "at_node": ""
   },
   {
    "name": "ASIDE_ALERT",
    "node": "이대리 🙋·⏸·👤 → 이부장 즉시",
-   "last_at": "2026-12-26 07:22:51",
+   "last_at": "2026-12-27 05:19:52",
    "src": "now_log(bid=aroma)",
-   "today_n": 0,
+   "today_n": 1,
    "note": "횟수는 전체 세션",
    "at_node": ""
   },
@@ -561,10 +558,10 @@
  ],
  "unit": {
   "who": "이대리",
-  "state": "대기",
+  "state": "⏸ 대기(남의 차례)",
   "jobs": 0,
-  "last_min": 285,
-  "cur": "루틴10 점검 PASS 4/4 (12-26 23:08~23:4",
+  "last_min": 1,
+  "cur": "⏸ 대기 — BO-043·DG-049·PE-049 결재함 승인",
   "lvl": "ok"
  },
  "open_requests": [],
@@ -573,32 +570,33 @@
   "v0": [],
   "boss": [
    {
+    "code": "AM-SP-056",
+    "title": "V리그올스타결과",
+    "min": 347,
+    "lvl": "ok"
+   }
+  ],
+  "deploy": [],
+  "publish": [
+   {
     "code": "AM-BO-043",
     "title": "두번째시그널최종화",
-    "min": 340,
+    "min": 2,
     "lvl": "ok"
    },
    {
     "code": "AM-DG-049",
     "title": "노션요금제",
-    "min": 334,
+    "min": 2,
     "lvl": "ok"
    },
    {
     "code": "AM-PE-049",
     "title": "빈필신년음악회2027",
-    "min": 331,
-    "lvl": "ok"
-   },
-   {
-    "code": "AM-SP-056",
-    "title": "V리그올스타결과",
-    "min": 328,
+    "min": 2,
     "lvl": "ok"
    }
   ],
-  "deploy": [],
-  "publish": [],
   "osmu": []
  },
  "channels": {
@@ -1630,7 +1628,17 @@
      "url": "https://blog.naver.com/aroma-mag/224454765191"
     }
    ],
-   "wait": []
+   "wait": [
+    {
+     "code": "AM-BO-043"
+    },
+    {
+     "code": "AM-DG-049"
+    },
+    {
+     "code": "AM-PE-049"
+    }
+   ]
   }
  },
  "topics": [],
@@ -1644,7 +1652,7 @@
   "today": "2026-12-27",
   "done_today": 0,
   "published_today": 0,
-  "boss_wait": 4,
+  "boss_wait": 1,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1666,10 +1674,10 @@
  "units": [
   {
    "who": "이대리",
-   "state": "대기",
+   "state": "⏸ 대기(남의 차례)",
    "jobs": 0,
-   "last_min": 285,
-   "cur": "루틴10 점검 PASS 4/4 (12-26 23:08~23:4",
+   "last_min": 1,
+   "cur": "⏸ 대기 — BO-043·DG-049·PE-049 결재함 승인",
    "lvl": "ok"
   },
   {
@@ -1681,10 +1689,10 @@
  "drivers": [
   {
    "who": "이대리",
-   "state": "대기",
+   "state": "⏸ 대기(남의 차례)",
    "jobs": 0,
-   "last_min": 285,
-   "cur": "루틴10 점검 PASS 4/4 (12-26 23:08~23:4",
+   "last_min": 1,
+   "cur": "⏸ 대기 — BO-043·DG-049·PE-049 결재함 승인",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
   },
@@ -1704,7 +1712,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 4건"
+   "state": "결재 대기 1건"
   }
  ],
  "suppliers": [
@@ -1737,27 +1745,6 @@
  "approvals": [
   {
    "kind": "aroma",
-   "id": "aroma-am-bo-043-approve-1226",
-   "what": "【권고】AM-BO-043 두번째 시그널 최종화 12월 28일 밤 10시, 1~7화 몰아보면 7시간 20분 승인(12-27 게시분 방송·OTT, ",
-   "by": "이대리",
-   "waited": ""
-  },
-  {
-   "kind": "aroma",
-   "id": "aroma-am-dg-049-approve-1226",
-   "what": "【권고】AM-DG-049 노션 요금제 플러스 월 16,800원, 연간 결제하면 1년에 33,600원 싸요 승인(12-27 게시분 디지털, 검색형",
-   "by": "이대리",
-   "waited": ""
-  },
-  {
-   "kind": "aroma",
-   "id": "aroma-am-pe-049-approve-1226",
-   "what": "【권고】AM-PE-049 빈필 신년음악회 2027 한국시간 1월 1일 저녁 7시 15분, 곡목 18곡 승인(12-27 게시분 공연·연예, 홈판형",
-   "by": "이대리",
-   "waited": ""
-  },
-  {
-   "kind": "aroma",
    "id": "aroma-am-sp-056-approve-1226",
    "what": "【권고】AM-SP-056 프로배구 올스타전 결과, 남자부 팬 표 1위 허수봉은 왜 총점 4위일까 승인(12-27 게시분 스포츠, 홈판형) 【근거",
    "by": "이대리",
@@ -1765,7 +1752,26 @@
   }
  ],
  "edits": [],
- "today_events": [],
+ "today_events": [
+  {
+   "code": "AM-BO-043",
+   "stage": "boss",
+   "at": "",
+   "src": "watch done_at(날짜뿐)"
+  },
+  {
+   "code": "AM-DG-049",
+   "stage": "boss",
+   "at": "",
+   "src": "watch done_at(날짜뿐)"
+  },
+  {
+   "code": "AM-PE-049",
+   "stage": "boss",
+   "at": "",
+   "src": "watch done_at(날짜뿐)"
+  }
+ ],
  "incidents": [],
  "stage_of": {},
  "design_signals": [],
@@ -1799,14 +1805,14 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-27 05:02:47",
+     "chip": "2026-12-27 05:21:29",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
      "head": "AROMA_PUBLISH_STALL",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖) · 출처 시각 저장 없음(진행 중 0건) · 오늘 0회"
+     "sub": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖) · 출처 시각 저장 없음(진행 중 3건) · 오늘 0회"
     },
     {
      "head": "AROMA_PUBLISH_RESOLVED",
@@ -1824,13 +1830,13 @@
      "head": "TOWER_OWED",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음"
+     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 1분째 (15분 넘으면 경보)"
     },
     {
      "head": "ASIDE_ALERT",
      "lvl": "ok",
-     "chip": "2026-12-26 07:22:51",
-     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 0회 · 횟수는 전체 세션"
+     "chip": "2026-12-27 05:19:52",
+     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 1회 · 횟수는 전체 세션"
     },
     {
      "head": "ROUTINE_DONE",
