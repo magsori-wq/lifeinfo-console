@@ -536,8 +536,8 @@ async function send(a,c,why,el,dec){      // dec: 보류 단추만 'reject' — 
         :('✅ '+c+' 이미 처리됨'+(d.at?(' ('+d.at+')'):'')));
       setTimeout(refresh,600);
     }
-    else if(d.ok){ toast('✅ '+c+' 결재 완료 — 목록을 새로 읽습니다');
-      setTimeout(refresh,600); }  // 전체 새로고침 대신 refresh() — 깜빡임 없이 갱신
+    else if(d.ok){ toast('✅ '+c+' 결재 완료 — '+((d.direct&&d.direct[0]&&d.direct[1]==='접수')?'발행 순서 대기':'목록을 새로 읽습니다'));
+      setTimeout(refresh,600); setTimeout(directStatus,900); }  // 전체 새로고침 대신 refresh() — 깜빡임 없이 갱신
     else { toast('🔴 실패: '+String(d.error||'').slice(0,90)); disarm(el, back); }
   }catch(e){
     // 화면을 연 뒤 서버가 꺼졌을 수 있다 — 배너도 함께 '꺼짐'으로 되돌려
@@ -550,6 +550,24 @@ async function send(a,c,why,el,dec){      // dec: 보류 단추만 'reject' — 
     disarm(el, back);
   }
 }
+// 설계도 DT ③-4 — 직접 발행의 「순서 대기·발행 시작·못 나감(이유)·발행됨」. 꺼져 있으면 서버가 빈 값을 줘 아무것도 안 뜬다.
+async function directStatus(){
+  var box=document.getElementById('dtbox'), items={};
+  try{ var r=await fetch(API+'/api/direct_status'); items=(await r.json()).items||{}; }catch(e){}
+  var keys=Object.keys(items);
+  if(!keys.length){ if(box) box.remove(); return; }
+  if(!box){ box=document.createElement('div'); box.id='dtbox';
+    box.style.cssText='margin:8px 0;padding:10px 12px;border:1px solid currentColor;border-radius:8px;font-size:14px;overflow-wrap:anywhere';
+    var at=document.querySelector('.srv');
+    if(at) at.parentNode.insertBefore(box, at.nextSibling); else document.body.insertBefore(box, document.body.firstChild); }
+  box.textContent='';
+  keys.forEach(function(k){
+    var v=items[k], line=document.createElement('div');
+    line.textContent=k+' · '+v.label+((v.note && v.label!=='순서 대기')?(v.label==='발행됨'?' · '+v.note:' ('+v.note+')'):'');
+    box.appendChild(line);
+  });
+}
+setTimeout(directStatus,1500); setInterval(directStatus,15000);
 function toast(m){var c=document.getElementById('cp');c.textContent=m;
   c.classList.add('on');setTimeout(function(){c.classList.remove('on');},2200);}
 function j(f){return fetch(f+'?t='+Date.now()).then(function(r){return r.ok?r.json():null;})
