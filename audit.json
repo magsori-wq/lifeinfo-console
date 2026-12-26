@@ -2,174 +2,6 @@
  "version": 1,
  "items": [
   {
-   "at": "2026-12-04T21:09:37",
-   "actor": "세션(CLI)",
-   "action": "topicprop.drop",
-   "target": "A1-31",
-   "detail": "출처 파일 경로를 facts 에 적지 않아 재등록",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T21:17:50",
-   "actor": "세션(CLI)",
-   "action": "topicprop.drop",
-   "target": "F4-44",
-   "detail": "중분류 정정 — 2027 공휴일은 F4(국내 숙박·레저)가 아니라 D1(생활·행정, D1-08·D1-12 연휴 글과 같은 칸). 같은 내용을 D1-32 로 다시 등록(초안 시작 전)",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T21:21:37",
-   "actor": "세션(CLI)",
-   "action": "topicprop.drop",
-   "target": "G2-08",
-   "detail": "중분류 정정 — G2 는 양산(우리동네)인데 전국 36개 군 제도라 A1-32(지원금·수당)로 다시 등록, 초안 시작 전",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T21:29:04",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "idaeri-wkbl-2130-1204",
-   "detail": "이대리 21:20 보고·결재 카드 aroma-sp032u-1204 로 확인 — 문의 불필요",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T21:29:12",
-   "actor": "V0검사관",
-   "action": "v0check.pass",
-   "target": "F4-44",
-   "detail": "재검토 🟡 pass: 지적 4건 반영 확인, 요일·숫자 재대조 이상 없음. 남은 문장(추석 최대 5일 vs 9일)은 연속 5일·주말 포함 9일로 정정",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T21:32:10",
-   "actor": "v0검사관",
-   "action": "v0check.fail",
-   "target": "F4-44",
-   "detail": "계산표·가상 사례는 성립(날짜·요일·10연휴·72·119 재계산 일치)이나 본문 모순·오류. 통과 조건: ①61행 추석 '앞뒤 하루 연차 최대 5일'→9일(9/11~9/19), 74행 '표의 5일은...' 문장 삭제 ②95행 '토요일 52일은 보도자료에 없는 수치' 삭제(원문에 '52일",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T21:34:55",
-   "actor": "V0검사관",
-   "action": "v0check.fail",
-   "target": "F4-44",
-   "detail": "계산표·가상 사례는 성립(날짜·요일·10연휴·72·119 재계산 일치)이나 본문 모순·오류. 통과 조건: ①61행 추석 '앞뒤 하루 연차 최대 5일'→9일(9/11~9/19), 74행 '표의 5일은...' 문장 삭제 ②95행 '토요일 52일은 보도자료에 없는 수치' 삭제(원문에 '52일",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T21:36:37",
-   "actor": "세션(CLI)",
-   "action": "topicprop.drop",
-   "target": "A3-20",
-   "detail": "이미 발행됨(A3-20 국민연금 보험료율 2027년 10.0%) — 남은 중복 제안 정리",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T21:36:48",
-   "actor": "세션(CLI)",
-   "action": "topicprop.drop",
-   "target": "B3-09",
-   "detail": "이미 발행됨(B3-09 배우자 기본공제 소득요건 300만원) — 남은 중복 제안 정리",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T21:40:04",
-   "actor": "에이전트",
-   "action": "pubqueue.retitle",
-   "target": "F4-44",
-   "detail": "2027년 공휴일 총정리 — 3일 이상 연휴 10번, 연차 며칠이면 9일 쉬나 → 2027년 공휴일, 3일 연휴 10번 — 연차 며칠이면 9일 쉬나",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T21:49:59",
-   "actor": "에이전트",
-   "action": "pubqueue.retitle",
-   "target": "F4-44",
-   "detail": "2027년 공휴일, 3일 연휴 10번 — 연차 며칠이면 9일 쉬나 → 2027년 공휴일, 3일 이상 연휴 10번 — 연차 며칠이면 9일 쉬나",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T21:53:39",
-   "actor": "v0검사에이전트",
-   "action": "v0check.fail",
-   "target": "A1-32",
-   "detail": "반려 1건: 제목은 19개 군이 어디인지를 약속하는데 첫 화면 요약(64행)은 도별 개수뿐이고 군 이름은 요약·목차 뒤 1절 표(76~82행)에야 나온다. 통과 조건: 64행을 「새 선정 19개 군: 전남 담양·고흥·장흥·강진·함평·영광·완도·진도 / 강원 양구·고성 / 충북 영동·괴산",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T21:54:21",
-   "actor": "V0검사관",
-   "action": "v0check.fail",
-   "target": "A1-32",
-   "detail": "반려 1건: 제목은 19개 군이 어디인지를 약속하는데 첫 화면 요약(64행)은 도별 개수뿐이고 군 이름은 요약·목차 뒤 1절 표(76~82행)에야 나온다. 통과 조건: 64행을 「새 선정 19개 군: 전남 담양·고흥·장흥·강진·함평·영광·완도·진도 / 강원 양구·고성 / 충북 영동·괴산",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T21:57:41",
-   "actor": "V0검사관",
-   "action": "v0check.pass",
-   "target": "F4-44",
-   "detail": "재검(016e8ae51·7d0af8863): 반려 ①~⑤ 모두 반영, 추가 연차 5·6일 5개 행 날짜·요일 달력 일치, 계산예시·현충일 함정·판단 비교 성립. 어린이날은 원고에 대체 주장 없음(5/5 수요일), 5/5 공휴일은 보도자료 24일 합계 역산+법령 제2조(D1-08 인용 목",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T21:58:31",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "v0reject-f4-44",
-   "detail": "V0 통과로 해소 — 검사자 V0검사관 · 재검(016e8ae51·7d0af8863): 반려 ①~⑤ 모두 반영, 추가 연차 5·6일 5개 행 날짜·요일 달력 일치, 계산예시·현충일 함정·판단 비교 성립. 어린이날은 원고에 대체 주장 없음(5/5 수요일), 5",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T22:11:45",
-   "actor": "V0검사관",
-   "action": "v0check.pass",
-   "target": "A1-32",
-   "detail": "재검(커밋 fb3d8838f·aefcb32fe diff 한정): 반려 사유 해소 — 64행 요약에 19개 군 이름을 도별로 실었고 출처 파일 명단과 일치. 154행 대상 문장(36개 군·주민등록·30일·대한민국 국민)은 원문과 일치, 142행 신규 전입 기준 미확인(원문에 없음)·91행",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T22:12:20",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "v0reject-a1-32",
-   "detail": "V0 통과로 해소 — 검사자 V0검사관 · 재검(커밋 fb3d8838f·aefcb32fe diff 한정): 반려 사유 해소 — 64행 요약에 19개 군 이름을 도별로 실었고 출처 파일 명단과 일치. 154행 대상 문장(36개 군·주민등록·30일·대한민국 국민",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T23:31:22",
-   "actor": "세션(CLI)",
-   "action": "topicprop.drop",
-   "target": "B3-09",
-   "detail": "이미 같은 코드로 발행됨(DB url 확인, 이부장 12-04 23:33) — 12-01 제안이 대기로 남아 있던 것",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T23:31:28",
-   "actor": "세션(CLI)",
-   "action": "topicprop.drop",
-   "target": "A1-29",
-   "detail": "이미 같은 코드로 발행됨(DB url 확인, 이부장 12-04 23:33) — 12-01 제안이 대기로 남아 있던 것",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-04T23:31:34",
-   "actor": "세션(CLI)",
-   "action": "topicprop.drop",
-   "target": "A3-20",
-   "detail": "이미 같은 코드로 발행됨(DB url 확인, 이부장 12-04 23:33) — 12-01 제안이 대기로 남아 있던 것",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-05T00:12:23",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "publish-c123-0003-1205",
-   "detail": "00:04 트리거 → run 47360762836 성공, 라이브 200·og:title·썸네일 확인. 후속은 pub1204c123 에 덧붙임(인스타·쓰레드는 사진 승인 대기)",
-   "via": "cli"
-  },
-  {
    "at": "2026-12-05T00:38:52",
    "actor": "세션(CLI)",
    "action": "watch.done",
@@ -16164,6 +15996,174 @@
    "action": "watch.done",
    "target": "deploy-thumb-714",
    "detail": "썸네일 thumbs/714_trout_festival.png 공개 주소 200 확인(12-26 19:31 배포 뒤)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:29:52",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-715",
+   "detail": "썸네일 thumbs/715_hpv9_2027.png 공개 주소 200 확인(12-26 19:31 배포 뒤)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:30:23",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-716",
+   "detail": "썸네일 thumbs/716_dog_meat_law.png 공개 주소 200 확인(12-26 19:31 배포 뒤)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:30:35",
+   "actor": "이과장",
+   "action": "pubqueue.retitle",
+   "target": "B4-57",
+   "detail": "업무용승용차 감가상각비 한도 2027, 전기차는 1000만 원 → 업무용승용차 감가상각비 한도 2027, 전기·수소차 1000만",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:30:50",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-717",
+   "detail": "썸네일 thumbs/717_onnuri_2027.png 공개 주소 200 확인(12-26 19:31 배포 뒤)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:31:20",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-719",
+   "detail": "썸네일 thumbs/719_birth_leave_cap.png 공개 주소 200 확인(12-26 19:31 배포 뒤)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:31:52",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-724",
+   "detail": "썸네일 thumbs/724_talkpawon_0103.png 공개 주소 200 확인(12-26 19:31 배포 뒤)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:32:34",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-725",
+   "detail": "썸네일 thumbs/725_knps_race_limit.png 공개 주소 200 확인(12-26 19:31 배포 뒤)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:33:06",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-727",
+   "detail": "썸네일 thumbs/727_disabled_card_reissue.png 공개 주소 200 확인(12-26 19:31 배포 뒤)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:33:34",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-728",
+   "detail": "썸네일 thumbs/728_tax_deadline_ext.png 공개 주소 200 확인(12-26 19:31 배포 뒤)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:34:02",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-729",
+   "detail": "썸네일 thumbs/729_cigarette_warning.png 공개 주소 200 확인(12-26 19:31 배포 뒤)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:34:35",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-731",
+   "detail": "썸네일 thumbs/731_sontaejin_bonvoyage.png 공개 주소 200 확인(12-26 19:31 배포 뒤)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:35:12",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-732",
+   "detail": "썸네일 thumbs/732_tuition_cap_2027.png 공개 주소 200 확인(12-26 19:31 배포 뒤)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:35:39",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-733",
+   "detail": "썸네일 thumbs/733_child_resin.png 공개 주소 200 확인(12-26 19:31 배포 뒤)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:36:08",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-734",
+   "detail": "썸네일 thumbs/734_data_safe.png 공개 주소 200 확인(12-26 19:31 배포 뒤)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:36:45",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-737",
+   "detail": "썸네일 thumbs/737_jeonse_ratio.png 공개 주소 200 확인(12-26 19:31 배포 뒤)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:37:26",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-738",
+   "detail": "썸네일 thumbs/738_sme_youth_tax.png 공개 주소 200 확인(12-26 19:31 배포 뒤)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:38:06",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-739",
+   "detail": "썸네일 thumbs/739_remodel_consent.png 공개 주소 200 확인(12-26 19:31 배포 뒤)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:38:36",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-740",
+   "detail": "썸네일 thumbs/740_company_car_limit.png 공개 주소 200 확인(12-26 19:31 배포 뒤)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:39:32",
+   "actor": "v0",
+   "action": "v0check.pass",
+   "target": "B4-57",
+   "detail": "재검사(5cb054be0 고친 줄): 특례 법인 400만·500만원 예외가 정리·표·본문·5절에 반영, 법령 원문과 일치. 전기·수소차 표기·큐 제목·썸네일 일치, 번호판 대상 한정·사업연도 기준·마무리 문장 수정 확인. V0 = 취득 시점×차종 판단표·가상 계산 사례(표시)·함정 4가",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:40:00",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-711",
+   "detail": "썸네일 공개 주소 200 확인(12-26)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-26T19:43:59",
+   "actor": "v0",
+   "action": "v0check.pass",
+   "target": "B4-57",
+   "detail": "재검사(e4152bfd4): 5cb054be0 대비 초안 변경은 1절 개별소비세법 문단의 '(캠핑용 포함)' 삭제 한 곳뿐이며 법령 문언과 어긋나지 않음. 직전 통과 근거 유지: 취득 시점×차종 판단표·가상 계산 사례(표시)·함정 4가지, 특례 법인 400만·500만원 반영",
    "via": "cli"
   }
  ]
