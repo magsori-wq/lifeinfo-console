@@ -67459,9 +67459,11 @@
    "due": "2026-12-26",
    "cmd": "powershell -c \"@([IO.Directory]::EnumerateDirectories($env:TEMP,'tmp*') | ? { [IO.Directory]::GetCreationTime($_) -gt (Get-Date).AddDays(-1) }).Count\"",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
    "by": "lifeinfo-ee",
-   "sid": "cf890880"
+   "sid": "cf890880",
+   "done_at": "2026-12-26",
+   "result": "12-26 12:3x 실측 — TEMP tmp* 새로 생기는 수 시간당 200여 개(12-25 오전) → 최근 3시간 0. 병합 526d49622·e0f3d47b9·92a81bcf6"
   },
   {
    "id": "deploy-thumb-727",
@@ -69607,6 +69609,40 @@
    "owner": "claude",
    "state": "todo",
    "by": "결재서버",
+   "sid": ""
+  },
+  {
+   "id": "directpub-fix-1226",
+   "added": "2026-12-26",
+   "what": "결재 후 바로 발행: 정비 6가지 수정 확인(스위치는 끈 상태)",
+   "due": "2026-12-27",
+   "cmd": "python -m studio.batchboard order --id maint1226rules",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "f460-naver-fix-verify-1226",
+   "added": "2026-12-26",
+   "what": "F4-60 우포늪 네이버 글 정정 라이브 확인(3문장·사진·링크)",
+   "due": "2026-12-26",
+   "cmd": "python -m studio.batchboard order --id osmu1226",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "pubstall-20261226-1233",
+   "added": "2026-12-26",
+   "what": "🚨 발행 멈춤 2편 — C4-25 아이 충치 레진 건강보험 13세까지 — 생일(승인 12:22) · E1-09 데이터 안심옵션 무료, 내 요금제는? 통신3(승인 12:23) · 언제부터: 12:22 · 까닭: C4-25: 12:31 이과장이 남긴 막힘 기록(원문은 PC 화면) / E1-09: 12:30 이과장이 남긴 막힘 기록(원문은 PC 화면) · 하실 일: 이부장 창에 「C4-25 E1-09 발행 실행해」 한 줄(결재는 이미 끝나 다시 안 하셔도 됩니다) · 풀리면 이 카드는 저절로 닫힙니다",
+   "due": "2026-12-26",
+   "cmd": "python -m studio.now",
+   "owner": "user",
+   "state": "todo",
+   "kind": "action",
+   "by": "발행 멈춤 감시(자동)",
    "sid": ""
   }
  ]
