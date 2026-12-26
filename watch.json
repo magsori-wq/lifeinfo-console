@@ -69282,9 +69282,11 @@
    "due": "2026-12-26",
    "cmd": "powershell -NoProfile -Command \"(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'lifeinfo-memo pull' }).Count\"",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "lifeinfo-ee",
-   "sid": "cf890880"
+   "sid": "cf890880",
+   "done_at": "2026-12-26",
+   "result": "12:21 재측정 — memo 자동당김 겹친 프로세스 0개(잡힌 것은 측정 명령 자신뿐). 06:5x 9개 → 0"
   },
   {
    "id": "e1-09-mvno-qos-check",
@@ -69315,10 +69317,13 @@
    "due": "2026-12-28",
    "cmd": "지금은 결재하셔도 이부장이 발행 명령을 한 번 더 실행합니다. 승인하시면 정비가 6가지를 고치고, 실제 결재에서 기록이 남는 것을 확인한 뒤 켭니다. 첫 한 편은 이부장이 끝까지 지켜봅니다.",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-26",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "deploy-thumb-734",
@@ -69411,9 +69416,12 @@
    "cmd": "python -W ignore -m studio.naverwrite --code F4-60 --title \"우포늪 야영장 1월 시범 무료, 12월 28일부터 예약\" --image thumbs_naver/718n_upo_camp.png --edit --logno 224531105004 --approval approve-naver-f460-fix-1226 --expect \"내지 않으면 정상요금\" --expect \"헤어드라이어\" --expect \"입실이 제한될 수 있습니다\"  # fp=F4-60:679aec2d8192",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-26",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "approve-reform3-keep-1226",
@@ -69423,9 +69431,12 @@
    "cmd": "승인하시면 이부장이 21:09 회차 전에 루틴 지침에 반영합니다. 21:00 까지 승인이 없으면 원래 방식(루틴이 추천 1편 + 담당 칸마다 후보 1편)으로 돌립니다.",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-26",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "reform3-apply-2100-1226",
@@ -69561,6 +69572,17 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "stamp-fail-directpub-1226",
+   "added": "2026-12-26",
+   "what": "결재 도장 실패 directpub-1226(결재함 approve-directpub-1226) — 승인됨 · 지시서 배치 없음: directpub-1226 · 승인은 유효한데 어느 지시서로 보낼지 모른다. 카드에 --batch 를 적고 재도장하거나, 지시서가 필요 없는 결재면 닫는다",
+   "due": "2026-12-26",
+   "cmd": "python -m studio.approve_server restamp directpub-1226",
+   "owner": "claude",
+   "state": "todo",
+   "by": "결재서버",
+   "sid": ""
   }
  ]
 }
