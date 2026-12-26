@@ -69842,15 +69842,17 @@
    "due": "2026-12-26",
    "cmd": "python -m studio.batchboard order --id maint1226rules",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "kind": "action",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-26",
+   "result": "지침 3곳 반영·push, C1-30·C1-33 제외 표시, C1-32·A2-59 보류"
   },
   {
    "id": "xlink-h165",
    "added": "2026-12-26",
-   "what": "🔗 H1-65 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code H1-65",
+   "what": "🔗 H1-65 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code H1-65",
    "due": "2026-12-26",
    "cmd": "python studio/blogger.py crosslink --code H1-65",
    "owner": "claude",
@@ -69916,6 +69918,28 @@
    "state": "wait",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "xnaver-h165",
+   "added": "2026-12-26",
+   "what": "🔗 H1-65 네이버 글에 「다른 채널에서도 보기」(쓰레드·인스타) 넣기 — 결재 카드(naverxlink) 뒤 그 글을 수정(naverwrite --fix 는 새 글이 올라가므로 쓰지 않는다)",
+   "due": "2026-12-26",
+   "cmd": "python -m studio.osmu_manifest table --code H1-65",
+   "owner": "claude",
+   "state": "todo",
+   "by": "threads-link",
+   "sid": "7a0489fd"
+  },
+  {
+   "id": "index-retry-h165-f461-1227",
+   "added": "2026-12-26",
+   "what": "색인요청 미확정 2건 — H1-65 톡파원 25시(15:01 확인 못 함)·F4-61 국립공원 기록대회 제한(13:37 시간 초과). Aside 상태 정상일 때 재시도 후 gsc_log add",
+   "due": "2026-12-27",
+   "cmd": "python -m studio.asideprobe health",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장",
+   "sid": "7a0489fd"
   }
  ]
 }
