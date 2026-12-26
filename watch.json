@@ -70068,9 +70068,11 @@
    "due": "2026-12-27",
    "cmd": "python -m studio.osmu_manifest table --code C1-33",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-26",
+   "result": "검수 통과 18:26 — 인스타·쓰레드 HTTP 200·DB 일치, 교차링크 2건, 검색설명 ok"
   },
   {
    "id": "maint-altcard-gate-2200",
@@ -70207,9 +70209,11 @@
    "due": "2026-12-26",
    "cmd": "cd C:/lifeinfo/.claude/worktrees/maint-clockrule-1226 && python -m unittest discover -s tests",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-26",
+   "result": "068d24dc5 독립 검증 통과(docs/verify_altcard_068d24dc5_1226.md, 시험 19 OK, enginemap 빨강 0). 실패3·오류50 은 앞 검수에서 기준선과 같음"
   },
   {
    "id": "aroma-daily-1226",
@@ -70249,6 +70253,28 @@
    "kind": "action",
    "by": "발행 멈춤 감시(자동)",
    "sid": ""
+  },
+  {
+   "id": "index-c133-1227",
+   "added": "2026-12-26",
+   "what": "C1-33 색인 요청 할당량 초과(12-26) — 재시도",
+   "due": "2026-12-27",
+   "cmd": "python -m studio.asiderun index --url https://lifeinfo8975.blogspot.com/2026/12/blog-post_26.html",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장",
+   "sid": "7a0489fd"
+  },
+  {
+   "id": "maint-altcard-minor-1229",
+   "added": "2026-12-26",
+   "what": "글감 카드 관문 경미 2건: 끝 코드 2가 1로 바뀔 수 있음 · 압축본 번호가 밀릴 수 있음(068d24dc5 검증)",
+   "due": "2026-12-29",
+   "cmd": "python -m unittest tests.test_topiccard",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
