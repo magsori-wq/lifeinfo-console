@@ -68756,9 +68756,9 @@
   {
    "id": "aside-restart-1225",
    "added": "2026-12-25",
-   "what": "🔄 Aside 앱을 완전히 닫았다가 다시 열어 주십시오 — 네이버 게시가 멈춰 있습니다",
-   "due": "2026-12-25",
-   "cmd": "【권고】창을 모두 닫고 작업 표시줄 오른쪽 아이콘에서도 종료한 뒤 다시 열고, 「완료」를 눌러 주십시오 【근거】연결은 되는데 새 탭이 안 열립니다(19:28·19:43·19:53 시험 3회 실패, 마지막은 남은 메모리 5GB) 【위험】Aside 에 열어 둔 탭과 진행 중인 작업이 닫힙니다. 다시 켠 뒤에도 실패하면 PC 재부팅이 다음입니다",
+   "what": "🔄 Aside 앱을 완전히 닫았다가 다시 열어 주십시오 — 새 탭이 다시 안 열립니다(12:54·12:56). 14:07 네이버 게시 전, 13:50 까지",
+   "due": "2026-12-26",
+   "cmd": "【권고】Aside 창을 모두 닫고 트레이 아이콘에서도 종료한 뒤 다시 열고 「완료」. 【근거】12:38 새 탭 3회 실패 → 12:41 정상 → 12:49 게시 성공 → 12:54·12:56 다시 실패(asideprobe health). 【위험】열려 있는 Aside 탭이 닫힙니다(12:56 채팅은 모두 쉬는 중). 다시 열어도 실패하면 PC 재부팅",
    "owner": "user",
    "kind": "action",
    "state": "todo",
@@ -69515,7 +69515,7 @@
   {
    "id": "xlink-f461",
    "added": "2026-12-26",
-   "what": "🔗 F4-61 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code F4-61",
+   "what": "🔗 F4-61 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code F4-61",
    "due": "2026-12-26",
    "cmd": "python studio/blogger.py crosslink --code F4-61",
    "owner": "claude",
@@ -69663,13 +69663,24 @@
   {
    "id": "aside-newtab-h165-1226",
    "added": "2026-12-26",
-   "what": "13:30 Aside 새 탭 재확인 — 다시 실패면 사장님께 Aside 재시작 요청(H1-65 네이버 14:07)",
+   "what": "13:30 Aside 새 탭 재확인 — 12:54·12:56 실패, 사장님께 재시작 카드 올림(H1-65 네이버 14:07)",
    "due": "2026-12-26",
    "cmd": "python -m studio.asideprobe health",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "xnaver-f461",
+   "added": "2026-12-26",
+   "what": "🔗 F4-61 네이버 글에 「다른 채널에서도 보기」(쓰레드·인스타) 넣기 — 결재 카드(naverxlink) 뒤 그 글을 수정(naverwrite --fix 는 새 글이 올라가므로 쓰지 않는다)",
+   "due": "2026-12-26",
+   "cmd": "python -m studio.osmu_manifest table --code F4-61",
+   "owner": "claude",
+   "state": "todo",
+   "by": "threads-link",
+   "sid": "7a0489fd"
   }
  ]
 }
