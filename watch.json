@@ -68760,16 +68760,16 @@
   {
    "id": "aside-restart-1225",
    "added": "2026-12-25",
-   "what": "🔄 Aside 앱을 완전히 닫았다가 다시 열어 주십시오 — 새 탭이 다시 안 열립니다(14:07·14:11). H1-65 네이버 게시가 14:06에 실패해 멈춰 있습니다(14:23 재시도 예정)",
+   "what": "🔄 Aside 앱을 완전히 닫았다가 다시 열어 주십시오 — 새 탭이 다시 안 열립니다(12:54·12:56). 14:07 네이버 게시 전, 13:50 까지",
    "due": "2026-12-26",
-   "cmd": "【권고】 Aside 창을 모두 닫고 트레이 아이콘에서도 종료한 뒤 다시 열고 「완료」. 【근거】 13:31·13:45 정상이던 새 탭이 14:06·14:11 다시 시간초과(게시 안 됨 — RSS 0건). 같은 증상이 오늘 여러 번 되풀이됐습니다. 【위험】 열려 있는 Aside 탭이 닫힙니다. 다시 열어도 실패하면 PC 재부팅",
+   "cmd": "【권고】Aside 창을 모두 닫고 트레이 아이콘에서도 종료한 뒤 다시 열고 「완료」. 【근거】12:38 새 탭 3회 실패 → 12:41 정상 → 12:49 게시 성공 → 12:54·12:56 다시 실패(asideprobe health). 【위험】열려 있는 Aside 탭이 닫힙니다(12:56 채팅은 모두 쉬는 중). 다시 열어도 실패하면 PC 재부팅",
    "owner": "user",
    "kind": "action",
    "state": "done",
    "by": "이부장",
    "sid": "a7dca46f",
    "done_at": "2026-12-26",
-   "result": "요청 철회 — 14:18:20 새 탭 점검 정상(재시작하셨는지는 확인 안 함). 간헐 실패가 다시 나면 새로 알림"
+   "result": "재시작 요청 철회 — 13:31:55 새 탭 점검 정상(사장님이 재시작하셨는지는 확인 안 함). 다시 실패하면 새로 요청"
   },
   {
    "id": "verify-f406d7df1-1225",
@@ -69644,7 +69644,7 @@
   {
    "id": "pubstall-20261226-1233",
    "added": "2026-12-26",
-   "what": "🚨 발행 멈춤 4편 — C4-25 아이 충치 레진 건강보험 13세까지 — 생일(승인 12:22) · E1-09 데이터 안심옵션 무료, 내 요금제는? 통신3(승인 12:23) · B4-58 양도소득세 기본공제 2500만원, 10년 살(승인 12:23) · D5-40 연차 반차 법으로 쓸 수 있게 된다 — 20(승인 14:02) · 언제부터: 12:22 · 까닭: 14:07 이과장이 남긴 막힘 기록(원문은 PC 화면) · 하실 일: 이부장 창에 「C4-25 E1-09 B4-58 D5-40 발행 실행해」 한 줄(결재는 이미 끝나 다시 안 하셔도 됩니다) · 풀리면 이 카드는 저절로 닫힙니다",
+   "what": "🚨 발행 멈춤 3편 — C4-25 아이 충치 레진 건강보험 13세까지 — 생일(승인 12:22) · E1-09 데이터 안심옵션 무료, 내 요금제는? 통신3(승인 12:23) · B4-58 양도소득세 기본공제 2500만원, 10년 살(승인 12:23) · 언제부터: 12:22 · 까닭: 14:07 이과장이 남긴 막힘 기록(원문은 PC 화면) · 하실 일: 이부장 창에 「C4-25 E1-09 B4-58 발행 실행해」 한 줄(결재는 이미 끝나 다시 안 하셔도 됩니다) · 풀리면 이 카드는 저절로 닫힙니다",
    "due": "2026-12-26",
    "cmd": "python -m studio.now",
    "owner": "user",
@@ -69808,151 +69808,6 @@
    "done_at": "2026-12-26",
    "result": "운영콘솔 전자결재함에서 사장님 승인",
    "decision": "approve"
-  },
-  {
-   "id": "verify-B4-57-table-1226",
-   "added": "2026-12-26",
-   "what": "topicprop table 의 B4-57 상태 칸이 「추천함」으로 보임(JSON 은 picked) — 표 상태 칸이 무엇을 읽는지 확인",
-   "due": "2026-12-28",
-   "cmd": "python -m studio.topicprop table",
-   "owner": "claude",
-   "state": "todo",
-   "kind": "action",
-   "by": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "id": "naver-backlog-pick-1226",
-   "added": "2026-12-26",
-   "what": "3. 네이버 밀린 글 선별(16:00) 받기 — 14:17 메시지 읽음 미확인, 15:00 순찰 때 fuel1030 읽힘 확인. H1-65 네이버 게시되면 검수",
-   "due": "2026-12-26",
-   "cmd": "python -m studio.batchboard show",
-   "owner": "claude",
-   "state": "done",
-   "kind": "action",
-   "by": "이부장",
-   "sid": "a7dca46f",
-   "done_at": "2026-12-26",
-   "result": "14:20 선별 받음, 14:30 이부장 확정(올림 12). H1-65 네이버 14:22 게시 — 검수 중"
-  },
-  {
-   "id": "claude-md-naver-rule-1226",
-   "added": "2026-12-26",
-   "what": "정비 가지 보고(15:30) 병합 뒤, 12-26 네이버 결재 3건(naver-pace-ga·na·da-1226) 내용을 CLAUDE.md 「📉 네이버 운영 방침」에 반영(카드 문구 그대로)",
-   "due": "2026-12-26",
-   "cmd": "python -m studio.batchboard order --id maint1226rules",
-   "owner": "claude",
-   "state": "done",
-   "kind": "action",
-   "by": "이부장",
-   "sid": "a7dca46f",
-   "done_at": "2026-12-26",
-   "result": "지침 3곳 반영·push, C1-30·C1-33 제외 표시, C1-32·A2-59 보류"
-  },
-  {
-   "id": "xlink-h165",
-   "added": "2026-12-26",
-   "what": "🔗 H1-65 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code H1-65",
-   "due": "2026-12-26",
-   "cmd": "python studio/blogger.py crosslink --code H1-65",
-   "owner": "claude",
-   "state": "todo",
-   "by": "naver-link",
-   "sid": "7a0489fd"
-  },
-  {
-   "id": "directpub-hold-1226",
-   "added": "2026-12-26",
-   "what": "직접 발행 기능은 보완·재확인 전까지 끈 상태 유지",
-   "due": "2026-12-28",
-   "cmd": "ls data/direct_publish_off",
-   "owner": "claude",
-   "state": "done",
-   "by": "이부장",
-   "sid": "a7dca46f",
-   "done_at": "2026-12-26",
-   "result": "보완 병합·재검수 통과. 스위치는 계속 꺼 둠 — 켜기 전 조건은 별도 항목"
-  },
-  {
-   "id": "h165-insta-check-1226",
-   "added": "2026-12-26",
-   "what": "H1-65 인스타 게시 확정 확인 — 14:40 이과장 재조회, 다음 순찰에 결과 없으면 이과장 깨우기(재게시는 확정 전 금지)",
-   "due": "2026-12-26",
-   "cmd": "python -m studio.batchboard show",
-   "owner": "claude",
-   "state": "done",
-   "by": "이부장",
-   "sid": "a7dca46f",
-   "done_at": "2026-12-26",
-   "result": "DB 에 H1-65 인스타 기록 있음(14:45). 쓰레드 남음"
-  },
-  {
-   "id": "verify-naverskip-1226",
-   "added": "2026-12-26",
-   "what": "네이버 제외 관문 보완 보고 → 재검수 → 병합 (정비 15:45 보고 예정)",
-   "due": "2026-12-26",
-   "cmd": "git log origin/main..origin/maint/1226-naverskip --oneline",
-   "owner": "claude",
-   "state": "todo",
-   "by": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "id": "h165-threads-check-1226",
-   "added": "2026-12-26",
-   "what": "H1-65 쓰레드 게시 여부 확정 — 주소 확인 전 재게시 금지",
-   "due": "2026-12-26",
-   "cmd": "python -m studio.batchboard show",
-   "owner": "claude",
-   "state": "done",
-   "by": "이부장",
-   "sid": "a7dca46f",
-   "done_at": "2026-12-26",
-   "result": "쓰레드 게시·기록 확인(HTTP 200)"
-  },
-  {
-   "id": "directpub-switch-precheck-1228",
-   "added": "2026-12-26",
-   "what": "직접 발행 기능은 꺼 둔 상태 — 켜기 전: 실제 결재 기록 확인 · 결재 서버 안전 보완 · 결재함 화면 확인 · 후속 1건",
-   "due": "2026-12-28",
-   "cmd": "ls data/direct_publish_off",
-   "owner": "claude",
-   "state": "wait",
-   "by": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "id": "xnaver-h165",
-   "added": "2026-12-26",
-   "what": "🔗 H1-65 네이버 글에 「다른 채널에서도 보기」(쓰레드·인스타) 넣기 — 결재 카드(naverxlink) 뒤 그 글을 수정(naverwrite --fix 는 새 글이 올라가므로 쓰지 않는다)",
-   "due": "2026-12-26",
-   "cmd": "python -m studio.osmu_manifest table --code H1-65",
-   "owner": "claude",
-   "state": "todo",
-   "by": "threads-link",
-   "sid": "7a0489fd"
-  },
-  {
-   "id": "index-retry-h165-f461-1227",
-   "added": "2026-12-26",
-   "what": "색인요청 미확정 2건 — H1-65 톡파원 25시(15:01 확인 못 함)·F4-61 국립공원 기록대회 제한(13:37 시간 초과). Aside 상태 정상일 때 재시도 후 gsc_log add",
-   "due": "2026-12-27",
-   "cmd": "python -m studio.asideprobe health",
-   "owner": "claude",
-   "state": "todo",
-   "by": "이과장",
-   "sid": "7a0489fd"
-  },
-  {
-   "id": "naver-hold4-1228",
-   "added": "2026-12-26",
-   "what": "네이버 보류 4편(B2-38·B4-55·C1-32·A2-59) 올림·제외 확정",
-   "due": "2026-12-28",
-   "cmd": "python -m studio.naverkw <낱말> 과 docs/naver_backlog_pick_20261226.md 대조",
-   "owner": "claude",
-   "state": "todo",
-   "by": "이부장",
-   "sid": "a7dca46f"
   }
  ]
 }
