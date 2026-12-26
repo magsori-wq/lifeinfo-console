@@ -66193,11 +66193,11 @@
   {
    "id": "merge-gatelock-hand-1224",
    "added": "2026-12-24",
-   "what": "게시 자물쇠 보완 병합 — 사장님 손으로(이부장은 하지 않음). F3-16 네이버 게시가 이 병합을 기다림(12-25 09:00)",
-   "due": "2026-12-25",
-   "cmd": "PowerShell: git -C C:\\lifeinfo merge --no-ff maint/1224-gatelock -m \"[사장님] 게시 자물쇠 보완 병합\"",
+   "what": "⏸ 아직 실행하지 마십시오 — 게시 자물쇠 보완 병합. 지금 코드와 충돌(12-26 16:18 확인). 정비가 다시 준비하면 새 명령으로 올립니다",
+   "due": "2026-12-28",
+   "cmd": "git -C C:/lifeinfo merge-tree --write-tree HEAD maint/1224-gatelock",
    "owner": "user",
-   "state": "todo",
+   "state": "wait",
    "batch": "maint1223cp1",
    "by": "이부장",
    "sid": "a7dca46f"
@@ -69959,7 +69959,7 @@
   {
    "id": "xlink-c130",
    "added": "2026-12-26",
-   "what": "🔗 C1-30 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C1-30",
+   "what": "🔗 C1-30 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C1-30",
    "due": "2026-12-26",
    "cmd": "python studio/blogger.py crosslink --code C1-30",
    "owner": "claude",
@@ -69994,7 +69994,7 @@
   {
    "id": "verify-naverskip-code2-1226",
    "added": "2026-12-26",
-   "what": "코드 검증 기록 — 정비 1226 커밋 1eb5dcf4b·58aa6f32c(네이버 제외 관문), c21520feb·373b7b880·caeb7a92f·f7727b161(직접 발행 보완): 독립 검증과 병합 뒤 시험 70건 통과",
+   "what": "코드 검증 기록 — 정비 1226 커밋 1eb5dcf4b·58aa6f32c(네이버 제외 관문), c21520feb·373b7b880·caeb7a92f·f7727b161(직접 발행 보완): 독립 검수 확인, 본체 시험 46건·1건 OK",
    "due": "2026-12-26",
    "cmd": "git log --oneline --merges -8 origin/main",
    "owner": "claude",
@@ -70003,6 +70003,41 @@
    "sid": "a7dca46f",
    "done_at": "2026-12-26",
    "result": "확인 — 병합 9147b5f2d·ec27e2b11 에 포함, 검증 기록 있음"
+  },
+  {
+   "id": "b520-bogeumjari-notice-0111",
+   "added": "2026-12-26",
+   "what": "청년미래보금자리론 공고(2027-01) 확인되면 글감 다시 올리기 — 출처 docs/source_B5-20_20261226.md",
+   "due": "2027-01-11",
+   "cmd": "python -m studio.naverkw 청년미래보금자리론",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-asidetab-code-1226",
+   "added": "2026-12-26",
+   "what": "코드 검증 기록 — 정비 1226 커밋 1f285d4d5·d5a1ada43·7603ddad4(Aside 재시도): 병합 전 독립 검수 병합 가능, 병합 601db4710",
+   "due": "2026-12-26",
+   "cmd": "git log --oneline -3 601db4710",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-26",
+   "result": "병합함 — 본체 재시험은 별도 확인"
+  },
+  {
+   "id": "fuel-1226-repl-2200",
+   "added": "2026-12-26",
+   "what": "3. 대체 추천 2건(22:00) 수신·접수 확인 — 16:10 메시지 전달 미확인. B5-19 초안(23:00)도 같이 확인",
+   "due": "2026-12-26",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
