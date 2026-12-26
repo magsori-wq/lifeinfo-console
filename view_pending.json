@@ -1,6 +1,6 @@
 {
- "computed_at": "2026-12-26 12:46:38",
- "source_head": "738ffbf32aa9",
+ "computed_at": "2026-12-26 13:20:05",
+ "source_head": "3d66a6746884",
  "ids": [
   "A2-48",
   "A2-59",
@@ -20,6 +20,7 @@
   "D1-40",
   "D1-41",
   "D3-27",
+  "D5-40",
   "E1-09",
   "E2-23",
   "E3-15",
@@ -1596,6 +1597,33 @@
     }
    ],
    "light": "ready"
+  },
+  {
+   "code": "D5-40",
+   "title": "연차 반차 법으로 쓸 수 있게 된다 — 2027년 6월 10일 시행 예정",
+   "go": false,
+   "v0": null,
+   "files": [
+    {
+     "label": "초안 연차반차2027_글_HTML.txt",
+     "path": "연차반차2027_글_HTML.txt",
+     "img": false,
+     "exists": true
+    },
+    {
+     "label": "썸네일",
+     "path": "thumbs/736_half_leave_law.png",
+     "img": true,
+     "exists": true
+    },
+    {
+     "label": "썸네일(네이버)",
+     "path": "thumbs_naver/736_half_leave_law.png",
+     "img": true,
+     "exists": true
+    }
+   ],
+   "light": "todo"
   }
  ],
  "actions": [
@@ -1640,18 +1668,18 @@
    "kind": "action"
   },
   {
-   "id": "aside-restart-1225",
-   "what": "🔄 Aside 앱을 완전히 닫았다가 다시 열어 주십시오 — 네이버 게시가 멈춰 있습니다",
-   "due": "2026-12-25",
-   "cmd": "【권고】창을 모두 닫고 작업 표시줄 오른쪽 아이콘에서도 종료한 뒤 다시 열고, 「완료」를 눌러 주십시오 【근거】연결은 되는데 새 탭이 안 열립니다(19:28·19:43·19:53 시험 3회 실패, 마지막은 남은 메모리 5GB) 【위험】Aside 에 열어 둔 탭과 진행 중인 작업이 닫힙니다. 다시 켠 뒤에도 실패하면 PC 재부팅이 다음입니다",
-   "state": "todo",
-   "kind": "action"
-  },
-  {
    "id": "merge-gatelock-hand-1224",
    "what": "게시 자물쇠 보완 병합 — 사장님 손으로(이부장은 하지 않음). F3-16 네이버 게시가 이 병합을 기다림(12-25 09:00)",
    "due": "2026-12-25",
    "cmd": "PowerShell: git -C C:\\lifeinfo merge --no-ff maint/1224-gatelock -m \"[사장님] 게시 자물쇠 보완 병합\"",
+   "state": "todo",
+   "kind": "action"
+  },
+  {
+   "id": "aside-restart-1225",
+   "what": "🔄 Aside 앱을 완전히 닫았다가 다시 열어 주십시오 — 새 탭이 다시 안 열립니다(12:54·12:56). 14:07 네이버 게시 전, 13:50 까지",
+   "due": "2026-12-26",
+   "cmd": "【권고】Aside 창을 모두 닫고 트레이 아이콘에서도 종료한 뒤 다시 열고 「완료」. 【근거】12:38 새 탭 3회 실패 → 12:41 정상 → 12:49 게시 성공 → 12:54·12:56 다시 실패(asideprobe health). 【위험】열려 있는 Aside 탭이 닫힙니다(12:56 채팅은 모두 쉬는 중). 다시 열어도 실패하면 PC 재부팅",
    "state": "todo",
    "kind": "action"
   },
