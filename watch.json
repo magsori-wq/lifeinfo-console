@@ -69502,7 +69502,7 @@
   {
    "id": "xlink-f461",
    "added": "2026-12-26",
-   "what": "🔗 F4-61 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code F4-61",
+   "what": "🔗 F4-61 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code F4-61",
    "due": "2026-12-26",
    "cmd": "python studio/blogger.py crosslink --code F4-61",
    "owner": "claude",
@@ -69522,6 +69522,30 @@
    "sid": "a7dca46f",
    "done_at": "2026-12-26",
    "result": "블로그스팟 주소 없음은 네이버 템플릿 v2 규정(링크 전부 뺌) 그대로 — 불합격 아님. 검수 지시의 기준 3번은 이부장 오기"
+  },
+  {
+   "id": "verify-f461-insta-1226",
+   "added": "2026-12-26",
+   "what": "F4-61 인스타 검수: 사진 크기 표기 불일치(7.71MB≠8.1MB), og 메타 미노출",
+   "due": "2026-12-26",
+   "cmd": "curl Wikimedia File:Korea_Bukhansan_Mountain_20140731_19_(14637990857).jpg 에서 file size 확인",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-26",
+   "result": "11:26 검수: 인스타 HTTP 200·DB 기록 일치. 캡션 본문은 로그인 화면이라 못 잼. 쓰레드 사진 후보는 설명란 이용 제한 문구로 교체 요청"
+  },
+  {
+   "id": "verify-photos8-1226",
+   "added": "2026-12-26",
+   "what": "사진 8건 메타 검수: 페이지·바이트·라이선스·저작자 일치, 7건 이용 제한 문구 없음, 1건(Plane cigarettes) 상표 경고 표기",
+   "due": "2026-12-26",
+   "cmd": "Commons API imageinfo size|extmetadata 재조회 (이미지 미다운로드)",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
