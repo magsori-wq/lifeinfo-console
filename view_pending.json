@@ -1,6 +1,6 @@
 {
- "computed_at": "2026-12-26 16:11:10",
- "source_head": "40556a503792",
+ "computed_at": "2026-12-26 16:49:23",
+ "source_head": "bd6c5be429e0",
  "ids": [
   "A2-48",
   "A2-59",
@@ -11,6 +11,8 @@
   "B4-55",
   "B4-56",
   "B4-58",
+  "B4-60",
+  "B5-19",
   "C1-32",
   "C1-33",
   "C4-25",
@@ -32,7 +34,6 @@
   "H1-64",
   "H1-66",
   "aroma-editortab-close-1215",
-  "merge-gatelock-hand-1224",
   "merge-postlock2-1222",
   "naver-comment-paste-1204",
   "sec-github-oauth-ms-1225",
@@ -423,10 +424,16 @@
        "label": "쓰레드 캡션",
        "path": "osmu/쓰레드용_담뱃갑경고그림6기.txt",
        "img": false,
-       "exists": false
+       "exists": true
+      },
+      {
+       "label": "실사진",
+       "path": "insta/thread/thread_C1-33_cigarette_warning.png",
+       "img": true,
+       "exists": true
       }
      ],
-     "light": "todo"
+     "light": "ready"
     },
     "instagram": {
      "url": null,
@@ -435,10 +442,10 @@
        "label": "인스타 캡션",
        "path": "insta/캡션_담뱃갑경고그림6기.txt",
        "img": false,
-       "exists": false
+       "exists": true
       }
      ],
-     "light": "todo"
+     "light": "ready"
     }
    }
   },
@@ -1601,7 +1608,62 @@
    }
   }
  ],
- "publish": [],
+ "publish": [
+  {
+   "code": "B5-19",
+   "title": "전세대출 보증비율 1주택자 70%로, 1월부터 얼마 줄까",
+   "go": false,
+   "v0": null,
+   "files": [
+    {
+     "label": "초안 전세대출보증비율1주택자2027_글_HTML.txt",
+     "path": "전세대출보증비율1주택자2027_글_HTML.txt",
+     "img": false,
+     "exists": true
+    },
+    {
+     "label": "썸네일",
+     "path": "thumbs/737_jeonse_ratio.png",
+     "img": true,
+     "exists": true
+    },
+    {
+     "label": "썸네일(네이버)",
+     "path": "thumbs_naver/737_jeonse_ratio.png",
+     "img": true,
+     "exists": true
+    }
+   ],
+   "light": "todo"
+  },
+  {
+   "code": "B4-60",
+   "title": "중소기업 취업 청년 소득세 감면 90%, 5년 연 200만 원",
+   "go": false,
+   "v0": null,
+   "files": [
+    {
+     "label": "초안 중소기업취업청년소득세감면_글_HTML.txt",
+     "path": "중소기업취업청년소득세감면_글_HTML.txt",
+     "img": false,
+     "exists": true
+    },
+    {
+     "label": "썸네일",
+     "path": "thumbs/738_sme_youth_tax.png",
+     "img": true,
+     "exists": true
+    },
+    {
+     "label": "썸네일(네이버)",
+     "path": "thumbs_naver/738_sme_youth_tax.png",
+     "img": true,
+     "exists": true
+    }
+   ],
+   "light": "todo"
+  }
+ ],
  "actions": [
   {
    "id": "naver-comment-paste-1204",
@@ -1644,14 +1706,6 @@
    "kind": "action"
   },
   {
-   "id": "merge-gatelock-hand-1224",
-   "what": "게시 자물쇠 보완 병합 — 사장님 손으로(이부장은 하지 않음). F3-16 네이버 게시가 이 병합을 기다림(12-25 09:00)",
-   "due": "2026-12-25",
-   "cmd": "PowerShell: git -C C:\\lifeinfo merge --no-ff maint/1224-gatelock -m \"[사장님] 게시 자물쇠 보완 병합\"",
-   "state": "todo",
-   "kind": "action"
-  },
-  {
    "id": "sec-github-oauth-ms-1225",
    "what": "GitHub 보안알림: 12-25 07:20(KST) 서드파티 OAuth 앱 'Microsoft-Corporation'(read:user·user:email) 이 magsori-wq 계정에 승인됨 — 본인이 하신 것(VS Code/Copilot 로그인 등)이면 완료, 아니면 github.com/settings/applications 에서 해당 앱 Revoke",
    "due": "2026-12-26",
@@ -1675,6 +1729,14 @@
    "due": "2026-12-27",
    "cmd": "git -C C:\\lifeinfo worktree remove --force C:\\lifeinfo\\.claude\\worktrees\\verify-mask5-1225 ; git -C C:\\lifeinfo worktree remove --force C:\\lifeinfo\\.claude\\worktrees\\verify-nwcard-1225",
    "state": "todo",
+   "kind": "action"
+  },
+  {
+   "id": "merge-gatelock-hand-1224",
+   "what": "⏸ 아직 실행하지 마십시오 — 게시 자물쇠 보완 병합. 지금 코드와 충돌(12-26 16:18 확인). 정비가 다시 준비하면 새 명령으로 올립니다",
+   "due": "2026-12-28",
+   "cmd": "git -C C:/lifeinfo merge-tree --write-tree HEAD maint/1224-gatelock",
+   "state": "wait",
    "kind": "action"
   },
   {
