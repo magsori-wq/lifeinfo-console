@@ -70412,9 +70412,11 @@
    "due": "2026-12-27",
    "cmd": "python -m studio.pubqueue list",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-27",
+   "result": "B5-44·B5-46 모두 V0 통과, 결재함 카드 확인(12-27 00:13)"
   },
   {
    "id": "deploy-thumb-741",
@@ -70491,6 +70493,73 @@
    "state": "todo",
    "by": "미상",
    "sid": ""
+  },
+  {
+   "id": "verify-B5-46-1227",
+   "added": "2026-12-27",
+   "what": "B5-46 queue thumb 값 742_rent_loan_couple (확장자 .png 없음, 다른 항목은 .png 붙음)",
+   "due": "2026-12-27",
+   "cmd": "python -c \"import json;print([i.get('thumb') for i in json.load(open('webapp/queue.json',encoding='utf-8')) if isinstance(i,dict) and i.get('code')=='B5-46'])\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "code-verify-284055a02",
+   "added": "2026-12-27",
+   "what": "글감 추천만 방식 유지 정비 커밋 284055a02 독립 검증 맡기기 (주간 한도 보고 낮에)",
+   "due": "2026-12-28",
+   "cmd": "git -C C:/lifeinfo show --stat 284055a02",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "lane-idle-fgh-1227",
+   "added": "2026-12-27",
+   "what": "루틴4(FGH) 3일째 제안 0건 — 출입처 보강·원문 직접 조회 여부 점검",
+   "due": "2026-12-27",
+   "cmd": "python -m studio.routinehealth",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-B5-19-1227",
+   "added": "2026-12-27",
+   "what": "followup B5-19 후속 미완: 네이버 준비완료만, 쓰레드·인스타 누락(osmu_manifest table). followup 'done' 은 상시 placeholder(11-14)",
+   "due": "2026-12-27",
+   "cmd": "python -m studio.osmu_manifest table --code B5-19",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "d541-notice-1227",
+   "added": "2026-12-27",
+   "what": "D5-41 군 어학 성적 5년 — 병무청 공고 확인 뒤 글감 카드 여부 결정, C·E 부족분 결과 확인",
+   "due": "2026-12-27",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "fuel1030-ce-retry-1227",
+   "added": "2026-12-27",
+   "what": "12-27 부족분 C(외래 300회 90%)·E(최적요금제 고지) 1차 원문 재시도 — 22:00 마감, 못 찾으면 이번 회차 제외 보고",
+   "due": "2026-12-27",
+   "cmd": "python -m studio.topicprop list",
+   "owner": "claude",
+   "state": "todo",
+   "batch": "fuel1030",
+   "by": "3.분석",
+   "sid": "88de804b"
   }
  ]
 }
