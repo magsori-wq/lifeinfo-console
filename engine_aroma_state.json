@@ -1,21 +1,29 @@
 {
- "at": "2026-12-27 23:35:09",
+ "at": "2026-12-27 23:46:31",
  "errors": [],
  "rows": [
   {
    "code": "AM-BO-044",
-   "approvals": [],
+   "approvals": [
+    {
+     "id": "aroma-am-bo-044-approve-1228",
+     "state": "todo",
+     "kind": "approve",
+     "at": "2026-12-27"
+    }
+   ],
    "title": "대리수능티빙tvN이어보기",
-   "last_file_at": "2026-12-27 23:29",
-   "stage": "draft",
-   "label": "초안",
-   "detail": "1개 파일"
+   "last_file_at": "2026-12-27 23:44",
+   "stage": "boss_wait",
+   "label": "결재 대기",
+   "detail": "aroma-am-bo-044-approve-1228",
+   "no_preview": false
   },
   {
    "code": "AM-DG-050",
    "approvals": [],
    "title": "삼성게이밍허브GTA6",
-   "last_file_at": "2026-12-27 23:22",
+   "last_file_at": "2026-12-27 23:36",
    "stage": "draft",
    "label": "초안",
    "detail": "1개 파일"
@@ -24,7 +32,7 @@
    "code": "AM-PE-050",
    "approvals": [],
    "title": "그래미2027아시안팝",
-   "last_file_at": "2026-12-27 23:25",
+   "last_file_at": "2026-12-27 23:36",
    "stage": "draft",
    "label": "초안",
    "detail": "1개 파일"
@@ -33,7 +41,7 @@
    "code": "AM-SP-057",
    "approvals": [],
    "title": "다카르랠리2027일정",
-   "last_file_at": "2026-12-27 23:28",
+   "last_file_at": "2026-12-27 23:37",
    "stage": "draft",
    "label": "초안",
    "detail": "1개 파일"
@@ -482,7 +490,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-27 23:34:48",
+   "last_at": "2026-12-27 23:46:19",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -529,7 +537,7 @@
    "node": "이대리 🙋·⏸·👤 → 이부장 즉시",
    "last_at": "2026-12-27 17:15:16",
    "src": "now_log(bid=aroma)",
-   "today_n": 29,
+   "today_n": 30,
    "note": "횟수는 전체 세션",
    "at_node": ""
   },
@@ -545,7 +553,7 @@
   {
    "name": "aromapv 자동 동기",
    "node": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사)",
-   "last_at": "2026-12-27 23:29",
+   "last_at": "2026-12-27 23:44",
    "src": "webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다)",
    "today_n": null,
    "note": "복사된 미리보기 265개",
@@ -556,7 +564,7 @@
   "who": "이대리",
   "state": "대기",
   "jobs": 0,
-  "last_min": 45,
+  "last_min": 56,
   "cur": "daily-1227 승인·회수 커밋(ad4116d37) 확인.",
   "lvl": "ok"
  },
@@ -564,15 +572,9 @@
  "nodes": {
   "draft": [
    {
-    "code": "AM-BO-044",
-    "title": "대리수능티빙tvN이어보기",
-    "min": 6,
-    "lvl": "ok"
-   },
-   {
     "code": "AM-DG-050",
     "title": "삼성게이밍허브GTA6",
-    "min": 13,
+    "min": 10,
     "lvl": "ok"
    },
    {
@@ -584,12 +586,19 @@
    {
     "code": "AM-SP-057",
     "title": "다카르랠리2027일정",
-    "min": 7,
+    "min": 9,
     "lvl": "ok"
    }
   ],
   "v0": [],
-  "boss": [],
+  "boss": [
+   {
+    "code": "AM-BO-044",
+    "title": "대리수능티빙tvN이어보기",
+    "min": 2,
+    "lvl": "ok"
+   }
+  ],
   "deploy": [],
   "publish": [],
   "osmu": []
@@ -1663,7 +1672,7 @@
   "today": "2026-12-27",
   "done_today": 4,
   "published_today": 4,
-  "boss_wait": 0,
+  "boss_wait": 1,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1679,7 +1688,7 @@
   "state": "미확인(aroma 발행챗 상태는 이 방이 읽는 길이 없다)"
  },
  "tower": {
-  "age_min": 1,
+  "age_min": 0,
   "lvl": "ok"
  },
  "units": [
@@ -1687,7 +1696,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 45,
+   "last_min": 56,
    "cur": "daily-1227 승인·회수 커밋(ad4116d37) 확인.",
    "lvl": "ok"
   },
@@ -1702,7 +1711,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 45,
+   "last_min": 56,
    "cur": "daily-1227 승인·회수 커밋(ad4116d37) 확인.",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1723,7 +1732,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "대기"
+   "state": "결재 대기 1건"
   }
  ],
  "suppliers": [
@@ -1731,7 +1740,7 @@
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
    "ran": true,
-   "at": "23:29",
+   "at": "23:44",
    "today": 8,
    "lvl": "ok",
    "order": null,
@@ -1762,43 +1771,21 @@
    ]
   }
  ],
- "approvals": [],
+ "approvals": [
+  {
+   "kind": "aroma",
+   "id": "aroma-am-bo-044-approve-1228",
+   "what": "【권고】AM-BO-044 대리수능 몇부작? tvN 6회 다음 7~10화, 티빙에서 2시간 57분 (검색형·08:00 게시) 승인 【근거】티빙 작",
+   "by": "이대리",
+   "waited": ""
+  }
+ ],
  "edits": [],
  "today_events": [
   {
    "code": "AM-DG-050",
    "stage": "proc",
-   "at": "2026-12-27 23:22:19",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-SP-056",
-   "stage": "proc",
-   "at": "2026-12-27 12:24:57",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-PE-049",
-   "stage": "proc",
-   "at": "2026-12-27 05:32:32",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-PE-050",
-   "stage": "proc",
-   "at": "2026-12-27 23:25:33",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-DG-049",
-   "stage": "proc",
-   "at": "2026-12-27 05:32:32",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-BO-044",
-   "stage": "proc",
-   "at": "2026-12-27 23:29:41",
+   "at": "2026-12-27 23:36:17",
    "src": "파일 수정 시각"
   },
   {
@@ -1808,9 +1795,39 @@
    "src": "파일 수정 시각"
   },
   {
+   "code": "AM-PE-049",
+   "stage": "proc",
+   "at": "2026-12-27 05:32:32",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-DG-049",
+   "stage": "proc",
+   "at": "2026-12-27 05:32:32",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-PE-050",
+   "stage": "proc",
+   "at": "2026-12-27 23:35:34",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-SP-056",
+   "stage": "proc",
+   "at": "2026-12-27 12:24:57",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-BO-044",
+   "stage": "proc",
+   "at": "2026-12-27 23:42:06",
+   "src": "파일 수정 시각"
+  },
+  {
    "code": "AM-SP-057",
    "stage": "proc",
-   "at": "2026-12-27 23:28:25",
+   "at": "2026-12-27 23:36:34",
    "src": "파일 수정 시각"
   },
   {
@@ -1919,7 +1936,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-27 23:34:48",
+     "chip": "2026-12-27 23:46:19",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1950,7 +1967,7 @@
      "head": "ASIDE_ALERT",
      "lvl": "ok",
      "chip": "2026-12-27 17:15:16",
-     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 29회 · 횟수는 전체 세션"
+     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 30회 · 횟수는 전체 세션"
     },
     {
      "head": "ROUTINE_DONE",
@@ -1961,7 +1978,7 @@
     {
      "head": "aromapv 자동 동기",
      "lvl": "ok",
-     "chip": "2026-12-27 23:29",
+     "chip": "2026-12-27 23:44",
      "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 265개"
     }
    ]
