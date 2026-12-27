@@ -70487,10 +70487,13 @@
    "cmd": "start \"\" \"C:/naver-blog/aroma-mag/drafts/AM-SP-056_V리그올스타결과.html\"",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "세션:105148b4",
    "sid": "105148b4",
-   "preview": "aromapv_AM-SP-056.html"
+   "preview": "aromapv_AM-SP-056.html",
+   "done_at": "2026-12-27",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "deploy-thumb-742",
@@ -70776,10 +70779,13 @@
    "due": "2026-12-27",
    "cmd": "【권고】완료(승인) — 인스타 카드와 쓰레드에 붙일 사진이 없어 두 글의 확산이 멈춰 있습니다(A4-11 은 12:00 네이버 뒤) 【근거】images.pexels.com 파일 4개, Pexels License(무료·상업 이용 가능). 주소는 https://images.pexels.com/photos/<번호>/pexels-photo-<번호>.jpeg — A4-11: 7926672(2.5MB, 연체 고지서를 든 손)·7926666(3.9MB, 연체 도장 고지서) / D3-30: 41136598(2.3MB, 아파트 동)·41136601(2.3MB, 아파트 단지) 【위험】사진 내용은 이과장이 작은 미리보기로 확인했고 이부장은 열어 보지 않았습니다. 용량·응답은 06:53 주소 확인(내려받지 않음). 본문·카드에 「참고 사진」 표기",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "approve",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-27",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "aroma-threads-bo043-1227",
@@ -70839,9 +70845,12 @@
    "cmd": "승인: approve-naver-a532-title-1227",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-27",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "b461-withholding-confirm-1227",
@@ -70889,9 +70898,36 @@
    "cmd": "python -m studio.watch done --id aroma-selfcheck-30min-1227 --result \"다시 만들지 않음 — 이부장이 승인 알림\"",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-27",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
+  },
+  {
+   "id": "xlink-a411",
+   "added": "2026-12-27",
+   "what": "🔗 A4-11 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code A4-11",
+   "due": "2026-12-27",
+   "cmd": "python studio/blogger.py crosslink --code A4-11",
+   "owner": "claude",
+   "state": "todo",
+   "by": "naver-link",
+   "sid": "7a0489fd"
+  },
+  {
+   "id": "verify-A4-11-1227",
+   "added": "2026-12-27",
+   "what": "A4-11 네이버 제목 불일치: 네이버 'ㆍ빚도 대상 — 내 연체빚은 어느 길' vs 원문(블로그스팟·DB) '참여 확대…내 연체빚은 어느 길'",
+   "due": "2026-12-27",
+   "cmd": "curl -s -A \"Mozilla/5.0\" \"https://blog.naver.com/PostView.naver?blogId=magsori8975&logNo=224532370302\" | grep -o '<title>[^<]*'",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-27",
+   "result": "이부장 판단 12:15: 네이버 제목 변주는 허용 범위(원고 제목 그대로, 블로그 원문에 '지원 대상인데도 업체가 채권을 넘기지 않아' 서술) — 수정 없음. 라이브 첨부 그림은 화면 확인 못 함"
   }
  ]
 }

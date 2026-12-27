@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27 12:06:54",
+ "at": "2026-12-27 12:22:52",
  "errors": [],
  "rows": [
   {
@@ -7,17 +7,16 @@
    "approvals": [
     {
      "id": "aroma-am-sp-056-approve-1226",
-     "state": "todo",
+     "state": "done",
      "kind": "approve",
-     "at": "2026-12-26"
+     "at": "2026-12-27"
     }
    ],
    "title": "V리그올스타결과",
    "last_file_at": "2026-12-26 23:34",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-sp-056-approve-1226",
-   "no_preview": false
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 603270b2d"
   }
  ],
  "old_inflight": [],
@@ -469,7 +468,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-27 12:06:31",
+   "last_at": "2026-12-27 12:22:33",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -479,7 +478,7 @@
    "name": "AROMA_PUBLISH_STALL",
    "node": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖)",
    "last_at": "",
-   "src": "시각 저장 없음(진행 중 0건)",
+   "src": "시각 저장 없음(진행 중 1건)",
    "today_n": 0,
    "note": "",
    "at_node": "pub"
@@ -508,15 +507,15 @@
    "last_at": "",
    "src": "tick owed(aroma 건)",
    "today_n": null,
-   "note": "aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 2회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
+   "note": "aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 1분째 (15분 넘으면 경보) · 오늘 2회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
    "at_node": ""
   },
   {
    "name": "ASIDE_ALERT",
    "node": "이대리 🙋·⏸·👤 → 이부장 즉시",
-   "last_at": "2026-12-27 08:22:08",
+   "last_at": "2026-12-27 12:21:35",
    "src": "now_log(bid=aroma)",
-   "today_n": 10,
+   "today_n": 12,
    "note": "횟수는 전체 세션",
    "at_node": ""
   },
@@ -541,26 +540,26 @@
  ],
  "unit": {
   "who": "이대리",
-  "state": "대기",
+  "state": "⏸ 대기(남의 차례)",
   "jobs": 0,
-  "last_min": 223,
-  "cur": "이부장 ack rc9309e — 두 건 결재함에 있음. 쓰레드",
+  "last_min": 0,
+  "cur": "⏸ SP-056 발행 보류(12:21) — 결재함 승인은 확인",
   "lvl": "ok"
  },
  "open_requests": [],
  "nodes": {
   "draft": [],
   "v0": [],
-  "boss": [
+  "boss": [],
+  "deploy": [],
+  "publish": [
    {
     "code": "AM-SP-056",
     "title": "V리그올스타결과",
-    "min": 752,
+    "min": 2,
     "lvl": "ok"
    }
   ],
-  "deploy": [],
-  "publish": [],
   "osmu": []
  },
  "channels": {
@@ -1607,7 +1606,11 @@
      "url": "https://blog.naver.com/aroma-mag/224454765191"
     }
    ],
-   "wait": []
+   "wait": [
+    {
+     "code": "AM-SP-056"
+    }
+   ]
   }
  },
  "topics": [],
@@ -1621,7 +1624,7 @@
   "today": "2026-12-27",
   "done_today": 3,
   "published_today": 3,
-  "boss_wait": 3,
+  "boss_wait": 1,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1643,10 +1646,10 @@
  "units": [
   {
    "who": "이대리",
-   "state": "대기",
+   "state": "⏸ 대기(남의 차례)",
    "jobs": 0,
-   "last_min": 223,
-   "cur": "이부장 ack rc9309e — 두 건 결재함에 있음. 쓰레드",
+   "last_min": 0,
+   "cur": "⏸ SP-056 발행 보류(12:21) — 결재함 승인은 확인",
    "lvl": "ok"
   },
   {
@@ -1658,10 +1661,10 @@
  "drivers": [
   {
    "who": "이대리",
-   "state": "대기",
+   "state": "⏸ 대기(남의 차례)",
    "jobs": 0,
-   "last_min": 223,
-   "cur": "이부장 ack rc9309e — 두 건 결재함에 있음. 쓰레드",
+   "last_min": 0,
+   "cur": "⏸ SP-056 발행 보류(12:21) — 결재함 승인은 확인",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
   },
@@ -1681,7 +1684,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 3건"
+   "state": "결재 대기 1건"
   }
  ],
  "suppliers": [
@@ -1718,22 +1721,8 @@
  "approvals": [
   {
    "kind": "aroma",
-   "id": "aroma-am-sp-056-approve-1226",
-   "what": "【권고】AM-SP-056 프로배구 올스타전 결과, 남자부 팬 표 1위 허수봉은 왜 총점 4위일까 승인(12-27 게시분 스포츠, 홈판형) 【근거",
-   "by": "이대리",
-   "waited": ""
-  },
-  {
-   "kind": "aroma",
    "id": "aroma-threads-bo043-1227",
    "what": "【권고】AM-BO-043 「두번째 시그널」 최종화 글을 @magsori8975 쓰레드에 공유(12-27 저녁, 늦어도 28일 낮). 원고 전문은",
-   "by": "이대리",
-   "waited": ""
-  },
-  {
-   "kind": "aroma",
-   "id": "aroma-selfcheck-30min-1227",
-   "what": "이대리(aroma) 30분 자가점검 — 다시 만들지 않기 【권고】승인(다시 만들지 않음. aroma 결재가 나면 이부장이 이대리에게 알림) 【근",
    "by": "이대리",
    "waited": ""
   }
@@ -1741,13 +1730,13 @@
  "edits": [],
  "today_events": [
   {
-   "code": "AM-DG-049",
+   "code": "AM-BO-043",
    "stage": "proc",
    "at": "2026-12-27 05:32:32",
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-BO-043",
+   "code": "AM-DG-049",
    "stage": "proc",
    "at": "2026-12-27 05:32:32",
    "src": "파일 수정 시각"
@@ -1775,6 +1764,18 @@
    "stage": "boss",
    "at": "2026-12-27 05:23:54",
    "src": "결재 커밋 시각"
+  },
+  {
+   "code": "AM-SP-056",
+   "stage": "boss",
+   "at": "2026-12-27 12:22:28",
+   "src": "결재 커밋 시각"
+  },
+  {
+   "code": "aroma-selfcheck-30min-1227",
+   "stage": "boss",
+   "at": "",
+   "src": "watch done_at(날짜뿐)"
   },
   {
    "code": "AM-BO-043",
@@ -1828,14 +1829,14 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-27 12:06:31",
+     "chip": "2026-12-27 12:22:33",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
      "head": "AROMA_PUBLISH_STALL",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖) · 출처 시각 저장 없음(진행 중 0건) · 오늘 0회"
+     "sub": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖) · 출처 시각 저장 없음(진행 중 1건) · 오늘 0회"
     },
     {
      "head": "AROMA_PUBLISH_RESOLVED",
@@ -1853,13 +1854,13 @@
      "head": "TOWER_OWED",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 2회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
+     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 1분째 (15분 넘으면 경보) · 오늘 2회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
     },
     {
      "head": "ASIDE_ALERT",
      "lvl": "ok",
-     "chip": "2026-12-27 08:22:08",
-     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 10회 · 횟수는 전체 세션"
+     "chip": "2026-12-27 12:21:35",
+     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 12회 · 횟수는 전체 세션"
     },
     {
      "head": "ROUTINE_DONE",
