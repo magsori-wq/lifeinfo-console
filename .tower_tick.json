@@ -1155,8 +1155,8 @@
  ],
  "aside_since": "2026-12-27 23:55:51",
  "primed": true,
- "n": 223636,
- "last": "2026-12-28 00:26:29",
+ "n": 223656,
+ "last": "2026-12-28 00:33:29",
  "items": [
   "G3-11",
   "E4-09",
@@ -7164,7 +7164,10 @@
    "억제:BOSS_ALARM_RANG": 1,
    "ROUTINE_DONE": 1,
    "NO_EMPTY_TOPIC": 1,
-   "억제:깨움묶음": 3
+   "억제:깨움묶음": 3,
+   "ROUTINE_REPORT": 1,
+   "FUEL_HANDOFF_STALE": 1,
+   "LEDGER_DRIFT": 1
   }
  },
  "owed": {
@@ -7616,29 +7619,7 @@
   }
  },
  "wakeread": {},
- "coalesce": {
-  "@ROUTINE_REPORT": {
-   "first": "2026-12-28 00:15:14",
-   "due": "2026-12-28 00:45:14",
-   "lines": [
-    "ROUTINE_REPORT lifeinfo-daily-publish-1228 [조사장부] 목록 7 · 원문 1 · 후보 4 · 탈락 4 · 검색어 0 · 추천 0 — 관문 미통과. 부족분: 추천 1편 · 후보 C칸(건강·의료) 1편 · D칸(생활·행정) 1편 · E칸(디지털·통신) 1편. 막힌 경로: 식약처·건보공단·질병청 보도 목록 0건(curl), KISA 보호나라 500, "
-   ]
-  },
-  "@FUEL_HANDOFF_STALE": {
-   "first": "2026-12-28 00:19:09",
-   "due": "2026-12-28 00:29:09",
-   "lines": [
-    "FUEL_HANDOFF_STALE 1건 — fuel1030 에 넘긴 지 24시간 넘게 안 닫힌 글감 회차: lifeinfo-daily-publish-1227(blocked 이관 줄, 24시간) · 이부장 몫: 채웠으면 원본 회차를 mark 로 닫고, 못 채웠으면 mark --id routinelog --code <회차> --state skip --expired-to fuel1030 --note 「미충족 종료」, 아직 채울 수 있으면 3. 지시서로"
-   ]
-  },
-  "@LEDGER_DRIFT": {
-   "first": "2026-12-28 00:25:49",
-   "due": "2026-12-28 00:55:49",
-   "lines": [
-    "LEDGER_DRIFT 20 — python -m studio.reconcile 로 후보 확인"
-   ]
-  }
- },
+ "coalesce": {},
  "permcard": {
   "_since": "2026-11-27 14:00:30",
   "pub1227h167|2026-12-27 22:55:13": {
@@ -7652,7 +7633,7 @@
  },
  "cpserve": {},
  "vanish": null,
- "tick_sec": 10.0,
+ "tick_sec": 9.0,
  "comments_hour": "2026-12-27 23",
  "released": [
   "publish-after-midnight-1213|2026-12-13 00:07",
