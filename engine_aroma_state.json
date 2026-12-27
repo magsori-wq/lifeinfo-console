@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28 02:51:11",
+ "at": "2026-12-28 02:52:15",
  "errors": [],
  "rows": [
   {
@@ -13,7 +13,23 @@
     }
    ],
    "title": "대리수능티빙tvN이어보기",
-   "last_file_at": "2026-12-27 23:44",
+   "last_file_at": "2026-12-28 02:52",
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 cb99297c8"
+  },
+  {
+   "code": "AM-PE-050",
+   "approvals": [
+    {
+     "id": "aroma-am-pe-050-approve-1228",
+     "state": "done",
+     "kind": "approve",
+     "at": "2026-12-28"
+    }
+   ],
+   "title": "그래미2027아시안팝",
+   "last_file_at": "2026-12-27 23:36",
    "stage": "approved_unverified",
    "label": "승인 확인 중",
    "detail": "watch done 이나 [사장님]/회수 커밋 못 찾음(미확인)"
@@ -33,23 +49,6 @@
    "stage": "boss_wait",
    "label": "결재 대기",
    "detail": "aroma-am-dg-050-approve-1228",
-   "no_preview": false
-  },
-  {
-   "code": "AM-PE-050",
-   "approvals": [
-    {
-     "id": "aroma-am-pe-050-approve-1228",
-     "state": "todo",
-     "kind": "approve",
-     "at": "2026-12-27"
-    }
-   ],
-   "title": "그래미2027아시안팝",
-   "last_file_at": "2026-12-27 23:36",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-pe-050-approve-1228",
    "no_preview": false
   },
   {
@@ -513,7 +512,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-28 02:50:51",
+   "last_at": "2026-12-28 02:51:51",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -587,7 +586,7 @@
   "who": "이대리",
   "state": "대기",
   "jobs": 0,
-  "last_min": 151,
+  "last_min": 152,
   "cur": "루틴10 점검 PASS 4/4(12-28분 BO-044·PE-",
   "lvl": "ok"
  },
@@ -599,19 +598,13 @@
    {
     "code": "AM-DG-050",
     "title": "삼성게이밍허브GTA6",
-    "min": 195,
-    "lvl": "ok"
-   },
-   {
-    "code": "AM-PE-050",
-    "title": "그래미2027아시안팝",
-    "min": 195,
+    "min": 196,
     "lvl": "ok"
    },
    {
     "code": "AM-SP-057",
     "title": "다카르랠리2027일정",
-    "min": 194,
+    "min": 195,
     "lvl": "ok"
    }
   ],
@@ -619,7 +612,13 @@
   "publish": [
    {
     "code": "AM-BO-044",
-    "title": "대리수능티빙tvN이어보기 · ⚠️ 승인 시각 미상(커밋·처음 본 시각 없음 — 지연 판정 불가)",
+    "title": "대리수능티빙tvN이어보기",
+    "min": 0,
+    "lvl": "ok"
+   },
+   {
+    "code": "AM-PE-050",
+    "title": "그래미2027아시안팝 · ⚠️ 승인 시각 미상(커밋·처음 본 시각 없음 — 지연 판정 불가)",
     "min": null,
     "lvl": "amber"
    }
@@ -1684,6 +1683,9 @@
    "wait": [
     {
      "code": "AM-BO-044"
+    },
+    {
+     "code": "AM-PE-050"
     }
    ]
   }
@@ -1699,7 +1701,7 @@
   "today": "2026-12-28",
   "done_today": 0,
   "published_today": 0,
-  "boss_wait": 3,
+  "boss_wait": 2,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1723,7 +1725,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 151,
+   "last_min": 152,
    "cur": "루틴10 점검 PASS 4/4(12-28분 BO-044·PE-",
    "lvl": "ok"
   },
@@ -1738,7 +1740,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 151,
+   "last_min": 152,
    "cur": "루틴10 점검 PASS 4/4(12-28분 BO-044·PE-",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1759,19 +1761,19 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 3건"
+   "state": "결재 대기 2건"
   }
  ],
  "suppliers": [
   {
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
-   "ran": false,
-   "at": "",
-   "today": 0,
-   "lvl": "idle",
+   "ran": true,
+   "at": "02:52",
+   "today": 1,
+   "lvl": "ok",
    "order": null,
-   "note": "오늘 파일(drafts·previews)이 움직인 글 0편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
+   "note": "오늘 파일(drafts·previews)이 움직인 글 1편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
   },
   {
    "who": "루틴10(aroma 야간 글감)",
@@ -1785,18 +1787,13 @@
  "producers": [
   {
    "who": "이대리",
-   "made": "오늘 새 글 게시 0편 · 파일이 움직인 글 0편",
-   "codes": []
+   "made": "오늘 새 글 게시 0편 · 파일이 움직인 글 1편",
+   "codes": [
+    "AM-BO-044"
+   ]
   }
  ],
  "approvals": [
-  {
-   "kind": "aroma",
-   "id": "aroma-am-pe-050-approve-1228",
-   "what": "【권고】AM-PE-050 그래미 어워드 2027 아시안 팝 후보 중 K팝은 몇 곡? 제니는 다른 부문 2개 (검색형·12:00) 승인 【근거】g",
-   "by": "이대리",
-   "waited": ""
-  },
   {
    "kind": "aroma",
    "id": "aroma-am-sp-057-approve-1228",
@@ -1816,6 +1813,18 @@
  "today_events": [
   {
    "code": "AM-BO-044",
+   "stage": "proc",
+   "at": "2026-12-28 02:52:04",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-BO-044",
+   "stage": "boss",
+   "at": "2026-12-28 02:51:26",
+   "src": "결재 커밋 시각"
+  },
+  {
+   "code": "AM-PE-050",
    "stage": "boss",
    "at": "",
    "src": "watch done_at(날짜뿐)"
@@ -1854,7 +1863,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-28 02:50:51",
+     "chip": "2026-12-28 02:51:51",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
