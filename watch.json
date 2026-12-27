@@ -71954,6 +71954,17 @@
    "state": "todo",
    "by": "미상",
    "sid": ""
+  },
+  {
+   "id": "verify-D5-41-1228",
+   "added": "2026-12-28",
+   "what": "D5-41 수정 검수 ❌: v0check gate 차단(원고 변경 후 재검사 필요), 결재함 rv_D5-41_ea56faed801cab05 옛 문장(따로 내지 않아도) — 배포 필요",
+   "due": "2026-12-28",
+   "cmd": "python -m studio.v0check gate --code D5-41 ; curl -s https://magsori-wq.github.io/lifeinfo-console/rv_D5-41_ea56faed801cab05.html | grep -c 따로 내지",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
