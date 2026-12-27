@@ -71514,13 +71514,62 @@
   {
    "id": "xlink-b237",
    "added": "2026-12-27",
-   "what": "🔗 B2-37 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code B2-37",
+   "what": "🔗 B2-37 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code B2-37",
    "due": "2026-12-27",
    "cmd": "python studio/blogger.py crosslink --code B2-37",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "naver-link",
+   "sid": "7a0489fd",
+   "done_at": "2026-12-27",
+   "result": "B2-37 네이버 224532915371·인스타 Dhc6RX5ETsL·쓰레드 Dhc68fWgaMl 기록, 라이브 교차링크 반영(2026-12-27)"
+  },
+  {
+   "id": "xnaver-b237",
+   "added": "2026-12-27",
+   "what": "🔗 B2-37 네이버 글에 「다른 채널에서도 보기」(쓰레드·인스타) 넣기 — 결재 카드(naverxlink) 뒤 그 글을 수정(naverwrite --fix 는 새 글이 올라가므로 쓰지 않는다)",
+   "due": "2026-12-27",
+   "cmd": "python -m studio.osmu_manifest table --code B2-37",
+   "owner": "claude",
+   "state": "todo",
+   "by": "threads-link",
    "sid": "7a0489fd"
+  },
+  {
+   "id": "f462-photo-card-after-draft-1227",
+   "added": "2026-12-27",
+   "what": "F4-62 초안 확인 뒤 사진 2장 내려받기 결재 카드 올리기(후보 ①③, docs/photo_F4-62_candidates.md)",
+   "due": "2026-12-28",
+   "cmd": "grep -l '코드후보: F4-62' *_글_HTML.txt",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-27",
+   "result": "초안 저장 확인(21:43) 뒤 approve-photos-f462-1227 등록 21:45"
+  },
+  {
+   "id": "f4-62-current-rail-timetable",
+   "added": "2026-12-27",
+   "what": "F4-62 보조 확인: 용산~홍성 현재 시간표와 서해선 현재 횟수 미확인. curl 로 코레일 시간표 페이지 확인 시 빈 화면 또는 첨부만 있어 못 읽음. 상세 docs/source_F4-62_now_20261227.md 4절",
+   "due": "2026-12-28",
+   "cmd": "python tools/aside_read.py https://www.korail.com/ticket/reserve/train-timeTable --wait 6 --max 6000",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장",
+   "sid": "7a0489fd"
+  },
+  {
+   "id": "approve-photos-f462-1227",
+   "added": "2026-12-27",
+   "what": "📷 사진 2장 내려받기 승인 — F4-62(서해선 KTX 2035 연결선) 썸네일·SNS용, Wikimedia Commons, 합계 약 49MB · 권고: 완료(승인)",
+   "due": "2026-12-28",
+   "cmd": "【권고】완료(승인) — 여행(F) 글은 실사진 썸네일이 있어야 발행할 수 있습니다 【근거】① 홍성역 서해선 승강장 (홍성역 승강장 서해선.png · CC BY 4.0 YanggoK · 19.6MB) https://commons.wikimedia.org/wiki/File:%ED%99%8D%EC%84%B1%EC%97%AD_%EC%8A%B9%EA%B0%95%EC%9E%A5_%EC%84%9C%ED%95%B4%EC%84%A0.png ② KTX-청룡 외관 (Korail KTX-Cheongryong, Guro (20241103a) (54220770284).jpg · CC BY-SA 2.0 Takeshi Aida · 29.6MB) https://commons.wikimedia.org/wiki/File:Korail_KTX-Cheongryong,_Guro_(20241103a)_(54220770284).jpg 【위험】설명 문구로만 확인했고 사진은 눈으로 보지 않았습니다(받은 뒤 확인). 출처·라이선스를 표기합니다. 새 빈 폴더에 받습니다",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
