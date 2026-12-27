@@ -70911,13 +70911,15 @@
   {
    "id": "xlink-a411",
    "added": "2026-12-27",
-   "what": "🔗 A4-11 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code A4-11",
+   "what": "🔗 A4-11 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code A4-11",
    "due": "2026-12-27",
    "cmd": "python studio/blogger.py crosslink --code A4-11",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "naver-link",
-   "sid": "7a0489fd"
+   "sid": "7a0489fd",
+   "done_at": "2026-12-27",
+   "result": "crosslink 실행(네이버·쓰레드·인스타), 12-27"
   },
   {
    "id": "verify-A4-11-1227",
@@ -70960,6 +70962,39 @@
    "what": "B5-47 관련글 제목 정정은 커밋 66466da3f 에 이미 반영(에이전트 추가 수정 없음). 링크 검사 B5-47·A5-33 불일치 0. 남은 것: B5-47 V0 재검사 뒤 승인 도장 재확인",
    "due": "2026-12-28",
    "cmd": "python -m studio.pubready --code B5-47",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "xnaver-a411",
+   "added": "2026-12-27",
+   "what": "🔗 A4-11 네이버 글에 「다른 채널에서도 보기」(쓰레드·인스타) 넣기 — 결재 카드(naverxlink) 뒤 그 글을 수정(naverwrite --fix 는 새 글이 올라가므로 쓰지 않는다)",
+   "due": "2026-12-27",
+   "cmd": "python -m studio.osmu_manifest table --code A4-11",
+   "owner": "claude",
+   "state": "todo",
+   "by": "threads-link",
+   "sid": "7a0489fd"
+  },
+  {
+   "id": "naver-skip-pick-1227",
+   "added": "2026-12-27",
+   "what": "네이버 2차 선별(18편) 3. 권고 확인 → 제외 표시(osmuskip) 판정·이과장에 덧붙임 · 보류 4편 판정",
+   "due": "2026-12-27",
+   "cmd": "python -m studio.batchboard unread --id fuel1030",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "aroma-bo043-post-check-1227",
+   "added": "2026-12-27",
+   "what": "19:03 이후 이대리 aroma BO-043 쓰레드 게시 URL 확인(게시 여부 미확인)",
+   "due": "2026-12-27",
+   "cmd": "python -m studio.batchboard unread --id aroma",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
