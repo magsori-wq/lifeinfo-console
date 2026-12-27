@@ -71112,7 +71112,7 @@
    "added": "2026-12-27",
    "what": "📷 사진 4장 내려받기 승인 — B4-60(중소기업 취업 청년 소득세 감면) 2장 · B5-47(청년 전월세대출 만 39세 확대) 2장, Pexels, 합계 약 7.2MB · 권고: 완료(승인)",
    "due": "2026-12-27",
-   "cmd": "【권고】완료(승인) — 두 글은 인스타 카드와 쓰레드에 붙일 사진이 없습니다 【근거】images.pexels.com 파일 4개, Pexels License(무료·상업 이용 가능). 주소는 https://images.pexels.com/photos/<번호>/pexels-photo-<번호>.jpeg — B4-60: 7988117(1.3MB, 사무실에서 일하는 직원)·7111496(1.4MB, 계산기와 동전) / B5-47: 8036579(2.8MB, 열쇠를 든 손)·6180679(1.7MB, 원룸 방) 【위험】사진 내용은 이과장이 화면으로 확인했고 이부장은 열어 보지 않았습니다. 7111496 의 지폐, 6180679 의 창밖 건물은 외국 것입니다. 사진 소개 페이지 4곳은 검수 도구에 막혀(403) 못 열었고 파일 주소 4개는 응답·용량 확인. 게시할 때 「참고 사진」 표기",
+   "cmd": "【권고】완료(승인) — 두 글은 인스타 카드와 쓰레드에 붙일 사진이 없습니다 【근거】images.pexels.com 파일 4개, Pexels License(무료·상업 이용 가능). 주소는 https://images.pexels.com/photos/<번호>/pexels-photo-<번호>.jpeg — B4-60: 7988117(1.3MB, 사무실에서 일하는 직원)·7111496(1.4MB, 계산기와 동전) / B5-47: 8036579(2.8MB, 열쇠를 든 손)·6180679(1.7MB, 원룸 방) 【위험】사진 내용은 이과장이 화면으로 확인했고 이부장은 열어 보지 않았습니다. 7111496 의 지폐, 6180679 의 창밖 건물은 외국 것입니다. 사진 소개 페이지 4곳은 검수 도구에 막혀(403) 못 열었고 파일 주소 4개는 응답·용량 확인. 게시할 때 「참고 사진」 표기 · 7988117(B4-60 인스타용)은 직원 얼굴을 알아볼 수 있게 나옵니다(이과장 17:13 화면 확인)",
    "owner": "user",
    "kind": "approve",
    "state": "todo",
@@ -71181,12 +71181,36 @@
   {
    "id": "xlink-d139",
    "added": "2026-12-27",
-   "what": "🔗 D1-39 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code D1-39",
+   "what": "🔗 D1-39 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code D1-39",
    "due": "2026-12-27",
    "cmd": "python studio/blogger.py crosslink --code D1-39",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "naver-link",
+   "sid": "7a0489fd",
+   "done_at": "2026-12-27",
+   "result": "네이버·인스타·쓰레드 게시·기록 뒤 교차링크 실행 12-27"
+  },
+  {
+   "id": "xnaver-d139",
+   "added": "2026-12-27",
+   "what": "🔗 D1-39 네이버 글에 「다른 채널에서도 보기」(쓰레드·인스타) 넣기 — 결재 카드(naverxlink) 뒤 그 글을 수정(naverwrite --fix 는 새 글이 올라가므로 쓰지 않는다)",
+   "due": "2026-12-27",
+   "cmd": "python -m studio.osmu_manifest table --code D1-39",
+   "owner": "claude",
+   "state": "todo",
+   "by": "threads-link",
+   "sid": "7a0489fd"
+  },
+  {
+   "id": "index-retry-1227",
+   "added": "2026-12-27",
+   "what": "색인 요청 남은 4건 F4-61·B4-57·B5-44·B5-46 (17:36 할당량 초과)",
+   "due": "2026-12-27",
+   "cmd": "19:40 이후 한 건씩: python -m studio.asiderun index --url <글 주소>",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이과장",
    "sid": "7a0489fd"
   }
  ]
