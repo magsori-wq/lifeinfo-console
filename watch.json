@@ -70797,13 +70797,49 @@
   {
    "id": "xlink-a532",
    "added": "2026-12-27",
-   "what": "🔗 A5-32 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code A5-32",
+   "what": "🔗 A5-32 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code A5-32",
    "due": "2026-12-27",
    "cmd": "python studio/blogger.py crosslink --code A5-32",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "naver-link",
+   "sid": "7a0489fd",
+   "done_at": "2026-12-27",
+   "result": "12-27 09시대 라이브 글에서 네이버·인스타·쓰레드 링크 각 1건 확인"
+  },
+  {
+   "id": "xnaver-a532",
+   "added": "2026-12-27",
+   "what": "🔗 A5-32 네이버 글에 「다른 채널에서도 보기」(쓰레드·인스타) 넣기 — 결재 카드(naverxlink) 뒤 그 글을 수정(naverwrite --fix 는 새 글이 올라가므로 쓰지 않는다)",
+   "due": "2026-12-27",
+   "cmd": "python -m studio.osmu_manifest table --code A5-32",
+   "owner": "claude",
+   "state": "todo",
+   "by": "threads-link",
    "sid": "7a0489fd"
+  },
+  {
+   "id": "verify-A5-32-1227",
+   "added": "2026-12-27",
+   "what": "A5-32 네이버 본문에 블로그스팟 주소 없음·제목 불일치 (이과장 4채널 보고)",
+   "due": "2026-12-27",
+   "cmd": "curl PostView blogId=magsori8975 logNo=224532204629 | grep lifeinfo8975.blogspot.com",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "approve-naver-a532-title-1227",
+   "added": "2026-12-27",
+   "what": "【권고】A5-32 「출산휴가 급여 상한」 네이버 제목 정정 — 「출산휴가 급여 상한 2027년 225만 원 예고, 회사별 차이」로 바꾸기. 【근거】지금 제목(「…2027년 225만 원, 누가 내는지 다릅니다」)에는 「예고」가 빠져 확정 금액처럼 읽힙니다. 행정예고 단계이고 본문 첫 문단에는 「확정 고시는 아니에요」가 있습니다. 【위험】공개된 네이버 글의 제목 수정 1회. 본문은 그대로입니다.",
+   "due": "2026-12-27",
+   "cmd": "승인: approve-naver-a532-title-1227",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
