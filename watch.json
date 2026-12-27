@@ -22258,16 +22258,16 @@
    "by": "이부장"
   },
   {
-   "id": "pccheck-report-1108",
+   "id": "local-22dbf135",
    "added": "2026-11-07",
-   "what": "PC 점검 세션 11-08 04:30 보고(메모리·CPU·네트워크 분석, data/pccheck_1107.csv 5분 표본) — 도착하면 사장님께 전달",
+   "what": "PC 점검 보고 — 상세는 로컬",
    "due": "2026-11-08",
-   "cmd": "python -m studio.batchboard order --id pccheck",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
    "owner": "claude",
    "state": "done",
    "by": "이부장",
    "done_at": "2026-11-08",
-   "result": "04:30 보고: 커밋 28.9→36.8GB(23:22 최고 92%)→04:23 34.85GB(88%) · 가용 최저 35MB · 2004/41/6008/Kernel-Power/App1000·1026/Tcpip·DNS 경고 0 · DNS 평균 1.6초 · 8.8.8.8 41ms 안정"
+   "result": "PC 점검 보고 — 상세는 로컬"
   },
   {
    "id": "boss-away-1107-handling",
@@ -22280,23 +22280,23 @@
    "by": "이부장"
   },
   {
-   "id": "pccheck-claude-effect-1108",
+   "id": "local-ceaa18aa",
    "added": "2026-11-07",
-   "what": "PC 점검 세션: 클로드 움직임↔PC 부하 상관분석(data/pccheck_claude_effect.py, 11-08 04:28 실행 예약) 결과를 11-08 사장님 복귀 시 요약 전달 — 18:24~18:37 Desktop memory pressure(warning) 8회 실측이 이미 있음",
+   "what": "PC 점검 보고 — 상세는 로컬",
    "due": "2026-11-08",
-   "cmd": "python -m studio.batchboard order --id pccheck",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
    "owner": "claude",
    "state": "done",
    "by": "이부장",
    "done_at": "2026-11-08",
-   "result": "data/pccheck_claude_effect_1107.md: 세션10·도구767·셸571 · 셸↔CPU r+0.52·GPU공유 +0.75·commit +0.44(약함) · 커밋 급증 7구간 중 3구간은 도구 3~4건(한가) → Claude 도구 호출만으로 설명 안 됨 · 상관≠인과"
+   "result": "PC 점검 보고 — 상세는 로컬"
   },
   {
-   "id": "pccheck-sampler-stopped-1107",
+   "id": "local-16017544",
    "added": "2026-11-07",
-   "what": "PC 점검 5분 샘플러가 19:2x Claude Code 메모리부족 회수로 중지(재기동 안 함·지시 대기) — 사장님 복귀 시 보고: 04:30 분석에 19:2x 이후 표본 공백 가능, 재기동 여부는 사장님 판단(PC 점검 세션은 별도 관리라 이부장이 지시하지 않음)",
+   "what": "PC 점검 보고 — 상세는 로컬",
    "due": "2026-11-08",
-   "cmd": "python -m studio.batchboard show",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
    "owner": "claude",
    "state": "wait",
    "by": "이부장"
@@ -49712,11 +49712,11 @@
    "by": "이부장"
   },
   {
-   "id": "towerack-pccheck-1206",
+   "id": "local-aa0990c7",
    "added": "2026-12-06",
-   "what": "REPORT_UNACKED pccheck 주체 미상 반복 알림 정비 수정 확인",
+   "what": "PC 점검 보고 — 상세는 로컬",
    "due": "2026-12-08",
-   "cmd": "python -m studio.batchboard ack --list",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
    "owner": "claude",
    "state": "todo",
    "by": "이부장"
@@ -50419,11 +50419,11 @@
    "by": "이부장"
   },
   {
-   "id": "pccheck-ab-effect-1208",
+   "id": "local-63d50168",
    "added": "2026-12-07",
-   "what": "A+B 적용 효과 재측정 — 24h 시험 실행 횟수·%TEMP% tmp* 일일 증가·CPU·가용 메모리(적용 전: 415회/일·약 2만개/일·CPU 100%·가용 0MB)",
+   "what": "PC 점검 보고 — 상세는 로컬",
    "due": "2026-12-08",
-   "cmd": "powershell -c \"(Get-ChildItem $env:TEMP -Directory -Filter tmp* | ? CreationTime -gt (Get-Date).AddDays(-1)).Count\"",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
    "owner": "claude",
    "state": "wait",
    "by": "lifeinfo-ee"
@@ -67458,30 +67458,30 @@
    "result": "V0 재검 통과(노랑) · 게이트 rc0 · a9d3813cc"
   },
   {
-   "id": "pccheck-tpm-bitlocker-1225",
+   "id": "local-0ca1c90a",
    "added": "2026-12-25",
-   "what": "TPM 복구불가 오류(05:54~) + BitLocker 켜짐 — 사장님 복구키(ID 6B3FBD9A) 확보 확인 전 재부팅 금지",
+   "what": "PC 점검 보고 — 상세는 로컬",
    "due": "2026-12-25",
-   "cmd": "powershell -c \"Get-Tpm; manage-bde -status C:\"",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
    "owner": "user",
    "state": "done",
    "by": "lifeinfo-ee",
    "sid": "cf890880",
    "done_at": "2026-12-25",
-   "result": "07:31 사장님 확인: MS 계정에 복구키(ID 6B3FBD9A) 있음"
+   "result": "PC 점검 보고 — 상세는 로컬"
   },
   {
-   "id": "pccheck-tmpleak-b-1226",
+   "id": "local-51bb7b00",
    "added": "2026-12-25",
-   "what": "정비 B안(시험 tmp* 누수) 지시·반영 확인 — 하루 새 tmp* 수 재측정(12-25 기준 시간당 약 200)",
+   "what": "PC 점검 보고 — 상세는 로컬",
    "due": "2026-12-26",
-   "cmd": "powershell -c \"@([IO.Directory]::EnumerateDirectories($env:TEMP,'tmp*') | ? { [IO.Directory]::GetCreationTime($_) -gt (Get-Date).AddDays(-1) }).Count\"",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
    "owner": "claude",
    "state": "done",
    "by": "lifeinfo-ee",
    "sid": "cf890880",
    "done_at": "2026-12-26",
-   "result": "12-26 12:3x 실측 — TEMP tmp* 새로 생기는 수 시간당 200여 개(12-25 오전) → 최근 3시간 0. 병합 526d49622·e0f3d47b9·92a81bcf6"
+   "result": "PC 점검 보고 — 상세는 로컬"
   },
   {
    "id": "deploy-thumb-727",
@@ -67532,11 +67532,11 @@
    "sid": "a7dca46f"
   },
   {
-   "id": "pccheck-bitlocker-off-1225",
+   "id": "local-3ad88af9",
    "added": "2026-12-25",
-   "what": "C: BitLocker 복호화 완료 확인(08:08 시작, 99.2%)",
+   "what": "PC 점검 보고 — 상세는 로컬",
    "due": "2026-12-25",
-   "cmd": "manage-bde -status C:",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
    "owner": "claude",
    "state": "wait",
    "by": "lifeinfo-ee",
@@ -67932,11 +67932,11 @@
    "result": "사장님 하실 일 없음 — 이부장이 승인분을 순서대로 발행 중(G1-20 까지 라이브 확인, D1-40 실행 중, B4-56 다음)"
   },
   {
-   "id": "pccheck-pswindow-1225",
+   "id": "local-3341dcb9",
    "added": "2026-12-25",
-   "what": "PowerShell 창 튀어오름 재발 여부 — 예약작업 2개 VBS 숨김 교체(13:10) 뒤 사장님 체감·17:00 mem_optimize 회차 확인",
+   "what": "PC 점검 보고 — 상세는 로컬",
    "due": "2026-12-25",
-   "cmd": "powershell -c \"Get-ScheduledTaskInfo -TaskName mem_optimize_daily | Select LastRunTime,LastTaskResult\"",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
    "owner": "claude",
    "state": "wait",
    "by": "lifeinfo-ee",
@@ -68217,11 +68217,11 @@
    "decision": "approve"
   },
   {
-   "id": "pccheck-tpm-recur-1226",
+   "id": "local-5b5b550e",
    "added": "2026-12-25",
-   "what": "TPM 재발 감시 — 12-25 15:33 재부팅 뒤 정상화. id15(복구불가)·id17 재발 여부",
+   "what": "PC 점검 보고 — 상세는 로컬",
    "due": "2026-12-26",
-   "cmd": "powershell -c \"Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='Microsoft-Windows-TPM-WMI';Id=15,17;StartTime=(Get-Date).AddDays(-1)} -EA 0 | Measure\"",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
    "owner": "claude",
    "state": "wait",
    "by": "lifeinfo-ee",
@@ -69314,17 +69314,17 @@
    "result": "썸네일 thumbs/733_child_resin.png 공개 주소 200 확인(12-26 19:31 배포 뒤)"
   },
   {
-   "id": "pccheck-vbs-wait-1226",
+   "id": "local-afe58427",
    "added": "2026-12-26",
-   "what": "memo 자동당김·메모리정리 VBS 대기형 전환 뒤 겹침 사라졌나",
+   "what": "PC 점검 보고 — 상세는 로컬",
    "due": "2026-12-26",
-   "cmd": "powershell -NoProfile -Command \"(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'lifeinfo-memo pull' }).Count\"",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
    "owner": "claude",
    "state": "done",
    "by": "lifeinfo-ee",
    "sid": "cf890880",
    "done_at": "2026-12-26",
-   "result": "12:21 재측정 — memo 자동당김 겹친 프로세스 0개(잡힌 것은 측정 명령 자신뿐). 06:5x 9개 → 0"
+   "result": "PC 점검 보고 — 상세는 로컬"
   },
   {
    "id": "e1-09-mvno-qos-check",
@@ -69762,11 +69762,11 @@
    "result": "13:2x deploy.bat 실행, 13:28 thumbs/736_half_leave_law.png HTTP 200"
   },
   {
-   "id": "pccheck-scratch-archive-1229",
+   "id": "local-9c5fe372",
    "added": "2026-12-26",
-   "what": "루트 잡동사니 보관 폴더(C:/lifeinfo_root_scratch_20261226, 102개) — 문제 없으면 사장님께 삭제 여쭙기",
+   "what": "PC 점검 보고 — 상세는 로컬",
    "due": "2026-12-29",
-   "cmd": "ls /c/lifeinfo_root_scratch_20261226 | wc -l",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
    "owner": "claude",
    "state": "wait",
    "by": "lifeinfo-ee",
@@ -70000,11 +70000,11 @@
    "sid": "7a0489fd"
   },
   {
-   "id": "pccheck-aside-cdp-fix-1227",
+   "id": "local-3c9d6a6f",
    "added": "2026-12-26",
-   "what": "Aside 새 탭 오류 개선 요청(자동 재시도·실패 순간 기록) 이부장 처리 확인",
+   "what": "PC 점검 보고 — 상세는 로컬",
    "due": "2026-12-27",
-   "cmd": "python -m studio.batchboard show",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
    "owner": "claude",
    "state": "wait",
    "by": "lifeinfo-ee",
@@ -71379,11 +71379,11 @@
    "result": "D5-41 확정(제목 고쳐 02:00 후보 카드) · A2-62 01-05 까지 보류"
   },
   {
-   "id": "pccheck-cpu-after-defender-1228",
+   "id": "local-73c2a10b",
    "added": "2026-12-27",
-   "what": "Defender 제외 뒤 CPU·게시 시간초과 재발 확인",
+   "what": "PC 점검 보고 — 상세는 로컬",
    "due": "2026-12-28",
-   "cmd": "powershell (Get-Counter '\\Processor(_Total)\\% Processor Time' -SampleInterval 3 -MaxSamples 20).CounterSamples.CookedValue; type data\\_igtmp\\nw_trace.jsonl",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
    "owner": "claude",
    "state": "wait",
    "by": "lifeinfo-ee",
@@ -71401,11 +71401,11 @@
    "sid": "a7dca46f"
   },
   {
-   "id": "pccheck-defender-0800-scan-1228",
+   "id": "local-993908b1",
    "added": "2026-12-27",
-   "what": "Defender 08:00 예약 빠른검사 실행 여부 확인(마지막 빠른검사 시각이 12-28 08시대인가)",
+   "what": "PC 점검 보고 — 상세는 로컬",
    "due": "2026-12-28",
-   "cmd": "powershell (Get-MpComputerStatus).QuickScanEndTime",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
    "owner": "claude",
    "state": "wait",
    "by": "lifeinfo-ee",
