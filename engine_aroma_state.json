@@ -1,7 +1,24 @@
 {
- "at": "2026-12-28 23:26:26",
+ "at": "2026-12-28 23:32:43",
  "errors": [],
  "rows": [
+  {
+   "code": "AM-BO-045",
+   "approvals": [
+    {
+     "id": "aroma-am-bo-045-approve-1229",
+     "state": "todo",
+     "kind": "approve",
+     "at": "2026-12-28"
+    }
+   ],
+   "title": "연말결방편성표",
+   "last_file_at": "2026-12-28 23:32",
+   "stage": "boss_wait",
+   "label": "결재 대기",
+   "detail": "aroma-am-bo-045-approve-1229",
+   "no_preview": false
+  },
   {
    "code": "AM-DG-051",
    "approvals": [
@@ -34,6 +51,23 @@
    "stage": "boss_wait",
    "label": "결재 대기",
    "detail": "aroma-am-pe-051-approve-1229",
+   "no_preview": false
+  },
+  {
+   "code": "AM-SP-058",
+   "approvals": [
+    {
+     "id": "aroma-am-sp-058-approve-1229",
+     "state": "todo",
+     "kind": "approve",
+     "at": "2026-12-28"
+    }
+   ],
+   "title": "하코네에키덴2027기록속도",
+   "last_file_at": "2026-12-28 23:29",
+   "stage": "boss_wait",
+   "label": "결재 대기",
+   "detail": "aroma-am-sp-058-approve-1229",
    "no_preview": false
   }
  ],
@@ -480,7 +514,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-28 23:26:26",
+   "last_at": "2026-12-28 23:32:27",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -527,7 +561,7 @@
    "node": "이대리 🙋·⏸·👤 → 이부장 즉시",
    "last_at": "2026-12-28 20:48:46",
    "src": "now_log(bid=aroma)",
-   "today_n": 34,
+   "today_n": 35,
    "note": "횟수는 전체 세션",
    "at_node": ""
   },
@@ -543,10 +577,10 @@
   {
    "name": "aromapv 자동 동기",
    "node": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사)",
-   "last_at": "2026-12-28 23:24",
+   "last_at": "2026-12-28 23:32",
    "src": "webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다)",
    "today_n": null,
-   "note": "복사된 미리보기 269개",
+   "note": "복사된 미리보기 271개",
    "at_node": "boss"
   }
  ],
@@ -554,7 +588,7 @@
   "who": "이대리",
   "state": "대기",
   "jobs": 0,
-  "last_min": 112,
+  "last_min": 119,
   "cur": "[이부장 21:34] SP-057 사진 보강 검수: 파일 기준",
   "lvl": "ok"
  },
@@ -564,15 +598,27 @@
   "v0": [],
   "boss": [
    {
+    "code": "AM-BO-045",
+    "title": "연말결방편성표",
+    "min": 0,
+    "lvl": "ok"
+   },
+   {
     "code": "AM-DG-051",
     "title": "클로드요금제",
-    "min": 8,
+    "min": 14,
     "lvl": "ok"
    },
    {
     "code": "AM-PE-051",
     "title": "2026연간박스오피스천만",
-    "min": 2,
+    "min": 8,
+    "lvl": "ok"
+   },
+   {
+    "code": "AM-SP-058",
+    "title": "하코네에키덴2027기록속도",
+    "min": 3,
     "lvl": "ok"
    }
   ],
@@ -1669,7 +1715,7 @@
   "today": "2026-12-28",
   "done_today": 4,
   "published_today": 4,
-  "boss_wait": 2,
+  "boss_wait": 4,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1693,7 +1739,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 112,
+   "last_min": 119,
    "cur": "[이부장 21:34] SP-057 사진 보강 검수: 파일 기준",
    "lvl": "ok"
   },
@@ -1708,7 +1754,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 112,
+   "last_min": 119,
    "cur": "[이부장 21:34] SP-057 사진 보강 검수: 파일 기준",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1729,7 +1775,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 2건"
+   "state": "결재 대기 4건"
   }
  ],
  "suppliers": [
@@ -1737,11 +1783,11 @@
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
    "ran": true,
-   "at": "23:24",
-   "today": 6,
+   "at": "23:32",
+   "today": 8,
    "lvl": "ok",
    "order": null,
-   "note": "오늘 파일(drafts·previews)이 움직인 글 6편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
+   "note": "오늘 파일(drafts·previews)이 움직인 글 8편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
   },
   {
    "who": "루틴10(aroma 야간 글감)",
@@ -1755,14 +1801,16 @@
  "producers": [
   {
    "who": "이대리",
-   "made": "오늘 새 글 게시 4편 · 파일이 움직인 글 6편",
+   "made": "오늘 새 글 게시 4편 · 파일이 움직인 글 8편",
    "codes": [
     "AM-BO-044",
+    "AM-BO-045",
     "AM-DG-050",
     "AM-DG-051",
     "AM-PE-050",
     "AM-PE-051",
-    "AM-SP-057"
+    "AM-SP-057",
+    "AM-SP-058"
    ]
   }
  ],
@@ -1780,16 +1828,24 @@
    "what": "【권고】AM-PE-051 2026 천만 영화 순위 2편, 둠스데이는 5위 호프와 2만 1천 명 차이 승인(12-29 12:00 게시) 【근거】K",
    "by": "이대리",
    "waited": ""
+  },
+  {
+   "kind": "aroma",
+   "id": "aroma-am-sp-058-approve-1229",
+   "what": "【권고】AM-SP-058 하코네 에키덴 2027, 1월 2일 최고 기록은 1km를 몇 분에 달린 걸까 승인 【근거】공식 하코네 에키덴 사이트 H",
+   "by": "이대리",
+   "waited": ""
+  },
+  {
+   "kind": "aroma",
+   "id": "aroma-am-bo-045-approve-1229",
+   "what": "【권고】AM-BO-045 라디오스타 결방 12월 30일 포함, 지상파 연말 결방 12/29~31 한눈에 승인 【근거】12/29~31 지상파 3사",
+   "by": "이대리",
+   "waited": ""
   }
  ],
  "edits": [],
  "today_events": [
-  {
-   "code": "AM-BO-044",
-   "stage": "proc",
-   "at": "2026-12-28 02:52:04",
-   "src": "파일 수정 시각"
-  },
   {
    "code": "AM-DG-051",
    "stage": "proc",
@@ -1797,7 +1853,7 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-PE-050",
+   "code": "AM-SP-057",
    "stage": "proc",
    "at": "2026-12-28 03:00:39",
    "src": "파일 수정 시각"
@@ -1809,15 +1865,33 @@
    "src": "파일 수정 시각"
   },
   {
+   "code": "AM-BO-045",
+   "stage": "proc",
+   "at": "2026-12-28 23:32:26",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-PE-050",
+   "stage": "proc",
+   "at": "2026-12-28 03:00:39",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-SP-058",
+   "stage": "proc",
+   "at": "2026-12-28 23:29:01",
+   "src": "파일 수정 시각"
+  },
+  {
    "code": "AM-DG-050",
    "stage": "proc",
    "at": "2026-12-28 03:11:32",
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-SP-057",
+   "code": "AM-BO-044",
    "stage": "proc",
-   "at": "2026-12-28 03:00:39",
+   "at": "2026-12-28 02:52:04",
    "src": "파일 수정 시각"
   },
   {
@@ -1914,7 +1988,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-28 23:26:26",
+     "chip": "2026-12-28 23:32:27",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1945,7 +2019,7 @@
      "head": "ASIDE_ALERT",
      "lvl": "ok",
      "chip": "2026-12-28 20:48:46",
-     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 34회 · 횟수는 전체 세션"
+     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 35회 · 횟수는 전체 세션"
     },
     {
      "head": "ROUTINE_DONE",
@@ -1956,8 +2030,8 @@
     {
      "head": "aromapv 자동 동기",
      "lvl": "ok",
-     "chip": "2026-12-28 23:24",
-     "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 269개"
+     "chip": "2026-12-28 23:32",
+     "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 271개"
     }
    ]
   },
