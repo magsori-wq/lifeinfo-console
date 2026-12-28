@@ -72066,6 +72066,17 @@
    "state": "todo",
    "by": "threads-link",
    "sid": "7a0489fd"
+  },
+  {
+   "id": "verify-A1-37-1228",
+   "added": "2026-12-28",
+   "what": "A1-37 제목 보고 불일치: 지방 중소기업 25% 소급 반영 주장, 실제 queue·초안·라이브 rv 모두 '청년미래적금 기존 가입자 25% 소급, 1월 8일까지 신청'",
+   "due": "2026-12-28",
+   "cmd": "python -m studio.v0check gate --code A1-37 ; curl -s -A \"Mozilla/5.0\" https://magsori-wq.github.io/lifeinfo-console/rv_A1-37_89517cc7e7c66b49.html | grep -o '<h1>[^<]*</h1>'",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
