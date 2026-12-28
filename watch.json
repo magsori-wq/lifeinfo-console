@@ -72091,6 +72091,52 @@
    "state": "todo",
    "by": "세션:7cd63a4b",
    "sid": "7cd63a4b"
+  },
+  {
+   "id": "h1-58-moel-65-startdate",
+   "added": "2026-12-28",
+   "what": "H1-58 시행일 미정 문구 → 원문(MOEL news_seq=20433) 2027년 1월부터로 갱신 가능. 예산 문구는 원문 미확인. 판정 파일 docs/source_구직촉진수당65_20261228.md",
+   "due": "2026-12-29",
+   "cmd": "curl -sL -o /dev/null -w %{http_code} https://lifeinfo8975.blogspot.com/2026/12/65.html",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석",
+   "sid": "88de804b"
+  },
+  {
+   "id": "car-tax-2027-yeonnap-recheck-1228",
+   "added": "2026-12-28",
+   "what": "2027 자동차세 연납 공식 공고 미확인(기준 2026-12-28, 보도자료 2026-09-14~12-28 및 위택스 메인 공지 확인 — 연납 전용 위택스 페이지 미확인)",
+   "due": "2027-01-08",
+   "cmd": "python tools/aside_read.py \"https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardList.do?bbsId=BBSMSTR_000000000008\" --wait 6 --max 6000",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석",
+   "sid": "88de804b"
+  },
+  {
+   "id": "seol-ktx-booking-2027",
+   "added": "2026-12-28",
+   "what": "2027 설 KTX·SRT 승차권 예매 공지 재확인(2026-12-28 미확인: 코레일 보도자료·공지 80건, SR 공지사항 목록 30건에 설 예매 없음, 파일 docs/source_설KTX예매_20261228.md). 2026 선례상 공지는 연휴 한 달 이상 전 — 12-29 부터 매일",
+   "due": "2026-12-29",
+   "cmd": "cd C:/lifeinfo && UA='Mozilla/5.0' && echo korail-press:$(curl -sS -m 25 -A \"$UA\" 'https://info.korail.com/info/selectBbsNttList.do?bbsNo=199&key=911' | grep -cE '설 연휴|설 승차권|설날|명절') korail-notice:$(curl -sS -m 25 -A \"$UA\" 'https://info.korail.com/info/selectBbsNttList.do?bbsNo=200&key=910' | grep -cE '설 연휴|설 승차권|설날|명절') srail:$(curl -sS -m 25 -A \"$UA\" 'https://etk.srail.kr/cms/article/list.do?pageId=TK0502000000' | grep -cE '설 연휴|설 승차권|설날|명절')",
+   "owner": "claude",
+   "state": "todo",
+   "expect": "세 항목 모두 0 이면 아직 공지 없음. 1 이상이면 그 목록을 열어 원문 확인 후 source 에이전트로 수치 확정",
+   "by": "3.분석",
+   "sid": "88de804b"
+  },
+  {
+   "id": "car-tax-2027-yeonnap-window-1220",
+   "added": "2026-12-28",
+   "what": "2027 자동차세 연납 공고 확인(연납 기간 1월 16~31일 창 이후 — 2026년 전례는 1/29 보도자료 「2월 4일 마감」, 2027-01-31 일요일)",
+   "due": "2027-01-20",
+   "cmd": "python tools/aside_read.py \"https://www.wetax.go.kr/tcp/wtg/J040401M01.do\" --wait 8 --max 5000",
+   "owner": "claude",
+   "expect": "위택스 공지 또는 행정안전부 보도자료에 2027 자동차세 연납 공고가 있음",
+   "state": "todo",
+   "by": "3.분석",
+   "sid": "88de804b"
   }
  ]
 }
