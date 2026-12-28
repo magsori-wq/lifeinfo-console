@@ -1,6 +1,6 @@
 {
- "computed_at": "2026-12-28 14:17:41",
- "source_head": "81c86f9c7c83",
+ "computed_at": "2026-12-28 14:31:17",
+ "source_head": "dd260fe6ea03",
  "ids": [
   "A1-37",
   "A5-33",
@@ -26,8 +26,6 @@
   "aroma-editortab-close-1215",
   "boss-wt-verify-1225",
   "mail-chatgpt-plus-payfail-1226",
-  "merge-gatelock-hand-1224",
-  "merge-postlock2-1222",
   "naver-comment-paste-1204",
   "sec-github-oauth-ms-1225",
   "sec-google-newlogin-1225",
@@ -67,6 +65,12 @@
        "label": "쓰레드 캡션",
        "path": "osmu/쓰레드용_청년미래적금25소급신청.txt",
        "img": false,
+       "exists": true
+      },
+      {
+       "label": "실사진",
+       "path": "insta/thread/thread_A1-37_youth25.png",
+       "img": true,
        "exists": true
       }
      ],
@@ -117,6 +121,12 @@
        "label": "쓰레드 캡션",
        "path": "osmu/쓰레드용_어학성적5년인정.txt",
        "img": false,
+       "exists": true
+      },
+      {
+       "label": "실사진",
+       "path": "insta/thread/thread_D5-41_language5year.png",
+       "img": true,
        "exists": true
       }
      ],
@@ -1137,8 +1147,8 @@
   {
    "code": "B4-62",
    "title": "카드매출 세액공제 2027년까지 연장, 우리 가게는 얼마",
-   "go": false,
-   "v0": null,
+   "go": true,
+   "v0": "pass",
    "files": [
     {
      "label": "초안 카드매출세액공제연장_글_HTML.txt",
@@ -1159,7 +1169,7 @@
      "exists": true
     }
    ],
-   "light": "todo"
+   "light": "ready"
   }
  ],
  "actions": [
@@ -1185,14 +1195,6 @@
    "due": "2026-12-15",
    "cmd": "Aside 앱 → aroma 프로필 → 저장 안 한 네이버 글 편집 탭 닫기",
    "state": "todo",
-   "kind": "action"
-  },
-  {
-   "id": "merge-postlock2-1222",
-   "what": "⏸ 아직 실행하지 마십시오 — 게시 자물쇠 보완 병합. 지금 코드와 충돌해 다시 준비 중(12-24 12:40). 준비되면 새 명령으로 올립니다",
-   "due": "2026-12-23",
-   "cmd": "git -C C:/lifeinfo merge --no-ff maint/1222-postlock2 -m '[사장님] postlock2 병합'; git -C C:/lifeinfo push",
-   "state": "wait",
    "kind": "action"
   },
   {
@@ -1236,14 +1238,6 @@
    "kind": "action"
   },
   {
-   "id": "merge-gatelock-hand-1224",
-   "what": "⏸ 아직 실행하지 마십시오 — 게시 자물쇠 보완 병합. 지금 코드와 충돌(12-26 16:18 확인). 정비가 다시 준비하면 새 명령으로 올립니다",
-   "due": "2026-12-28",
-   "cmd": "git -C C:/lifeinfo merge-tree --write-tree HEAD maint/1224-gatelock",
-   "state": "wait",
-   "kind": "action"
-  },
-  {
    "id": "toss-relogin-1226",
    "what": "【급하지 않음】 Aside 에서 토스 비즈니스 로그인 — 승인된 상품 5건의 링크 발급이 여기서 막혔습니다 【권고】 PC 앞에 계실 때 로그인 【근거】 이과장이 08:30쯤 쉐어링크 화면이 로그인 화면으로 넘어가는 것을 확인 【위험】 미루면 상품 5건의 링크가 계속 비어 있습니다",
    "due": "2026-12-28",
@@ -1259,6 +1253,22 @@
    "due": "2026-12-29",
    "cmd": "python -m studio.watch list --id sec-pickle-oauth-1224",
    "state": "todo",
+   "kind": "action"
+  },
+  {
+   "id": "merge-gatelock-hand-1224",
+   "what": "⏸ 아직 실행하지 마십시오 — 게시 자물쇠 보완 병합. 지금 코드와 충돌(12-26 16:18 확인). 정비가 다시 준비하면 새 명령으로 올립니다",
+   "due": "2026-12-31",
+   "cmd": "git -C C:/lifeinfo merge-tree --write-tree HEAD maint/1224-gatelock",
+   "state": "wait",
+   "kind": "action"
+  },
+  {
+   "id": "merge-postlock2-1222",
+   "what": "⏸ 아직 실행하지 마십시오 — 게시 자물쇠 보완 병합. 지금 코드와 충돌해 다시 준비 중(12-24 12:40). 준비되면 새 명령으로 올립니다",
+   "due": "2026-12-31",
+   "cmd": "git -C C:/lifeinfo merge --no-ff maint/1222-postlock2 -m '[사장님] postlock2 병합'; git -C C:/lifeinfo push",
+   "state": "wait",
    "kind": "action"
   }
  ]
