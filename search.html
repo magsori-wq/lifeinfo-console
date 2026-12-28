@@ -107,6 +107,7 @@ function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replac
 
 fetch(DB).then(function(r){return r.json();}).then(function(db){
   db.taxonomy.forEach(function(c){CATCOLOR[c.name]=c.color;});
+  db.posts=db.posts.filter(function(p){return !p.unlisted;});
   POSTS=db.posts.map(function(p){
     var hayRaw=p.title+" "+(p.desc||"")+" "+(p.tags||[]).join(" ")+" "+p.catName+" "+p.subName+" "+p.code;
     return {title:p.title,url:p.url,cat:p.catName,sub:p.subName,code:p.code,summary:p.desc||"",thumb:p.thumb||"",
