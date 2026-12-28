@@ -72633,7 +72633,7 @@
   {
    "id": "xlink-b455",
    "added": "2026-12-28",
-   "what": "🔗 B4-55 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code B4-55",
+   "what": "🔗 B4-55 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code B4-55",
    "due": "2026-12-28",
    "cmd": "python studio/blogger.py crosslink --code B4-55",
    "owner": "claude",
@@ -72653,6 +72653,28 @@
    "by": "세션:18af3b54",
    "sid": "18af3b54",
    "preview": "aromapv_daily_1228.html"
+  },
+  {
+   "id": "xnaver-b455",
+   "added": "2026-12-28",
+   "what": "🔗 B4-55 네이버 글에 「다른 채널에서도 보기」(쓰레드·인스타) 넣기 — 결재 카드(naverxlink) 뒤 그 글을 수정(naverwrite --fix 는 새 글이 올라가므로 쓰지 않는다)",
+   "due": "2026-12-28",
+   "cmd": "python -m studio.osmu_manifest table --code B4-55",
+   "owner": "claude",
+   "state": "todo",
+   "by": "threads-link",
+   "sid": "7a0489fd"
+  },
+  {
+   "id": "index-status-commit-1228",
+   "added": "2026-12-28",
+   "what": "4. 색인 점검이 끝나면 index_status.json 커밋(이부장) — 커밋 전에 되돌아가면 사본 확인",
+   "due": "2026-12-28",
+   "cmd": "git log -1 --format=%h_%ad -- webapp/index_status.json",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
