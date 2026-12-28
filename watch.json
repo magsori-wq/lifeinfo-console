@@ -71980,9 +71980,11 @@
    "cmd": "gh run list -R magsori-wq/lifeinfo-console --limit 3",
    "owner": "claude",
    "kind": "action",
-   "state": "todo",
+   "state": "done",
    "by": "세션:f6eecbeb",
-   "sid": "f6eecbeb"
+   "sid": "f6eecbeb",
+   "done_at": "2026-12-28",
+   "result": "복사본 4개 제거(lifeinfo-console 39d1a24, 결재 approve-console-stray-1228) 뒤 콘솔 정합성 검사 run 52217209317 통과"
   },
   {
    "id": "approve-console-stray-1228",
@@ -72222,6 +72224,33 @@
    "state": "todo",
    "by": "결재서버",
    "sid": ""
+  },
+  {
+   "id": "publish-d541-a137-1228",
+   "added": "2026-12-28",
+   "what": "D5-41·A1-37 승인 뒤 미발행(발행 명령 거부, 사장님 직접 실행 대기) — 라이브 확인 후 4채널 지시. A1-37 신청 마감 2027-01-08",
+   "due": "2026-12-28",
+   "cmd": "python -m studio.pubready --code D5-41",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-28",
+   "result": "12:3x~12:4x 발행 완료: D5-41 run 52217878166 · A1-37 run 52218332947 success, 라이브 200·제목·og:image 확인"
+  },
+  {
+   "id": "pubstall-20261228-1224",
+   "added": "2026-12-28",
+   "what": "🚨 발행 멈춤 2편 — D5-41 카투사·어학병 토익 성적 5년 인정, 사전등(승인 12:14) · A1-37 청년미래적금 지방 중소기업 25% 소급, 1(승인 12:14) · 언제부터: 12:14 · 까닭: 12:21 이부장이 남긴 막힘 기록(원문은 PC 화면) · 하실 일: 이부장 창에 「D5-41 A1-37 발행 실행해」 한 줄(결재는 이미 끝나 다시 안 하셔도 됩니다) · 풀리면 이 카드는 저절로 닫힙니다",
+   "due": "2026-12-28",
+   "cmd": "python -m studio.now",
+   "owner": "user",
+   "state": "done",
+   "kind": "action",
+   "by": "발행 멈춤 감시(자동)",
+   "sid": "",
+   "done_at": "2026-12-28",
+   "result": "자동 확인 12-28 12:42 — D5-41 발행됨 · A1-37 발행됨"
   }
  ]
 }
