@@ -72801,9 +72801,81 @@
    "cmd": "【권고】완료 = H1-01 1편만 임시저장 전환(지문 H1-01:6ec65cd19304) 【근거】도구 수정·검수 합격 【위험】블로그 링크 끊김",
    "owner": "user",
    "kind": "approve",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-28",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
+  },
+  {
+   "id": "g421-busan-cashless-attach-1228",
+   "added": "2026-12-28",
+   "what": "G4-21 부산 현금없는 버스: 1차 보도자료 부제목 확보(busan.go.kr/nbtnewsBU/1768473). 본문 상세(제외노선·요금·계좌절차·어르신외국인)는 첨부 PDF/hwpx 에만 있어 미확인",
+   "due": "2026-12-29",
+   "cmd": "python -m studio.watch show g421-busan-cashless-attach-1228",
+   "owner": "claude",
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "fuel1030-withholding-law-1228",
+   "added": "2026-12-28",
+   "what": "인적용역 원천징수 3.3→2.2% 소득세법 공포본(법률 번호·부칙 지급기준) 1차 확인 후 추천 등록 여부 결정",
+   "due": "2026-12-29",
+   "cmd": "python -m studio.dupcheck \"인적용역 원천징수 세율 2.2% 2027년 1월 귀속\"",
+   "owner": "claude",
+   "state": "todo",
+   "batch": "fuel1030",
+   "by": "3.분석",
+   "sid": "88de804b"
+  },
+  {
+   "id": "xlink-d327",
+   "added": "2026-12-28",
+   "what": "🔗 D3-27 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code D3-27",
+   "due": "2026-12-28",
+   "cmd": "python studio/blogger.py crosslink --code D3-27",
+   "owner": "claude",
+   "state": "done",
+   "by": "naver-link",
+   "sid": "7a0489fd",
+   "done_at": "2026-12-28",
+   "result": "교차링크 라이브 확인(12-28)"
+  },
+  {
+   "id": "code-verify-35bccbacf",
+   "added": "2026-12-28",
+   "what": "정비 임시저장 도구 커밋(35bccbacf) 페이블 독립 확인 — 주간 한도 초기화(12-31 01:00) 뒤. 고친 판(561207d44)까지 verify 에이전트 대조는 통과",
+   "due": "2026-12-31",
+   "cmd": "git show --stat 35bccbacf",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "code-verify-a46650297",
+   "added": "2026-12-28",
+   "what": "정비 임시저장 도구 커밋(a46650297) 페이블 독립 확인 — 주간 한도 초기화(12-31 01:00) 뒤. 고친 판(561207d44)까지 verify 에이전트 대조는 통과",
+   "due": "2026-12-31",
+   "cmd": "git show --stat a46650297",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "xnaver-d327",
+   "added": "2026-12-28",
+   "what": "🔗 D3-27 네이버 글에 「다른 채널에서도 보기」(쓰레드·인스타) 넣기 — 결재 카드(naverxlink) 뒤 그 글을 수정(naverwrite --fix 는 새 글이 올라가므로 쓰지 않는다)",
+   "due": "2026-12-28",
+   "cmd": "python -m studio.osmu_manifest table --code D3-27",
+   "owner": "claude",
+   "state": "todo",
+   "by": "threads-link",
+   "sid": "7a0489fd"
   }
  ]
 }
