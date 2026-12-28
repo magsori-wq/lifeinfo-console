@@ -8036,7 +8036,7 @@
    "by": "이부장",
    "done_at": "2026-10-05",
    "result": "10-05 캡처 6장 판독 완료(3.) — naver_analytics.json 반영·커밋 982b78d3. 어제 메인 유입 0 · 10월 1~4일 수입 [금액 가림]원 · 15일 조회 일평균 147",
-   "sid": "6531399a"
+   "sid": "88de804b"
   },
   {
    "id": "d1-11-traffic-announce",
@@ -71992,9 +71992,12 @@
    "cmd": "【권고】승인 — 공개 콘솔(lifeinfo-console)에서 AM-PE-050·AM-SP-057 의 원고 복사본 html 2개와 그림 2개를 뺍니다. 【근거】이 복사본 때문에 콘솔 정합성 검사가 12-27 밤부터 실패 중입니다. 원본은 aroma 폴더에 있고, 미리보기(aromapv_)는 그대로입니다. 【위험】낮음 — 그 4개 주소로는 더 열리지 않습니다. 지난 커밋에서 되살릴 수 있습니다.",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-28",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "approve-aroma-nightly-copy-1228",
@@ -72004,9 +72007,12 @@
    "cmd": "【권고】승인 — 10번 야간 글감 루틴 지시문에 「콘솔 webapp 에는 aromapv_<코드>.html 만 복사, 초안·썸네일은 복사하지 않음」을 이대리가 넣습니다. 【근거】12-27 밤 회차에서 초안·썸네일까지 복사돼 콘솔 검사가 실패했습니다. 【위험】낮음 — 복사 범위를 좁히는 것뿐이고 미리보기는 그대로 올라갑니다. 오늘 밤 회차 전에 정해 주시면 좋습니다.",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-28",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "a1-37-third-round-recheck",
@@ -72137,6 +72143,52 @@
    "state": "todo",
    "by": "3.분석",
    "sid": "88de804b"
+  },
+  {
+   "id": "xlink-d140",
+   "added": "2026-12-28",
+   "what": "🔗 D1-40 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code D1-40",
+   "due": "2026-12-28",
+   "cmd": "python studio/blogger.py crosslink --code D1-40",
+   "owner": "claude",
+   "state": "done",
+   "by": "naver-link",
+   "sid": "7a0489fd",
+   "done_at": "2026-12-28",
+   "result": "12-28 11:5x crosslink 실행(네이버 224533616518·인스타·쓰레드 게시 뒤)"
+  },
+  {
+   "id": "xnaver-d140",
+   "added": "2026-12-28",
+   "what": "🔗 D1-40 네이버 글에 「다른 채널에서도 보기」(쓰레드·인스타) 넣기 — 결재 카드(naverxlink) 뒤 그 글을 수정(naverwrite --fix 는 새 글이 올라가므로 쓰지 않는다)",
+   "due": "2026-12-28",
+   "cmd": "python -m studio.osmu_manifest table --code D1-40",
+   "owner": "claude",
+   "state": "todo",
+   "by": "threads-link",
+   "sid": "7a0489fd"
+  },
+  {
+   "id": "source-sanjae-2027-1228",
+   "added": "2026-12-28",
+   "what": "2027 산재보험료율 고시 미게시(작년 analog 제2025-91호 등록 2025.12.31.) · 2027 구직급여 상한 개정 공포 여부 미확인",
+   "due": "2027-01-04",
+   "cmd": "curl -s -A Mozilla/5.0 https://www.moel.go.kr/info/lawinfo/instruction/list.do?pageIndex=1",
+   "owner": "claude",
+   "state": "todo",
+   "by": "3.분석",
+   "sid": "88de804b"
+  },
+  {
+   "id": "topic-gap-recheck-1229",
+   "added": "2026-12-28",
+   "what": "글감 부족분(재고 2·하한 3) — 12-28 밤 루틴 결과에서 채워졌는지 확인하고, 비면 3.에 부족분 지시",
+   "due": "2026-12-29",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
