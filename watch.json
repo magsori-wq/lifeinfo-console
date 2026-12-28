@@ -72921,9 +72921,11 @@
    "due": "2026-12-29",
    "cmd": "python -m studio.affiliate",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-28",
+   "result": "12-28 G1-42 발행 완료(제휴 없음). 브랜드커넥트 재검색은 Aside 시간초과로 판정 불가"
   },
   {
    "id": "naver-bodyimg-1228",
@@ -72975,6 +72977,31 @@
    "what": "네이버 본문 이미지 건(허위 적용 보고·1장 한도): 정비 병합·게시 글 보강 완료 뒤 사장님께 원인 보고(사장님 12-28 지시)",
    "due": "2026-12-29",
    "cmd": "python -m studio.batchboard order --id maint1226rules",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "pubstall-20261228-2252",
+   "added": "2026-12-28",
+   "what": "🚨 발행 멈춤 1편 — G1-42 부산 현금 없는 버스 1월 1일, 교통카드 (승인 22:41) · 언제부터: 22:41 · 까닭: 22:56 이과장이 남긴 막힘 기록(원문은 PC 화면) · 하실 일: 이부장 창에 「G1-42 발행 실행해」 한 줄(결재는 이미 끝나 다시 안 하셔도 됩니다) · 풀리면 이 카드는 저절로 닫힙니다",
+   "due": "2026-12-28",
+   "cmd": "python -m studio.now",
+   "owner": "user",
+   "state": "done",
+   "kind": "action",
+   "by": "발행 멈춤 감시(자동)",
+   "sid": "",
+   "done_at": "2026-12-28",
+   "result": "자동 확인 12-28 23:01 — G1-42 발행됨"
+  },
+  {
+   "id": "verify-bodyimgs-1228",
+   "added": "2026-12-28",
+   "what": "maint/1228-bodyimgs: 네이버 본문 사진 2장 한도(BODY_IMGS_MAX=2, 3장 불가·2장 미만 거부 관문 없음) — 사장님 2~3장 기준과 불일치",
+   "due": "2026-12-28",
+   "cmd": "git -C /c/lifeinfo show maint/1228-bodyimgs:studio/naverwrite.py | grep -n BODY_IMGS_MAX",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
