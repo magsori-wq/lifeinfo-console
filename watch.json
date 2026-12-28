@@ -72230,9 +72230,11 @@
    "due": "2026-12-28",
    "cmd": "python -m studio.approve_server restamp aroma-nightly-copy-1228",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "결재서버",
-   "sid": ""
+   "sid": "",
+   "done_at": "2026-12-29",
+   "result": "지시서 불필요 결재 — 문구가 루틴 aroma-nightly-topics SKILL.md 58행에 반영됨(12-29 00:27 확인)"
   },
   {
    "id": "stamp-fail-console-stray-1228",
@@ -73236,6 +73238,28 @@
    "state": "todo",
    "by": "미상",
    "sid": ""
+  },
+  {
+   "id": "fix-c136-v0-1229",
+   "added": "2026-12-29",
+   "what": "C1-36 원고 문구 4곳 정정(확대 뒤 점수 안내 2곳·검진 명칭 2곳), 출처 파일에 공단 사업소개 발췌 추가. validate_db FAIL 0. 남은 것: V0 재검수",
+   "due": "2026-12-30",
+   "cmd": "python -m studio.v0check gate --code C1-36",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "fable-check-deploygate-1231",
+   "added": "2026-12-29",
+   "what": "페이블 독립 검증(한도 초기화 뒤): 코드 검증 안 됨 266d6b412(배포 시험 관문·새 글 본문 사진 옵션 안내)",
+   "due": "2026-12-31",
+   "cmd": "git show --stat 266d6b412",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
