@@ -73995,9 +73995,11 @@
    "due": "2026-12-29",
    "cmd": "python -P -m studio.batchboard order --id pub1229b239",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-29",
+   "result": "통과 — 01e473388 은 순수 병합(main 대비 6파일, 보호 파일 없음), 전체 시험 Ran 3299 OK. B2-39 4채널 확인. 검수는 verify 에이전트(페이블 아님)"
   },
   {
    "id": "test-run-1229-comb",
@@ -74030,9 +74032,11 @@
    "due": "2026-12-29",
    "cmd": "python -m studio.batchboard order --id maint1229load",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-29",
+   "result": "16:16 PC 점검 측정: CPU 평균 32%(전 거의 100%), 95%이상 0/24회, 파이썬 13개(전 45), _wake 0"
   },
   {
    "id": "cloud-test-trial-after-reset",
@@ -74103,6 +74107,41 @@
    "state": "wait",
    "by": "lifeinfo-ee",
    "sid": "cf890880"
+  },
+  {
+   "id": "after-reboot-1230-tower",
+   "added": "2026-12-29",
+   "what": "12-30 12:00 재부팅 뒤 이부장: 순찰·18시 종합보고·12-31 01:07 클라우드 시험 예약을 다시 걸고, 승인 감시·결재 서버 켜짐 확인",
+   "due": "2026-12-30",
+   "cmd": "python -m studio.readycheck",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-29",
+   "result": "재부팅이 12-30 04:05 로 바뀜 — after-reboot-0405-tower 로 옮김"
+  },
+  {
+   "id": "after-reboot-0405-tower",
+   "added": "2026-12-29",
+   "what": "12-30 04:05 재부팅 뒤 이부장: 순찰·18시 종합보고·12-31 01:07 클라우드 시험 예약 다시 걸고, 승인 감시·결재 서버·8000 켜짐 확인, 아침 루틴·예약작업 누락 확인",
+   "due": "2026-12-30",
+   "cmd": "python -m studio.readycheck",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "gsc-rerequest-gate-after-reset",
+   "added": "2026-12-29",
+   "what": "색인 재요청을 코드가 막게 정비 지시(주소로 대조 — 12-29 B4-62·G1-19 재요청 발생). 주간 한도 초기화 뒤",
+   "due": "2026-12-31",
+   "cmd": "python -m studio.batchboard order --id maint1226rules",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
