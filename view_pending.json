@@ -1,6 +1,6 @@
 {
- "computed_at": "2026-12-29 12:57:39",
- "source_head": "664a7baede69",
+ "computed_at": "2026-12-29 13:38:27",
+ "source_head": "41513aee2cfc",
  "ids": [
   "A5-33",
   "B4-56",
@@ -17,7 +17,8 @@
   "G1-19",
   "G1-42",
   "G1-43",
-  "H1-64"
+  "H1-64",
+  "test-run-blocked-1229b"
  ],
  "posts": [
   {
@@ -27,7 +28,7 @@
    "eng": "gangseo_pool",
    "ch": {
     "naver": {
-     "url": null,
+     "url": "https://blog.naver.com/magsori8975/224535261347",
      "files": [
       {
        "label": "네이버 원고",
@@ -42,7 +43,7 @@
        "exists": true
       }
      ],
-     "light": "ready"
+     "light": "done"
     },
     "threads": {
      "url": null,
@@ -51,10 +52,16 @@
        "label": "쓰레드 캡션",
        "path": "osmu/쓰레드용_강서수영장접수.txt",
        "img": false,
-       "exists": false
+       "exists": true
+      },
+      {
+       "label": "실사진",
+       "path": "insta/thread/thread_G1-43_gangseo_pool.png",
+       "img": true,
+       "exists": true
       }
      ],
-     "light": "todo"
+     "light": "ready"
     },
     "instagram": {
      "url": null,
@@ -63,10 +70,10 @@
        "label": "인스타 캡션",
        "path": "insta/캡션_강서수영장접수.txt",
        "img": false,
-       "exists": false
+       "exists": true
       }
      ],
-     "light": "todo"
+     "light": "ready"
     }
    }
   },
@@ -101,10 +108,16 @@
        "label": "쓰레드 캡션",
        "path": "osmu/쓰레드용_건강생활실천지원금100지역.txt",
        "img": false,
-       "exists": false
+       "exists": true
+      },
+      {
+       "label": "실사진",
+       "path": "insta/thread/thread_C1-36_health_reward.png",
+       "img": true,
+       "exists": true
       }
      ],
-     "light": "todo"
+     "light": "ready"
     },
     "instagram": {
      "url": null,
@@ -113,10 +126,10 @@
        "label": "인스타 캡션",
        "path": "insta/캡션_건강생활실천지원금100지역.txt",
        "img": false,
-       "exists": false
+       "exists": true
       }
      ],
-     "light": "todo"
+     "light": "ready"
     }
    }
   },
@@ -133,7 +146,7 @@
        "label": "네이버 원고",
        "path": "osmu/네이버용_부산현금없는버스.txt",
        "img": false,
-       "exists": false
+       "exists": true
       },
       {
        "label": "첨부 이미지",
@@ -142,7 +155,7 @@
        "exists": true
       }
      ],
-     "light": "todo"
+     "light": "ready"
     },
     "threads": {
      "url": null,
@@ -183,7 +196,7 @@
        "label": "네이버 원고",
        "path": "osmu/네이버용_청년전월세대출39세확대.txt",
        "img": false,
-       "exists": false
+       "exists": true
       },
       {
        "label": "첨부 이미지",
@@ -192,7 +205,7 @@
        "exists": true
       }
      ],
-     "light": "todo"
+     "light": "ready"
     },
     "threads": {
      "url": null,
@@ -233,7 +246,7 @@
        "label": "네이버 원고",
        "path": "osmu/네이버용_중소기업취업청년소득세감면.txt",
        "img": false,
-       "exists": false
+       "exists": true
       },
       {
        "label": "첨부 이미지",
@@ -242,7 +255,7 @@
        "exists": true
       }
      ],
-     "light": "todo"
+     "light": "ready"
     },
     "threads": {
      "url": null,
@@ -888,7 +901,16 @@
   }
  ],
  "publish": [],
- "actions": [],
+ "actions": [
+  {
+   "id": "test-run-blocked-1229b",
+   "what": "CPU 과부하 수정(73582f19e, b1e27af14 포함) 병합 대기 — 13:07 검수 중 전체 시험 실행이 자동 검사에서 거부. 통과하면 병합합니다. 보내실 한 줄: 「73582f19e 전체 시험 실행해」",
+   "due": "2026-12-29",
+   "cmd": "python -m unittest discover -s tests",
+   "state": "todo",
+   "kind": "action"
+  }
+ ],
  "actionsFuture": [
   {
    "id": "boss-wt-verify-1225",
