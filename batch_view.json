@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated": "2026-12-29 17:07:54",
- "src_updated": "2026-12-29 17:07:53",
+ "generated": "2026-12-29 17:37:47",
+ "src_updated": "2026-12-29 17:37:46",
  "src_batches": 239,
  "batches": {
   "v0inject": {
@@ -7375,10 +7375,10 @@
   "maint1229load": {
    "title": "[정비] 12-29 CPU 과다·발행 run 저장 충돌",
    "owner": "정비",
-   "order_at": "2026-12-29 15:48:05",
+   "order_at": "2026-12-29 17:36:07",
    "confirmed_at": "2026-12-29 16:24:40",
    "order": "·",
-   "order_len": 8789,
+   "order_len": 9401,
    "order_hist_n": 20,
    "items": [
     {
@@ -8099,7 +8099,7 @@
    "since": "06:38"
   },
   "osmu1226": {
-   "what": "[접수] 16:49: 색인 요청 전 _gsc_requested.txt 를 글 주소로 조회, 기록 있으면 누르지 않음. 결과는 첫 요청/재요청을 나눠 적음. 🤝 PC점검 요청(네이버 새 탭 초)은 16:53 게시 때 재겠음.",
+   "what": "다음 네이버 17:57 이후 D1-41, 이어서 H1-64(직전 건 1시간 뒤). A5-33 4채널 완료(기록 커밋은 17:08 이부장 지시대로 보류).",
    "since": "06:51"
   },
   "draft1226e109": {
@@ -8263,7 +8263,7 @@
    "since": "10:22"
   },
   "maint1229load": {
-   "what": "🙋 이부장 요청(별건 — 이과장 직접 연락): 직접 게시 잠금(bashguard) 판정 2건 점검 요청. ① 17:06 커밋·동기화·보고 명령이 쓰레드 게시 명령으로 판정(A5-33 점검 도장 없음) ② 16:55 읽기 전용 탭 열기 시간 측정이 '판정할 수 없어 막음'. 이과장 보고: 우회·재시도 없음(정비 미확인). 안전 잠금이라 동료 요청만으로는 고치지 않음 — 고칠지·언제 할지(주간 95% 보류 방침) 지시 주십시오",
+   "what": "🙋 이부장 요청: 검수 — maint/1229-gitcache d667d51a0 (enginestate git log 반복 실행, 17:31 범위만). 원인: 상황판 굽기마다 같은 git log 를 다시 실행(60일 aroma·36시간 studio·결재 커밋 grep). 수정: studio/gitcache.py — HEAD 커밋이 같으면 저장 결과 사용(60일 1시간·36시간 15분, 결재 grep 은 HEAD 바뀔 때까지), 실패·HEAD 못 읽음·시험 중엔 저장 안 함. 실측(정비 작업 복사본): 조회 1회 0.35~0.50초 → 재사용 0.002~0.003초. CPU 전체 감소량은 미측정. 시험: test_gitcache Ran 6 · test_studio_pure Ran 860(건너뜀 1) · 관련 16개 모듈 모두 OK(총 17개 관련 포함) · 설계도 검사 깨끗. 전체 시험 생략(지시). 병합·푸시 안 함",
    "since": "10:23"
   },
   "pub1229b239": {
@@ -8279,7 +8279,7 @@
    "since": "11:56"
   }
  },
- "src_sha1": "b76231f4e70af1dce350587389fb3f74822b2b4a",
+ "src_sha1": "b6f7bb21b26ff7e25244b89d559549e56a95bd3f",
  "st": {
   "v0inject": "frozen",
   "routinelog": "block",
@@ -8446,15 +8446,15 @@
   "pub1229c136": "closed",
   "pub1229b239": "closed",
   "draft1229g143": "closed",
-  "maint1229load": "closed",
+  "maint1229load": "done",
   "pub1229g143": "closed"
  },
  "st_counts": {
   "unread": 0,
   "block": 3,
   "doing": 21,
-  "done": 0,
-  "closed": 121,
+  "done": 1,
+  "closed": 120,
   "frozen": 22
  }
 }
