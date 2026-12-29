@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated": "2026-12-29 17:37:47",
- "src_updated": "2026-12-29 17:37:46",
+ "generated": "2026-12-29 17:57:43",
+ "src_updated": "2026-12-29 17:57:42",
  "src_batches": 239,
  "batches": {
   "v0inject": {
@@ -6339,9 +6339,9 @@
   "osmu1226": {
    "title": "미확산 29편 4채널 완결 (사장님 12-26 직접 지시)",
    "owner": "이과장",
-   "order_at": "2026-12-29 16:47:20",
+   "order_at": "2026-12-29 17:57:42",
    "order": "·",
-   "order_len": 27623,
+   "order_len": 27822,
    "order_hist_n": 20,
    "items": [
     {
@@ -7375,10 +7375,10 @@
   "maint1229load": {
    "title": "[정비] 12-29 CPU 과다·발행 run 저장 충돌",
    "owner": "정비",
-   "order_at": "2026-12-29 17:36:07",
+   "order_at": "2026-12-29 17:41:49",
    "confirmed_at": "2026-12-29 16:24:40",
    "order": "·",
-   "order_len": 9401,
+   "order_len": 9718,
    "order_hist_n": 20,
    "items": [
     {
@@ -8263,7 +8263,7 @@
    "since": "10:22"
   },
   "maint1229load": {
-   "what": "🙋 이부장 요청: 검수 — maint/1229-gitcache d667d51a0 (enginestate git log 반복 실행, 17:31 범위만). 원인: 상황판 굽기마다 같은 git log 를 다시 실행(60일 aroma·36시간 studio·결재 커밋 grep). 수정: studio/gitcache.py — HEAD 커밋이 같으면 저장 결과 사용(60일 1시간·36시간 15분, 결재 grep 은 HEAD 바뀔 때까지), 실패·HEAD 못 읽음·시험 중엔 저장 안 함. 실측(정비 작업 복사본): 조회 1회 0.35~0.50초 → 재사용 0.002~0.003초. CPU 전체 감소량은 미측정. 시험: test_gitcache Ran 6 · test_studio_pure Ran 860(건너뜀 1) · 관련 16개 모듈 모두 OK(총 17개 관련 포함) · 설계도 검사 깨끗. 전체 시험 생략(지시). 병합·푸시 안 함",
+   "what": "🙋 이부장 요청: 재검수 1건 — maint/1229-gitcache 2ce394ace. aroma_approval_time 은 git 실패·시간 초과면 예외, 「커밋 없음」만 None. aroma_stall_check 는 예외면 승인 시각을 저장하지 않고 다음 회차에 재시도(붙들림 경로 포함). cache_root·enginestate 255 는 690566f58 에 커밋돼 있음(studio·tests·docs 미커밋 0, 남은 미커밋은 상황판 시험 굽기로 바뀐 webapp 3파일뿐 — 커밋 안 함). test_gitcache Ran 9 · test_studio_pure Ran 860(건너뜀 1) · test_approval_refused_1224 Ran 13 모두 OK. 병합·푸시 안 함",
    "since": "10:23"
   },
   "pub1229b239": {
@@ -8279,7 +8279,7 @@
    "since": "11:56"
   }
  },
- "src_sha1": "b6f7bb21b26ff7e25244b89d559549e56a95bd3f",
+ "src_sha1": "ff126aaa5e6e048496915f389de066751586675d",
  "st": {
   "v0inject": "frozen",
   "routinelog": "block",
@@ -8405,7 +8405,7 @@
   "maint1226rules": "block",
   "draft1226c425": "closed",
   "draft1226e109": "closed",
-  "osmu1226": "doing",
+  "osmu1226": "unread",
   "draft1226b458": "closed",
   "pub1226c425": "closed",
   "pub1226b458": "closed",
@@ -8450,9 +8450,9 @@
   "pub1229g143": "closed"
  },
  "st_counts": {
-  "unread": 0,
+  "unread": 1,
   "block": 3,
-  "doing": 21,
+  "doing": 20,
   "done": 1,
   "closed": 120,
   "frozen": 22

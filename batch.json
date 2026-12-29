@@ -10958,13 +10958,9 @@
     }
    ],
    "order": "지시서 원문은 PC 에서만 봅니다",
-   "order_at": "2026-12-29 16:47:20",
+   "order_at": "2026-12-29 17:57:42",
    "owner": "이과장",
    "order_hist": [
-    {
-     "at": "2026-12-28 19:19:53",
-     "order": "지시서 원문은 PC 에서만 봅니다"
-    },
     {
      "at": "2026-12-28 19:42:08",
      "order": "지시서 원문은 PC 에서만 봅니다"
@@ -11039,6 +11035,10 @@
     },
     {
      "at": "2026-12-29 16:46:09",
+     "order": "지시서 원문은 PC 에서만 봅니다"
+    },
+    {
+     "at": "2026-12-29 16:47:20",
      "order": "지시서 원문은 PC 에서만 봅니다"
     }
    ]
@@ -12558,12 +12558,8 @@
    ],
    "owner": "정비",
    "order": "지시서 원문은 PC 에서만 봅니다",
-   "order_at": "2026-12-29 17:36:07",
+   "order_at": "2026-12-29 17:41:49",
    "order_hist": [
-    {
-     "at": "2026-12-29 13:38:50",
-     "order": "지시서 원문은 PC 에서만 봅니다"
-    },
     {
      "at": "2026-12-29 13:41:19",
      "order": "지시서 원문은 PC 에서만 봅니다"
@@ -12639,6 +12635,10 @@
     {
      "at": "2026-12-29 17:31:02",
      "order": "지시서 원문은 PC 에서만 봅니다"
+    },
+    {
+     "at": "2026-12-29 17:36:07",
+     "order": "지시서 원문은 PC 에서만 봅니다"
     }
    ],
    "confirmed_at": "2026-12-29 16:24:40",
@@ -12682,17 +12682,57 @@
    ]
   }
  },
- "updated": "2026-12-29 17:37:46",
+ "updated": "2026-12-29 17:57:42",
  "current": {
-  "batch": "maint1229load",
+  "batch": "pccheck",
   "code": "",
-  "title": "",
-  "step": 1,
-  "what": "🙋 이부장 요청: 검수 — maint/1229-gitcache d667d51a0 (enginestate git log 반복 실행, 17:31 범위만). 원인: 상황판 굽기마다 같은 git log 를 다시 실행(60일 aroma·36시간 studio·결재 커밋 grep). 수정: studio/gitcache.py — HEAD 커밋이 같으면 저장 결과 사용(60일 1시간·36시간 15분, 결재 grep 은 HEAD 바뀔 때까지), 실패·HEAD 못 읽음·시험 중엔 저장 안 함. 실측(정비 작업 복사본): 조회 1회 0.35~0.50초 → 재사용 0.002~0.003초. CPU 전체 감소량은 미측정. 시험: test_gitcache Ran 6 · test_studio_pure Ran 860(건너뜀 1) · 관련 16개 모듈 모두 OK(총 17개 관련 포함) · 설계도 검사 깨끗. 전체 시험 생략(지시). 병합·푸시 안 함",
-  "since": "10:23",
-  "since_at": "2026-12-29 10:23:10"
+  "title": "PC 점검 보고 — 상세는 로컬",
+  "step": 9,
+  "what": "PC 점검 보고 — 상세는 로컬",
+  "since": "13:18",
+  "since_at": "2026-10-24 13:18:24"
  },
  "log": [
+  {
+   "t": "17:57:42",
+   "text": "📄 osmu1226 지시서 덧붙임(2026-12-29 17:57:42)",
+   "actor": "이부장",
+   "bid": "osmu1226"
+  },
+  {
+   "t": "17:46:46",
+   "text": "PC 점검 보고 — 상세는 로컬",
+   "actor": "이부장",
+   "bid": "pccheck"
+  },
+  {
+   "t": "17:44:11",
+   "text": "✔ 이부장 ack ra57280",
+   "actor": "이부장"
+  },
+  {
+   "t": "17:43:34",
+   "text": "▶   — 1/7단계 · 🙋 이부장 요청: 재검수 1건 — maint/1229-gitcache 2ce394ace. aroma_approval_time 은 git 실패·시간 초과면 예외, 「커밋 없음」만 None. aroma_stall_check 는 예외면 승인 시각을 저장하지 않고 다음 회차에 재시도(붙들림 경로 포함). cache_root·enginestate 255 는 690566f58 에 커밋돼 있음(studio·tests·docs 미커밋 0, 남은 미커밋은 상황판 시험 굽기로 바뀐 webapp 3파일뿐 — 커밋 안 함). test_gitcache Ran 9 · test_studio_pure Ran 860(건너뜀 1) · test_approval_refused_1224 Ran 13 모두 OK. 병합·푸시 안 함",
+   "actor": "정비",
+   "bid": "maint1229load"
+  },
+  {
+   "t": "17:41:49",
+   "text": "📄 maint1229load 지시서 덧붙임(2026-12-29 17:41:49)",
+   "actor": "이부장",
+   "bid": "maint1229load"
+  },
+  {
+   "t": "17:40:31",
+   "text": "✔ 이부장 ack r38801f",
+   "actor": "이부장"
+  },
+  {
+   "t": "17:39:55",
+   "text": "▶   — 1/7단계 · 🙋 이부장 요청: 검수 대상 갱신 — maint/1229-gitcache 690566f58 (앞서 d667d51a0 위에 1커밋). 17:36 덧붙임 4곳 모두 반영(enginestate 255·1975·2545, towertick 799). 255(이대리 저장소)는 캐시 파일을 본체 git 폴더에 둠(남의 저장소에는 안 씀). test_gitcache Ran 7 · test_studio_pure Ran 860(건너뜀 1) · idaeri 관련·engine_child·tickstate 모듈 OK. 범위 밖으로 남긴 것: towertick 1950 의 git log(HEAD·origin/main 함께 조회, 덧붙임 목록에 없음). CPU 감소량은 pccheck 재측정 몫. 병합·푸시 안 함",
+   "actor": "정비",
+   "bid": "maint1229load"
+  },
   {
    "t": "17:37:46",
    "text": "✔ 이부장 ack rd26179",
@@ -12887,47 +12927,6 @@
    "text": "▶   — 1/7단계 · ⚠️ 정정(직전 색인 보고): '첫 요청 5건'은 틀림. 첫 요청은 C1-32·C1-36·G1-42 3건이고, B4-62(12-28 17:46 요청 기록)·G1-19(12-24 21:56 요청 기록)는 재요청이었음 — 재요청 중단 결재(approve-gsc-stop-1229)에 어긋남. 원인: 요청 여부를 글 코드 문자열로 확인(기록은 주소). 되돌릴 방법 없음. 이후 요청 전에는 _gsc_requested.txt 를 주소로 조회.",
    "actor": "이과장",
    "bid": "osmu1226"
-  },
-  {
-   "t": "16:35:06",
-   "text": "📄 osmu1226 지시서 덧붙임(2026-12-29 16:35:06)",
-   "actor": "이부장",
-   "bid": "osmu1226"
-  },
-  {
-   "t": "16:34:44",
-   "text": "▶   — 1/7단계 · 첫 색인요청 5건 완료(C1-32·B4-62·C1-36·G1-42·G1-19, 화면 '요청됨' 확인·gsc_log 기록). B2-39 는 REPL 120초 제한에 끊겨 버튼을 눌렀는지 알 수 없음(UNKNOWN, 재시도 안 함). G1-43 도 UNKNOWN 유지. A5-33 표 사진 2장 준비 완료, 16:53 네이버 게시 대기.",
-   "actor": "이과장",
-   "bid": "osmu1226"
-  },
-  {
-   "t": "16:34:26",
-   "text": "PC 점검 보고 — 상세는 로컬",
-   "actor": "미상:cf890880",
-   "bid": "pccheck"
-  },
-  {
-   "t": "16:32:37",
-   "text": "PC 점검 보고 — 상세는 로컬",
-   "actor": "미상:cf890880",
-   "bid": "pccheck"
-  },
-  {
-   "t": "16:30:44",
-   "text": "PC 점검 보고 — 상세는 로컬",
-   "actor": "이부장",
-   "bid": "pccheck"
-  },
-  {
-   "t": "16:24:40",
-   "text": "🏁 maint1229load 이부장 확인 — 끝남",
-   "actor": "이부장"
-  },
-  {
-   "t": "16:23:45",
-   "text": "PC 점검 보고 — 상세는 로컬",
-   "actor": "미상:cf890880",
-   "bid": "pccheck"
   }
  ],
  "currents": {
@@ -14826,7 +14825,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "🙋 이부장 요청: 검수 — maint/1229-gitcache d667d51a0 (enginestate git log 반복 실행, 17:31 범위만). 원인: 상황판 굽기마다 같은 git log 를 다시 실행(60일 aroma·36시간 studio·결재 커밋 grep). 수정: studio/gitcache.py — HEAD 커밋이 같으면 저장 결과 사용(60일 1시간·36시간 15분, 결재 grep 은 HEAD 바뀔 때까지), 실패·HEAD 못 읽음·시험 중엔 저장 안 함. 실측(정비 작업 복사본): 조회 1회 0.35~0.50초 → 재사용 0.002~0.003초. CPU 전체 감소량은 미측정. 시험: test_gitcache Ran 6 · test_studio_pure Ran 860(건너뜀 1) · 관련 16개 모듈 모두 OK(총 17개 관련 포함) · 설계도 검사 깨끗. 전체 시험 생략(지시). 병합·푸시 안 함",
+   "what": "🙋 이부장 요청: 재검수 1건 — maint/1229-gitcache 2ce394ace. aroma_approval_time 은 git 실패·시간 초과면 예외, 「커밋 없음」만 None. aroma_stall_check 는 예외면 승인 시각을 저장하지 않고 다음 회차에 재시도(붙들림 경로 포함). cache_root·enginestate 255 는 690566f58 에 커밋돼 있음(studio·tests·docs 미커밋 0, 남은 미커밋은 상황판 시험 굽기로 바뀐 webapp 3파일뿐 — 커밋 안 함). test_gitcache Ran 9 · test_studio_pure Ran 860(건너뜀 1) · test_approval_refused_1224 Ran 13 모두 OK. 병합·푸시 안 함",
    "since": "10:23",
    "since_at": "2026-12-29 10:23:10"
   },
@@ -61102,6 +61101,60 @@
    "actor": "이부장",
    "sid": "a7dca46f",
    "ack": "rd26179"
+  },
+  {
+   "ts": "2026-12-29 17:39:55",
+   "bid": "maint1229load",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🙋 이부장 요청: 검수 대상 갱신 — maint/1229-gitcache 690566f58 (앞서 d667d51a0 위에 1커밋). 17:36 덧붙임 4곳 모두 반영(enginestate 255·1975·2545, towertick 799). 255(이대리 저장소)는 캐시 파일을 본체 git 폴더에 둠(남의 저장소에는 안 씀). test_gitcache Ran 7 · test_studio_pure Ran 860(건너뜀 1) · idaeri 관련·engine_child·tickstate 모듈 OK. 범위 밖으로 남긴 것: towertick 1950 의 git log(HEAD·origin/main 함께 조회, 덧붙임 목록에 없음). CPU 감소량은 pccheck 재측정 몫. 병합·푸시 안 함",
+   "actor": "정비",
+   "sid": "330b96b0",
+   "req": "r38801f"
+  },
+  {
+   "ts": "2026-12-29 17:40:31",
+   "bid": "maint1229load",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack r38801f — 17:41 접수: 갱신된 커밋으로 검수 대상을 바꿈. 답장 불필요",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r38801f"
+  },
+  {
+   "ts": "2026-12-29 17:43:34",
+   "bid": "maint1229load",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🙋 이부장 요청: 재검수 1건 — maint/1229-gitcache 2ce394ace. aroma_approval_time 은 git 실패·시간 초과면 예외, 「커밋 없음」만 None. aroma_stall_check 는 예외면 승인 시각을 저장하지 않고 다음 회차에 재시도(붙들림 경로 포함). cache_root·enginestate 255 는 690566f58 에 커밋돼 있음(studio·tests·docs 미커밋 0, 남은 미커밋은 상황판 시험 굽기로 바뀐 webapp 3파일뿐 — 커밋 안 함). test_gitcache Ran 9 · test_studio_pure Ran 860(건너뜀 1) · test_approval_refused_1224 Ran 13 모두 OK. 병합·푸시 안 함",
+   "actor": "정비",
+   "sid": "330b96b0",
+   "req": "ra57280"
+  },
+  {
+   "ts": "2026-12-29 17:44:11",
+   "bid": "maint1229load",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack ra57280 — 17:45 접수: 2ce394ace 재검수 맡김. 답장 불필요",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "ra57280"
+  },
+  {
+   "ts": "2026-12-29 17:46:46",
+   "bid": "pccheck",
+   "code": "",
+   "title": "PC 점검 보고 — 상세는 로컬",
+   "owner": "",
+   "what": "PC 점검 보고 — 상세는 로컬",
+   "actor": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }

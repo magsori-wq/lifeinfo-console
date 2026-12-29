@@ -72997,7 +72997,7 @@
    "id": "naver-bodyimg-cause-report",
    "added": "2026-12-28",
    "what": "네이버 본문 이미지 건(허위 적용 보고·1장 한도): 정비 병합·게시 글 보강 완료 뒤 사장님께 원인 보고(사장님 12-28 지시)",
-   "due": "2026-12-29",
+   "due": "2026-12-30",
    "cmd": "python -m studio.batchboard order --id maint1226rules",
    "owner": "claude",
    "state": "todo",
@@ -73615,9 +73615,11 @@
    "cmd": "python -m studio.now",
    "owner": "claude",
    "kind": "action",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-29",
+   "result": "18시 종합보고: 남은 11편, 1시간 간격 계산상 30일 04시 무렵(한도 소진 시 중간에 멈출 수 있음)"
   },
   {
    "id": "osmu-skip-pick-1229",
@@ -73627,9 +73629,11 @@
    "cmd": "python -m studio.now",
    "owner": "claude",
    "kind": "action",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-29",
+   "result": "남은 11편을 제목 기준으로 봄: 기한·시즌이 지난 글 없음, 추가 제외 0 (본문 대조는 안 함)"
   },
   {
    "id": "verify-code-1229-3h",
@@ -74212,6 +74216,42 @@
    "state": "wait",
    "by": "lifeinfo-ee",
    "sid": "cf890880"
+  },
+  {
+   "id": "verify-gitcache-1229",
+   "added": "2026-12-29",
+   "what": "gitcache 검수(690566f58): 병합 보류 — towertick.aroma_approval_time 의 시간 초과 처리 재확인 필요",
+   "due": "2026-12-29",
+   "cmd": "git -C C:/lifeinfo show 690566f58:studio/towertick.py | sed -n 797,806p",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-29",
+   "result": "재검수 2ce394ace 합격 후 본체 병합(17:46). CPU 효과는 pccheck 재측정 대기"
+  },
+  {
+   "id": "tower-daily-1229",
+   "added": "2026-12-29",
+   "what": "이부장 일일 종합보고 12-29 18:00 — 블로그 3편(C1-36·B2-39·G1-43), 네이버 6편 나감. 남음: 4채널 11편(1시간 간격), 글 재고 0편, 후보 칸 미충족, B2-39·G1-43 색인 요청 접수 확인. 주간 한도 96%라 밤사이 멈출 수 있음(추정). 상세는 채팅 보고",
+   "due": "2026-12-30",
+   "cmd": "python -m studio.now",
+   "owner": "user",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "aroma-daily-1229",
+   "added": "2026-12-29",
+   "what": "【권고】 aroma 일일보고(12-29) 확인·결재 — 발행 현황·내일 글감 추천·주요 알림. 【근거】 사장님 12-14 지시 「매일 18시 일일보고를 CP 로 올려 결재」. 【위험】 이 결재는 보고 접수·후보 방향 확인이며 글 발행 승인이 아님(발행은 글마다 따로 결재).",
+   "due": "2026-12-29",
+   "cmd": "승인: aroma-daily-1229",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "세션:2cb79fe4",
+   "sid": "2cb79fe4"
   }
  ]
 }
