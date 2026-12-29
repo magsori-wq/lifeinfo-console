@@ -1,5 +1,5 @@
 {
- "computed_at": "2026-12-29 13:51:53",
+ "computed_at": "2026-12-29 13:55:48",
  "source_head": "41513aee2cfc",
  "ids": [
   "A5-33",
@@ -9,7 +9,6 @@
   "B5-44",
   "B5-46",
   "B5-47",
-  "C1-36",
   "C4-25",
   "D1-41",
   "D5-40",
@@ -17,7 +16,8 @@
   "G1-19",
   "G1-42",
   "G1-43",
-  "H1-64"
+  "H1-64",
+  "test-run-blocked-1229c"
  ],
  "posts": [
   {
@@ -73,62 +73,6 @@
       }
      ],
      "light": "ready"
-    }
-   }
-  },
-  {
-   "code": "C1-36",
-   "title": "건강생활실천지원금 100개 지역, 혈당 높아도 안 되는 경우",
-   "slug": "건강생활실천지원금100지역",
-   "eng": "health_reward",
-   "ch": {
-    "naver": {
-     "url": "https://blog.naver.com/magsori8975/224535184185",
-     "files": [
-      {
-       "label": "네이버 원고",
-       "path": "osmu/네이버용_건강생활실천지원금100지역.txt",
-       "img": false,
-       "exists": true
-      },
-      {
-       "label": "첨부 이미지",
-       "path": "thumbs_naver/751_health_reward.png",
-       "img": true,
-       "exists": true
-      }
-     ],
-     "light": "done"
-    },
-    "threads": {
-     "url": null,
-     "files": [
-      {
-       "label": "쓰레드 캡션",
-       "path": "osmu/쓰레드용_건강생활실천지원금100지역.txt",
-       "img": false,
-       "exists": true
-      },
-      {
-       "label": "실사진",
-       "path": "insta/thread/thread_C1-36_health_reward.png",
-       "img": true,
-       "exists": true
-      }
-     ],
-     "light": "ready"
-    },
-    "instagram": {
-     "url": "https://www.instagram.com/p/DhhQF6nEYzr/",
-     "files": [
-      {
-       "label": "인스타 캡션",
-       "path": "insta/캡션_건강생활실천지원금100지역.txt",
-       "img": false,
-       "exists": true
-      }
-     ],
-     "light": "done"
     }
    }
   },
@@ -900,7 +844,16 @@
   }
  ],
  "publish": [],
- "actions": [],
+ "actions": [
+  {
+   "id": "test-run-blocked-1229c",
+   "what": "점검 코드 a64e49d6d 전체 시험·병합 — 12-29 13:54부터 자동 검사가 전체 시험 실행을 막아 병합 대기. 보내실 한 줄: a64e49d6d 전체 시험 실행하고 통과하면 병합해",
+   "due": "2026-12-29",
+   "cmd": "python -m unittest discover -s tests",
+   "state": "blocked",
+   "kind": "action"
+  }
+ ],
  "actionsFuture": [
   {
    "id": "boss-wt-verify-1225",
