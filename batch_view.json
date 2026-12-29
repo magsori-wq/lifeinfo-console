@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated": "2026-12-29 12:59:32",
- "src_updated": "2026-12-29 12:59:28",
+ "generated": "2026-12-29 13:05:23",
+ "src_updated": "2026-12-29 13:05:22",
  "src_batches": 239,
  "batches": {
   "v0inject": {
@@ -7350,6 +7350,7 @@
      "code": "B2-39-seodesc",
      "title": "B2-39 검색설명 — 라이브에 아직 안 붙었다",
      "state": "todo",
+     "live": "done",
      "note": "자동 생성(2026-08-23 배선). 검색설명 는 Blogger API 로 못 쓴다 — 브라우저 편집화면에서 직접 입력하고, 성공 판정은 라이브 meta 재조회로만 한다. 확인: python -m studio.seodesc scan --only B2-39"
     }
    ]
@@ -7497,7 +7498,7 @@
    "since": "16:15"
   },
   "aroma": {
-   "what": "사장님 12:0x 「1~2시간 간격」: PE-051 12:00 공개 · BO-045 13:00 · DG-051 14:00 · SP-058 15:00 예약(전부 오늘)",
+   "what": "13:05 BO-045 공개 확인(태그 10·방송·OTT). DG-051 14:00·SP-058 15:00 예약",
    "since": "14:53"
   },
   "pub1029g117": {
@@ -8259,11 +8260,11 @@
    "since": "10:22"
   },
   "maint1229load": {
-   "what": "🤝 PC 점검 세션 요청(회신 전송 실패로 보드에): 2분간 pushapproval._wake 대기 프로세스마다 생성 시각·sleep 초·ts·부모 명령줄·작업 폴더 + 가능하면 CPU 10분 평균. 40초 9회가 ① 수정(예약 1개)과 안 맞음, 원인 미확인",
+   "what": "예약 기록 장치 커밋(maint/1229-wakelog, 병합 대기) — 병합 뒤 30분 이상 쌓인 data/_igtmp/push_wake.log 를 읽어 예약 겹침 판정 필요(원인 미확인, 아직 안 읽음)",
    "since": "10:23"
   },
   "pub1229b239": {
-   "what": "B2-39 인스타 https://www.instagram.com/p/DhhJvhtEVyA/ · 쓰레드 https://www.threads.com/@magsori8975/post/DhhKUHGn8Ye 게시·기록·교차링크 완료(12:50~12:56). 네이버는 11:05 게시분. 남음: 검색설명(정비 병합 대기)·색인 첫 요청(QUOTA)",
+   "what": "검색설명 병합 후 첫 1건 성공: B2-39 (13:03 asiderun 입력, typedLen 112 exact·업데이트 클릭, seodesc scan ✅ 있음) — 실제 Blogger 화면에서 동작 확인",
    "since": "10:37"
   },
   "draft1229g143": {
@@ -8271,11 +8272,11 @@
    "since": "10:41"
   },
   "pub1229g143": {
-   "what": "G1-43 발행 run 52436345841 success(제가 누르기 55초 전에 이미 트리거됨) · 라이브 https://lifeinfo8975.blogspot.com/2026/12/20-530.html 200·og:title 확인. 남은 것: 검색설명·네이버·인스타·쓰레드·색인(QUOTA)",
+   "what": "G1-43 네이버 서식본 준비 중, 게시는 13:33 이후(C1-36 12:33 간격). 참고: 12:5x~13:05 인스타 장수 확인용 읽기 repl 이 postlock 「판정 불가」로 막혀 재시도하지 않음(공개 embed 로 캐러셀 확인)",
    "since": "11:56"
   }
  },
- "src_sha1": "f044a12c6cb346f076433b288f63cc2ab3cb06ff",
+ "src_sha1": "26d620cb163b72505c54e6329b8a93546214f9e9",
  "st": {
   "v0inject": "frozen",
   "routinelog": "block",
@@ -8401,7 +8402,7 @@
   "maint1226rules": "block",
   "draft1226c425": "closed",
   "draft1226e109": "closed",
-  "osmu1226": "unread",
+  "osmu1226": "doing",
   "draft1226b458": "closed",
   "pub1226c425": "closed",
   "pub1226b458": "closed",
@@ -8440,16 +8441,16 @@
   "draft1229c426": "closed",
   "draft1229b549": "closed",
   "pub1229c136": "done",
-  "pub1229b239": "doing",
+  "pub1229b239": "done",
   "draft1229g143": "done",
   "maint1229load": "done",
   "pub1229g143": "done"
  },
  "st_counts": {
-  "unread": 1,
+  "unread": 0,
   "block": 3,
   "doing": 21,
-  "done": 4,
+  "done": 5,
   "closed": 116,
   "frozen": 22
  }
