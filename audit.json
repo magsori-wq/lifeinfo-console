@@ -2,102 +2,6 @@
  "version": 1,
  "items": [
   {
-   "at": "2026-12-10T23:19:12",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-fv-1210",
-   "detail": "a97ccdf8c · 24e31cabb · d38e4eea1 검수 통과. tests/test_th_post_run.py 는 검수에서 안 돌림(정비 보고 Ran 22 OK)",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-10T23:45:56",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "stock0-draft-1211",
-   "detail": "3. 최종: 새 후보 0건(추천 0) — 초안 지시 대상 없음. 남은 것은 후보 카드 2건(A2-52·F4-47) 02:00 결재함, 부족 칸은 12-11 글감 루틴·3. 이 이어감",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-10T23:46:18",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "fuel1030-final-1210",
-   "detail": "이부장 접수 23:46 — 새 후보 0건 · 살아 있는 후보 A2-52·F4-47 · 못 채운 칸 이유 보고 완료",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-11T00:00:00",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-stall-1210",
-   "detail": "c53f19f79 검수 통과",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-11T00:04:58",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-rlog-1210",
-   "detail": "b9aa4b221 페이블 검증: 결함 1건(시각 없는 routinelog 줄이 하루 1회 경보로 내려감) — 후속 ac56716ef 에서 이미 고쳐짐(HEAD 로 61분 뒤 재경보 확인). 다른 문제 없음. 라이브 batch.json 분류·enginemap 은 못 쟀다",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-11T00:32:04",
-   "actor": "v0",
-   "action": "v0check.fail",
-   "target": "C4-20",
-   "detail": "사실 결함(가상계산·판정표·함정은 있으나 틀림). 근거 '## 보강'(00:29:53)이 초안에 미반영. 통과 조건: ①판정표에 면제 추가-부양의무자 장애인연금·기초연금·기초생활·차상위·20세이하 중증장애아동(기존), 환자 30세미만 한부모·자립준비청년(기존) ②19세미만·비혈연 면제는",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-11T00:32:51",
-   "actor": "V0검사관",
-   "action": "v0check.fail",
-   "target": "C4-20",
-   "detail": "사실 결함(가상계산·판정표·함정은 있으나 틀림). 근거 '## 보강'(00:29:53)이 초안에 미반영. 통과 조건: ①판정표에 면제 추가-부양의무자 장애인연금·기초연금·기초생활·차상위·20세이하 중증장애아동(기존), 환자 30세미만 한부모·자립준비청년(기존) ②19세미만·비혈연 면제는",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-11T00:43:46",
-   "actor": "V0검사관",
-   "action": "v0check.pass",
-   "target": "C4-20",
-   "detail": "재검: 직전 ①~⑦ 모두 반영(기존 면제 행, 19세 미만·비혈연 2027.1.1 신규, 799/+666/24, 140·200%, 재신청 소급, 12/1 시행·식대50%, 근거 없는 절 삭제). 원본가치 = 가상 사례 계산 3단계·5단계 판정표·함정 5개·재신청. 비차단 🟡: 58행 박",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-11T00:44:11",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "v0reject-c4-20",
-   "detail": "V0 통과로 해소 — 검사자 V0검사관 · 재검: 직전 ①~⑦ 모두 반영(기존 면제 행, 19세 미만·비혈연 2027.1.1 신규, 799/+666/24, 140·200%, 재신청 소급, 12/1 시행·식대50%, 근거 없는 절 삭제). 원본가치 = 가상 사",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-11T00:45:31",
-   "actor": "V0검사관",
-   "action": "v0check.pass",
-   "target": "C4-20",
-   "detail": "재검(바뀐 줄만): 58행 박스에 복지부 11-23 계획과 별개라는 문장 복원(source_A_부양의무자중증장애_20261125 와 일치), 69행 비급여 중복 정리, 계산표 「식대 미포함」 표시 — 직전 비차단 3건 해소. ①~⑦ 반영 상태 유지, 원본가치 = 가상 사례 계산·5단계 ",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-11T00:45:48",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "v0reject-c4-20",
-   "detail": "V0 통과로 해소 — 검사자 V0검사관 · 재검(바뀐 줄만): 58행 박스에 복지부 11-23 계획과 별개라는 문장 복원(source_A_부양의무자중증장애_20261125 와 일치), 69행 비급여 중복 정리, 계산표 「식대 미포함」 표시 — 직전 비차단 3",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-11T02:02:34",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "card-alt-a252-1211",
-   "detail": "02:0x 결재함 글감 카드 상정 확인(approvalcount 3번)",
-   "via": "cli"
-  },
-  {
    "at": "2026-12-11T02:02:39",
    "actor": "세션(CLI)",
    "action": "watch.done",
@@ -16212,6 +16116,102 @@
    "action": "naverwrite.edit",
    "target": "approve-addimg-b462-1228",
    "detail": "B4-62 logNo=224534064422 fp=B4-62:bfe1dfe14134",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-29T11:30:47",
+   "actor": "세션(CLI)",
+   "action": "naverwrite.edit",
+   "target": "approve-addimg-b455-1228",
+   "detail": "B4-55 logNo=224534155366 fp=B4-55:ea2d66a57e29",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-29T11:33:57",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "aroma-aside-restart-1229",
+   "detail": "해소: 이대리 11:26 보고 — PE-051 오늘 12:00 등 3건 예약 등록. 재시작 조치 불필요(사장님 처리 여부는 확인 안 함)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-29T11:36:51",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "reindex-effect-1224",
+   "detail": "12-15 재요청 10편 모두 당일 재크롤, 색인 0(12-28 저장값). 재요청 중단은 12-29 11:25 결재 approve-gsc-stop-1229 로 확정. 상세 docs/판정_시험블로그_1229.md §3",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-29T11:37:29",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-749",
+   "detail": "deploy.bat 11:30 실행 뒤 썸네일 HTTP 200 확인",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-29T11:37:33",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-750",
+   "detail": "deploy.bat 11:30 실행 뒤 썸네일 HTTP 200 확인",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-29T11:37:34",
+   "actor": "세션(CLI)",
+   "action": "naverwrite.edit",
+   "target": "approve-addimg-d327-1228",
+   "detail": "D3-27 logNo=224534406333 fp=D3-27:da6d0cdb9cfe",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-29T11:37:37",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-751",
+   "detail": "deploy.bat 11:30 실행 뒤 썸네일 HTTP 200 확인",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-29T11:37:40",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-752",
+   "detail": "deploy.bat 11:30 실행 뒤 썸네일 HTTP 200 확인",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-29T11:37:44",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-753",
+   "detail": "deploy.bat 11:30 실행 뒤 썸네일 HTTP 200 확인",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-29T11:39:47",
+   "actor": "세션(CLI)",
+   "action": "naverwrite.edit",
+   "target": "approve-addimg-g120-1228",
+   "detail": "G1-20 logNo=224533969743 fp=G1-20:ac079770368e",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-29T11:43:29",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "fuel1028-travel1228-1700",
+   "detail": "12-29 11:4x 1차 재확인 완료 — 채운 편수 0, 못 채움 사유 보드 203 기록",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-29T11:49:30",
+   "actor": "사장님",
+   "action": "pubqueue.go",
+   "target": "G1-43",
+   "detail": "",
    "via": "cli"
   }
  ]
