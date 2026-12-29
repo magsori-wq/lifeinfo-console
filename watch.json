@@ -74230,7 +74230,7 @@
    "by": "이부장",
    "sid": "a7dca46f",
    "done_at": "2026-12-29",
-   "result": "재검수 2ce394ace 합격 후 본체 병합(17:46). CPU 효과는 pccheck 재측정 대기"
+   "result": "브랜치 maint/1229-gitcache(d667d51a0·690566f58·2ce394ace) 검수 에이전트 검수 — 690566f58 보류 뒤 2ce394ace 재검수 합격, 17:46 병합. 페이블 검수는 주간 한도로 안 함. CPU 효과는 별도 재측정"
   },
   {
    "id": "tower-daily-1229",
@@ -74280,6 +74280,30 @@
    "state": "todo",
    "by": "threads-link",
    "sid": "7a0489fd"
+  },
+  {
+   "id": "enginestate-interval-1231",
+   "added": "2026-12-29",
+   "what": "주간 한도 새로 시작된 뒤 정비에 지시: 상황판 주기 점검의 CPU 절감(입력이 그대로면 건너뛰기 우선, 알림 지연 없게). 근거 PC 점검 12-29 18:42 측정 보고(이부장 원자료 미확인)",
+   "due": "2026-12-31",
+   "cmd": "python -m studio.batchboard order --id maint1229load",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-nvcat-1229",
+   "added": "2026-12-29",
+   "what": "네이버 카테고리 비교 수정(fc1b0b5ea) 검수 기록",
+   "due": "2026-12-29",
+   "cmd": "git -C C:/lifeinfo show fc1b0b5ea --stat",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-29",
+   "result": "검수 에이전트 합격(fc1b0b5ea, 시험 Ran 70·54 OK, 충돌 없음), 18:26 병합 526535cee. 이과장 18:30 적용 보고"
   }
  ]
 }
