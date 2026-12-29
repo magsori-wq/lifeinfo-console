@@ -73772,6 +73772,56 @@
    "state": "wait",
    "by": "lifeinfo-ee",
    "sid": "cf890880"
+  },
+  {
+   "id": "xlink-g143",
+   "added": "2026-12-29",
+   "what": "🔗 G1-43 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code G1-43",
+   "due": "2026-12-29",
+   "cmd": "python studio/blogger.py crosslink --code G1-43",
+   "owner": "claude",
+   "state": "todo",
+   "by": "naver-link",
+   "sid": "7a0489fd"
+  },
+  {
+   "id": "verify-code-1229-onesleeper2",
+   "added": "2026-12-29",
+   "what": "64825040a 재검수: 1개 제한 ✅(시험 4모듈) · 예약 유실 경로 ❌ 그대로(_left_to_reservation 생존 확인 없음 · schedule 30초 경로 미변경) · 전체 시험 미실행",
+   "due": "2026-12-29",
+   "cmd": "cd /c/lifeinfo/.claude/worktrees/maint-syncrevert-1228 && PYTHONIOENCODING=utf-8 python -m unittest tests.test_maint1229load",
+   "owner": "claude",
+   "expect": "13 tests OK",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-29",
+   "result": "재검수 64825040a(maint/1229-onesleeper, 푸시 안 함): 변경은 _sleeper 시작부 잠금 1곳뿐. 대기 프로세스 1개 제한은 시험 통과(test_maint1229load 13 · test_pushguard_1225 4 · test_approval_race_1224 15 · test_stallwake_1224 15, 전부 OK). 앞서 불합격한 예약 유실 경로(_left_to_reservation 이 잠꾸러기 생존을 보지 않음 · schedule 30초 경로)는 그대로 — 미해결 ❌. 전체 시험 미실행."
+  },
+  {
+   "id": "verify-code-1229-onesleeper3",
+   "added": "2026-12-29",
+   "what": "a64e49d6d 재검수: 지적 2건(맡김 전 생존 확인 · 띄운 뒤 잠금 확인) 코드 확인 ✅ · 시험 4모듈 OK · 전체 시험 미실행",
+   "due": "2026-12-29",
+   "cmd": "cd /c/lifeinfo/.claude/worktrees/maint-syncrevert-1228 && PYTHONIOENCODING=utf-8 python -m unittest tests.test_maint1229load",
+   "owner": "claude",
+   "expect": "13 tests OK",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-29",
+   "result": "재검수 a64e49d6d(maint/1229-onesleeper, 푸시 안 함, 직전 64825040a 이후 2커밋): 맡김 전 잠꾸러기 생존 확인과 띄운 뒤 잠금 확인이 코드·시험에 들어갔다. test_maint1229load 13 · test_pushguard_1225 4 · test_approval_race_1224 15 · test_stallwake_1224 15, 전부 OK. 전체 시험 미실행."
+  },
+  {
+   "id": "test-run-blocked-1229c",
+   "added": "2026-12-29",
+   "what": "점검 코드 a64e49d6d 전체 시험·병합 — 12-29 13:54부터 자동 검사가 전체 시험 실행을 막아 병합 대기. 보내실 한 줄: a64e49d6d 전체 시험 실행하고 통과하면 병합해",
+   "due": "2026-12-29",
+   "cmd": "python -m unittest discover -s tests",
+   "owner": "user",
+   "state": "blocked",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }

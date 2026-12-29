@@ -2,22 +2,6 @@
  "version": 1,
  "items": [
   {
-   "at": "2026-12-11T12:01:32",
-   "actor": "v0",
-   "action": "v0check.pass",
-   "target": "A2-52",
-   "detail": "판단표(출퇴근 시간별 1·2유형)+함정 5개+「가상 사례」 표시 계산 성립. 날짜·대상·시간·요금·348곳·확인 누리집·메뉴 경로를 복지부 list_no=1492848 원문(12-11 열람)과 대조해 불일치 없음. 결재 전 수정 필요: 28·31행에 신청 접수 기간 「12월 14일~20",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-11T12:01:54",
-   "actor": "V0검사관",
-   "action": "v0check.pass",
-   "target": "A2-52",
-   "detail": "판단표(출퇴근 시간별 1·2유형)+함정 5개+「가상 사례」 표시 계산 성립. 날짜·대상·시간·요금·348곳·확인 누리집·메뉴 경로를 복지부 list_no=1492848 원문(12-11 열람)과 대조해 불일치 없음. 결재 전 수정 필요: 28·31행에 신청 접수 기간 「12월 14일~20",
-   "via": "cli"
-  },
-  {
    "at": "2026-12-11T12:02:29",
    "actor": "세션(CLI)",
    "action": "watch.done",
@@ -16214,6 +16198,22 @@
    "action": "watch.done",
    "target": "test-run-blocked-1229b",
    "detail": "보류 — 73582f19e 검수 불합격 1건, 정비 수정 뒤 새 해시로 한 번만 다시 올림",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-29T13:40:55",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "verify-code-1229-onesleeper2",
+   "detail": "재검수 64825040a(maint/1229-onesleeper, 푸시 안 함): 변경은 _sleeper 시작부 잠금 1곳뿐. 대기 프로세스 1개 제한은 시험 통과(test_maint1229load 13 · test_pushguard_1225 4 · test_approval_race_1224 15 · test_stallwake_1224 15, 전부 OK). 앞서 불합격한 예약 유실 경로(_left_to_reservation 이 잠꾸러기 생존을 보지 않음 · schedule 30초 경로)는 그대로 — 미해결 ❌. 전체 시험 미실행.",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-29T13:52:02",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "verify-code-1229-onesleeper3",
+   "detail": "재검수 a64e49d6d(maint/1229-onesleeper, 푸시 안 함, 직전 64825040a 이후 2커밋): 맡김 전 잠꾸러기 생존 확인과 띄운 뒤 잠금 확인이 코드·시험에 들어갔다. test_maint1229load 13 · test_pushguard_1225 4 · test_approval_race_1224 15 · test_stallwake_1224 15, 전부 OK. 전체 시험 미실행.",
    "via": "cli"
   }
  ]
