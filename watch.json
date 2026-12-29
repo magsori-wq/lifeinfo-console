@@ -73934,13 +73934,48 @@
   {
    "id": "xlink-g142",
    "added": "2026-12-29",
-   "what": "🔗 G1-42 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code G1-42",
+   "what": "🔗 G1-42 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code G1-42",
    "due": "2026-12-29",
    "cmd": "python studio/blogger.py crosslink --code G1-42",
    "owner": "claude",
    "state": "todo",
    "by": "naver-link",
    "sid": "7a0489fd"
+  },
+  {
+   "id": "xnaver-g142",
+   "added": "2026-12-29",
+   "what": "🔗 G1-42 네이버 글에 「다른 채널에서도 보기」(쓰레드·인스타) 넣기 — 결재 카드(naverxlink) 뒤 그 글을 수정(naverwrite --fix 는 새 글이 올라가므로 쓰지 않는다)",
+   "due": "2026-12-29",
+   "cmd": "python -m studio.osmu_manifest table --code G1-42",
+   "owner": "claude",
+   "state": "todo",
+   "by": "threads-link",
+   "sid": "7a0489fd"
+  },
+  {
+   "id": "verify-G1-42-1229",
+   "added": "2026-12-29",
+   "what": "G1-42 4채널 검수: 쓰레드 첨부 이미지에 출처 표기 없음(원고는 STA3816 표기)",
+   "due": "2026-12-29",
+   "cmd": "PYTHONPATH=C:/lifeinfo python -P -m studio.osmu_manifest table --code G1-42",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-29",
+   "result": "이부장 확인: 라이브 쓰레드 본문에 사진 출처·라이선스와 블로그·네이버 링크 있음(HTTP 200) — 이미지 위 표기 없음은 본문 표기로 충족, 통과"
+  },
+  {
+   "id": "fuel-pick-after-3-report-1229",
+   "added": "2026-12-29",
+   "what": "재고 0편: 3. 의 17:00 부족분 보고를 읽고 글감 선별·초안 지시(24:00 후보 마감 전)",
+   "due": "2026-12-29",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
