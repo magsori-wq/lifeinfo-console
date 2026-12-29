@@ -73374,14 +73374,110 @@
   {
    "id": "pubstall-20261229-1009",
    "added": "2026-12-29",
-   "what": "🚨 발행 멈춤 1편 — B2-39 소상공인 정책자금 2027, 최대 1억·이자(승인 09:54) · 언제부터: 09:59 · 까닭: 확인 안 됨 — 막혔다는 기록이 없고 발행 실행 기록도 없음 · 하실 일: 이부장 창에 「B2-39 발행 실행해」 한 줄(결재는 이미 끝나 다시 안 하셔도 됩니다) · 풀리면 이 카드는 저절로 닫힙니다",
+   "what": "🚨 발행 멈춤 1편 — B2-39 소상공인 정책자금 2027, 최대 1억·이자(승인 09:54) · 언제부터: 09:59 · 까닭: 10:21 이부장이 남긴 막힘 기록(원문은 PC 화면) · 하실 일: 이부장 창에 「B2-39 발행 실행해」 한 줄(결재는 이미 끝나 다시 안 하셔도 됩니다) · 풀리면 이 카드는 저절로 닫힙니다",
    "due": "2026-12-29",
    "cmd": "python -m studio.now",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "kind": "action",
    "by": "발행 멈춤 감시(자동)",
+   "sid": "",
+   "done_at": "2026-12-29",
+   "result": "자동 확인 12-29 10:35 — B2-39 발행됨"
+  },
+  {
+   "id": "verify-aside-cdp-1229",
+   "added": "2026-12-29",
+   "what": "Aside 탭 목록 listBrowserTabs 가 열린 탭 0건으로 보임(사전 목록 TABS_BEFORE 0). 새 탭 열기·닫기는 성공",
+   "due": "2026-12-29",
+   "cmd": "aside repl \"console.log((await listBrowserTabs()).length)\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "local-ff7a0fee",
+   "added": "2026-12-29",
+   "what": "PC 점검 보고 — 상세는 로컬",
+   "due": "2026-12-30",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
+   "owner": "claude",
+   "state": "wait",
+   "by": "lifeinfo-ee",
+   "sid": "cf890880"
+  },
+  {
+   "id": "block-recur-01-2026w53",
+   "added": "2026-12-29",
+   "what": "[막힘 재발] 자물쇠가 검색설명·색인을 막음 — 2026-12-14 에 고쳤는데 다시 남 · 이번 C1-36 · 건별 처치 말고 원인 수정 지시",
+   "due": "2026-12-29",
+   "cmd": "python -m studio.blockrecur report --show \"자물쇠가 검색설명·색인을 막음\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "towertick 자동(막힘 재발)",
    "sid": ""
+  },
+  {
+   "id": "fuel1028-travel1228-1700",
+   "added": "2026-12-29",
+   "what": "루틴4 1228 부족분 F·엔터·H 1차 원문 재확인 후 못 채움/추가 보고",
+   "due": "2026-12-29",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "todo",
+   "note": 202,
+   "by": "3.분석",
+   "sid": "88de804b"
+  },
+  {
+   "id": "approve-dl-g143-pool-1229",
+   "added": "2026-12-29",
+   "what": "📄 사진 1장 내려받기 승인 — G1-43 강서체육공원 수영장 접수 글의 썸네일용 실내수영장 참고 사진(Wikimedia Commons, 약 4.8MB) · 권고: 완료(승인)",
+   "due": "2026-12-29",
+   "cmd": "【권고】완료(승인) — 발행대기 재고가 0편이고 이 사진이 있어야 썸네일을 만들어 G1-43 을 V0·발행 결재로 넘깁니다 【근거】파일 「Swimming pool with lane ropes in place.jpg」 3008x2000 · 5,011,369바이트 · CC BY 2.0(출처 표시 필요) · https://commons.wikimedia.org/wiki/File:Swimming_pool_with_lane_ropes_in_place.jpg (크기·라이선스는 정보 조회로 확인, 내려받지 않음) 【위험】강서체육공원의 실제 사진이 아니라 참고 사진입니다",
+   "owner": "user",
+   "kind": "approve",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-29",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
+  },
+  {
+   "id": "stamp-fail-dl-g143-pool-1229",
+   "added": "2026-12-29",
+   "what": "결재 도장 실패 dl-g143-pool-1229(결재함 approve-dl-g143-pool-1229) — 승인됨 · 지시서 배치 없음: dl-g143-pool-1229 · 승인은 유효한데 어느 지시서로 보낼지 모른다. 카드에 --batch 를 적고 재도장하거나, 지시서가 필요 없는 결재면 닫는다",
+   "due": "2026-12-29",
+   "cmd": "python -m studio.approve_server restamp dl-g143-pool-1229",
+   "owner": "claude",
+   "state": "todo",
+   "by": "결재서버",
+   "sid": ""
+  },
+  {
+   "id": "aroma-aside-restart-1229",
+   "added": "2026-12-29",
+   "what": "Aside 다시 시작하고 (aroma) 프로필 창 열기 — 이대리 게시 PE-051 이 12:00 마감인데 글쓰기 화면이 응답하지 않습니다(10:50)",
+   "due": "2026-12-29",
+   "cmd": "【권고】Aside 를 완전히 종료 후 다시 켜고 (aroma) 표시 프로필 창을 연다 【근거】이대리 10:50 보고: createAgentTab 시간초과, 발행·예약 0건 【위험】12:00 를 넘기면 PE-051 이 제시간에 못 나갑니다 · 재시작하면 이과장의 Aside 작업이 잠깐 끊깁니다",
+   "owner": "user",
+   "kind": "action",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "xlink-b239",
+   "added": "2026-12-29",
+   "what": "🔗 B2-39 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code B2-39",
+   "due": "2026-12-29",
+   "cmd": "python studio/blogger.py crosslink --code B2-39",
+   "owner": "claude",
+   "state": "todo",
+   "by": "naver-link",
+   "sid": "7a0489fd"
   }
  ]
 }
