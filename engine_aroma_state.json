@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29 23:50:49",
+ "at": "2026-12-29 23:51:38",
  "errors": [],
  "rows": [
   {
@@ -20,6 +20,23 @@
    "no_preview": false
   },
   {
+   "code": "AM-DG-052",
+   "approvals": [
+    {
+     "id": "aroma-am-dg-052-approve-1230",
+     "state": "todo",
+     "kind": "approve",
+     "at": "2026-12-29"
+    }
+   ],
+   "title": "아이클라우드2테라가격",
+   "last_file_at": "2026-12-29 23:44",
+   "stage": "boss_wait",
+   "label": "결재 대기",
+   "detail": "aroma-am-dg-052-approve-1230",
+   "no_preview": false
+  },
+  {
    "code": "AM-PE-052",
    "approvals": [
     {
@@ -37,22 +54,21 @@
    "no_preview": false
   },
   {
-   "code": "AM-DG-052",
-   "approvals": [],
-   "title": "아이클라우드2테라가격",
-   "last_file_at": "2026-12-29 23:44",
-   "stage": "draft",
-   "label": "초안",
-   "detail": "1개 파일"
-  },
-  {
    "code": "AM-SP-059",
-   "approvals": [],
+   "approvals": [
+    {
+     "id": "aroma-am-sp-059-approve-1230",
+     "state": "todo",
+     "kind": "approve",
+     "at": "2026-12-29"
+    }
+   ],
    "title": "여자농구순위승수동률",
    "last_file_at": "2026-12-29 23:43",
-   "stage": "draft",
-   "label": "초안",
-   "detail": "1개 파일"
+   "stage": "boss_wait",
+   "label": "결재 대기",
+   "detail": "aroma-am-sp-059-approve-1230",
+   "no_preview": false
   }
  ],
  "old_inflight": [],
@@ -498,7 +514,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-29 23:50:26",
+   "last_at": "2026-12-29 23:51:27",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -578,32 +594,31 @@
  },
  "open_requests": [],
  "nodes": {
-  "draft": [
-   {
-    "code": "AM-DG-052",
-    "title": "아이클라우드2테라가격",
-    "min": 6,
-    "lvl": "ok"
-   },
-   {
-    "code": "AM-SP-059",
-    "title": "여자농구순위승수동률",
-    "min": 7,
-    "lvl": "ok"
-   }
-  ],
+  "draft": [],
   "v0": [],
   "boss": [
    {
     "code": "AM-BO-046",
     "title": "넷플릭스1월신작",
-    "min": 6,
+    "min": 7,
+    "lvl": "ok"
+   },
+   {
+    "code": "AM-DG-052",
+    "title": "아이클라우드2테라가격",
+    "min": 7,
     "lvl": "ok"
    },
    {
     "code": "AM-PE-052",
     "title": "마리앙투아네트스타일예매통합권",
-    "min": 6,
+    "min": 7,
+    "lvl": "ok"
+   },
+   {
+    "code": "AM-SP-059",
+    "title": "여자농구순위승수동률",
+    "min": 8,
     "lvl": "ok"
    }
   ],
@@ -1720,7 +1735,7 @@
   "today": "2026-12-29",
   "done_today": 4,
   "published_today": 4,
-  "boss_wait": 2,
+  "boss_wait": 4,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1780,7 +1795,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 2건"
+   "state": "결재 대기 4건"
   }
  ],
  "suppliers": [
@@ -1833,16 +1848,24 @@
    "what": "【권고】AM-PE-052 마리 앙투아네트 스타일 예매, 통합권 22,000원보다 싼 날은 수요일 밤? — 12-30 게시 승인(공연·연예, 검색",
    "by": "이대리",
    "waited": ""
+  },
+  {
+   "kind": "aroma",
+   "id": "aroma-am-sp-059-approve-1230",
+   "what": "【권고】AM-SP-059 여자농구 순위 12월 29일, 승수 같으면 누가 위일까? 2위 동률과 4위 경계 — 12-30 17시 이내 게시 승인(",
+   "by": "이대리",
+   "waited": ""
+  },
+  {
+   "kind": "aroma",
+   "id": "aroma-am-dg-052-approve-1230",
+   "what": "【권고】AM-DG-052 아이클라우드 2테라 가격 월 14,000원, 200GB보다 GB당 3배 싸요 — 12-30 게시 승인(디지털, 검색형)",
+   "by": "이대리",
+   "waited": ""
   }
  ],
  "edits": [],
  "today_events": [
-  {
-   "code": "AM-DG-051",
-   "stage": "proc",
-   "at": "2026-12-29 00:43:44",
-   "src": "파일 수정 시각"
-  },
   {
    "code": "AM-BO-045",
    "stage": "proc",
@@ -1850,13 +1873,7 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-DG-052",
-   "stage": "proc",
-   "at": "2026-12-29 23:44:12",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-BO-046",
+   "code": "AM-PE-052",
    "stage": "proc",
    "at": "2026-12-29 23:44:01",
    "src": "파일 수정 시각"
@@ -1880,9 +1897,21 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-PE-052",
+   "code": "AM-DG-052",
+   "stage": "proc",
+   "at": "2026-12-29 23:44:12",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-BO-046",
    "stage": "proc",
    "at": "2026-12-29 23:44:01",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-DG-051",
+   "stage": "proc",
+   "at": "2026-12-29 00:43:44",
    "src": "파일 수정 시각"
   },
   {
@@ -1973,7 +2002,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-29 23:50:26",
+     "chip": "2026-12-29 23:51:27",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
