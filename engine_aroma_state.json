@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30 05:18:52",
+ "at": "2026-12-30 05:27:59",
  "errors": [],
  "rows": [
   {
@@ -7,68 +7,64 @@
    "approvals": [
     {
      "id": "aroma-am-bo-046-approve-1230",
-     "state": "todo",
+     "state": "done",
      "kind": "approve",
-     "at": "2026-12-29"
+     "at": "2026-12-30"
     }
    ],
    "title": "넷플릭스1월신작",
    "last_file_at": "2026-12-29 23:44",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-bo-046-approve-1230",
-   "no_preview": false
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 712d0d1dc"
   },
   {
    "code": "AM-DG-052",
    "approvals": [
     {
      "id": "aroma-am-dg-052-approve-1230",
-     "state": "todo",
+     "state": "done",
      "kind": "approve",
-     "at": "2026-12-29"
+     "at": "2026-12-30"
     }
    ],
    "title": "아이클라우드2테라가격",
    "last_file_at": "2026-12-29 23:44",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-dg-052-approve-1230",
-   "no_preview": false
+   "stage": "approved_unverified",
+   "label": "승인 확인 중",
+   "detail": "watch done 이나 [사장님]/회수 커밋 못 찾음(미확인)"
   },
   {
    "code": "AM-PE-052",
    "approvals": [
     {
      "id": "aroma-am-pe-052-approve-1230",
-     "state": "todo",
+     "state": "done",
      "kind": "approve",
-     "at": "2026-12-29"
+     "at": "2026-12-30"
     }
    ],
    "title": "마리앙투아네트스타일예매통합권",
    "last_file_at": "2026-12-29 23:44",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-pe-052-approve-1230",
-   "no_preview": false
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 712d0d1dc"
   },
   {
    "code": "AM-SP-059",
    "approvals": [
     {
      "id": "aroma-am-sp-059-approve-1230",
-     "state": "todo",
+     "state": "done",
      "kind": "approve",
-     "at": "2026-12-29"
+     "at": "2026-12-30"
     }
    ],
    "title": "여자농구순위승수동률",
    "last_file_at": "2026-12-29 23:43",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-sp-059-approve-1230",
-   "no_preview": false
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 b9d9baec4"
   }
  ],
  "old_inflight": [],
@@ -588,7 +584,7 @@
   "who": "이대리",
   "state": "대기",
   "jobs": 0,
-  "last_min": 291,
+  "last_min": 300,
   "cur": "루틴10 점검 PASS 4/4 (12-30 게시분 BO-046",
   "lvl": "ok"
  },
@@ -596,34 +592,34 @@
  "nodes": {
   "draft": [],
   "v0": [],
-  "boss": [
+  "boss": [],
+  "deploy": [],
+  "publish": [
    {
     "code": "AM-BO-046",
-    "title": "넷플릭스1월신작",
-    "min": 334,
-    "lvl": "ok"
+    "title": "넷플릭스1월신작 · ⚠️ 승인 시각 미상(커밋·처음 본 시각 없음 — 지연 판정 불가)",
+    "min": null,
+    "lvl": "amber"
    },
    {
     "code": "AM-DG-052",
-    "title": "아이클라우드2테라가격",
-    "min": 334,
-    "lvl": "ok"
+    "title": "아이클라우드2테라가격 · ⚠️ 승인 시각 미상(커밋·처음 본 시각 없음 — 지연 판정 불가)",
+    "min": null,
+    "lvl": "amber"
    },
    {
     "code": "AM-PE-052",
     "title": "마리앙투아네트스타일예매통합권",
-    "min": 334,
+    "min": 0,
     "lvl": "ok"
    },
    {
     "code": "AM-SP-059",
     "title": "여자농구순위승수동률",
-    "min": 335,
+    "min": 0,
     "lvl": "ok"
    }
   ],
-  "deploy": [],
-  "publish": [],
   "osmu": []
  },
  "channels": {
@@ -1721,7 +1717,20 @@
      "url": "https://blog.naver.com/aroma-mag/224454765191"
     }
    ],
-   "wait": []
+   "wait": [
+    {
+     "code": "AM-BO-046"
+    },
+    {
+     "code": "AM-DG-052"
+    },
+    {
+     "code": "AM-PE-052"
+    },
+    {
+     "code": "AM-SP-059"
+    }
+   ]
   }
  },
  "topics": [],
@@ -1735,7 +1744,7 @@
   "today": "2026-12-30",
   "done_today": 0,
   "published_today": 0,
-  "boss_wait": 4,
+  "boss_wait": 0,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1759,7 +1768,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 291,
+   "last_min": 300,
    "cur": "루틴10 점검 PASS 4/4 (12-30 게시분 BO-046",
    "lvl": "ok"
   },
@@ -1774,7 +1783,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 291,
+   "last_min": 300,
    "cur": "루틴10 점검 PASS 4/4 (12-30 게시분 BO-046",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1795,7 +1804,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 4건"
+   "state": "대기"
   }
  ],
  "suppliers": [
@@ -1825,38 +1834,34 @@
    "codes": []
   }
  ],
- "approvals": [
+ "approvals": [],
+ "edits": [],
+ "today_events": [
   {
-   "kind": "aroma",
-   "id": "aroma-am-bo-046-approve-1230",
-   "what": "【권고】AM-BO-046 넷플릭스 1월 신작 43편, 1일과 6일에 7편씩 몰렸다 한국시간 기준 — 12-30 게시 승인(방송·OTT, 검색형,",
-   "by": "이대리",
-   "waited": ""
+   "code": "AM-BO-046",
+   "stage": "boss",
+   "at": "",
+   "src": "watch done_at(날짜뿐)"
   },
   {
-   "kind": "aroma",
-   "id": "aroma-am-pe-052-approve-1230",
-   "what": "【권고】AM-PE-052 마리 앙투아네트 스타일 예매, 통합권 22,000원보다 싼 날은 수요일 밤? — 12-30 게시 승인(공연·연예, 검색",
-   "by": "이대리",
-   "waited": ""
+   "code": "AM-PE-052",
+   "stage": "boss",
+   "at": "2026-12-30 05:27:39",
+   "src": "결재 커밋 시각"
   },
   {
-   "kind": "aroma",
-   "id": "aroma-am-sp-059-approve-1230",
-   "what": "【권고】AM-SP-059 여자농구 순위 12월 29일, 승수 같으면 누가 위일까? 2위 동률과 4위 경계 — 12-30 17시 이내 게시 승인(",
-   "by": "이대리",
-   "waited": ""
+   "code": "AM-SP-059",
+   "stage": "boss",
+   "at": "2026-12-30 05:27:53",
+   "src": "결재 커밋 시각"
   },
   {
-   "kind": "aroma",
-   "id": "aroma-am-dg-052-approve-1230",
-   "what": "【권고】AM-DG-052 아이클라우드 2테라 가격 월 14,000원, 200GB보다 GB당 3배 싸요 — 12-30 게시 승인(디지털, 검색형)",
-   "by": "이대리",
-   "waited": ""
+   "code": "AM-DG-052",
+   "stage": "boss",
+   "at": "",
+   "src": "watch done_at(날짜뿐)"
   }
  ],
- "edits": [],
- "today_events": [],
  "incidents": [],
  "stage_of": {},
  "design_signals": [],
