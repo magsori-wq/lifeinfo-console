@@ -74061,13 +74061,48 @@
   {
    "id": "xlink-g119",
    "added": "2026-12-29",
-   "what": "🔗 G1-19 교차링크 보완 — instagram 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code G1-19",
+   "what": "🔗 G1-19 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code G1-19",
    "due": "2026-12-29",
    "cmd": "python studio/blogger.py crosslink --code G1-19",
    "owner": "claude",
    "state": "todo",
    "by": "naver-link",
    "sid": "7a0489fd"
+  },
+  {
+   "id": "xnaver-g119",
+   "added": "2026-12-29",
+   "what": "🔗 G1-19 네이버 글에 「다른 채널에서도 보기」(쓰레드·인스타) 넣기 — 결재 카드(naverxlink) 뒤 그 글을 수정(naverwrite --fix 는 새 글이 올라가므로 쓰지 않는다)",
+   "due": "2026-12-29",
+   "cmd": "python -m studio.osmu_manifest table --code G1-19",
+   "owner": "claude",
+   "state": "todo",
+   "by": "threads-link",
+   "sid": "7a0489fd"
+  },
+  {
+   "id": "verify-osmu-g119-1229",
+   "added": "2026-12-29",
+   "what": "G1-19 네이버 라이브 제목 불일치: 라이브 og:title '한파쉼터 운영시간, 부산 974곳 중 평일 저녁 6시엔 57곳' vs DB '부산 한파쉼터 1,755곳 중 770곳은 회원이용시설' (본문도 974곳/57곳 구성)",
+   "due": "2026-12-29",
+   "cmd": "curl -A \"Mozilla/5.0\" \"https://blog.naver.com/PostView.naver?blogId=magsori8975&logNo=224535445274\" | grep -o 'og:title[^/]*'",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-29",
+   "result": "통과 — 네이버 제목은 의도한 변형(제목 일치 기준을 잘못 낸 것). 974·57 은 블로그 원글에도 있음. 쓰레드·교차링크 확인, 인스타 본문 수치는 확인 못 함"
+  },
+  {
+   "id": "local-d3efd1c5",
+   "added": "2026-12-29",
+   "what": "PC 점검 보고 — 상세는 로컬",
+   "due": "2026-12-30",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
+   "owner": "claude",
+   "state": "wait",
+   "by": "lifeinfo-ee",
+   "sid": "cf890880"
   }
  ]
 }
