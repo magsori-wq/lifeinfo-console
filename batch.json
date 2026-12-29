@@ -12455,7 +12455,7 @@
     }
    ],
    "order": "지시서 원문은 PC 에서만 봅니다",
-   "order_at": "2026-12-29 11:18:08",
+   "order_at": "2026-12-29 12:29:17",
    "owner": "이과장",
    "confirmed_at": "2026-12-29 10:37:48",
    "confirm_note": "라이브 200·og:title·og:image·피드 1편·origin DB url 일치(verify 10:37)",
@@ -12468,6 +12468,10 @@
    "order_hist": [
     {
      "at": "2026-12-29 09:54:35",
+     "order": "지시서 원문은 PC 에서만 봅니다"
+    },
+    {
+     "at": "2026-12-29 11:18:08",
      "order": "지시서 원문은 PC 에서만 봅니다"
     }
    ]
@@ -12559,17 +12563,40 @@
    ]
   }
  },
- "updated": "2026-12-29 12:27:31",
+ "updated": "2026-12-29 12:34:55",
  "current": {
   "batch": "maint1229load",
   "code": "",
   "title": "",
   "step": 1,
-  "what": "🤝 이과장 요청 점검: C1-36 네이버 게시 실패 2건(12:10 editor-parts-missing · 12:15 둘째 사진 뒤 CDP command timeout) — Aside 채팅 idle, 원인 미확정, 2장 그대로 1회 재시도 안내",
+  "what": "🙋 이부장 요청: CPU 재측정 — 12:31~12:33 전체 CPU 96% 이상 18/24표본(8코어, 대기열 최대 66, 가용 메모리 3.3~4.2GB). towertick 20초마다 평균 11~16초 실행(최대 30초). 프로세스별 사용처는 세션이 조회 금지라 미확인 — PC 점검 세션 지금 재측정 필요",
   "since": "10:23",
   "since_at": "2026-12-29 10:23:10"
  },
  "log": [
+  {
+   "t": "12:34:55",
+   "text": "▶   — 1/7단계 · 🙋 이부장 요청: CPU 재측정 — 12:31~12:33 전체 CPU 96% 이상 18/24표본(8코어, 대기열 최대 66, 가용 메모리 3.3~4.2GB). towertick 20초마다 평균 11~16초 실행(최대 30초). 프로세스별 사용처는 세션이 조회 금지라 미확인 — PC 점검 세션 지금 재측정 필요",
+   "actor": "정비",
+   "bid": "maint1229load"
+  },
+  {
+   "t": "12:31:00",
+   "text": "✔ 이부장 ack raef0f2",
+   "actor": "이부장"
+  },
+  {
+   "t": "12:30:25",
+   "text": "▶   — 1/7단계 · 🙋 이부장 요청: ③ 재검수 — maint/1229-seodescwait 4254108bd. 시험 1건 삭제를 앞 보고에서 빠뜨려 되살림. Ran 60 OK, 실제 Blogger·Aside 화면 미확인 / C1-36 게시 실패 원인 미확정(2장 1회 재시도 안내)",
+   "actor": "정비",
+   "bid": "maint1229load"
+  },
+  {
+   "t": "12:29:17",
+   "text": "📄 pub1229b239 지시서 덧붙임(2026-12-29 12:29:17)",
+   "actor": "이부장",
+   "bid": "pub1229b239"
+  },
   {
    "t": "12:27:31",
    "text": "▶   — 1/7단계 · 🤝 이과장 요청 점검: C1-36 네이버 게시 실패 2건(12:10 editor-parts-missing · 12:15 둘째 사진 뒤 CDP command timeout) — Aside 채팅 idle, 원인 미확정, 2장 그대로 1회 재시도 안내",
@@ -12777,30 +12804,6 @@
    "text": "▶   — 1/7단계 · 11:26 예약 3건 등록: PE-051 오늘 12:00·DG-051 오늘 21:00·BO-045 12-30 08:00(프로필 39c7ac1a, 사장님 허락). SP-058은 15:37 구간 엔트리 확인 뒤 17:00. 공개 확인은 각 시각 뒤",
    "actor": "이대리",
    "bid": "aroma"
-  },
-  {
-   "t": "11:22:29",
-   "text": "▶   — 1/7단계 · 🙋 이부장 요청: G1-43 큐 적재·push 완료(63099891f) → v0check pass 기록·발행 결재 올려 주십시오. 원고 변경은 상단 썸네일+참고 사진 캡션 1블록뿐. 썸네일 753은 배포 전(github.io)",
-   "actor": "이과장",
-   "bid": "draft1229g143"
-  },
-  {
-   "t": "11:20:23",
-   "text": "▶   — 1/7단계 · 📋 복창: ③ 게시 자물쇠 보완(검색설명이 다시 막힌 원인 수정) · 게시·검색설명 실행과 자물쇠 우회는 하지 않음 · 끝나면 브랜치 커밋·보고 · 공통규칙 판본 2026-12-26",
-   "actor": "정비",
-   "bid": "maint1229load"
-  },
-  {
-   "t": "11:18:08",
-   "text": "📄 pub1229b239 지시서 덧붙임(2026-12-29 11:18:08)",
-   "actor": "이부장",
-   "bid": "pub1229b239"
-  },
-  {
-   "t": "11:18:00",
-   "text": "▶   — 1/7단계 · ⏸ 대기 — ①② 커밋 끝, 병합 대기(maint/1229-pubconflict 9ae6f5b92 하나에 둘 다). 관련 시험 Ran 228 OK · Ran 58 OK · Ran 73 OK. 완료 표시는 main 병합 뒤",
-   "actor": "정비",
-   "bid": "maint1229load"
   }
  ],
  "currents": {
@@ -14699,7 +14702,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "🤝 이과장 요청 점검: C1-36 네이버 게시 실패 2건(12:10 editor-parts-missing · 12:15 둘째 사진 뒤 CDP command timeout) — Aside 채팅 idle, 원인 미확정, 2장 그대로 1회 재시도 안내",
+   "what": "🙋 이부장 요청: CPU 재측정 — 12:31~12:33 전체 CPU 96% 이상 18/24표본(8코어, 대기열 최대 66, 가용 메모리 3.3~4.2GB). towertick 20초마다 평균 11~16초 실행(최대 30초). 프로세스별 사용처는 세션이 조회 금지라 미확인 — PC 점검 세션 지금 재측정 필요",
    "since": "10:23",
    "since_at": "2026-12-29 10:23:10"
   },
@@ -14782,70 +14785,6 @@
   }
  ],
  "now_log": [
-  {
-   "ts": "2026-12-15 12:29:09",
-   "bid": "gscreq1215",
-   "code": "",
-   "title": "",
-   "owner": "이과장",
-   "what": "D2-01·D2-02 색인 재요청 REQUESTED(각 URL HTTP 200), reindex.json 에 12-15 기록. gsc_log 는 7월 첫 요청 기록이 있어 신규 0건. 오늘 6/10, 남은 4칸은 D2-03·G2-01·C4-01·C1-10 알림 대기(17:00 까지 없으면 대체 목록)",
-   "actor": "이과장",
-   "sid": "c36eea8e"
-  },
-  {
-   "ts": "2026-12-15 12:33:11",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "🙋 이부장 요청: [점검모니터] 🔴3 🔵7 🟡14 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1214 · lifeinfo-travel-prep (D) — 사유: 견(0404 메인은 안전공지만 노출) → 언; 막힌 항목 routinelog/lifeinfo-daily-publish-1215 · lifeinfo-daily-publish (F) — 사유: 국가건강검진 12/31 기한형은 2차; 막힌 항목 routinelog/lifeinfo-daily-topics-1215 · lifeinfo-daily-…",
-   "actor": "사람",
-   "sid": "",
-   "req": "r6ba93e"
-  },
-  {
-   "ts": "2026-12-15 12:33:25",
-   "bid": "gscreq1215",
-   "code": "",
-   "title": "",
-   "owner": "이과장",
-   "what": "D2-03·G2-01 색인 재요청 결과 반영 — 오늘 누계는 reindex.json requested 참조. 남은 2칸 C4-01·C1-10 알림 대기",
-   "actor": "이과장",
-   "sid": "c36eea8e"
-  },
-  {
-   "ts": "2026-12-15 12:34:13",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "🙋 이부장 요청: [점검모니터] 🔴3 🔵8 🟡14 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1214 · lifeinfo-travel-prep (D) — 사유: 견(0404 메인은 안전공지만 노출) → 언; 막힌 항목 routinelog/lifeinfo-daily-publish-1215 · lifeinfo-daily-publish (F) — 사유: 국가건강검진 12/31 기한형은 2차; 막힌 항목 routinelog/lifeinfo-daily-topics-1215 · lifeinfo-daily-…",
-   "actor": "사람",
-   "sid": "",
-   "req": "r9c923b"
-  },
-  {
-   "ts": "2026-12-15 12:34:43",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "🙋 이부장 요청: [점검모니터] 🔴3 🔵8 🟡14 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1214 · lifeinfo-travel-prep (D) — 사유: 견(0404 메인은 안전공지만 노출) → 언; 막힌 항목 routinelog/lifeinfo-daily-publish-1215 · lifeinfo-daily-publish (F) — 사유: 국가건강검진 12/31 기한형은 2차; 막힌 항목 routinelog/lifeinfo-daily-topics-1215 · lifeinfo-daily-…",
-   "actor": "사람",
-   "sid": "",
-   "req": "rb82c24"
-  },
-  {
-   "ts": "2026-12-15 12:34:54",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "🙋 이부장 요청: [점검모니터] 🔴3 🔵8 🟡14 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1214 · lifeinfo-travel-prep (D) — 사유: 견(0404 메인은 안전공지만 노출) → 언; 막힌 항목 routinelog/lifeinfo-daily-publish-1215 · lifeinfo-daily-publish (F) — 사유: 국가건강검진 12/31 기한형은 2차; 막힌 항목 routinelog/lifeinfo-daily-topics-1215 · lifeinfo-daily-…",
-   "actor": "사람",
-   "sid": "",
-   "req": "r36df20"
-  },
   {
    "ts": "2026-12-15 12:35:51",
    "bid": "chkmon",
@@ -60237,6 +60176,39 @@
    "what": "🤝 이과장 요청 점검: C1-36 네이버 게시 실패 2건(12:10 editor-parts-missing · 12:15 둘째 사진 뒤 CDP command timeout) — Aside 채팅 idle, 원인 미확정, 2장 그대로 1회 재시도 안내",
    "actor": "정비",
    "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-29 12:30:24",
+   "bid": "maint1229load",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🙋 이부장 요청: ③ 재검수 — maint/1229-seodescwait 4254108bd. 시험 1건 삭제를 앞 보고에서 빠뜨려 되살림. Ran 60 OK, 실제 Blogger·Aside 화면 미확인 / C1-36 게시 실패 원인 미확정(2장 1회 재시도 안내)",
+   "actor": "정비",
+   "sid": "330b96b0",
+   "req": "raef0f2"
+  },
+  {
+   "ts": "2026-12-29 12:31:00",
+   "bid": "maint1229load",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack raef0f2 — [이부장 접수 12:31] 검수 대상을 4254108bd 로 변경, 통과하면 병합",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "raef0f2"
+  },
+  {
+   "ts": "2026-12-29 12:34:55",
+   "bid": "maint1229load",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🙋 이부장 요청: CPU 재측정 — 12:31~12:33 전체 CPU 96% 이상 18/24표본(8코어, 대기열 최대 66, 가용 메모리 3.3~4.2GB). towertick 20초마다 평균 11~16초 실행(최대 30초). 프로세스별 사용처는 세션이 조회 금지라 미확인 — PC 점검 세션 지금 재측정 필요",
+   "actor": "정비",
+   "sid": "330b96b0",
+   "req": "rd4b463"
   }
  ]
 }
