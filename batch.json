@@ -12559,17 +12559,45 @@
    ]
   }
  },
- "updated": "2026-12-29 12:16:57",
+ "updated": "2026-12-29 12:27:31",
  "current": {
-  "batch": "pub1229c136",
+  "batch": "maint1229load",
   "code": "",
   "title": "",
   "step": 1,
-  "what": "⏸ C1-36 네이버 미게시(RSS 0건): 12:10 editor-not-ready, 12:15 두 번째 본문 사진 붙이기에서 CDP 시간 초과. 사진 1장은 body-images-min 차단. Aside 가 느린 상태로 보임(원인 미확인) — 정비 확인 뒤 재시도",
-  "since": "10:22",
-  "since_at": "2026-12-29 10:22:52"
+  "what": "🤝 이과장 요청 점검: C1-36 네이버 게시 실패 2건(12:10 editor-parts-missing · 12:15 둘째 사진 뒤 CDP command timeout) — Aside 채팅 idle, 원인 미확정, 2장 그대로 1회 재시도 안내",
+  "since": "10:23",
+  "since_at": "2026-12-29 10:23:10"
  },
  "log": [
+  {
+   "t": "12:27:31",
+   "text": "▶   — 1/7단계 · 🤝 이과장 요청 점검: C1-36 네이버 게시 실패 2건(12:10 editor-parts-missing · 12:15 둘째 사진 뒤 CDP command timeout) — Aside 채팅 idle, 원인 미확정, 2장 그대로 1회 재시도 안내",
+   "actor": "정비",
+   "bid": "maint1229load"
+  },
+  {
+   "t": "12:26:34",
+   "text": "▶   — 1/7단계 · 사장님 12:0x 「1~2시간 간격」: PE-051 12:00 공개 · BO-045 13:00 · DG-051 14:00 · SP-058 15:00 예약(전부 오늘)",
+   "actor": "이대리",
+   "bid": "aroma"
+  },
+  {
+   "t": "12:22:36",
+   "text": "✔ 이부장 ack r1153d4",
+   "actor": "이부장"
+  },
+  {
+   "t": "12:19:27",
+   "text": "✔ 이부장 ack rda713a",
+   "actor": "이부장"
+  },
+  {
+   "t": "12:19:18",
+   "text": "▶   — 1/7단계 · 🙋 이부장 요청: ③ 재검수 — maint/1229-seodescwait 02ceb4a2e(호출별 시간 상한). Ran 59 OK, 실제 화면 미확인",
+   "actor": "정비",
+   "bid": "maint1229load"
+  },
   {
    "t": "12:16:57",
    "text": "▶   — 1/7단계 · ⏸ C1-36 네이버 미게시(RSS 0건): 12:10 editor-not-ready, 12:15 두 번째 본문 사진 붙이기에서 CDP 시간 초과. 사진 1장은 body-images-min 차단. Aside 가 느린 상태로 보임(원인 미확인) — 정비 확인 뒤 재시도",
@@ -12773,36 +12801,6 @@
    "text": "▶   — 1/7단계 · ⏸ 대기 — ①② 커밋 끝, 병합 대기(maint/1229-pubconflict 9ae6f5b92 하나에 둘 다). 관련 시험 Ran 228 OK · Ran 58 OK · Ran 73 OK. 완료 표시는 main 병합 뒤",
    "actor": "정비",
    "bid": "maint1229load"
-  },
-  {
-   "t": "11:15:28",
-   "text": "▶   — 1/7단계 · B2-39 네이버 게시 224535065508(HTTP 200·본문 이미지 3)·링크 기록·블로그 교차링크 라이브 확인. 검색설명 미입력(편집화면 업데이트 버튼 NOT CLICKED 2회), 색인요청 QUOTA(할당량). 남음: 인스타·쓰레드",
-   "actor": "이과장",
-   "bid": "pub1229b239"
-  },
-  {
-   "t": "11:11:50",
-   "text": "📄 adsense4_1229 지시서 덧붙임(2026-12-29 11:11:50)",
-   "actor": "이부장",
-   "bid": "adsense4_1229"
-  },
-  {
-   "t": "11:11:42",
-   "text": "▶   — 1/7단계 · 정정·보충: 권고 「멈춤」은 색인 재요청·유효성 검사·시험 확장만(11-12 허용 기존 글 점검·보강은 대상 아님), 커밋 93e96ec99(원격 미반영). 항목 코드가 보이지 않아 mark 는 못 함(0/3). 시험블로그_사전등록_20261201.md 는 git 미추적",
-   "actor": "4.",
-   "bid": "adsense4_1229"
-  },
-  {
-   "t": "11:10:25",
-   "text": "▶   — 1/7단계 · ①② 끝: 12-29 11:06 URL Inspection 53건 — 원래 3편 크롤됨-미색인, 색인 0, Redirect error 0 → (가) 판정 불가 (나) 블로거 공통 근거 없음 · 비교안 권고=멈춤(색인·애드센스 전용 작업만) · 산출물 docs/판정_시험블로그_1229.md §4·5 (커밋 c2d8b5856, 원격 미반영) · 이해한 이유: 색인 작업을 더 할지 근거로 정하기 위함 · 재발방지: 신규 — 해당 없음 · 남은 구멍: 추가 글의 본가 원고 재사용 여부 미확인, watch reindex-effect-1224·gsc-validation-result-1224 열려 있음 · 🙋 이부장 요청: gscreq1215 중단 여부와 시험 블로그 애드센스 연결 처리(사장님 몫) 결정",
-   "actor": "4.",
-   "bid": "adsense4_1229"
-  },
-  {
-   "t": "11:10:17",
-   "text": "▶   — 1/7단계 · ⚠️ 시험 블로그(lifeinfo-memo)에 애드센스가 연결돼 있음(12-29 확인: ads.txt 200·adsenseHasAds=true·본 블로그와 같은 pub / 12-15 기록은 미연결, 연결 시각·사람 확인 못 함). 주소에 lifeinfo 포함 — 둘 다 사전등록 격리 위반",
-   "actor": "4.",
-   "bid": "adsense4_1229"
   }
  ],
  "currents": {
@@ -13000,7 +12998,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "11:26 예약 3건 등록: PE-051 오늘 12:00·DG-051 오늘 21:00·BO-045 12-30 08:00(프로필 39c7ac1a, 사장님 허락). SP-058은 15:37 구간 엔트리 확인 뒤 17:00. 공개 확인은 각 시각 뒤",
+   "what": "사장님 12:0x 「1~2시간 간격」: PE-051 12:00 공개 · BO-045 13:00 · DG-051 14:00 · SP-058 15:00 예약(전부 오늘)",
    "since": "14:53",
    "since_at": "2026-10-29 14:53:41"
   },
@@ -14701,7 +14699,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "🙋 이부장 요청: ③ 재검수 — maint/1229-seodescwait a342f2b79(편집 주소 www 로 되돌림). Ran 58 OK, 실제 화면 미확인",
+   "what": "🤝 이과장 요청 점검: C1-36 네이버 게시 실패 2건(12:10 editor-parts-missing · 12:15 둘째 사진 뒤 CDP command timeout) — Aside 채팅 idle, 원인 미확정, 2장 그대로 1회 재시도 안내",
    "since": "10:23",
    "since_at": "2026-12-29 10:23:10"
   },
@@ -14784,70 +14782,6 @@
   }
  ],
  "now_log": [
-  {
-   "ts": "2026-12-15 12:20:51",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "🙋 이부장 요청: [점검모니터] 🔴3 🔵8 🟡15 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1214 · lifeinfo-travel-prep (D) — 사유: 견(0404 메인은 안전공지만 노출) → 언; 막힌 항목 routinelog/lifeinfo-daily-publish-1215 · lifeinfo-daily-publish (F) — 사유: 국가건강검진 12/31 기한형은 2차; 막힌 항목 routinelog/lifeinfo-daily-topics-1215 · lifeinfo-daily-…",
-   "actor": "사람",
-   "sid": "",
-   "req": "r2e2e8c"
-  },
-  {
-   "ts": "2026-12-15 12:21:20",
-   "bid": "routinelog",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "[이부장 접수 12:21] 점검모니터 🔴3(글감 루틴 막힌 칸) 접수 — 한도 절약 모드라 새 조사 지시는 안 함 · 다음 확인 12-17 01:00 절약 모드 해제 뒤",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-15 12:25:51",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "🙋 이부장 요청: [점검모니터] 🔴3 🔵8 🟡15 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1214 · lifeinfo-travel-prep (D) — 사유: 견(0404 메인은 안전공지만 노출) → 언; 막힌 항목 routinelog/lifeinfo-daily-publish-1215 · lifeinfo-daily-publish (F) — 사유: 국가건강검진 12/31 기한형은 2차; 막힌 항목 routinelog/lifeinfo-daily-topics-1215 · lifeinfo-daily-…",
-   "actor": "사람",
-   "sid": "",
-   "req": "reff20a"
-  },
-  {
-   "ts": "2026-12-15 12:27:08",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "이부장 ack r2e2e8c — 결재 2건 결재함, 🔴 3건은 절약 모드 보류",
-   "actor": "이부장",
-   "sid": "a7dca46f",
-   "ack": "r2e2e8c"
-  },
-  {
-   "ts": "2026-12-15 12:27:16",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "이부장 ack reff20a — 결재 2건 결재함, 🔴 3건은 절약 모드 보류",
-   "actor": "이부장",
-   "sid": "a7dca46f",
-   "ack": "reff20a"
-  },
-  {
-   "ts": "2026-12-15 12:27:24",
-   "bid": "tower1215",
-   "code": "",
-   "title": "",
-   "owner": "이부장",
-   "what": "FUEL_LOW·3. 깨우기(fuel1030)는 한도 절약 모드로 보류(12-17 01:00 뒤). D2-01·D2-02 교체 완료, D2-03·G2-01 결재 대기",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
   {
    "ts": "2026-12-15 12:29:09",
    "bid": "gscreq1215",
@@ -60250,6 +60184,59 @@
    "actor": "이과장",
    "sid": "7a0489fd",
    "req": "rda713a"
+  },
+  {
+   "ts": "2026-12-29 12:19:18",
+   "bid": "maint1229load",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🙋 이부장 요청: ③ 재검수 — maint/1229-seodescwait 02ceb4a2e(호출별 시간 상한). Ran 59 OK, 실제 화면 미확인",
+   "actor": "정비",
+   "sid": "330b96b0",
+   "req": "r1153d4"
+  },
+  {
+   "ts": "2026-12-29 12:19:27",
+   "bid": "pub1229c136",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack rda713a — [이부장 접수 12:19] C1-36 네이버 ⏸ — 12:17 PC CPU 100% 확인. 10분 뒤 1회 재시도, 정비 확인 요청",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "rda713a"
+  },
+  {
+   "ts": "2026-12-29 12:22:36",
+   "bid": "maint1229load",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack r1153d4 — [이부장 접수 12:23] 02ceb4a2e 검수 맡김, 통과하면 병합",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r1153d4"
+  },
+  {
+   "ts": "2026-12-29 12:26:34",
+   "bid": "aroma",
+   "code": "",
+   "title": "",
+   "owner": "이대리",
+   "what": "사장님 12:0x 「1~2시간 간격」: PE-051 12:00 공개 · BO-045 13:00 · DG-051 14:00 · SP-058 15:00 예약(전부 오늘)",
+   "actor": "이대리",
+   "sid": "de614107"
+  },
+  {
+   "ts": "2026-12-29 12:27:31",
+   "bid": "maint1229load",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🤝 이과장 요청 점검: C1-36 네이버 게시 실패 2건(12:10 editor-parts-missing · 12:15 둘째 사진 뒤 CDP command timeout) — Aside 채팅 idle, 원인 미확정, 2장 그대로 1회 재시도 안내",
+   "actor": "정비",
+   "sid": "330b96b0"
   }
  ]
 }
