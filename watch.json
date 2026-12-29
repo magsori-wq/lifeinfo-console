@@ -74022,6 +74022,41 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "cpu-remeasure-1229",
+   "added": "2026-12-29",
+   "what": "점검 코드 병합(15:41) 뒤 CPU 재측정 — PC 점검 보고 확인",
+   "due": "2026-12-29",
+   "cmd": "python -m studio.batchboard order --id maint1229load",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "cloud-test-trial-after-reset",
+   "added": "2026-12-29",
+   "what": "네트워크 없는 시험의 클라우드 시험 1회 — 주간 한도 새로 시작된 뒤(사장님 12-29 「시험해 보기」)",
+   "due": "2026-12-31",
+   "cmd": "python -m studio.batchboard order --id maint1229load",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-code-1229-mid2",
+   "added": "2026-12-29",
+   "what": "b1e27af14 37d893f1a 인수 검수(로그 커밋·대기 프로세스 생존 확인) — main 조상·로그 비추적·조건 유지 확인",
+   "due": "2026-12-29",
+   "cmd": "git -C C:/lifeinfo merge-base --is-ancestor b1e27af14 7b08e8e1d && git -C C:/lifeinfo merge-base --is-ancestor 37d893f1a 7b08e8e1d",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-29",
+   "result": "합격: 두 해시 main 조상, 로그 git 무추적(.gitignore data/_igtmp/), 37d893f1a 조건은 main 에 유지 또는 a64e49d6d·5ec03bdaf 가 대체. 시험 재실행 안 함"
   }
  ]
 }
