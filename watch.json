@@ -73819,9 +73819,11 @@
    "due": "2026-12-29",
    "cmd": "python -m unittest discover -s tests",
    "owner": "user",
-   "state": "blocked",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-29",
+   "result": "사장님이 이부장 창에 지시(a64e49d6d 전체 시험 뒤 병합) — 14:23경 시험 시작, 결과는 maint1229load 에 기록"
   },
   {
    "id": "xnaver-c136",
@@ -73866,6 +73868,67 @@
    "state": "todo",
    "by": "세션:de507c73",
    "sid": "de507c73"
+  },
+  {
+   "id": "approve-dl-g142-b547-photos-1229",
+   "added": "2026-12-29",
+   "what": "📄 사진 3장 내려받기 승인 — G1-42 「부산 현금 없는 버스」 인스타 카드·쓰레드 첨부, B5-47 「청년 전월세대출 만 39세까지 확대」 참고 사진(Wikimedia Commons, 약 0.4MB·0.6MB·1.6MB) · 권고: 완료(승인)",
+   "due": "2026-12-29",
+   "cmd": "【권고】완료(승인) — G1-42 인스타·쓰레드와 B5-47 이 이 사진에 걸려 있습니다 【근거】① 「Busan City Bus 43.jpg」 2048x1392 · 410,355바이트 · CC BY-SA 3.0 · STA3816 · https://commons.wikimedia.org/wiki/File:Busan_City_Bus_43.jpg ② 「Busan City Bus 67.jpg」 2048x1536 · 560,998바이트 · CC BY-SA 3.0 · STA3816 · https://commons.wikimedia.org/wiki/File:Busan_City_Bus_67.jpg ③ 「Wide view of Nowon-gu Apartment buildings.jpg」 4000x1800 · 1,617,597바이트 · CC BY-SA 3.0 · Ox1997cow · https://commons.wikimedia.org/wiki/File:Wide_view_of_Nowon-gu_Apartment_buildings.jpg (크기·라이선스는 정보 조회로 확인, 내려받지 않음) 【위험】사진 내용은 아직 눈으로 확인하지 않았습니다. 참고 사진으로 표기하고, 편집본에도 같은 라이선스를 표시해야 합니다",
+   "owner": "user",
+   "kind": "approve",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-29",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
+  },
+  {
+   "id": "stamp-fail-dl-g142-b547-photos-1229",
+   "added": "2026-12-29",
+   "what": "결재 도장 실패 dl-g142-b547-photos-1229(결재함 approve-dl-g142-b547-photos-1229) — 승인됨 · 지시서 배치 없음: dl-g142-b547-photos-1229 · 승인은 유효한데 어느 지시서로 보낼지 모른다. 카드에 --batch 를 적고 재도장하거나, 지시서가 필요 없는 결재면 닫는다",
+   "due": "2026-12-29",
+   "cmd": "python -m studio.approve_server restamp dl-g142-b547-photos-1229",
+   "owner": "claude",
+   "state": "todo",
+   "by": "결재서버",
+   "sid": ""
+  },
+  {
+   "id": "verify-G1-43-1229",
+   "added": "2026-12-29",
+   "what": "G1-43 4채널 검수: 쓰레드 원고 사진 출처(Tanis, CC BY-SA 4.0)가 네이버·블로그 고지(Xander, CC BY 2.0)와 달라 확인 필요",
+   "due": "2026-12-29",
+   "cmd": "grep -n 참고 osmu/쓰레드용_강서수영장접수.txt osmu/네이버용_강서수영장접수.txt",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-29",
+   "result": "표기 차이는 채널별로 다른 사진을 쓴 것 — 쓰레드 첨부 이미지 열어 확인(Tanis Coralee Leonhardi CC BY-SA 4.0 표기 일치, 결재 approve-dl-c136-g143-photos-1229 ③). 나머지 항목 ✅"
+  },
+  {
+   "id": "local-6b559741",
+   "added": "2026-12-29",
+   "what": "PC 점검 보고 — 상세는 로컬",
+   "due": "2026-12-30",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
+   "owner": "claude",
+   "state": "wait",
+   "by": "lifeinfo-ee",
+   "sid": "cf890880"
+  },
+  {
+   "id": "verify-code-1229-rclock",
+   "added": "2026-12-29",
+   "what": "Stop 훅 run_checks 직렬화(잠금) 커밋 2bc1c8362 인수 검수 진행",
+   "due": "2026-12-29",
+   "cmd": "git -C C:/lifeinfo/.claude/worktrees/maint-syncrevert-1228 show 2bc1c8362",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
