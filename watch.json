@@ -73868,7 +73868,7 @@
    "id": "drift-h101-draft-1229",
    "added": "2026-12-29",
    "what": "피드 드리프트 검사 12-29 04:07Z 실패 — DB 에 있고 라이브에 없는 1건 H1-01(결재 approve-h1-01-6ec65c 로 임시저장 전환된 글). 의도된 전환이면 feed_drift 가 이 글을 예외로 읽게 하거나 DB 표시를 맞출 것(다음 스케줄 run 실패 반복)",
-   "due": "2026-12-30",
+   "due": "2026-12-31",
    "cmd": "gh run list -R magsori-wq/lifeinfo-console --workflow '피드 드리프트 검사' --limit 2",
    "owner": "claude",
    "state": "todo",
@@ -74361,9 +74361,11 @@
    "cmd": "echo 사장님 확인: 보안 알림이 본인 것인지 (본인이면 done)",
    "owner": "user",
    "kind": "action",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-30",
+   "result": "사장님 확인 12-30 15:30: 본인이 하신 것"
   },
   {
    "id": "xnaver-b456",
@@ -74834,6 +74836,17 @@
    "what": "이과장 자동 깨움 멈춤(열린 지시서 12건) — 주간 한도 새로 시작(12-31 01:00) 뒤 깨우기. 그때 제휴 링크 발급(20261230-1)·B2-40 초안 지시도 함께",
    "due": "2026-12-31",
    "cmd": "python -m studio.batchboard show",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "maint-drift-fix-1231",
+   "added": "2026-12-30",
+   "what": "사장님 OK(12-30 15:28): 피드 드리프트 검사 수정+콘솔 저장소 푸시를 12-31 01:00 뒤 정비에 지시 — 피클 지시서 + 보완(임시보관인데 라이브에 있으면 실패 · 배포 폴더에서 그 파일만 커밋·푸시 · 수동 실행 확인 · 합격 = 종료 코드 0)",
+   "due": "2026-12-31",
+   "cmd": "gh run list -R magsori-wq/lifeinfo-console --workflow feed-drift.yml --limit 1",
    "owner": "claude",
    "state": "wait",
    "by": "이부장",
