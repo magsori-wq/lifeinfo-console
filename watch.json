@@ -75206,9 +75206,11 @@
    "due": "2026-12-31",
    "cmd": "PC 점검 보고 — 상세는 로컬",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "lifeinfo-ee",
-   "sid": "cf890880"
+   "sid": "cf890880",
+   "done_at": "2026-12-31",
+   "result": "PC 점검 보고 — 상세는 로컬"
   },
   {
    "id": "verify-aromareserved-1231",
@@ -75328,7 +75330,20 @@
    "due": "2026-12-31",
    "cmd": "python -m studio.watch due",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "검토 문서 docs/검토_클라우드이관_20261231.md — 통째 이관 비권장, 전체 시험·저장소 작업만 이전"
+  },
+  {
+   "id": "verify-cpcheck-1231",
+   "added": "2026-12-31",
+   "what": "CP 점검 보고 검수 결과",
+   "due": "2026-12-31",
+   "cmd": "python -m studio.asidequeue direct_mode; curl -s -o /dev/null -w %{time_total} http://localhost:8011/api/view/pending",
+   "owner": "claude",
+   "state": "done",
    "by": "이부장",
    "sid": "a7dca46f"
   }
