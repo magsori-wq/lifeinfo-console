@@ -75424,9 +75424,9 @@
   {
    "id": "verify-asideconn-1231",
    "added": "2026-12-31",
-   "what": "커밋 검수 결과 기록",
+   "what": "커밋 6881ed45c 검수 — 보완 필요",
    "due": "2026-12-31",
-   "cmd": "git -C C:/lifeinfo/.claude/worktrees/review-asideconn-1231 diff origin/main...HEAD -- studio/asidequeue.py studio/asideprobe.py && python -m unittest tests.test_asideconn_1231",
+   "cmd": "cd /c/lifeinfo/.claude/worktrees/review-asideconn3-1231 && python -m unittest discover -s tests -p test_asideconn_1231.py",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
@@ -75482,13 +75482,14 @@
   {
    "id": "verify-cpspeed-1231",
    "added": "2026-12-31",
-   "what": "커밋 c393e7cc3 검수 — 보완 필요",
+   "what": "커밋 a02dd541f 검수 — 드문 경로 모양 2개는 더 엄격한 쪽으로 답함, 수용 후 병합",
    "due": "2026-12-31",
-   "cmd": "git -C C:/lifeinfo/.claude/worktrees/review-cpspeed-1231 show --stat c393e7cc3",
+   "cmd": "python -X utf8 \"C:/Users/magso/AppData/Local/Temp/claude/d127bbacf628e9d6/a7dca46f-f53c-4660-a070-cda6cdeb5140/scratchpad/cmp_1231.py\"",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "expect": "DIFF count 0"
   },
   {
    "id": "approve-d216fix-fb982b-1231",
@@ -75502,6 +75503,17 @@
    "by": "이부장",
    "sid": "a7dca46f",
    "preview": "https://magsori-wq.github.io/lifeinfo-console/fixprev_D2-16.html"
+  },
+  {
+   "id": "fuel1030-unread-1231",
+   "added": "2026-12-31",
+   "what": "fuel1030 06:37 추가(원문 재확인 8편)를 3. 이 읽었는지 14:00 에 확인 — 3. 세션이 목록에 없음",
+   "due": "2026-12-31",
+   "cmd": "python -c \"from studio import sessionstate as s;print(s.read_info('fuel1030'))\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }

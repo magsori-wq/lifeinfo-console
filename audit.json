@@ -2,22 +2,6 @@
  "version": 1,
  "items": [
   {
-   "at": "2026-12-11T21:17:28",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-speed-1211",
-   "detail": "verify 에이전트: show 출력 diff 0 · 11.7~15.3초→1.8~2.3초 · 새 시험 실패 0. d937b4291 adc3beab6. 페이블 검증은 아님",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-11T21:40:07",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "travel-source-urls-1212",
-   "detail": "사장님 결재 routine4-source-urls-1212 로 넘김(루틴 지침 파일 수정은 사장님 확인 필요)",
-   "via": "cli"
-  },
-  {
    "at": "2026-12-11T21:45:46",
    "actor": "세션(CLI)",
    "action": "watch.done",
@@ -16228,6 +16212,22 @@
    "action": "watch.done",
    "target": "verify-gitlog-1231",
    "detail": "검수 통과·병합·푸시 (06:00)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-31T06:36:01",
+   "actor": "v0-agent",
+   "action": "v0check.fail",
+   "target": "G1-44",
+   "detail": "계산·비교는 있으나 'AI 아닌 산술' 오류 — 김해패스 환급 상한 37,000원 때문에 일반버스는 68회부터(80회 47,000원 vs 40,000원), 좌석은 53회부터 반값이 다시 적은데 '월 11회 이상은 더 낸다'고 단정. 통과 조건: 78행 '일반버스·환승 없음 기준 월 11",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-31T06:44:25",
+   "actor": "V0검사관",
+   "action": "v0check.pass",
+   "target": "G1-44",
+   "detail": "재검사(커밋 62697b9a8 diff) 통과 — 월 탑승 횟수별 김해패스 vs 반값 계산예시·손익 구간 비교(일반 11~67회 증가·68회부터 감소, 재계산 일치), 좌석 8~52회는 37,000원 상한 적용 계산임을 본문에 명시, 모두의카드 결합·가상 사례 표시·12월분 환급 함정 ",
    "via": "cli"
   }
  ]

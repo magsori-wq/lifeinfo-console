@@ -1245,9 +1245,9 @@
       o.frequency.value=880; g.gain.value=0.08; o.connect(g); g.connect(c.destination); o.start(); setTimeout(function(){o.stop();c.close();},350); }catch(e){} }
     async function get(path){
       for(var i=0;i<BASES.length;i++){
-        try{ var ac=new AbortController(), to=setTimeout(function(){ac.abort();},2500);
-          var r=await fetch(BASES[i]+path+'?t='+Date.now(),{cache:'no-store',signal:ac.signal}); clearTimeout(to);
-          if(r.ok) return await r.json(); }catch(e){}
+        var ac=new AbortController(), to=setTimeout(function(){ac.abort();},8000);   // PC 가 바쁘면 조회가 2초를 넘긴다
+        try{ var r=await fetch(BASES[i]+path+'?t='+Date.now(),{cache:'no-store',signal:ac.signal});
+          if(r.ok) return await r.json(); }catch(e){} finally{ clearTimeout(to); }
       }
       return null;
     }
@@ -1296,11 +1296,15 @@
     var el = document.getElementById('roleBadge');
     if(!el) return;
     var ports=[8011,8012,8013];
+    // 처음엔 짧게(폰엔 127.0.0.1 이 없다), 안 되면 「읽기 전용」을 보인 채 더 길게 두 번 다시 확인한다
+    var tries=[[0,1200],[3000,4000],[15000,8000]];
+    for(var n=0;n<tries.length;n++){
+    if(tries[n][0]) await new Promise(function(ok){ setTimeout(ok,tries[n][0]); });
     for(var i=0;i<ports.length;i++){
       try{
         // 🔴 타임아웃 (2026-09-03) — 휴대폰엔 127.0.0.1 이 없다. 없으면 브라우저
         //    기본 타임아웃(수십 초)까지 매달린다. approval.html 과 같은 자리다.
-        var _ac=new AbortController(); var _to=setTimeout(function(){_ac.abort();},1200);
+        var _ac=new AbortController(); var _to=setTimeout(function(){_ac.abort();},tries[n][1]);
         var r = await fetch('http://127.0.0.1:'+ports[i]+'/api/ping?t='+Date.now(),
                             {cache:'no-store', signal:_ac.signal});
         clearTimeout(_to);
@@ -1313,6 +1317,7 @@
       }catch(e){}
     }
     el.className='ro'; el.textContent='👁 읽기 전용';
+    }
   })();
 </script>
 <script>
