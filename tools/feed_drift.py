@@ -10,6 +10,8 @@ Blogger 에 실제로 발행된 글과 lifeinfo_db.txt 를 대조해 어긋난 �
   1. 발행됐는데 DB 에 없는 글   → register_post 누락 (콘솔·색인에서 빠진 상태)
   2. DB 에는 있는데 라이브에 없는 글 → 삭제됐거나 임시보관으로 내려간 상태
   3. 제목이 서로 다른 글          → 발행 후 제목만 수정하고 DB 반영 안 함
+  4. DB 에 unlisted(임시보관) 표시가 있는데 라이브에 남아 있는 글
+     (unlisted 이고 라이브에 없는 글은 정상 — 표시만 하고 드리프트로 세지 않는다)
 
 ⚠️ 이 스크립트는 Claude Code 웹 컨테이너에서는 동작하지 않는다.
    그 환경의 프록시가 blogspot.com 을 차단한다(실측: CONNECT 403).
@@ -71,6 +73,26 @@ def norm(u):
         return u.strip().lower()
 
 
+def classify(posts, live):
+    """DB 글 목록과 라이브 {정규화 경로: {url,title}} 를 대조한다(네트워크 없음)."""
+    by_url = {norm(p.get("url")): p for p in posts if p.get("url")}
+    out = {"unregistered": [{"url": v["url"], "title": v["title"]}
+                            for u, v in live.items() if u not in by_url],
+           "vanished": [], "retitled": [], "unlisted": [], "unlisted_live": []}
+    for u, p in by_url.items():
+        v = live.get(u)
+        row = {"code": p["code"], "title": p["title"], "url": p["url"]}
+        if v is None:
+            out["unlisted" if p.get("unlisted") else "vanished"].append(row)
+            continue
+        if p.get("unlisted"):
+            out["unlisted_live"].append(row)
+        if v["title"].strip() != (p.get("title") or "").strip():
+            out["retitled"].append({"code": p["code"], "db": p.get("title"), "live": v["title"]})
+    out["drift"] = sum(len(out[k]) for k in ("unregistered", "vanished", "retitled", "unlisted_live"))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true", help="사람용 출력 대신 JSON 을 stdout 에")
@@ -81,7 +103,6 @@ def main():
 
     with open(os.path.join(ROOT, "lifeinfo_db.txt"), encoding="utf-8") as f:
         posts = json.load(f)["posts"]
-    by_url = {norm(p.get("url")): p for p in posts if p.get("url")}
 
     try:
         entries, total = fetch_all()
@@ -107,21 +128,14 @@ def main():
         if u:
             live[u] = {"url": full, "title": e.get("title", {}).get("$t", "")}
 
-    unregistered = [{"url": v["url"], "title": v["title"]}
-                    for u, v in live.items() if u not in by_url]
-    vanished = [{"code": p["code"], "title": p["title"], "url": p["url"]}
-                for u, p in by_url.items() if u not in live]
-    retitled = []
-    for u, p in by_url.items():
-        v = live.get(u)
-        if v is not None and v["title"].strip() != (p.get("title") or "").strip():
-            retitled.append({"code": p["code"], "db": p.get("title"), "live": v["title"]})
-
-    drift = len(unregistered) + len(vanished) + len(retitled)
+    found = classify(posts, live)
+    unregistered, vanished, retitled = found["unregistered"], found["vanished"], found["retitled"]
+    unlisted, unlisted_live, drift = found["unlisted"], found["unlisted_live"], found["drift"]
 
     payload = {
         "live_total": total, "db_total": len(posts), "drift": drift,
         "unregistered": unregistered, "vanished": vanished, "retitled": retitled,
+        "unlisted": unlisted, "unlisted_live": unlisted_live,
     }
     if args.json_out:
         with open(args.json_out, "w", encoding="utf-8") as f:
@@ -150,8 +164,16 @@ def main():
                 print("   - %s" % x["code"])
                 print("     DB   : %s" % x["db"])
                 print("     LIVE : %s" % x["live"])
+        if unlisted_live:
+            print("⛔ 임시보관 표시인데 라이브에 남아 있음 (%d건):" % len(unlisted_live))
+            for x in unlisted_live:
+                print("   - %s %s" % (x["code"], x["url"]))
+        if unlisted:
+            print("ℹ️  임시보관(unlisted) %d건 — 라이브에 없는 것이 정상, 드리프트 아님:" % len(unlisted))
+            for x in unlisted:
+                print("   - %s %s" % (x["code"], x["title"]))
         if not drift:
-            print("✅ 드리프트 없음 — 라이브와 DB 가 완전히 일치한다.")
+            print("✅ 드리프트 없음.")
 
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
@@ -170,6 +192,14 @@ def main():
                 f.write("### ⚠️ 제목 불일치\n")
                 for x in retitled:
                     f.write("- `%s`\n  - DB: %s\n  - LIVE: %s\n" % (x["code"], x["db"], x["live"]))
+            if unlisted_live:
+                f.write("### ⛔ 임시보관 표시인데 라이브에 남아 있음\n")
+                for x in unlisted_live:
+                    f.write("- `%s` %s\n" % (x["code"], x["url"]))
+            if unlisted:
+                f.write("### 임시보관(unlisted) — 드리프트 아님\n")
+                for x in unlisted:
+                    f.write("- `%s` %s\n" % (x["code"], x["title"]))
             if not drift:
                 f.write("드리프트 없음.\n")
 
