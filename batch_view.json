@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated": "2026-12-31 02:16:54",
- "src_updated": "2026-12-31 02:16:49",
+ "generated": "2026-12-31 02:39:05",
+ "src_updated": "2026-12-31 02:39:04",
  "src_batches": 244,
  "batches": {
   "v0inject": {
@@ -7450,16 +7450,17 @@
   "maint1231cloud": {
    "title": "네트워크 없는 시험의 클라우드 시험 1회(워크플로)",
    "owner": "정비",
-   "order_at": "2026-12-31 02:11:24",
+   "order_at": "2026-12-31 02:22:52",
+   "confirmed_at": "2026-12-31 02:24:29",
    "order": "·",
-   "order_len": 3420,
-   "order_hist_n": 3,
+   "order_len": 3552,
+   "order_hist_n": 4,
    "items": [
     {
      "code": "MC1231-1",
      "title": "클라우드 시험 워크플로 파일 작성",
-     "state": "todo",
-     "note": "사장님 12-29 「주간한도 시작즉시 처리해!」"
+     "state": "done",
+     "note": "main 74f4de26d 반영 확인(d1bd0c811 포함) · 내가 이해한 이유: 러너는 임시 폴더 드라이브·[::1] 예외·PC 전용 파일이 PC 와 달라 실패 27건 · 재발방지: 회귀규칙 _r_cloudtest_manual_only_1231 · 남은 구멍: 러너 재실행 안 해 드라이브 20건 통과는 미확인"
     }
    ]
   },
@@ -8384,9 +8385,17 @@
   "maint1231cloud": {
    "what": "⏸ 대기 — 결정분 커밋 d1bd0c811(브랜치 maint/1231-cloudtest) · test_pushguard_1225 4·test_asideprofile 6·test_studio_pure 860·test_cpserve 19·test_unlist_1228 23 OK · 병합·푸시는 이부장, 반영 뒤 MC1231-1 done",
    "since": "01:14"
+  },
+  "maint1231drift": {
+   "what": "⏸ 대기 — 병합 후 done(MD1231-1). 직전 줄의 「6/7 라이브 반영」 표시는 단계 번호를 잘못 준 것 — 라이브 글 수정 없음",
+   "since": "02:28"
+  },
+  "maint1231postlock": {
+   "what": "🙋 이부장 요청: postlock 코드는 정비가 고치지 않음 — bashguard 가 부르는 훅이라 정비 세션 자신의 안전 검사를 느슨하게 하는 일이고, 세션 안전 규칙상 지시가 있어도 할 수 없음. 사장님이 직접 고치셔야 함. A5-33 게시 기록 3채널은 origin/main 저장 확인",
+   "since": "02:37"
   }
  },
- "src_sha1": "12887a0effd89e04ded3c476f8cfe252b8cc33e9",
+ "src_sha1": "6f6aadf5e18d9256f4a2d7b184a8dc793b17014c",
  "st": {
   "v0inject": "frozen",
   "routinelog": "block",
@@ -8555,17 +8564,17 @@
   "draft1229g143": "closed",
   "maint1229load": "closed",
   "pub1229g143": "closed",
-  "maint1231cloud": "doing",
+  "maint1231cloud": "closed",
   "draft1231b240": "done",
-  "maint1231drift": "unread",
-  "maint1231postlock": "unread"
+  "maint1231drift": "doing",
+  "maint1231postlock": "doing"
  },
  "st_counts": {
-  "unread": 2,
+  "unread": 0,
   "block": 3,
-  "doing": 21,
+  "doing": 22,
   "done": 1,
-  "closed": 122,
+  "closed": 123,
   "frozen": 22
  }
 }
