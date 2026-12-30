@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated": "2026-12-31 02:39:05",
- "src_updated": "2026-12-31 02:39:04",
+ "generated": "2026-12-31 02:57:14",
+ "src_updated": "2026-12-31 02:57:13",
  "src_batches": 244,
  "batches": {
   "v0inject": {
@@ -6284,9 +6284,9 @@
   "maint1226rules": {
    "title": "정비 — 12-26 결재 2건 반영",
    "owner": "정비",
-   "order_at": "2026-12-29 18:17:27",
+   "order_at": "2026-12-31 02:56:33",
    "order": "·",
-   "order_len": 11341,
+   "order_len": 12000,
    "order_hist_n": 20,
    "items": [
     {
@@ -7484,22 +7484,26 @@
    "title": "피드 드리프트 검사: 임시보관 글 오탐 수정",
    "owner": "정비",
    "order_at": "2026-12-31 01:17:30",
+   "confirmed_at": "2026-12-31 02:46:07",
    "order": "·",
    "order_len": 2258,
    "items": [
     {
      "code": "MD1231-1",
      "title": "피드 드리프트 검사: 임시보관 글 오탐 수정",
-     "state": "todo"
+     "state": "done",
+     "note": "lifeinfo-console 6e8f620a3c · workflow run 52803094574 성공(H1-01 임시보관 표시·드리프트 없음) · 회귀규칙 aea69185f main 병합 · python -m unittest tests.test_studio_pure → Ran 860 tests OK (skipped=1) · 정기 실행 결과는 아직 미확인"
     }
    ]
   },
   "maint1231postlock": {
    "title": "게시 자물쇠 보완",
    "owner": "정비",
-   "order_at": "2026-12-31 01:16:33",
+   "frozen": true,
+   "order_at": "2026-12-31 02:41:59",
    "order": "·",
-   "order_len": 2142,
+   "order_len": 2274,
+   "order_hist_n": 1,
    "items": [
     {
      "code": "MP1231-1",
@@ -8187,7 +8191,7 @@
    "since": "20:25"
   },
   "maint1226rules": {
-   "what": "[이부장] 68173e7e8 까지 병합·푸시(7913c99d0): 본문 사진 장수 상한 해제·새 글 2장 미만 거부. 4c3c92c25(deploy.bat)는 시험 건너뛰는 길이 생겨 반려, 12-29 재작업. 실제 네이버 편집기 확인 전",
+   "what": "착수 02:58 — 4건 중 ① 색인 재요청 차단부터 · 건마다 시험·커밋·검수 요청(병합·푸시 안 함)",
    "since": "06:00"
   },
   "draft1226c425": {
@@ -8395,7 +8399,7 @@
    "since": "02:37"
   }
  },
- "src_sha1": "6f6aadf5e18d9256f4a2d7b184a8dc793b17014c",
+ "src_sha1": "2ec0f6bca363de9606068e8b1230ed702b947cfd",
  "st": {
   "v0inject": "frozen",
   "routinelog": "block",
@@ -8566,15 +8570,15 @@
   "pub1229g143": "closed",
   "maint1231cloud": "closed",
   "draft1231b240": "done",
-  "maint1231drift": "doing",
-  "maint1231postlock": "doing"
+  "maint1231drift": "closed",
+  "maint1231postlock": "frozen"
  },
  "st_counts": {
   "unread": 0,
   "block": 3,
-  "doing": 22,
+  "doing": 20,
   "done": 1,
-  "closed": 123,
-  "frozen": 22
+  "closed": 124,
+  "frozen": 23
  }
 }
