@@ -75148,9 +75148,11 @@
    "due": "2026-12-31",
    "cmd": "git -C C:/lifeinfo show bd0b59bee:tests/test_gscdup_1231.py",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "검수 통과·병합 7c36f207b"
   },
   {
    "id": "stamp-fail-dl-solo1231-photo-1231",
@@ -75319,9 +75321,11 @@
    "due": "2026-12-31",
    "cmd": "python -m studio.v0check gate --code C4-27",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "v0",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "2차 검사 통과 확인"
   },
   {
    "id": "cloud-move-review-1231",
@@ -75342,6 +75346,98 @@
    "what": "CP 점검 보고 검수 결과",
    "due": "2026-12-31",
    "cmd": "python -m studio.asidequeue direct_mode; curl -s -o /dev/null -w %{time_total} http://localhost:8011/api/view/pending",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "cloudtest-run-1231",
+   "added": "2026-12-31",
+   "what": "클라우드 시험 브랜치 검수·병합 뒤 Actions 1회 실행, 걸린 시간 보고",
+   "due": "2026-12-31",
+   "cmd": "gh workflow list -R magsori-wq/lifeinfo-source",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "run 52834691911 성공 — 193모듈 Ran 3313 · skipped 19 · 실패 0 · 14분"
+  },
+  {
+   "id": "verify-gscdup-1231b",
+   "added": "2026-12-31",
+   "what": "커밋 검수 결과 기록",
+   "due": "2026-12-31",
+   "cmd": "cd /c/lifeinfo/.claude/worktrees/review-gscdup-1231b && python -m unittest tests.test_gscdup_1231 tests.test_asiderun_1214",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "aroma-reserve-verify-1231",
+   "added": "2026-12-31",
+   "what": "aroma 예약 4편 공개 확인 (08·10·12·17시 뒤) — 이대리 보고를 verify 로 대조",
+   "due": "2026-12-31",
+   "cmd": "python -P -m studio.watch list",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-unkreport-1231b",
+   "added": "2026-12-31",
+   "what": "커밋 검수 결과 기록 — fa547123c 접수 주체 미상 REPORT_UNACKED: 다른 주체 접수가 미상 보고를 숨김(P1), 비-이부장 ack 가 숨김(P4) — ❌",
+   "due": "2026-12-31",
+   "cmd": "cd /c/lifeinfo/.claude/worktrees/review-unkreport-1231b && python -m unittest tests.test_studio_pure.TestLoopSignalsMaint1120",
+   "owner": "claude",
+   "state": "todo",
+   "expect": "시험 OK 이나 P1·P4 반례는 미상 보고를 숨기지 않아야 함",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-enginecpu-1231",
+   "added": "2026-12-31",
+   "what": "커밋 검수 결과 기록 — 상황판 굽기 건너뜀(4커밋 HEAD 5382370c6): ④ 불합격(건너뛴 tick 은 최대 90초 낡은 상황판으로 Y1·Y6 판정 · 알림 늦어짐 가능)",
+   "due": "2026-12-31",
+   "cmd": "cd /c/lifeinfo/.claude/worktrees/review-enginecpu-1231 && PYTHONIOENCODING=utf-8 python -m unittest tests.test_engineskip_1231",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "④ 최대 90초 지연은 정비가 판단을 요청한 항목 — 이부장 수용. 병합·푸시, 병합 뒤 감시 갱신 05:47·새 굽기 기록 ok 확인"
+  },
+  {
+   "id": "source-blocked-1231",
+   "added": "2026-12-31",
+   "what": "막힌 글감 원문 확인 결과",
+   "due": "2026-12-31",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-asideconn-1231",
+   "added": "2026-12-31",
+   "what": "커밋 검수 결과 기록",
+   "due": "2026-12-31",
+   "cmd": "git -C C:/lifeinfo/.claude/worktrees/review-asideconn-1231 diff origin/main...HEAD -- studio/asidequeue.py studio/asideprobe.py && python -m unittest tests.test_asideconn_1231",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-gitlog-1231",
+   "added": "2026-12-31",
+   "what": "커밋 검수 결과 기록",
+   "due": "2026-12-31",
+   "cmd": "cd /c/lifeinfo/.claude/worktrees/review-gitlog-1231 && PYTHONIOENCODING=utf-8 python -m unittest tests.test_gitcache",
    "owner": "claude",
    "state": "done",
    "by": "이부장",
