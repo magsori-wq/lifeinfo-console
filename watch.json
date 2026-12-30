@@ -75603,9 +75603,11 @@
    "due": "2026-12-31",
    "cmd": "python -m studio.batchboard order --id stale1231",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "B4-37 재검·A5-13 검수·asideconn 2adbbfe·modeidle d99cfd8 검수 끝, modeidle 병합 완료(갱신은 사장님 조치 towermod-019-update-1231)"
   },
   {
    "id": "feed-drift-sched-1231",
@@ -75816,6 +75818,43 @@
    "due": "2027-01-02",
    "cmd": "claude plugin update lifeinfo-tower@lifeinfo-mods",
    "owner": "user",
+   "kind": "action",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-code-asideconnall-1231",
+   "added": "2026-12-31",
+   "what": "정비 asideconn 브랜치 전체(4949f12ec~70df53bce) 검수 — 병합 가능 판정",
+   "due": "2026-12-31",
+   "cmd": "cd /c/lifeinfo && git merge-tree --write-tree main 2adbbfeea && PYTHONIOENCODING=utf-8 python -m unittest discover -s tests -p test_asideconn_1231.py",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "정비 asideconn 브랜치 전체 검수 완료 — 해시 2adbbfeea · 5개 파일 · 판정 요약: 병합 충돌 없음(merge-tree rc 0), 시험 test_asideconn_1231 14건 OK, enginemap 🔴0, 관련 aside·tower 시험 83+13건 OK, 전체 discover 는 15분 안에 끝나지 않아 미확인"
+  },
+  {
+   "id": "verify-queue-1231",
+   "added": "2026-12-31",
+   "what": "코드 검수 대기 순서: asideconn 남은 시험 → 병합 → jsonreuse 4c1a0537b → sleeperlife c03f32fe0 (한 번에 하나)",
+   "due": "2026-12-31",
+   "cmd": "git log -1 4c1a0537b",
+   "owner": "claude",
+   "kind": "action",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "restart-recheck-1231",
+   "added": "2026-12-31",
+   "what": "앱을 다시 연 뒤(모드 새 판 적용 포함) 세션 크론(11:52·14:07·17:50·순찰)과 magsori 연결 감시 셸이 살아 있는지 확인",
+   "due": "2026-12-31",
+   "cmd": "CronList",
+   "owner": "claude",
    "kind": "action",
    "state": "todo",
    "by": "이부장",
