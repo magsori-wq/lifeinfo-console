@@ -74758,9 +74758,11 @@
    "due": "2026-12-31",
    "cmd": "python -m studio.batchboard show",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "01:14 정비 착수·01:28 cloudtest 보고 확인"
   },
   {
    "id": "afflink-20261230-1",
@@ -74784,9 +74786,11 @@
    "due": "2026-12-31",
    "cmd": "python -m studio.topicprop table",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "선별·초안 완료 · V0 🟢 · 발행 결재 대기"
   },
   {
    "id": "issue-afflink-20261230-1-after-reset",
@@ -74839,9 +74843,11 @@
    "due": "2026-12-31",
    "cmd": "python -m studio.batchboard show",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "01:14 이과장 초안 착수 확인 — 작동 중. 제휴 링크 20261230-1 은 afflink 확인으로 별도 추적"
   },
   {
    "id": "maint-drift-fix-1231",
@@ -74872,9 +74878,11 @@
    "due": "2026-12-31",
    "cmd": "python -m studio.routinehealth snapshot --from-json <list_scheduled_tasks 결과 파일>",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "01:17 스냅샷 11작업 저장"
   },
   {
    "id": "routine3-pause-review-0106",
@@ -74986,6 +74994,31 @@
    "what": "B2-40 원고 V0 지적 4건 반영(표 문구·정부안 표현·정부 예시 표기·가정값 설명). validate_db FAIL 0. 남음: V0 도장과 미리보기가 최신 원고 기준인지 이부장 확인",
    "due": "2027-01-01",
    "cmd": "grep -cE '정부 예시</th>|올리는 안입니다|함께 바뀐다고 가정한 값' 식대비과세25만과표구간2027_글_HTML.txt",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "437453d4b 반영 · 01:38 V0 재검사 🟢"
+  },
+  {
+   "id": "aroma-am-bo-047-approve-1231",
+   "added": "2026-12-31",
+   "what": "【권고】AM-BO-047(방송·OTT, 홈판형) 승인: 「연기대상 시간 31일 KBS·SBS에 MBC 가요까지, 뭘 본방으로?」 12-31 08:00, 늦어도 12:00 게시. 루틴10 실패분 복구(1/4). 【근거】자동완성 「연기대상 시간」「sbs 연기대상 시간」 / KBS·MBC·SBS 편성 데이터 확인 / 뉴스에 없는 것: 재방 길이 차이와 본방 선택 기준 / V0 91(재검 조건부 제목 수정 반영) / 겹침 aroma 0.57🟡(각도 다름) / 제휴 없음 【사진 다운로드 허락 포함】Commons 「Happy New Year (25557794478).jpg」 CC BY 2.0(Hwan Hyeok Kim), 「Laptop in the living room (Unsplash).jpg」 CC0 — 승인하시면 내려받아 본문에 씁니다. 썸네일은 사진 없는 자체 그래픽 【위험】관련 검색어 미확인(aroma Aside 프로필 끊김, 게시에도 연결 필요) · 19:15 본방 뒤에는 의미 없음",
+   "due": "2026-12-31",
+   "cmd": "start \"\" \"C:\\naver-blog\\aroma-mag\\drafts\\AM-BO-047_연기대상시간겹침.html\"",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "세션:300c2223",
+   "sid": "300c2223"
+  },
+  {
+   "id": "afflink-20261230-1-issue-1231",
+   "added": "2026-12-31",
+   "what": "결재된 제휴 링크(afflink-20261230-1) 발급 — 이과장 몫, 01시대 메시지 읽었는지 확인 뒤 쓰레드 상품글 승인 카드",
+   "due": "2026-12-31",
+   "cmd": "python -m studio.affiliate",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
