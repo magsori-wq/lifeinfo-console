@@ -74956,9 +74956,9 @@
   {
    "id": "b104-ratio-check-after-reset",
    "added": "2026-12-30",
-   "what": "B1-04 지방교육세 25% 원문 확인(야간검증 의심 1) · 죽은 원본링크 원고 2개·검색설명 미입력 1 정리 — 12-31 01:00 뒤",
-   "due": "2026-12-31",
-   "cmd": "python studio/selfcheck.py",
+   "what": "B1-04 지방교육세 25% 일반화 — source 판정 「틀림」(docs/source_B1-04_지방교육세_20261231.md). 이과장 정정안 → verify(근거 대조 포함) → 결재 카드. 죽은 원본링크 원고 2개·검색설명 미입력 1 은 selfcheck 결과로 따로 지시",
+   "due": "2027-01-03",
+   "cmd": "python -m studio.batchboard order --id stale1231",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
@@ -75482,9 +75482,9 @@
   {
    "id": "verify-cpspeed-1231",
    "added": "2026-12-31",
-   "what": "커밋 a02dd541f — 예외(드문 입력) 이부장 수용 후 병합",
+   "what": "커밋 c393e7cc3 검수(verify) 뒤 a02dd541f 보완 — 남은 드문 입력은 이부장 수용 후 병합",
    "due": "2026-12-31",
-   "cmd": "python -X utf8 \"C:/Users/magso/AppData/Local/Temp/claude/d127bbacf628e9d6/a7dca46f-f53c-4660-a070-cda6cdeb5140/scratchpad/cmp_1231.py\"",
+   "cmd": "git log -1 c393e7cc3",
    "owner": "claude",
    "state": "done",
    "by": "이부장",
@@ -75575,13 +75575,14 @@
   {
    "id": "verify-a528fix-1231",
    "added": "2026-12-31",
-   "what": "A5-28 정정안 검수: 근거 원문 미확인 문장 확인 대기(불합격 1건)",
+   "what": "A5-28 정정안 검수 통과: 지문 fp=A5-28:3eae086c2a28·인용 조항·본문 변경·미리보기 일치, 전후목록 누락 1줄은 보완·커밋. 결재 카드는 배포 뒤 등록",
    "due": "2026-12-31",
-   "cmd": "python -m studio.blogger --help",
+   "cmd": "python -m studio.batchboard order --id stale1231",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "expect": "fp=A5-28:3eae086c2a28"
   },
   {
    "id": "afflink-20261231-1",
@@ -75594,6 +75595,76 @@
    "state": "todo",
    "by": "이부장",
    "sid": "f5183658"
+  },
+  {
+   "id": "verify-b437fix-1231",
+   "added": "2026-12-31",
+   "what": "검수 순서: ① B4-37 불합격(근거 발췌·링크 문구) → 이과장 보완 대기, 재검 필요 ② A5-13 검수 중 ③ 정비 asideconn 2adbbfeea ④ 정비 modeidle d99cfd804(병합 뒤 플러그인 갱신은 사장님 확인 사항)",
+   "due": "2026-12-31",
+   "cmd": "python -m studio.batchboard order --id stale1231",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "feed-drift-sched-1231",
+   "added": "2026-12-31",
+   "what": "07:00 예약 피드 드리프트 실행이 07:22 까지 안 보임(전날 예약 실행은 11:28) — 정오에 실행 결과 확인. 수동 실행은 12-31 02:31 성공",
+   "due": "2026-12-31",
+   "cmd": "gh run list -R magsori-wq/lifeinfo-console --workflow feed-drift.yml --limit 3",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-maintload5-1231",
+   "added": "2026-12-31",
+   "what": "정비 5커밋 검수 결과: c2e2b00de 재검 필요(같은 실행 내 같은 크기 재기록 시 옛 값 반환 확인 90/300), 169749fa1 통과, 42d082db3 통과, 9064c1793 통과, 0932d5eb7 시험 통과·수명 상한 제거에 따른 무한 대기 구멍 검토 필요",
+   "due": "2026-12-31",
+   "cmd": "cd C:/lifeinfo/.claude/worktrees/review-jsonreuse-1231 && python -m unittest tests.test_jsonreuse_1231",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-b437fix-b437-1231",
+   "added": "2026-12-31",
+   "what": "B4-37 정정안 검수: 지문 일치, 링크 6건+ HTTP 200, 전후목록 누락 없음. 본문 반기 일정·35% 선지급·재산요건 「그대로」·개정 산식 및 「정부안」 잔존(네이버 링크 제목)은 근거 파일 미확인 → 불합격",
+   "due": "2026-12-31",
+   "cmd": "grep -n -o '정부안' webapp/fixprev_B4-37.html; grep -c '반기' docs/fix_B4-37/B4-37_수정_본문.html",
+   "owner": "claude",
+   "expect": "정부안 0건, 반기 일정 문구마다 2027 근거 파일 인용",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-a513fix-1231",
+   "added": "2026-12-31",
+   "what": "A5-13 정정안 재검수 결과 ❌ 1건: 「다른 채널」 링크 문구(네이버 블로그 「고용보험료율 인상 추진?」)에 「추진」 잔존 — 지문·수치·목록 대조는 통과(fp=A5-13:e88518362449 일치, 썸네일·미리보기 링크 200)",
+   "due": "2026-12-31",
+   "cmd": "tr -d '\\r' < docs/fix_A5-13/A5-13_수정_본문.html | grep -c '인상 추진'",
+   "owner": "claude",
+   "state": "todo",
+   "expect": "0",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-code3-1231",
+   "added": "2026-12-31",
+   "what": "정비 속도 개선 3건(169749fa1 · 42d082db3 · 9064c1793) 독립 검수 통과 — verify 에이전트 06:4x~07:1x, 상세 기록은 verify-maintload5-1231",
+   "due": "2026-12-31",
+   "cmd": "git log --oneline -1 473af355c",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "verify 에이전트 검수 통과 3건, 병합·push 완료(473af355c)"
   }
  ]
 }
