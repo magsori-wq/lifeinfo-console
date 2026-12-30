@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31 03:27:12",
+ "at": "2026-12-31 03:58:10",
  "errors": [],
  "rows": [
   {
@@ -7,68 +7,64 @@
    "approvals": [
     {
      "id": "aroma-am-bo-047-approve-1231",
-     "state": "todo",
+     "state": "done",
      "kind": "approve",
      "at": "2026-12-31"
     }
    ],
    "title": "연기대상시간겹침",
    "last_file_at": "2026-12-31 01:46",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-bo-047-approve-1231",
-   "no_preview": false
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 21ec1cfea"
   },
   {
    "code": "AM-DG-053",
    "approvals": [
     {
      "id": "aroma-am-dg-053-approve-1231",
-     "state": "todo",
+     "state": "done",
      "kind": "approve",
      "at": "2026-12-31"
     }
    ],
    "title": "마이크로소프트365패밀리2TB",
    "last_file_at": "2026-12-31 01:51",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-dg-053-approve-1231",
-   "no_preview": false
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 7632d45a5"
   },
   {
    "code": "AM-PE-053",
    "approvals": [
     {
      "id": "aroma-am-pe-053-approve-1231",
-     "state": "todo",
+     "state": "done",
      "kind": "approve",
      "at": "2026-12-31"
     }
    ],
    "title": "가능한사랑아카데미후보발표",
    "last_file_at": "2026-12-31 01:48",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-pe-053-approve-1231",
-   "no_preview": false
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 390369245"
   },
   {
    "code": "AM-SP-060",
    "approvals": [
     {
      "id": "aroma-am-sp-060-approve-1231",
-     "state": "todo",
+     "state": "done",
      "kind": "approve",
      "at": "2026-12-31"
     }
    ],
    "title": "농구영신끝나는시간",
    "last_file_at": "2026-12-31 01:50",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-sp-060-approve-1231",
-   "no_preview": false
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 832ae0f29"
   }
  ],
  "old_inflight": [],
@@ -514,7 +510,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2026-12-31 03:26:53",
+   "last_at": "2026-12-31 03:27:23",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -588,7 +584,7 @@
   "who": "이대리",
   "state": "대기(보고 완료·다음 지시 기다림)",
   "jobs": 0,
-  "last_min": 93,
+  "last_min": 124,
   "cur": "루틴10 복구 완료 4/4(12-31분): SP-060(V0 ",
   "lvl": "ok"
  },
@@ -596,34 +592,34 @@
  "nodes": {
   "draft": [],
   "v0": [],
-  "boss": [
+  "boss": [],
+  "deploy": [],
+  "publish": [
    {
     "code": "AM-BO-047",
     "title": "연기대상시간겹침",
-    "min": 101,
+    "min": 0,
     "lvl": "ok"
    },
    {
     "code": "AM-DG-053",
     "title": "마이크로소프트365패밀리2TB",
-    "min": 96,
+    "min": 0,
     "lvl": "ok"
    },
    {
     "code": "AM-PE-053",
     "title": "가능한사랑아카데미후보발표",
-    "min": 99,
+    "min": 0,
     "lvl": "ok"
    },
    {
     "code": "AM-SP-060",
     "title": "농구영신끝나는시간",
-    "min": 97,
+    "min": 0,
     "lvl": "ok"
    }
   ],
-  "deploy": [],
-  "publish": [],
   "osmu": []
  },
  "channels": {
@@ -1741,7 +1737,20 @@
      "url": "https://blog.naver.com/aroma-mag/224454765191"
     }
    ],
-   "wait": []
+   "wait": [
+    {
+     "code": "AM-BO-047"
+    },
+    {
+     "code": "AM-DG-053"
+    },
+    {
+     "code": "AM-PE-053"
+    },
+    {
+     "code": "AM-SP-060"
+    }
+   ]
   }
  },
  "topics": [],
@@ -1755,7 +1764,7 @@
   "today": "2026-12-31",
   "done_today": 0,
   "published_today": 0,
-  "boss_wait": 5,
+  "boss_wait": 0,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1771,22 +1780,22 @@
   "state": "미확인(aroma 발행챗 상태는 이 방이 읽는 길이 없다)"
  },
  "tower": {
-  "age_min": 1,
-  "lvl": "ok"
+  "age_min": 31,
+  "lvl": "red"
  },
  "units": [
   {
    "who": "이대리",
    "state": "대기(보고 완료·다음 지시 기다림)",
    "jobs": 0,
-   "last_min": 93,
+   "last_min": 124,
    "cur": "루틴10 복구 완료 4/4(12-31분): SP-060(V0 ",
    "lvl": "ok"
   },
   {
    "who": "이부장(감시)",
-   "state": "살아 있음",
-   "lvl": "ok"
+   "state": "멈춤",
+   "lvl": "red"
   }
  ],
  "drivers": [
@@ -1794,15 +1803,15 @@
    "who": "이대리",
    "state": "대기(보고 완료·다음 지시 기다림)",
    "jobs": 0,
-   "last_min": 93,
+   "last_min": 124,
    "cur": "루틴10 복구 완료 4/4(12-31분): SP-060(V0 ",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
   },
   {
    "who": "이부장(감시)",
-   "state": "살아 있음",
-   "lvl": "ok",
+   "state": "멈춤",
+   "lvl": "red",
    "role": "어드바이저·감시"
   },
   {
@@ -1815,7 +1824,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 5건"
+   "state": "대기"
   }
  ],
  "suppliers": [
@@ -1850,45 +1859,21 @@
    ]
   }
  ],
- "approvals": [
-  {
-   "kind": "aroma",
-   "id": "aroma-daily-1230",
-   "what": "【권고】 aroma 일일보고(12-30) 확인·결재 — 발행 현황·내일 글감 추천·주요 알림. 【근거】 사장님 12-14 지시 「매일 18시 일",
-   "by": "이대리",
-   "waited": ""
-  },
-  {
-   "kind": "aroma",
-   "id": "aroma-am-bo-047-approve-1231",
-   "what": "【권고】AM-BO-047(방송·OTT, 홈판형) 승인: 「연기대상 시간 31일 KBS·SBS에 MBC 가요까지, 뭘 본방으로?」 12-31 08",
-   "by": "이대리",
-   "waited": ""
-  },
-  {
-   "kind": "aroma",
-   "id": "aroma-am-pe-053-approve-1231",
-   "what": "【권고】AM-PE-053(공연·연예, 홈판형) 승인: 「가능한 사랑 아카데미 후보 발표 1월 21일, 그 전에 볼 시상식 2곳은?」 12-31 ",
-   "by": "이대리",
-   "waited": ""
-  },
-  {
-   "kind": "aroma",
-   "id": "aroma-am-sp-060-approve-1231",
-   "what": "【권고】AM-SP-060(스포츠, 홈판형) 승인: 「농구영신 끝나는 시간, 12월 31일 9시 30분 시작이면 자정 전일까?」 12-31 08:",
-   "by": "이대리",
-   "waited": ""
-  },
-  {
-   "kind": "aroma",
-   "id": "aroma-am-dg-053-approve-1231",
-   "what": "【권고】AM-DG-053(디지털·여가, 검색형) 승인: 「마이크로소프트 365 패밀리 2TB 공유, 2027년 갱신 때 내 구독도 바뀔까?」 1",
-   "by": "이대리",
-   "waited": ""
-  }
- ],
+ "approvals": [],
  "edits": [],
  "today_events": [
+  {
+   "code": "AM-BO-047",
+   "stage": "proc",
+   "at": "2026-12-31 01:46:30",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-SP-060",
+   "stage": "proc",
+   "at": "2026-12-31 01:49:58",
+   "src": "파일 수정 시각"
+  },
   {
    "code": "AM-DG-053",
    "stage": "proc",
@@ -1902,16 +1887,34 @@
    "src": "파일 수정 시각"
   },
   {
-   "code": "AM-SP-060",
-   "stage": "proc",
-   "at": "2026-12-31 01:49:58",
-   "src": "파일 수정 시각"
+   "code": "aroma-daily-1230",
+   "stage": "boss",
+   "at": "2026-12-31 03:57:55",
+   "src": "결재 커밋 시각"
   },
   {
    "code": "AM-BO-047",
-   "stage": "proc",
-   "at": "2026-12-31 01:46:30",
-   "src": "파일 수정 시각"
+   "stage": "boss",
+   "at": "2026-12-31 03:57:22",
+   "src": "결재 커밋 시각"
+  },
+  {
+   "code": "AM-PE-053",
+   "stage": "boss",
+   "at": "2026-12-31 03:57:32",
+   "src": "결재 커밋 시각"
+  },
+  {
+   "code": "AM-SP-060",
+   "stage": "boss",
+   "at": "2026-12-31 03:57:44",
+   "src": "결재 커밋 시각"
+  },
+  {
+   "code": "AM-DG-053",
+   "stage": "boss",
+   "at": "2026-12-31 03:58:08",
+   "src": "결재 커밋 시각"
   }
  ],
  "incidents": [],
@@ -1947,7 +1950,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2026-12-31 03:26:53",
+     "chip": "2026-12-31 03:27:23",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
