@@ -74184,9 +74184,11 @@
    "due": "2026-12-30",
    "cmd": "게시 자물쇠 오탐 정비해",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-30",
+   "result": "사장님 지시 12-30 15:30: 게시 자물쇠 보완 — maint-postlock-1231 로 이어감(12-31 01:00 뒤)"
   },
   {
    "id": "verify-osmu-a533-1229",
@@ -74847,6 +74849,17 @@
    "what": "사장님 OK(12-30 15:28): 피드 드리프트 검사 수정+콘솔 저장소 푸시를 12-31 01:00 뒤 정비에 지시 — 피클 지시서 + 보완(임시보관인데 라이브에 있으면 실패 · 배포 폴더에서 그 파일만 커밋·푸시 · 수동 실행 확인 · 합격 = 종료 코드 0)",
    "due": "2026-12-31",
    "cmd": "gh run list -R magsori-wq/lifeinfo-console --workflow feed-drift.yml --limit 1",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "maint-postlock-1231",
+   "added": "2026-12-30",
+   "what": "게시 자물쇠 보완 — 사장님 지시(12-30 15:30). 12-31 01:00 뒤 정비에 지시. 끝나면 A5-33 게시 기록 저장(커밋)까지 확인",
+   "due": "2026-12-31",
+   "cmd": "git -C C:/lifeinfo status --porcelain webapp/lifeinfo_db.txt",
    "owner": "claude",
    "state": "wait",
    "by": "이부장",
