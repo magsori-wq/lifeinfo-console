@@ -12940,7 +12940,7 @@
    ],
    "owner": "정비",
    "order": "지시서 원문은 PC 에서만 봅니다",
-   "order_at": "2026-12-31 05:56:27",
+   "order_at": "2026-12-31 06:00:14",
    "order_hist": [
     {
      "at": "2026-12-31 04:35:08",
@@ -12976,6 +12976,10 @@
     },
     {
      "at": "2026-12-31 05:55:18",
+     "order": "지시서 원문은 PC 에서만 봅니다"
+    },
+    {
+     "at": "2026-12-31 05:56:27",
      "order": "지시서 원문은 PC 에서만 봅니다"
     }
    ]
@@ -13021,19 +13025,80 @@
    "owner": "이과장",
    "order": "지시서 원문은 PC 에서만 봅니다",
    "order_at": "2026-12-31 05:52:18"
+  },
+  "draft1231g144": {
+   "title": "✍️ G1-44 초안 — 김해 청소년 시내버스 반값 — 2027년 1월 1일부터 일반 500원·좌석 65 (선별 자동 지시)",
+   "note": "",
+   "items": [
+    {
+     "code": "G1-44",
+     "title": "김해 청소년 시내버스 반값 — 2027년 1월 1일부터 일반 500원·좌석 65 초안 [담당:이과장]",
+     "state": "todo"
+    }
+   ],
+   "owner": "이과장",
+   "order": "지시서 원문은 PC 에서만 봅니다",
+   "order_at": "2026-12-31 06:00:29",
+   "order_hist": [
+    {
+     "at": "2026-12-31 05:59:40",
+     "order": "지시서 원문은 PC 에서만 봅니다"
+    }
+   ]
   }
  },
- "updated": "2026-12-31 05:56:45",
+ "updated": "2026-12-31 06:01:29",
  "current": {
-  "batch": "fuel1030",
+  "batch": "maint1231load",
   "code": "",
   "title": "",
-  "step": 210,
-  "what": "[이부장 05:55 글감 등록 요청] G1-44 김해 청소년 시내버스 반값 — topicprop add 완료(추천 rec, --for lifeinfo-travel-prep-1230, 중복 🟢 0.33). 원문 docs/source_김해청소년버스반값_20261231.md 와 김해시 게시 URL(HTTP 200, 본문에 반값·500원·2027.1.1 확인) 대조. 이부장 선별 대기.",
-  "since": "05:56",
-  "since_at": "2026-12-31 05:56:44"
+  "step": 6,
+  "what": "🙋 이부장 요청: 검수 L1231-6 측정 보고(코드 변경 없음). 1회 CPU: studio.now 약 33초 · falsepos 약 25초(자식 제외) · prompt_context 5.2~6.4초 · bashguard 0.22~0.4초(창 안 실제 명령 9건 중 1건 2.7초). 부르는 곳: falsepos = 세션 시작 훅→session_rules→readycheck(관제탑 아닌 세션·압축 뒤에도, 최근 6시간 17회·9세션) + selfcheck · now = 코드 자동 호출 못 찾음(세션이 직접, 04:47~04:50 1회) · prompt_context = 입력마다(기록상 6시간 44회) · bashguard = 셸 호출마다. prompt_context 시간의 대부분은 cpstate.deploy_lag→pubcopy.same 재렌더(프로파일 15.6초 중 13.3초). 04:47 창: 셸 11건·입력 3건이라 bashguard 4.1%(약 39초)는 설명 안 됨 — 그 시간 돌던 unittest 가 띄운 것으로 추정(미확인). 줄일 후보(판정 그대로, 승인하시면 착수): ① deploy_lag 결과를 원본·배포 파일이 그대로면 재사용 ② 세션 시작 점검의 falsepos 결과를 짧게 재사용",
+  "since": "06:01",
+  "since_at": "2026-12-31 06:01:18"
  },
  "log": [
+  {
+   "t": "06:01:29",
+   "text": "▶   — 6/7단계 · 🙋 이부장 요청: 검수 L1231-6 측정 보고(코드 변경 없음). 1회 CPU: studio.now 약 33초 · falsepos 약 25초(자식 제외) · prompt_context 5.2~6.4초 · bashguard 0.22~0.4초(창 안 실제 명령 9건 중 1건 2.7초). 부르는 곳: falsepos = 세션 시작 훅→session_rules→readycheck(관제탑 아닌 세션·압축 뒤에도, 최근 6시간 17회·9세션) + selfcheck · now = 코드 자동 호출 못 찾음(세션이 직접, 04:47~04:50 1회) · prompt_context = 입력마다(기록상 6시간 44회) · bashguard = 셸 호출마다. prompt_context 시간의 대부분은 cpstate.deploy_lag→pubcopy.same 재렌더(프로파일 15.6초 중 13.3초). 04:47 창: 셸 11건·입력 3건이라 bashguard 4.1%(약 39초)는 설명 안 됨 — 그 시간 돌던 unittest 가 띄운 것으로 추정(미확인). 줄일 후보(판정 그대로, 승인하시면 착수): ① deploy_lag 결과를 원본·배포 파일이 그대로면 재사용 ② 세션 시작 점검의 falsepos 결과를 짧게 재사용",
+   "actor": "정비",
+   "bid": "maint1231load"
+  },
+  {
+   "t": "06:01:18",
+   "text": "▶   — 5/7단계 · 검수 L1231-5 정정: 최종 커밋 5660a25c8(maint/1231-asideconn — 앞 4949f12ec 위에 1개). 잠금이 잡혀 있으면 끊긴 창을 회복으로 보던 구멍 수정 · 시험 79건 OK",
+   "actor": "정비",
+   "bid": "maint1231load"
+  },
+  {
+   "t": "06:00:29",
+   "text": "📄 draft1231g144 지시서 덧붙임(2026-12-31 06:00:29)",
+   "actor": "이부장",
+   "bid": "draft1231g144"
+  },
+  {
+   "t": "06:00:14",
+   "text": "📄 maint1231load 지시서 덧붙임(2026-12-31 06:00:14)",
+   "actor": "이부장",
+   "bid": "maint1231load"
+  },
+  {
+   "t": "05:59:45",
+   "text": "🏷️ draft1231g144 담당=이과장",
+   "actor": "이부장"
+  },
+  {
+   "t": "05:59:40",
+   "text": "📄 draft1231g144 작업 지시 등록(2925자, 2026-12-31 05:59:40)",
+   "actor": "이부장",
+   "bid": "draft1231g144"
+  },
+  {
+   "t": "05:59:32",
+   "text": "📋 배치 '✍️ G1-44 초안 — 김해 청소년 시내버스 반값 — 2027년 1월 1일부터 일반 500원·좌석 65 (선별 자동 지시)' 등록 — 1항목",
+   "actor": "이부장",
+   "bid": "draft1231g144"
+  },
   {
    "t": "05:56:45",
    "text": "▶   — 210/7단계 · [이부장 05:55 글감 등록 요청] G1-44 김해 청소년 시내버스 반값 — topicprop add 완료(추천 rec, --for lifeinfo-travel-prep-1230, 중복 🟢 0.33). 원문 docs/source_김해청소년버스반값_20261231.md 와 김해시 게시 URL(HTTP 200, 본문에 반값·500원·2027.1.1 확인) 대조. 이부장 선별 대기.",
@@ -13231,48 +13296,6 @@
    "text": "▶   — 208/7단계 · [이부장 05:15 덧붙임 착수] daily-publish-1231 부족분 C·D·E 각 1편 — E칸(KISA·방통위·통신사 공지)부터 조회, 이어서 C·D. 못 채우면 칸별 막힌 경로 보고.",
    "actor": "3.",
    "bid": "fuel1030"
-  },
-  {
-   "t": "05:13:30",
-   "text": "▶   — 1/7단계 · C4-27 초안·썸네일(755)·pubqueue add 완료 — 게이트: bodydup 0.062·dupcheck 신규·layout 🔴0·heading OK·xlink 🔴0. 🙋 이부장 요청: ① V0 검사(치킨영양성분표시2028_글_HTML.txt) ② 제휴 결정 전 brandconnect 검색 여부(블로그 글감은 시행령 해설이라 저는 '붙일 것 없음' 의견, 기록은 검색 뒤) ③ 썸네일 755 배포(deploy.bat)",
-   "actor": "이과장",
-   "bid": "draft1231c427"
-  },
-  {
-   "t": "05:13:20",
-   "text": "📄 fuel1030 지시서 덧붙임(2026-12-31 05:13:20)",
-   "actor": "이부장",
-   "bid": "fuel1030"
-  },
-  {
-   "t": "05:12:43",
-   "text": "⏸ 진행 중 작업 없음 (pub1231b240)",
-   "actor": "이부장",
-   "bid": "pub1231b240"
-  },
-  {
-   "t": "05:11:55",
-   "text": "▶   — 1/7단계 · [Aside][blocked] [B2-40] #828 blocked - 브라우저 확장 연결 끊김(\"Chrome extension not connected\"), openTab 실패. 색인 요청 0건(요청 안 함). 브라우저 재연결 후 재알림 필요. #827(쓰레드)도 같은 사유로 대기. 총 탭 0",
-   "actor": "Aside",
-   "bid": "aside"
-  },
-  {
-   "t": "05:11:35",
-   "text": "▶   — 1/7단계 · [Aside][doing] 수신 2026-12-31 05:10:51 - 지시 #828 B2-40 색인 요청 시작",
-   "actor": "Aside",
-   "bid": "aside"
-  },
-  {
-   "t": "05:11:27",
-   "text": "📄 maint1231load 지시서 덧붙임(2026-12-31 05:11:27)",
-   "actor": "이부장",
-   "bid": "maint1231load"
-  },
-  {
-   "t": "05:10:51",
-   "text": "📄 aside 작업 지시 등록(841자, 2026-12-31 05:10:51)",
-   "actor": "Aside",
-   "bid": "aside"
   }
  ],
  "currents": {
@@ -15255,6 +15278,15 @@
    "what": "[이부장 05:55 글감 등록 요청] G1-44 김해 청소년 시내버스 반값 — topicprop add 완료(추천 rec, --for lifeinfo-travel-prep-1230, 중복 🟢 0.33). 원문 docs/source_김해청소년버스반값_20261231.md 와 김해시 게시 URL(HTTP 200, 본문에 반값·500원·2027.1.1 확인) 대조. 이부장 선별 대기.",
    "since": "05:56",
    "since_at": "2026-12-31 05:56:44"
+  },
+  "maint1231load": {
+   "batch": "maint1231load",
+   "code": "",
+   "title": "",
+   "step": 6,
+   "what": "🙋 이부장 요청: 검수 L1231-6 측정 보고(코드 변경 없음). 1회 CPU: studio.now 약 33초 · falsepos 약 25초(자식 제외) · prompt_context 5.2~6.4초 · bashguard 0.22~0.4초(창 안 실제 명령 9건 중 1건 2.7초). 부르는 곳: falsepos = 세션 시작 훅→session_rules→readycheck(관제탑 아닌 세션·압축 뒤에도, 최근 6시간 17회·9세션) + selfcheck · now = 코드 자동 호출 못 찾음(세션이 직접, 04:47~04:50 1회) · prompt_context = 입력마다(기록상 6시간 44회) · bashguard = 셸 호출마다. prompt_context 시간의 대부분은 cpstate.deploy_lag→pubcopy.same 재렌더(프로파일 15.6초 중 13.3초). 04:47 창: 셸 11건·입력 3건이라 bashguard 4.1%(약 39초)는 설명 안 됨 — 그 시간 돌던 unittest 가 띄운 것으로 추정(미확인). 줄일 후보(판정 그대로, 승인하시면 착수): ① deploy_lag 결과를 원본·배포 파일이 그대로면 재사용 ② 세션 시작 점검의 falsepos 결과를 짧게 재사용",
+   "since": "06:01",
+   "since_at": "2026-12-31 06:01:18"
   }
  },
  "report_log": [
@@ -61489,6 +61521,27 @@
    "what": "[이부장 05:55 글감 등록 요청] G1-44 김해 청소년 시내버스 반값 — topicprop add 완료(추천 rec, --for lifeinfo-travel-prep-1230, 중복 🟢 0.33). 원문 docs/source_김해청소년버스반값_20261231.md 와 김해시 게시 URL(HTTP 200, 본문에 반값·500원·2027.1.1 확인) 대조. 이부장 선별 대기.",
    "actor": "3.",
    "sid": "88de804b"
+  },
+  {
+   "ts": "2026-12-31 06:01:18",
+   "bid": "maint1231load",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "검수 L1231-5 정정: 최종 커밋 5660a25c8(maint/1231-asideconn — 앞 4949f12ec 위에 1개). 잠금이 잡혀 있으면 끊긴 창을 회복으로 보던 구멍 수정 · 시험 79건 OK",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-31 06:01:29",
+   "bid": "maint1231load",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🙋 이부장 요청: 검수 L1231-6 측정 보고(코드 변경 없음). 1회 CPU: studio.now 약 33초 · falsepos 약 25초(자식 제외) · prompt_context 5.2~6.4초 · bashguard 0.22~0.4초(창 안 실제 명령 9건 중 1건 2.7초). 부르는 곳: falsepos = 세션 시작 훅→session_rules→readycheck(관제탑 아닌 세션·압축 뒤에도, 최근 6시간 17회·9세션) + selfcheck · now = 코드 자동 호출 못 찾음(세션이 직접, 04:47~04:50 1회) · prompt_context = 입력마다(기록상 6시간 44회) · bashguard = 셸 호출마다. prompt_context 시간의 대부분은 cpstate.deploy_lag→pubcopy.same 재렌더(프로파일 15.6초 중 13.3초). 04:47 창: 셸 11건·입력 3건이라 bashguard 4.1%(약 39초)는 설명 안 됨 — 그 시간 돌던 unittest 가 띄운 것으로 추정(미확인). 줄일 후보(판정 그대로, 승인하시면 착수): ① deploy_lag 결과를 원본·배포 파일이 그대로면 재사용 ② 세션 시작 점검의 falsepos 결과를 짧게 재사용",
+   "actor": "정비",
+   "sid": "330b96b0",
+   "req": "re89f2c"
   }
  ]
 }
