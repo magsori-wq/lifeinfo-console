@@ -8036,7 +8036,7 @@
    "by": "이부장",
    "done_at": "2026-10-05",
    "result": "10-05 캡처 6장 판독 완료(3.) — naver_analytics.json 반영·커밋 982b78d3. 어제 메인 유입 0 · 10월 1~4일 수입 [금액 가림]원 · 15일 조회 일평균 147",
-   "sid": "b5d06ac5"
+   "sid": "f5183658"
   },
   {
    "id": "d1-11-traffic-announce",
@@ -75448,7 +75448,7 @@
   {
    "id": "verify-merged-hashes-1231",
    "added": "2026-12-31",
-   "what": "검수 에이전트 통과 커밋 0cd95335b bd0b59bee 5382370c6 6dd7c037c (병합 완료)",
+   "what": "검수 통과 병합 0cd95335b bd0b59bee 6dd7c037c 28a7d4f35 · 지적 사항을 이부장이 수용해 병합 5382370c6(4a990e9a0 ffa6bfe0f a79458df4 포함, 판정 최대 90초 지연) a02dd541f(드문 입력)",
    "due": "2026-12-31",
    "cmd": "git log --oneline -8",
    "owner": "claude",
@@ -75482,7 +75482,7 @@
   {
    "id": "verify-cpspeed-1231",
    "added": "2026-12-31",
-   "what": "커밋 a02dd541f 검수 — 드문 경로 모양 2개는 더 엄격한 쪽으로 답함, 수용 후 병합",
+   "what": "커밋 a02dd541f — 예외(드문 입력) 이부장 수용 후 병합",
    "due": "2026-12-31",
    "cmd": "python -X utf8 \"C:/Users/magso/AppData/Local/Temp/claude/d127bbacf628e9d6/a7dca46f-f53c-4660-a070-cda6cdeb5140/scratchpad/cmp_1231.py\"",
    "owner": "claude",
@@ -75514,6 +75514,86 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-scanretry-1231",
+   "added": "2026-12-31",
+   "what": "커밋 28a7d4f35 검수 통과",
+   "due": "2026-12-31",
+   "cmd": "cd /c/lifeinfo/.claude/worktrees/review-scanretry-1231 && python -m unittest tests.test_scanretry_1231",
+   "owner": "claude",
+   "state": "done",
+   "expect": "Ran 2 tests · OK",
+   "by": "검수관",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-enginecpu2-1231",
+   "added": "2026-12-31",
+   "what": "커밋 7e9c05867 검수 통과",
+   "due": "2026-12-31",
+   "cmd": "cd C:/lifeinfo/.claude/worktrees/review-enginecpu2-1231 && python -m unittest tests.test_engineskip_1231",
+   "owner": "claude",
+   "state": "done",
+   "expect": "Ran 8 tests OK",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "b112-gongpo-1231",
+   "added": "2026-12-31",
+   "what": "B1-12 취득세 감면 연장 — 16시에 관보 공포 재확인(국회 12-29 통과, 06:47 공포 전). 공포되면 정정 카드",
+   "due": "2026-12-31",
+   "cmd": "docs/source_B1-12_취득세연장_20261231.md 6절대로 source 에이전트 재확인",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "a534-card-1231",
+   "added": "2026-12-31",
+   "what": "11:52 A5-34 글감 카드 상정 — 올린 뒤 카드 문구의 「2.0% 수치는 시행령에 없다」 문장은 고치거나 뺄 것(2.0% 확정, docs/source_고용보험료율2027_20261231.md)",
+   "due": "2026-12-31",
+   "cmd": "python -m studio.topicprop kakao",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "paperpack-source-1231",
+   "added": "2026-12-31",
+   "what": "종이팩 분리배출 지침 본문 미확인 — 시행 2027-01-01 헤더만(훈령63호). Aside 프로필 d529353a disconnected",
+   "due": "2027-01-02",
+   "cmd": "PYTHONIOENCODING=utf-8 python tools/aside_read.py https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000288150 --frames --wait 8 --max 6000",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-a528fix-1231",
+   "added": "2026-12-31",
+   "what": "A5-28 정정안 검수: 근거 원문 미확인 문장 확인 대기(불합격 1건)",
+   "due": "2026-12-31",
+   "cmd": "python -m studio.blogger --help",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "afflink-20261231-1",
+   "added": "2026-12-31",
+   "what": "🛒 제휴 링크 발급 요청 — 20261231-1. 상품: 투데이넛 너트한줌 프리미엄 선물세트, 20g, 30봉, 1세트. 관련성: 설 선물 시즌 — 설날 2027-02-07(연휴 2/6~2/9) D-37, 실검색 '설날 선물' '설 선물세트' '견과 선물세트' 자동완성 확인. 가격·리뷰·평점은 PC 의 docs/affiliate_pick_20261231-1.md 에 있습니다. 전환신뢰 순(제휴상품_판정기준.md B안)으로 고른 것이고, 리뷰수는 판매량이 아니라 대리 지표입니다. 권고: 토스 쉐어링크는 수수료 10%로 쿠팡(~3%)보다 높습니다 — 같은 상품이 여러 채널에 있으면 수수료가 높은 쪽이 유리하나, 가격차가 크면 안 팔리므로 화면에서 함께 보고 정하십시오.",
+   "due": "2026-12-31",
+   "cmd": "python -m studio.tosslink link 92479499",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "f5183658"
   }
  ]
 }
