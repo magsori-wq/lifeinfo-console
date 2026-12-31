@@ -77149,9 +77149,11 @@
    "due": "2027-01-01",
    "cmd": "git show --stat f983b096e 7c3dd6683",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "페이블 검수 통과, docs/코드검증_페이블_20261231_bodydup_orderhist.md"
   },
   {
    "id": "approve-dl-f223-photos-1231",
@@ -77162,6 +77164,39 @@
    "owner": "user",
    "state": "todo",
    "kind": "approve",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "fix-c137v0-1231",
+   "added": "2026-12-31",
+   "what": "C1-37 V0 1회차 문구 수정: 이과장 커밋 3e252e709 에 반영 확인(수정 에이전트는 중복 편집분을 걷어내 순변경 0). 제목 계층 OK, validate FAIL 0. 남은 것: V0 재검",
+   "due": "2027-01-01",
+   "cmd": "git -C C:/lifeinfo log -1 --oneline -- 항암희귀치료제건보2027_글_HTML.txt",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-posttools-r2-1231",
+   "added": "2026-12-31",
+   "what": "게시·정정 도구 새 커밋 2건(9590775c7, 988761b6d) 독립 검수 — 진행 중 검수가 끝나는 대로, 01-01 12:00 전",
+   "due": "2027-01-01",
+   "cmd": "git log --oneline -1 9590775c7; git log --oneline -1 988761b6d",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "naver-newpost-keeptab-0101",
+   "added": "2026-12-31",
+   "what": "네이버 새 글(F2-23) 누를 탭 준비 — 01-01 11:00 까지 정비 보완·검수, 안 되면 손 붙여넣기 안내",
+   "due": "2027-01-01",
+   "cmd": "python -m studio.batchboard order --id maint1231load",
+   "owner": "claude",
+   "state": "wait",
    "by": "이부장",
    "sid": "a7dca46f"
   }

@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated": "2026-12-31 18:55:40",
- "src_updated": "2026-12-31 18:55:40",
+ "generated": "2026-12-31 19:04:24",
+ "src_updated": "2026-12-31 19:04:24",
  "src_batches": 264,
  "batches": {
   "v0inject": {
@@ -7570,9 +7570,9 @@
   "maint1231load": {
    "title": "PC 부하 줄이기 + aroma 알림·연결",
    "owner": "정비",
-   "order_at": "2026-12-31 18:44:47",
+   "order_at": "2026-12-31 19:04:21",
    "order": "·",
-   "order_len": 18253,
+   "order_len": 19151,
    "order_hist_n": 20,
    "items": [
     {
@@ -7887,10 +7887,10 @@
   "chfix1231d216": {
    "title": "게시본 정정(D2-16·A5-13)",
    "owner": "이과장",
-   "order_at": "2026-12-31 18:53:46",
+   "order_at": "2026-12-31 19:04:24",
    "order": "·",
-   "order_len": 4397,
-   "order_hist_n": 10,
+   "order_len": 4844,
+   "order_hist_n": 12,
    "items": [
     {
      "code": "D2-16-chfix",
@@ -8881,7 +8881,7 @@
    "since": "12:47"
   },
   "chfix1231d216": {
-   "what": "라이브 대조(18시대, PostView 줄 단위, 공백 무시): 승인 문서의 옛 줄이 그대로 남아 있음 — B4-17 27/27, B4-49 27/27, B4-29 23/23, B2-12 15/15(덩어리마다 1줄). 4편 모두 네이버 미수정. 「등록」 직전 준비는 01-01 12:00 직전에.",
+   "what": "22:00 답(네이버 정정 준비): 현재 main 도구로는 5건(A4-05·B4-17·B4-49·B4-29·B2-12) 모두 「등록」 직전 탭 유지 불가. 유지되는 --paras 는 미병합 maint/1231-naverparas(988761b6d)에만 있음 → 내일 12:00 목록에서 5건 빼야 함(병합되면 가능 후보: B4-17·B4-49·B4-29·B2-12 — 문단 바꾸기·지우기만, 문서 절 형식 맞음). A4-05 는 문서 절 제목이 「## 네이버 —」라 병합돼도 「## A4-05 — 주소」 절 추가 필요(한 문장이라 사장님 직접 수정도 가능). 게시 자물쇠 통과·기존 fp 카드 일치는 미병합 코드라 확인 못 함",
    "since": "13:03"
   },
   "fix1231a513": {
@@ -8901,7 +8901,7 @@
    "since": "13:39"
   },
   "maint1231load": {
-   "what": "[정비 → 이부장] 8011 재시작 불필요 — 근거: /api/ping 200·stale=false(18:53), 병합 파일 갱신 18:39:50 뒤 18:39:52 에 서버 파이썬(3.14)의 approve_server 캐시가 새로 만들어짐(자동 재적재로 판단. 프로세스는 조회 안 함). 새 코드의 결재 커밋은 batch.json 과 order_hist 옆 파일을 함께 싣는다. 옆 파일이 실제로 실린 서버 커밋은 아직 본 적 없음.",
+   "what": "[정비 → 이부장] ⚠️ 먼저 확인: 내일 12시 네이버 문단 정정은 「새 결재 카드 없이」면 도구가 거부합니다. naverwrite --edit --paras 는 --publish 없는 멈춤 모드에서도 사장님이 닫으신 결재 카드(cmd 에 --paras 문서와 fp=)가 없으면 step=fix-approval 로 Aside 를 열기 전에 끝납니다(run_edit_paras 의 「if cprobs and not dry_run」). webapp/watch.json 에 --paras 가 든 카드는 지금 0건입니다. 카드를 올리거나 다른 준비 경로를 정해 주십시오. 관문은 바꾸지 않습니다.",
    "since": "14:43"
   },
   "draft1231f223": {
@@ -8913,11 +8913,11 @@
    "since": "18:02"
   },
   "draft1231c137": {
-   "what": "🙋 이부장 요청: C1-37 V0 검사·결재 상정, thumbs/758 공개 주소 404(deploy), 네이버 브랜드커넥트 검색(프루자클라 등 전문의약품이라 없을 가능성, 미실시)",
+   "what": "C1-37 V0 반려 4곳 수정·권장 3곳 반영(3e252e709, heading·layout·xlink·bodydup 통과, 금액은 미확인 표시 유지·첨부 안 엶) — 재검 요청",
    "since": "18:28"
   }
  },
- "src_sha1": "a7ae22918ad0d017069a473dc72f592187e78eac",
+ "src_sha1": "d6564c08b04c5cdf21e3c11f16c9ff58b95a77de",
  "st": {
   "v0inject": "frozen",
   "routinelog": "block",
@@ -9091,7 +9091,7 @@
   "maint1231drift": "closed",
   "maint1231postlock": "frozen",
   "pub1231b240": "closed",
-  "maint1231load": "doing",
+  "maint1231load": "unread",
   "draft1231c427": "closed",
   "fixd216-1231": "closed",
   "draft1231g144": "closed",
@@ -9111,9 +9111,9 @@
   "draft1231c137": "done"
  },
  "st_counts": {
-  "unread": 1,
+  "unread": 2,
   "block": 3,
-  "doing": 18,
+  "doing": 17,
   "done": 7,
   "closed": 138,
   "frozen": 23
