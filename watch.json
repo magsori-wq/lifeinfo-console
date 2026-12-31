@@ -76566,9 +76566,11 @@
    "due": "2027-01-01",
    "cmd": "powershell -File tools\\worktree_clean.ps1",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "승인분 37개 삭제·12개 보류(본체에 없는 파일). 본체 추적 파일 손실 0, C 여유 6.8GB→221GB. 삭제 전 커밋 1개 refs/recover 보관, 직전 재점검에서 어느 가지에도 없는 커밋을 가리키는 폴더 없는 등록 0건"
   },
   {
    "id": "topicpick-after-pub-1231",
@@ -76812,6 +76814,42 @@
    "state": "wait",
    "by": "lifeinfo-ee",
    "sid": "cf890880"
+  },
+  {
+   "id": "fuel1030-rec-1800",
+   "added": "2026-12-31",
+   "what": "fuel1030 추천 1건 이상 topicprop add(18:00·원문 확정분) 및 17:00 막힘 보고",
+   "due": "2026-12-31",
+   "cmd": "python -m studio.topicprop table",
+   "owner": "claude",
+   "state": "todo",
+   "note": 1231,
+   "by": "3.분석",
+   "sid": "88de804b"
+  },
+  {
+   "id": "wtclean2-card-0101",
+   "added": "2026-12-31",
+   "what": "남은 작업 복사본 검사 뒤 정리 결재 카드 올리기(본체에 없는 파일이 있는 것은 이유와 함께 · 정비 작업 폴더는 제외)",
+   "due": "2027-01-01",
+   "cmd": "git -C C:/lifeinfo worktree list",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-maint1231-reviewcopy-1231",
+   "added": "2026-12-31",
+   "what": "reviewcopy.remove: 정션(루트가 정션)이면 _has_link 가 못 잡아 복사본을 지움(시험: 정션→복사본 rc0, 복사본 삭제). 정션→본체는 거부(rc3) 정상",
+   "due": "2026-12-31",
+   "cmd": "cd /c/lifeinfo/.claude/worktrees/maint-syncrevert-1228/.claude/worktrees/maint-load-1231 && python tools/reviewcopy.py remove <정션경로>",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "정션 거부 수정 e378cc84a 재검수 통과(조건부) 후 병합 cf7a0eb95. 남은 보완 1건은 maint1231load 에 기록"
   }
  ]
 }
