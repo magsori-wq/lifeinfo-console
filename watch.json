@@ -76138,9 +76138,11 @@
    "due": "2027-01-01",
    "cmd": "python -m studio.batchboard order --id maint1231load",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "12-31 10:26 보완 3커밋 검수 합격·병합. 실제 Blogger·실동기는 미확인"
   },
   {
    "id": "verify-unlistguard-1231",
@@ -76153,6 +76155,74 @@
    "by": "이부장",
    "sid": "a7dca46f",
    "done_at": "2026-12-31"
+  },
+  {
+   "id": "verify-unlistrest-1231",
+   "added": "2026-12-31",
+   "what": "정비 3e133b8e8·233c398fe(maint/1231-unlistguard) 검수 — 페이블 묶음 3 이 끝난 뒤 맡기고, 통과하면 병합",
+   "due": "2026-12-31",
+   "cmd": "git log -2 --oneline maint/1231-unlistguard",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "정비 2커밋 검수 완료 — 임시저장 관문·원격 동기 병합 전 중단 복구 시험 통과(main·233c398fe 모두)"
+  },
+  {
+   "id": "verify-fable3-1231",
+   "added": "2026-12-31",
+   "what": "묶음 3 부하 줄이기 검증 — 보완 3건(중 1·하 2), 지시서 번호 없음, 상세는 비공개 메모",
+   "due": "2026-12-31",
+   "cmd": "git log -1 --oneline",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "fable3-fix-1231",
+   "added": "2026-12-31",
+   "what": "페이블 묶음 3 보완 3건 — 정비 지시(maint1231load), 고친 커밋 재검증",
+   "due": "2027-01-01",
+   "cmd": "python -m studio.batchboard order --id maint1231load",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-load3fix-1231",
+   "added": "2026-12-31",
+   "what": "정비 16ef1fed5·343387f2f(maint/1231-load3) 검수 — 페이블 묶음 4 가 끝난 뒤 맡기고, 검수한 커밋이 브랜치 끝인지 확인 후 병합",
+   "due": "2026-12-31",
+   "cmd": "git log -2 --oneline maint/1231-load3",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-fable4-1231",
+   "added": "2026-12-31",
+   "what": "코드 독립 검증 묶음 4 — 보완 4건(중 1·하 3) 반영 여부 재확인 · 지시서 번호 없음",
+   "due": "2026-12-31",
+   "cmd": "git log -1 --oneline",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "fable4-fix-1231",
+   "added": "2026-12-31",
+   "what": "페이블 묶음 4 보완 4건 — 정비 지시(maint1231load), 고친 커밋 재검증",
+   "due": "2027-01-01",
+   "cmd": "python -m studio.batchboard order --id maint1231load",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
