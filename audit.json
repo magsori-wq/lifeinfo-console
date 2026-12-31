@@ -2,38 +2,6 @@
  "version": 1,
  "items": [
   {
-   "at": "2026-12-12T17:14:58",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "publish-b517-b448-1213",
-   "detail": "발행 트리거는 이부장 몫(17:12 지시) — 이과장 알람 취소",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-12T18:25:50",
-   "actor": "사장님",
-   "action": "watch.done",
-   "target": "aroma-am-sp-041-approve-1212",
-   "detail": "운영콘솔 전자결재함에서 사장님 승인",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-12T21:34:15",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-maint1212-e5-1213",
-   "detail": "6dc85b242 재검증 조건부 통과(docs/검증_maint1214e5_페이블_20261212.md), 병합 17e882fee 뒤 시험 900 OK(전체 1902 중 병합 중 생긴 1건 재실행 통과) — 반려였던 d4e7f3753 은 이 수정으로 해소",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-13T00:19:10",
-   "actor": "V0검사관",
-   "action": "v0check.fail",
-   "target": "C3-12",
-   "detail": "계산·수치는 원문과 일치(7.19/0.9448→0.9994/13.14→13.90, 760·1,520·2,280원 직접 곱해 확인)하나, 5장 '장기요양보험료는 노인장기요양보험 대상자에게 적용되는 항목'은 사실 오류(건강보험 가입자 전원이 부담)이며 원문에 없는 단정 + 바이라인 '대상 ",
-   "via": "cli"
-  },
-  {
    "at": "2026-12-13T00:21:20",
    "actor": "V0검사관",
    "action": "v0check.fail",
@@ -16241,6 +16209,38 @@
    "action": "watch.done",
    "target": "postlock-held-1231",
    "detail": "운영콘솔 전자결재함에서 완료 처리",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-31T16:08:45",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "b112-gongpo-1231",
+   "detail": "16:07 재확인: 관보·국회 API·법령센터 모두 공포 확인 안 됨. 20시 이후 재조회(b112-gongpo-1231b)",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-31T16:12:39",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "verify-emptyreg-1231",
+   "detail": "합격 → 병합·푸시. 지적 2건은 maint1231load 에 기록",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-31T16:26:57",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "verify-buttonstop2-1231",
+   "detail": "조건부 → 병합·푸시. 남은 3문장·도우미는 maint1231load",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-31T16:37:28",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "verify-buttonstop3-1231",
+   "detail": "조건부 → 병합·푸시. 옛 일회용 스크립트 누름은 maint1231load",
    "via": "cli"
   }
  ]
