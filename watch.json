@@ -77413,9 +77413,11 @@
    "due": "2027-01-01",
    "cmd": "fixer 결과 확인·커밋 → 결재 카드 → 이과장 재채움 지시",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "원고 반영·검수·커밋 b095c81bd, 승인 카드 approve-fix-f223-ca989f·approve-fix-g144-fc264d 등록(라이브는 아직 옛 본문)"
   },
   {
    "id": "approve-fix-f223-ca989f",
@@ -77437,6 +77439,17 @@
    "cmd": "python -m studio.blogger update-post --code G1-44 --file 김해청소년버스비500원2027_글_HTML.txt  # fp=G1-44:fc264d8b8636",
    "owner": "user",
    "kind": "approve",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "apply-fix-f223-g144-0101",
+   "added": "2026-12-31",
+   "what": "F2-23·G1-44 블로그 고침 승인되면 update-post 적용→라이브 재확인. G1-44 네이버 글에 만 13세 비플페이 한 문장 보정도 네이버 고침 묶음에 넣을 것",
+   "due": "2027-01-01",
+   "cmd": "python -m studio.watch due",
+   "owner": "claude",
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
