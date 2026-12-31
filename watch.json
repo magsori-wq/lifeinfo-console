@@ -75155,9 +75155,11 @@
    "due": "2026-12-31",
    "cmd": "【권고】그대로 두고 「완료」 【근거】정비 담당이 자기 세션의 안전 검사에 해당해 고치지 않기로 함(12-31 02:37). 이부장·에이전트에게도 넘기지 않음. 바꾸시려면 사장님이 파일을 직접 고치셔야 함 【위험】급하지 않음",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "운영콘솔 전자결재함에서 완료 처리"
   },
   {
    "id": "verify-gscdup-1231",
@@ -76811,9 +76813,11 @@
    "due": "2026-12-31",
    "cmd": "PC 점검 보고 — 상세는 로컬",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
    "by": "lifeinfo-ee",
-   "sid": "cf890880"
+   "sid": "cf890880",
+   "done_at": "2026-12-31",
+   "result": "PC 점검 보고 — 상세는 로컬"
   },
   {
    "id": "fuel1030-rec-1800",
@@ -76850,6 +76854,41 @@
    "sid": "a7dca46f",
    "done_at": "2026-12-31",
    "result": "정션 거부 수정 e378cc84a 재검수 통과(조건부) 후 병합 cf7a0eb95. 남은 보완 1건은 maint1231load 에 기록"
+  },
+  {
+   "id": "verify-buttonstop-1231",
+   "added": "2026-12-31",
+   "what": "버튼 직전 멈춤 코드 검수 결과를 16:30 까지 정비에 통보",
+   "due": "2026-12-31",
+   "cmd": "git log main..maint/1231-buttonstop --oneline",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "검수 완료: seodesc 멈춤 합격 후 병합 04e01827b. 보완 건은 maint1231load 에 기록"
+  },
+  {
+   "id": "local-760e52c9",
+   "added": "2026-12-31",
+   "what": "PC 점검 보고 — 상세는 로컬",
+   "due": "2026-12-31",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
+   "owner": "claude",
+   "state": "wait",
+   "by": "lifeinfo-ee",
+   "sid": "cf890880"
+  },
+  {
+   "id": "verify-emptyreg-1231",
+   "added": "2026-12-31",
+   "what": "빈 등록 감지 브랜치 검수 결과를 16:40 까지 정비에 통보",
+   "due": "2026-12-31",
+   "cmd": "보드 maint1231load 확인",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
