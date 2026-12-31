@@ -77053,6 +77053,83 @@
    "by": "이대리",
    "sid": "de614107",
    "preview": "aromapv_AM-PE-048_edit.html"
+  },
+  {
+   "id": "docflow-1231-1826",
+   "added": "2026-12-31",
+   "what": "진행 중 문서 5건(B4-50·D5-32·C3-13·D5-22·A2-62) 점검: 모두 ②선별 보류. D5-32 는 국토교통부령 제1657호(2026-12-22 공포·2027-03-23 시행) 확인, 수수료 별표는 미확인 — 다시 올릴지 판단 필요",
+   "due": "2027-01-01",
+   "cmd": "python -m studio.now",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "buttonstop-leftover-0102",
+   "added": "2026-12-31",
+   "what": "멈춤 도구 남은 4가지 수정 확인 후 재검수",
+   "due": "2027-01-02",
+   "cmd": "python -m studio.batchboard order --id maint1231load",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "wtclean2-archive-nested",
+   "added": "2026-12-31",
+   "what": "중첩 작업 복사본의 지시 이력 보관 파일도 정리 전에 확인·회수",
+   "due": "2027-01-01",
+   "cmd": "ls .claude/worktrees/*/.claude/worktrees/*/data/order_archive.jsonl",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "codecheck-queue-1231",
+   "added": "2026-12-31",
+   "what": "독립 코드 확인 대기: 17:17 대기 탭 보완과 네이버 문단 브랜치(한 번에 하나, 앞 건 결과 뒤 착수)",
+   "due": "2027-01-01",
+   "cmd": "git log -1 --format=%h maint/1231-naverparas",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "chfix-prep-check-2200",
+   "added": "2026-12-31",
+   "what": "내일 정정 5건 준비 방법 확인 답 받기, 안 되는 편은 12시 목록에서 빼고 알림",
+   "due": "2026-12-31",
+   "cmd": "python -m studio.batchboard order --id chfix1231d216",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "deploy-thumb-758",
+   "added": "2026-12-31",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(758_cancerdrug2027.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2026-12-31",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상",
+   "sid": ""
+  },
+  {
+   "id": "codecheck-queue-1231b",
+   "added": "2026-12-31",
+   "what": "코드 검수 대기: 6a324412a, 674818427, naverparas 새 커밋",
+   "due": "2027-01-01",
+   "cmd": "git log --oneline -3 maint/1231-naverparas",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
