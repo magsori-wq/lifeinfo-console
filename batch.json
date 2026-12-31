@@ -1903,6 +1903,18 @@
      "run_at": "2026-12-31 09:16",
      "at": "2026-12-31 09:16",
      "actor": "미상:16074564"
+    },
+    {
+     "code": "lifeinfo-index-check-1231",
+     "title": "lifeinfo-index-check (G)",
+     "state": "done",
+     "note": "12-31 실측(inspect 완주 764/764): 색인 0/764(12-28 0/760)·28일 클릭 0·③네이버 구글색인 71(측정 12-17, 낡음). state: Crawled-미색인 246(12-28 237)·Redirect error 379(동일)·Discovered 94(81)·unknown 45(63). 글별 변화: unknown→Discovered 42·Discovered→unknown 26·Discovered→Crawled 6·unknown→Crawled 2·신규 5. 애드센스 API NEEDS_ATTENTION(화면 미확인). 새 전환 신호 없음\n▸ 11:22 12-31 실측(inspect 완주 764/764): 색인 0/764(12-28 0/760)·28일 클릭 0·③네이버 구글색인 71(측정 12-17, 낡음). Crawled-미색인 246(237)·Redirect error 379(동일)·Discovered 94(81)·unknown 45(63). 글별 변화 unknown→Discovered 42·Discovered→unknown 26·Discovered→Crawled 6·unknown→Crawled 2·신규 5. 애드센스 API NEEDS_ATTENTION(화면 미확인). 전환 신호 없음",
+     "auto_daily": true,
+     "base_code": "lifeinfo-index-check",
+     "date": "2026-12-31",
+     "run_at": "2026-12-31 11:22",
+     "at": "2026-12-31 11:22",
+     "actor": "미상:9926bb32"
     }
    ],
    "order": "지시서 원문은 PC 에서만 봅니다",
@@ -12984,12 +12996,8 @@
    ],
    "owner": "정비",
    "order": "지시서 원문은 PC 에서만 봅니다",
-   "order_at": "2026-12-31 11:11:21",
+   "order_at": "2026-12-31 11:37:18",
    "order_hist": [
-    {
-     "at": "2026-12-31 05:55:18",
-     "order": "지시서 원문은 PC 에서만 봅니다"
-    },
     {
      "at": "2026-12-31 05:56:27",
      "order": "지시서 원문은 PC 에서만 봅니다"
@@ -13064,6 +13072,10 @@
     },
     {
      "at": "2026-12-31 10:53:03",
+     "order": "지시서 원문은 PC 에서만 봅니다"
+    },
+    {
+     "at": "2026-12-31 11:11:21",
      "order": "지시서 원문은 PC 에서만 봅니다"
     }
    ]
@@ -13253,6 +13265,14 @@
      "at": "2026-12-31 08:25:30",
      "order": "지시서 원문은 PC 에서만 봅니다"
     }
+   ],
+   "confirmed_at": "2026-12-31 11:33:12",
+   "confirm_note": "[이부장 확인 11:34] 3건 산출물 확인 — 수정 본문 파일 3개 있음, 미리보기 200, 결재 카드 3건 todo(라이브 반영 0). 반영은 결재 뒤 따로 봄",
+   "confirm_log": [
+    {
+     "at": "2026-12-31 11:33:12",
+     "note": "[이부장 확인 11:34] 3건 산출물 확인 — 수정 본문 파일 3개 있음, 미리보기 200, 결재 카드 3건 todo(라이브 반영 0). 반영은 결재 뒤 따로 봄"
+    }
    ]
   },
   "fixosmu1231": {
@@ -13347,17 +13367,52 @@
    ]
   }
  },
- "updated": "2026-12-31 11:11:21",
+ "updated": "2026-12-31 11:37:18",
  "current": {
   "batch": "maint1231load",
   "code": "",
   "title": "",
   "step": 7,
-  "what": "묶음 3 덧붙임(빠진 글 코드 경고) 처리 — 35b0a5ee5 (maint/1231-load3) 병합 대기. 실제 발행 run 미확인",
+  "what": "10:53 덧붙임 3건 처리(maint/1231-load5) · load4 보완과 함께 병합 대기",
   "since": "06:01",
   "since_at": "2026-12-31 06:01:18"
  },
  "log": [
+  {
+   "t": "11:37:18",
+   "text": "📄 maint1231load 지시서 덧붙임(2026-12-31 11:37:18)",
+   "actor": "이부장",
+   "bid": "maint1231load"
+  },
+  {
+   "t": "11:33:12",
+   "text": "🏁 stale1231 이부장 확인 — 끝남",
+   "actor": "이부장"
+  },
+  {
+   "t": "11:26:21",
+   "text": "▶   — 7/7단계 · 10:53 덧붙임 3건 처리(maint/1231-load5) · load4 보완과 함께 병합 대기",
+   "actor": "정비",
+   "bid": "maint1231load"
+  },
+  {
+   "t": "11:25:32",
+   "text": "▶   — 1/7단계 · [이부장 접수 11:26] load4 보완 a72fb32aa·bff86fcbf — 진행 중인 검증이 끝난 뒤 검수(verify-load4b-1231). consync 이름 줄은 지금대로 둠",
+   "actor": "이부장",
+   "bid": "maint1231load"
+  },
+  {
+   "t": "11:25:25",
+   "text": "▶   — 7/7단계 · load4 보완 a72fb32aa·bff86fcbf (maint/1231-load4) 병합 대기, 이어서 10:53 덧붙임 처리 중",
+   "actor": "정비",
+   "bid": "maint1231load"
+  },
+  {
+   "t": "11:22:32",
+   "text": "✅ lifeinfo-index-check-1231 완료 — lifeinfo-index-check (G)",
+   "actor": "미상:9926bb32",
+   "bid": "routinelog"
+  },
   {
    "t": "11:11:21",
    "text": "📄 maint1231load 지시서 덧붙임(2026-12-31 11:11:21)",
@@ -13559,42 +13614,6 @@
    "text": "✅ B4-37 완료 — 근로장려금 2027 확대 — 국회 통과 반영",
    "actor": "이과장",
    "bid": "stale1231"
-  },
-  {
-   "t": "09:21:09",
-   "text": "✅ A5-30 완료 — 구직급여 글 — 상한 산식 시행령 확정 반영(주 6일은 미확인",
-   "actor": "이과장",
-   "bid": "stale1231"
-  },
-  {
-   "t": "09:21:01",
-   "text": "✅ A5-28 완료 — 고용보험 80만원 기준 글 — 확정 공포 반영",
-   "actor": "이과장",
-   "bid": "stale1231"
-  },
-  {
-   "t": "09:19:51",
-   "text": "📄 maint1231load 지시서 덧붙임(2026-12-31 09:19:51)",
-   "actor": "이부장",
-   "bid": "maint1231load"
-  },
-  {
-   "t": "09:19:48",
-   "text": "⚪ lifeinfo-daily-topics-1230 판정완료·해당없음 — lifeinfo-daily-topics (B)",
-   "actor": "이부장",
-   "bid": "routinelog"
-  },
-  {
-   "t": "09:19:44",
-   "text": "📄 fuel1030 지시서 덧붙임(2026-12-31 09:19:44)",
-   "actor": "이부장",
-   "bid": "fuel1030"
-  },
-  {
-   "t": "09:16:52",
-   "text": "⛔ lifeinfo-daily-topics-1231 차단 — lifeinfo-daily-topics (B)",
-   "actor": "미상:16074564",
-   "bid": "routinelog"
   }
  ],
  "currents": {
@@ -15583,7 +15602,7 @@
    "code": "",
    "title": "",
    "step": 7,
-   "what": "묶음 3 덧붙임(빠진 글 코드 경고) 처리 — 35b0a5ee5 (maint/1231-load3) 병합 대기. 실제 발행 run 미확인",
+   "what": "10:53 덧붙임 3건 처리(maint/1231-load5) · load4 보완과 함께 병합 대기",
    "since": "06:01",
    "since_at": "2026-12-31 06:01:18"
   },
@@ -62433,6 +62452,36 @@
    "title": "",
    "owner": "정비",
    "what": "묶음 3 덧붙임(빠진 글 코드 경고) 처리 — 35b0a5ee5 (maint/1231-load3) 병합 대기. 실제 발행 run 미확인",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-31 11:25:25",
+   "bid": "maint1231load",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "load4 보완 a72fb32aa·bff86fcbf (maint/1231-load4) 병합 대기, 이어서 10:53 덧붙임 처리 중",
+   "actor": "정비",
+   "sid": "330b96b0"
+  },
+  {
+   "ts": "2026-12-31 11:25:32",
+   "bid": "maint1231load",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "[이부장 접수 11:26] load4 보완 a72fb32aa·bff86fcbf — 진행 중인 검증이 끝난 뒤 검수(verify-load4b-1231). consync 이름 줄은 지금대로 둠",
+   "actor": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "ts": "2026-12-31 11:26:21",
+   "bid": "maint1231load",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "10:53 덧붙임 3건 처리(maint/1231-load5) · load4 보완과 함께 병합 대기",
    "actor": "정비",
    "sid": "330b96b0"
   }

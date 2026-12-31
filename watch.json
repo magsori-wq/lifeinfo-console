@@ -75641,9 +75641,11 @@
    "due": "2026-12-31",
    "cmd": "cd C:/lifeinfo/.claude/worktrees/review-jsonreuse-1231 && python -m unittest tests.test_jsonreuse_1231",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "c2e2b00de 는 jsonreuse 검수에서, 0932d5eb7 은 sleeperlife 검수에서 확인"
   },
   {
    "id": "verify-b437fix-b437-1231",
@@ -75858,9 +75860,11 @@
    "cmd": "git log -1 4c1a0537b",
    "owner": "claude",
    "kind": "action",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "검수 대기 줄의 브랜치 처리됨 — load4 보완·load5 는 별도 watch"
   },
   {
    "id": "restart-recheck-1231",
@@ -76290,6 +76294,30 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-jsonreusefix-1231",
+   "added": "2026-12-31",
+   "what": "검수 대기: 2a6729a11(maint/1231-load5) — load4b 와 함께, 진행 중인 검증 뒤",
+   "due": "2026-12-31",
+   "cmd": "git log -1 --oneline maint/1231-load5",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-sleeperlife-1231",
+   "added": "2026-12-31",
+   "what": "sleeperlife 브랜치(c03f32fe0) 독립 검증 결과 — 보완 항목 확인 필요(지시서 번호: 없음, 상세는 검증 문서)",
+   "due": "2026-12-31",
+   "cmd": "git log -1 --oneline",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "페이블 검수: 병합 가능·병합·푸시함. 검증 커밋 c03f32fe0 df560c544 457ddc60d 55f7d0aec 8cabb2ba1 b8ecfed36 0932d5eb7 74c1b6be2. 0932d5eb7 의 대기 상한 검토 포함(끝없이 남는 길 못 찾음). 보완 후속은 정비"
   }
  ]
 }
