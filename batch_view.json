@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated": "2026-12-31 09:39:17",
- "src_updated": "2026-12-31 09:39:12",
+ "generated": "2026-12-31 10:08:49",
+ "src_updated": "2026-12-31 10:08:48",
  "src_batches": 252,
  "batches": {
   "v0inject": {
@@ -4759,7 +4759,8 @@
     {
      "code": "GSC-10",
      "title": "색인 재요청 하루 10건 (12-15 사장님 지시)",
-     "state": "todo"
+     "state": "done",
+     "note": "중단: 결재 approve-gsc-stop-1229(12-29). 이과장 세션 CronList 0건 · asidequeue list 대기 0건 · watch gscreq-daily-1216·gscreq1216 done. 새 글 첫 요청은 중단 대상 아님"
     }
    ]
   },
@@ -7555,9 +7556,9 @@
   "maint1231load": {
    "title": "PC 부하 줄이기 + aroma 알림·연결",
    "owner": "정비",
-   "order_at": "2026-12-31 09:35:36",
+   "order_at": "2026-12-31 09:57:53",
    "order": "·",
-   "order_len": 7529,
+   "order_len": 7777,
    "order_hist_n": 20,
    "items": [
     {
@@ -8155,7 +8156,7 @@
    "since": "11:23"
   },
   "gscreq1215": {
-   "what": "색인 재요청 중단 확인: 이 세션 예약 크론 0건, 재시도 안 함. B2-39 첫 요청은 QUOTA로 접수 안 됨 — 첫 색인 요청 1회는 내일 다시 낼 예정",
+   "what": "색인 재요청 중단 확인·GSC-10 완료 표시. 남은 것(중단 대상 아닌 첫 요청): watch 에 B5-46(gsc-retry-b546-1230)·B2-39(gsc-b239-first-request-1230) 가 todo — 이 턴에는 요청하지 않았음. 재요청·첫요청 섞인 옛 감시(gsc-reindex-pilot-1217 등)는 손대지 않음",
    "since": "11:41"
   },
   "testblog1215": {
@@ -8632,7 +8633,7 @@
    "since": "05:56"
   },
   "maint1231load": {
-   "what": "09:19 덧붙임 반영 ead8b4c1a (maint/1231-asideprofile) — 일반 연결 실패 때도 대기열 창 점검. 관련 447건 OK(8 skip). 실제 Aside 미확인. 병합·푸시 안 함",
+   "what": "09:57 덧붙임 최우선 건 a2d8a443f (maint/1231-unlistguard) — 임시저장 글 정리·삭제 제외. 병합 전까지 초안 위생 검사가 안내하는 정리 명령 실행 보류 필요. 병합·푸시 안 함",
    "since": "06:01"
   },
   "draft1231g144": {
@@ -8644,7 +8645,7 @@
    "since": "06:49"
   },
   "aroma": {
-   "what": "12-31 08:07 SP-060 공개 확인(224537523215): 태그 9·이미지 3·영상 1·깨짐 없음. 남은 예약 10·12·17시",
+   "what": "12-31 10:07 BO-047 공개 확인(224537525865): 태그 10·이미지 3·영상 1·깨짐 없음. 남은 예약 12·17시",
    "since": "08:07"
   },
   "pub1231b240": {
@@ -8656,11 +8657,11 @@
    "since": "08:59"
   },
   "tower1231": {
-   "what": "🔄 밀린 코드 독립 검증 착수(09:08) — 22커밋·4묶음, docs/코드검증_페이블_20261231.md. asideconn 남은 시험이 끝나면 묶음 1(네이버 본문 사진)부터 페이블 에이전트 1개씩",
+   "what": "10:09 삭제 명령 주의 해제 — 숨김 글 보호(a2d8a443f) 병합, 초안 위생 검사 재실행 결과 삭제 대상 0건·H1-01 숨김 보존. 대기열 보완(6fa1cd57f)도 병합·푸시",
    "since": "09:07"
   }
  },
- "src_sha1": "1e6ab354663f0fe4c029c918c920bf6d8d4f5caf",
+ "src_sha1": "1ef3fb976a4136e4f20d59f5696aa69bbb77f220",
  "st": {
   "v0inject": "frozen",
   "routinelog": "block",
@@ -8720,7 +8721,7 @@
   "maint1211usage": "doing",
   "maint1212": "closed",
   "maint1213band": "doing",
-  "gscreq1215": "doing",
+  "gscreq1215": "done",
   "testblog1215": "closed",
   "pub1217d537": "doing",
   "maint1217owed": "doing",
@@ -8844,8 +8845,8 @@
  "st_counts": {
   "unread": 0,
   "block": 4,
-  "doing": 20,
-  "done": 4,
+  "doing": 19,
+  "done": 5,
   "closed": 127,
   "frozen": 23
  }

@@ -56107,9 +56107,11 @@
    "due": "2026-12-16",
    "cmd": "python -m studio.reindex --help",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "12-29 11:25 사장님 결재(approve-gsc-stop-1229)로 색인 재요청 중단 — gscreq1215 지시서 11:36 덧붙임. 이과장 세션 CronList 0건, asidequeue 대기 0건(12-31 09:5x 확인)"
   },
   {
    "id": "gscreq1216",
@@ -56118,9 +56120,11 @@
    "due": "2026-12-16",
    "cmd": "python -m studio.reindex",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이과장",
-   "sid": "c36eea8e"
+   "sid": "c36eea8e",
+   "done_at": "2026-12-31",
+   "result": "12-29 11:25 사장님 결재(approve-gsc-stop-1229)로 색인 재요청 중단 — gscreq1215 지시서 11:36 덧붙임. 이과장 세션 CronList 0건, asidequeue 대기 0건(12-31 09:5x 확인)"
   },
   {
    "id": "reindex-effect-1224",
@@ -75878,9 +75882,11 @@
    "cmd": "python -m studio.asidestate",
    "owner": "claude",
    "kind": "action",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "12-31 09:47 보완 병합·푸시(4d92ef7b5, 검수 합격, 실제 Aside 는 미확인)"
   },
   {
    "id": "cpstate-live-osmufix-1231",
@@ -76036,9 +76042,11 @@
    "cmd": "docs/코드검증_페이블_20261231.md 묶음 1 결과 → 정비 커밋 확인",
    "owner": "claude",
    "kind": "action",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "12-31 09:46 보완 병합·푸시(07b4ededd, 검수 합격·시험 통과, 실제 화면은 미확인)"
   },
   {
    "id": "verify-fable5-result-1231",
@@ -76059,9 +76067,11 @@
    "cmd": "docs/코드검증_페이블_20261231.md 묶음 5 결과 → 정비 커밋 확인",
    "owner": "claude",
    "kind": "action",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "12-31 10:06 보완 병합·푸시(6fa1cd57f, 검수 합격, 실제 Aside 는 미확인)"
   },
   {
    "id": "approve-chfix5-1231",
@@ -76075,6 +76085,74 @@
    "by": "이부장",
    "sid": "a7dca46f",
    "preview": "https://magsori-wq.github.io/lifeinfo-console/fixprev_chfix5.html"
+  },
+  {
+   "id": "verify-nwaddimg-1231",
+   "added": "2026-12-31",
+   "what": "게시 자물쇠 보완 재검증 — 합격",
+   "due": "2026-12-31",
+   "cmd": "python -m unittest tests.test_naverwrite_addimage_1228",
+   "owner": "claude",
+   "state": "done",
+   "by": "검사관",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-asideprofile-1231",
+   "added": "2026-12-31",
+   "what": "maint1231load 4d92ef7b5 검수 합격(비고 1: 끊김+설정 못 읽음이면 next 가 예외 종료 — 기존 동작)",
+   "cmd": "git -C C:/lifeinfo show 4d92ef7b5 --stat",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-queuewarn-1231",
+   "added": "2026-12-31",
+   "what": "정비 6fa1cd57f(maint/1231-queuewarn) 검수 — 페이블 묶음 2 가 끝난 뒤 맡기고, 통과하면 병합",
+   "due": "2026-12-31",
+   "cmd": "git log -1 --oneline maint/1231-queuewarn",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "6fa1cd57f 검수 합격 — 지적 5건 수정 확인, 관련 시험 26건 OK, enginemap 🔴 없음, 병합 충돌 없음"
+  },
+  {
+   "id": "verify-fable2-1231",
+   "added": "2026-12-31",
+   "what": "코드 검증 묶음 2(병합·임시저장·배포 관문) 보완 4건(중 1·하 3) — 지시서 번호: 없음 · 내용은 docs/코드검증_페이블_20261231.md 「묶음 2 결과」",
+   "due": "2026-12-31",
+   "cmd": "python -P -m unittest tests.test_sync_failed_merge tests.test_unlist_1228",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "fable2-fix-1231",
+   "added": "2026-12-31",
+   "what": "페이블 묶음 2 보완(초안 정리 대상에서 숨김 글 제외 우선) — 정비 지시, 고친 커밋 재검증. 그 전까지 초안 정리 명령 실행 금지",
+   "due": "2027-01-01",
+   "cmd": "python -m studio.batchboard order --id maint1231load",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-unlistguard-1231",
+   "added": "2026-12-31",
+   "what": "숨김 글 정리 보완 검수 합격",
+   "due": "2026-12-31",
+   "cmd": "git log -1 --oneline maint/1231-unlistguard",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31"
   }
  ]
 }
