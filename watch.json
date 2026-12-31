@@ -76187,9 +76187,11 @@
    "due": "2027-01-01",
    "cmd": "python -m studio.batchboard order --id maint1231load",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "보완 3커밋 검수 합격 · 35b0a5ee5 까지 병합·푸시"
   },
   {
    "id": "verify-load3fix-1231",
@@ -76198,9 +76200,11 @@
    "due": "2026-12-31",
    "cmd": "git log -2 --oneline maint/1231-load3",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "검수 합격 16ef1fed5·343387f2f — 관련 시험 16·11·33 OK, 병합 모의 깨끗. 남은 한계와 재지 못한 항목은 검수 보고에 기재"
   },
   {
    "id": "verify-fable4-1231",
@@ -76219,6 +76223,69 @@
    "what": "페이블 묶음 4 보완 4건 — 정비 지시(maint1231load), 고친 커밋 재검증",
    "due": "2027-01-01",
    "cmd": "python -m studio.batchboard order --id maint1231load",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "verify-load4fix-1231",
+   "added": "2026-12-31",
+   "what": "정비 4a4883124·0a70bc8b7(maint/1231-load4) 검수 — 앞 검수가 끝난 뒤 맡기고, 검수한 커밋이 브랜치 끝인지 확인 후 병합(발행 직전은 피함)",
+   "due": "2026-12-31",
+   "cmd": "git log -2 --oneline maint/1231-load4",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "검수함: 불합격 — verify-load4b-1231 에서 이어 봄"
+  },
+  {
+   "id": "verify-load34-1231",
+   "added": "2026-12-31",
+   "what": "정비 35b0a5ee5(maint/1231-load3)와 load4 두 커밋을 한 검수에 묶어 맡김(진행 중 검증이 끝난 뒤) → 합격분 병합. 검수한 커밋이 브랜치 끝인지 확인",
+   "due": "2026-12-31",
+   "cmd": "git log -1 --oneline maint/1231-load3",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "load3 합격·병합 / load4 불합격 — verify-load4b-1231 에서 이어 봄"
+  },
+  {
+   "id": "verify-jsonreuse-1231",
+   "added": "2026-12-31",
+   "what": "jsonreuse 독립 검증 결과 — 보완 하 3건, 지시서 번호 없음(docs/코드검증_페이블_20261231.md)",
+   "due": "2026-12-31",
+   "cmd": "git log -1 --oneline",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "병합 가능 판정(상·중 없음, 하 3) — 4c1a0537b 병합·푸시 완료"
+  },
+  {
+   "id": "verify-hashrec-1231",
+   "added": "2026-12-31",
+   "what": "검수 끝난 커밋의 해시 기록",
+   "due": "2026-12-31",
+   "cmd": "git log -1 --oneline",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "07b4ededd 검수 합격(09:47, verify-nwaddimg-1231) · a2d8a443f 검수 합격(verify-unlistguard-1231) · c2e2b00de 83d06e951 4c1a0537b 페이블 검증 병합 가능(하 3, verify-jsonreuse-1231)"
+  },
+  {
+   "id": "verify-load4b-1231",
+   "added": "2026-12-31",
+   "what": "maint/1231-load4(4a4883124·0a70bc8b7) 검수 불합격 1건 — 보완 뒤 재검수, 그 전에는 병합 보류(지시서 번호: 없음). 상세는 data/verify_load34_1231_private.md. A(35b0a5ee5)는 합격",
+   "due": "2026-12-31",
+   "cmd": "git log -1 --oneline maint/1231-load4",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
