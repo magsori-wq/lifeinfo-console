@@ -77246,9 +77246,11 @@
    "due": "2026-12-31",
    "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "미상",
-   "sid": ""
+   "sid": "",
+   "done_at": "2026-12-31",
+   "result": "20:03 deploy.bat 실행, 공개 주소 200 확인"
   },
   {
    "id": "fix-c138-draft-1231",
@@ -77258,6 +77260,18 @@
    "cmd": "python -m studio.pubready --code C1-38",
    "owner": "claude",
    "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "approve-nvfix-a405-1231",
+   "added": "2026-12-31",
+   "what": "📝 네이버 글 고침 승인 — A4-05 한 문단: 지원 제외 대상 문구를 금융위 2025년 10월 자료에 맞게 바꿉니다. 제목·사진 그대로. 【권고】승인 【근거】12-25 승인 문장과 같고 1차 자료와 일치(검수 통과) 【위험】승인만으로는 반영되지 않고 「저장」은 사장님이 누르십니다",
+   "due": "2027-01-01",
+   "cmd": "python -m studio.naverwrite --code A4-05 --edit --logno 224345689282 --paras docs/naver_paras_A4-05_20261231.md --approval approve-nvfix-a405-1231 --publish fp=A4-05:c280d11dfdfc",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
    "by": "이부장",
    "sid": "a7dca46f"
   }
