@@ -70200,9 +70200,11 @@
    "cmd": "python -m studio.watch list --id mail-chatgpt-plus-payfail-1226",
    "owner": "user",
    "kind": "action",
-   "state": "todo",
+   "state": "done",
    "by": "세션:9a935cae",
-   "sid": "9a935cae"
+   "sid": "9a935cae",
+   "done_at": "2026-12-31",
+   "result": "사장님 12-31 13:04 「결제햇음」(이부장 창)"
   },
   {
    "id": "deploy-thumb-739",
@@ -76614,9 +76616,11 @@
    "due": "2026-12-31",
    "cmd": "git log -1 --oneline maint/1231-load4",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "에이전트",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2026-12-31",
+   "result": "병합 가능 판정, 4e5547cb9 로 본체 병합(12:39). 보완 3건(하)은 기록"
   },
   {
    "id": "xnaver-b240",
@@ -76637,6 +76641,28 @@
    "cmd": "python -m studio.threadsdraft --solo 20261231-2",
    "owner": "user",
    "kind": "approve",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "chfix-d216-check-1231",
+   "added": "2026-12-31",
+   "what": "D2-16 네이버 게시본 정정 반영 확인(14:00 전, 새 제목·옛 문구 0건)",
+   "due": "2026-12-31",
+   "cmd": "curl -s -A Mozilla/5.0 \"https://blog.naver.com/PostView.naver?blogId=magsori8975&logNo=224438940902\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "chfix5-apply-check-1231",
+   "added": "2026-12-31",
+   "what": "게시본 정정 5편(D2-16·A5-13·A5-28·B4-37·A5-30) 네이버·인스타 반영 확인 — 블로그 정정 배치가 끝남으로 보여도 채널 정정은 남을 수 있다",
+   "due": "2027-01-01",
+   "cmd": "python -m studio.batchboard order --id chfix1231d216",
+   "owner": "claude",
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
