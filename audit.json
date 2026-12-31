@@ -2,6 +2,142 @@
  "version": 1,
  "items": [
   {
+   "at": "2026-12-12T16:01:39",
+   "actor": "v0 에이전트(작성자 아님)+verify 검수",
+   "action": "v0check.pass",
+   "target": "B5-17",
+   "detail": "가상 부부 4쌍 요건 대입·현행 대 발표안 비교·함정 있음, 필수 2건(비아파트 요건 병기·처분 표현)과 권장 4~9 반영 검수 합격, 썸네일 「결혼 전」·B5-17 눈 확인",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-12T16:02:35",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "xlink-d135",
+   "detail": "블로그 교차링크 3채널 라이브 확인(이부장 12-12 15:55 접수). 남은 네이버 본문 링크는 xnaver-d135 로 추적",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-12T16:07:17",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "deploy-thumb-649",
+   "detail": "deploy.bat 16:04 실행 — thumbs/649_newlywed_home_b517.png·rv_B5-17 모두 200",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-12T16:31:33",
+   "actor": "v0 에이전트(작성자 아님)+verify 검수",
+   "action": "v0check.pass",
+   "target": "B4-48",
+   "detail": "계산예시·2026/2027 판단형 비교·연말정산 연도 함정 있음, 수치 출처 대조 불일치 0, 필수 4건 반영 후 검수 2건 해소",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-12T17:09:09",
+   "actor": "사장님",
+   "action": "pubqueue.go",
+   "target": "B5-17",
+   "detail": "",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-12T17:09:19",
+   "actor": "사장님",
+   "action": "pubqueue.go",
+   "target": "B4-48",
+   "detail": "",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-12T17:14:58",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "publish-b517-b448-1213",
+   "detail": "발행 트리거는 이부장 몫(17:12 지시) — 이과장 알람 취소",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-12T18:25:50",
+   "actor": "사장님",
+   "action": "watch.done",
+   "target": "aroma-am-sp-041-approve-1212",
+   "detail": "운영콘솔 전자결재함에서 사장님 승인",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-12T21:34:15",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "verify-maint1212-e5-1213",
+   "detail": "6dc85b242 재검증 조건부 통과(docs/검증_maint1214e5_페이블_20261212.md), 병합 17e882fee 뒤 시험 900 OK(전체 1902 중 병합 중 생긴 1건 재실행 통과) — 반려였던 d4e7f3753 은 이 수정으로 해소",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-13T00:19:10",
+   "actor": "V0검사관",
+   "action": "v0check.fail",
+   "target": "C3-12",
+   "detail": "계산·수치는 원문과 일치(7.19/0.9448→0.9994/13.14→13.90, 760·1,520·2,280원 직접 곱해 확인)하나, 5장 '장기요양보험료는 노인장기요양보험 대상자에게 적용되는 항목'은 사실 오류(건강보험 가입자 전원이 부담)이며 원문에 없는 단정 + 바이라인 '대상 ",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-13T00:21:20",
+   "actor": "V0검사관",
+   "action": "v0check.fail",
+   "target": "C3-12",
+   "detail": "계산예시·함정 요소는 유지되나 수정 문장이 원문 발췌와 불일치: 2장 「소득월액과 재산 등 부과점수로 정해지며」는 발췌에 없음(원문은 부과점수당 211.5원 동결뿐), 5장 「가입자는 대상 여부와 무관하게 함께 냅니다」도 발췌에 없음(원문엔 공식 건강보험료×13.90%뿐). 넣으면 통과",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-13T00:22:46",
+   "actor": "V0검사관",
+   "action": "v0check.pass",
+   "target": "C3-12",
+   "detail": "수정 2문장(지역가입자 13.90% 곱·211.5원 동결, 대상여부 공단 확인 안내)이 원문 범위 안. 계산예시(10만원→13,900원, 월760·연9,120원)·함정(보험료율 동결≠보험료 동결) 유지, 기계검사 통과",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-13T00:23:20",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "v0reject-c3-12",
+   "detail": "V0 통과로 해소 — 검사자 V0검사관 · 수정 2문장(지역가입자 13.90% 곱·211.5원 동결, 대상여부 공단 확인 안내)이 원문 범위 안. 계산예시(10만원→13,900원, 월760·연9,120원)·함정(보험료율 동결≠보험료 동결) 유지, 기계검사 통",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-13T00:26:25",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "publish-after-midnight-1213",
+   "detail": "00:07 B5-17, 00:18 B4-48 발행 run 성공·라이브 200·og:image 200",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-13T01:02:14",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "naver-fill-B5-17",
+   "detail": "12-13 네이버 게시·원문 주소 기입·블로그 교차링크 라이브 확인",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-13T01:02:21",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "naver-fill-B4-48",
+   "detail": "12-13 네이버 게시·원문 주소 기입·블로그 교차링크 라이브 확인",
+   "via": "cli"
+  },
+  {
+   "at": "2026-12-13T01:02:29",
+   "actor": "세션(CLI)",
+   "action": "watch.done",
+   "target": "xlink-b517",
+   "detail": "12-13 네이버 게시·원문 주소 기입·블로그 교차링크 라이브 확인",
+   "via": "cli"
+  },
+  {
    "at": "2026-12-13T01:02:37",
    "actor": "세션(CLI)",
    "action": "watch.done",
@@ -16106,142 +16242,6 @@
    "detail": "운영콘솔 전자결재함에서 사장님 승인",
    "via": "cli",
    "h": "0feada73600c"
-  },
-  {
-   "at": "2026-12-31T14:48:24",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "local-0164be04",
-   "detail": "PC 점검 보고 — 상세는 로컬",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-31T15:27:40",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "wtclean-exec-1231",
-   "detail": "승인분 37개 삭제·12개 보류(본체에 없는 파일). 본체 추적 파일 손실 0, C 여유 6.8GB→221GB. 삭제 전 커밋 1개 refs/recover 보관, 직전 재점검에서 어느 가지에도 없는 커밋을 가리키는 폴더 없는 등록 0건",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-31T15:40:52",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-maint1231-reviewcopy-1231",
-   "detail": "정션 거부 수정 e378cc84a 재검수 통과(조건부) 후 병합 cf7a0eb95. 남은 보완 1건은 maint1231load 에 기록",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-31T15:45:17",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "local-1aa3217b",
-   "detail": "PC 점검 보고 — 상세는 로컬",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-31T16:00:34",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-buttonstop-1231",
-   "detail": "검수 완료: seodesc 멈춤 합격 후 병합 04e01827b. 보완 건은 maint1231load 에 기록",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-31T16:08:20",
-   "actor": "사장님",
-   "action": "watch.done",
-   "target": "postlock-held-1231",
-   "detail": "운영콘솔 전자결재함에서 완료 처리",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-31T16:08:45",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "b112-gongpo-1231",
-   "detail": "16:07 재확인: 관보·국회 API·법령센터 모두 공포 확인 안 됨. 20시 이후 재조회(b112-gongpo-1231b)",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-31T16:12:39",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-emptyreg-1231",
-   "detail": "합격 → 병합·푸시. 지적 2건은 maint1231load 에 기록",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-31T16:26:57",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-buttonstop2-1231",
-   "detail": "조건부 → 병합·푸시. 남은 3문장·도우미는 maint1231load",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-31T16:37:28",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "verify-buttonstop3-1231",
-   "detail": "조건부 → 병합·푸시. 옛 일회용 스크립트 누름은 maint1231load",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-31T17:14:59",
-   "actor": "v0",
-   "action": "v0check.pass",
-   "target": "F2-23",
-   "detail": "추석 대비 비교표·취소 시점별 위약금 계산·함정(외부 플랫폼 불가, 결제 기한 둘)이 성립하고 핵심 수치는 코레일 보도자료·예매 페이지와 일치. 발행 전 보강: (1) 매수 안내처를 코레일 설 예매 안내문 공지(notice/27267)로 교체·링크 추가 (2) 구간 연장 3배는 연장한 ",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-31T17:15:20",
-   "actor": "V0검사관",
-   "action": "v0check.pass",
-   "target": "F2-23",
-   "detail": "추석 대비 비교표·취소 시점별 위약금 계산·함정(외부 플랫폼 불가, 결제 기한 둘)이 성립하고 핵심 수치는 코레일 보도자료·예매 페이지와 일치. 발행 전 보강: (1) 매수 안내처를 코레일 설 예매 안내문 공지(notice/27267)로 교체·링크 추가 (2) 구간 연장 3배는 연장한 ",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-31T17:22:51",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "local-760e52c9",
-   "detail": "PC 점검 보고 — 상세는 로컬",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-31T17:23:20",
-   "actor": "V0검사관",
-   "action": "v0check.pass",
-   "target": "F2-23",
-   "detail": "재검사(커밋 b2e6877fb 바뀐 줄) 통과: 매수 안내처 공지 링크, 구간 연장 3배는 연장 구간 기준운임·설 명절 조건, 접속대기 이탈 문구, 예약 대기 안내, 근거 보강 2가 원문 캡처와 일치",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-31T17:29:07",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "deploy-thumb-757",
-   "detail": "17:27 deploy.bat, 썸네일 200·미리보기 200 확인",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-31T17:51:38",
-   "actor": "세션(CLI)",
-   "action": "watch.done",
-   "target": "stamp-fail-dl-g144-c427-photos-1231",
-   "detail": "승인 유효·사진 첨부 파일 생성 확인, 보낼 지시서 배치 불필요",
-   "via": "cli"
-  },
-  {
-   "at": "2026-12-31T18:00:04",
-   "actor": "사장님",
-   "action": "pubqueue.go",
-   "target": "F2-23",
-   "detail": "",
-   "via": "cli"
   }
  ]
 }

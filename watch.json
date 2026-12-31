@@ -75155,11 +75155,9 @@
    "due": "2026-12-31",
    "cmd": "【권고】그대로 두고 「완료」 【근거】정비 담당이 자기 세션의 안전 검사에 해당해 고치지 않기로 함(12-31 02:37). 이부장·에이전트에게도 넘기지 않음. 바꾸시려면 사장님이 파일을 직접 고치셔야 함 【위험】급하지 않음",
    "owner": "user",
-   "state": "done",
+   "state": "todo",
    "by": "이부장",
-   "sid": "a7dca46f",
-   "done_at": "2026-12-31",
-   "result": "운영콘솔 전자결재함에서 완료 처리"
+   "sid": "a7dca46f"
   },
   {
    "id": "verify-gscdup-1231",
@@ -75575,11 +75573,9 @@
    "due": "2026-12-31",
    "cmd": "docs/source_B1-12_취득세연장_20261231.md 6절대로 source 에이전트 재확인",
    "owner": "claude",
-   "state": "done",
+   "state": "todo",
    "by": "이부장",
-   "sid": "a7dca46f",
-   "done_at": "2026-12-31",
-   "result": "16:07 재확인: 관보·국회 API·법령센터 모두 공포 확인 안 됨. 20시 이후 재조회(b112-gongpo-1231b)"
+   "sid": "a7dca46f"
   },
   {
    "id": "a534-card-1231",
@@ -76570,11 +76566,9 @@
    "due": "2027-01-01",
    "cmd": "powershell -File tools\\worktree_clean.ps1",
    "owner": "claude",
-   "state": "done",
+   "state": "todo",
    "by": "이부장",
-   "sid": "a7dca46f",
-   "done_at": "2026-12-31",
-   "result": "승인분 37개 삭제·12개 보류(본체에 없는 파일). 본체 추적 파일 손실 0, C 여유 6.8GB→221GB. 삭제 전 커밋 1개 refs/recover 보관, 직전 재점검에서 어느 가지에도 없는 커밋을 가리키는 폴더 없는 등록 0건"
+   "sid": "a7dca46f"
   },
   {
    "id": "topicpick-after-pub-1231",
@@ -76739,11 +76733,9 @@
    "due": "2026-12-31",
    "cmd": "PC 점검 보고 — 상세는 로컬",
    "owner": "claude",
-   "state": "done",
+   "state": "wait",
    "by": "lifeinfo-ee",
-   "sid": "cf890880",
-   "done_at": "2026-12-31",
-   "result": "PC 점검 보고 — 상세는 로컬"
+   "sid": "cf890880"
   },
   {
    "id": "xlink-g144",
@@ -76793,228 +76785,9 @@
    "due": "2026-12-31",
    "cmd": "python -m studio.approve_server restamp dl-g144-c427-photos-1231",
    "owner": "claude",
-   "state": "done",
-   "by": "결재서버",
-   "sid": "",
-   "done_at": "2026-12-31",
-   "result": "승인 유효·사진 첨부 파일 생성 확인, 보낼 지시서 배치 불필요"
-  },
-  {
-   "id": "stamp-fail-dl-solo1231-nut-photo",
-   "added": "2026-12-31",
-   "what": "결재 도장 실패 dl-solo1231-nut-photo(결재함 approve-dl-solo1231-nut-photo) — 승인됨 · 지시서 배치 없음: dl-solo1231-nut-photo · 승인은 유효한데 어느 지시서로 보낼지 모른다. 카드에 --batch 를 적고 재도장하거나, 지시서가 필요 없는 결재면 닫는다",
-   "due": "2026-12-31",
-   "cmd": "python -m studio.approve_server restamp dl-solo1231-nut-photo",
-   "owner": "claude",
    "state": "todo",
    "by": "결재서버",
    "sid": ""
-  },
-  {
-   "id": "local-1aa3217b",
-   "added": "2026-12-31",
-   "what": "PC 점검 보고 — 상세는 로컬",
-   "due": "2026-12-31",
-   "cmd": "PC 점검 보고 — 상세는 로컬",
-   "owner": "claude",
-   "state": "done",
-   "by": "lifeinfo-ee",
-   "sid": "cf890880",
-   "done_at": "2026-12-31",
-   "result": "PC 점검 보고 — 상세는 로컬"
-  },
-  {
-   "id": "fuel1030-rec-1800",
-   "added": "2026-12-31",
-   "what": "fuel1030 추천 1건 이상 topicprop add(18:00·원문 확정분) 및 17:00 막힘 보고",
-   "due": "2026-12-31",
-   "cmd": "python -m studio.topicprop table",
-   "owner": "claude",
-   "state": "todo",
-   "note": 1231,
-   "by": "3.분석",
-   "sid": "88de804b"
-  },
-  {
-   "id": "wtclean2-card-0101",
-   "added": "2026-12-31",
-   "what": "남은 작업 복사본 검사 뒤 정리 결재 카드 올리기(본체에 없는 파일이 있는 것은 이유와 함께 · 정비 작업 폴더는 제외)",
-   "due": "2027-01-01",
-   "cmd": "git -C C:/lifeinfo worktree list",
-   "owner": "claude",
-   "state": "todo",
-   "by": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "id": "verify-maint1231-reviewcopy-1231",
-   "added": "2026-12-31",
-   "what": "reviewcopy.remove: 정션(루트가 정션)이면 _has_link 가 못 잡아 복사본을 지움(시험: 정션→복사본 rc0, 복사본 삭제). 정션→본체는 거부(rc3) 정상",
-   "due": "2026-12-31",
-   "cmd": "cd /c/lifeinfo/.claude/worktrees/maint-syncrevert-1228/.claude/worktrees/maint-load-1231 && python tools/reviewcopy.py remove <정션경로>",
-   "owner": "claude",
-   "state": "done",
-   "by": "이부장",
-   "sid": "a7dca46f",
-   "done_at": "2026-12-31",
-   "result": "정션 거부 수정 e378cc84a 재검수 통과(조건부) 후 병합 cf7a0eb95. 남은 보완 1건은 maint1231load 에 기록"
-  },
-  {
-   "id": "verify-buttonstop-1231",
-   "added": "2026-12-31",
-   "what": "버튼 직전 멈춤 코드 검수 결과를 16:30 까지 정비에 통보",
-   "due": "2026-12-31",
-   "cmd": "git log main..maint/1231-buttonstop --oneline",
-   "owner": "claude",
-   "state": "done",
-   "by": "이부장",
-   "sid": "a7dca46f",
-   "done_at": "2026-12-31",
-   "result": "검수 완료: seodesc 멈춤 합격 후 병합 04e01827b. 보완 건은 maint1231load 에 기록"
-  },
-  {
-   "id": "local-760e52c9",
-   "added": "2026-12-31",
-   "what": "PC 점검 보고 — 상세는 로컬",
-   "due": "2026-12-31",
-   "cmd": "PC 점검 보고 — 상세는 로컬",
-   "owner": "claude",
-   "state": "done",
-   "by": "lifeinfo-ee",
-   "sid": "cf890880",
-   "done_at": "2026-12-31",
-   "result": "PC 점검 보고 — 상세는 로컬"
-  },
-  {
-   "id": "verify-emptyreg-1231",
-   "added": "2026-12-31",
-   "what": "빈 등록 감지 브랜치 검수 결과를 16:40 까지 정비에 통보",
-   "due": "2026-12-31",
-   "cmd": "보드 maint1231load 확인",
-   "owner": "claude",
-   "state": "done",
-   "by": "이부장",
-   "sid": "a7dca46f",
-   "done_at": "2026-12-31",
-   "result": "합격 → 병합·푸시. 지적 2건은 maint1231load 에 기록"
-  },
-  {
-   "id": "b112-gongpo-1231b",
-   "added": "2026-12-31",
-   "what": "B1-12 취득세 감면 연장 — 20시 이후 관보(별권·호외 포함) 공포 재조회. 공포되면 정정 카드",
-   "due": "2026-12-31",
-   "cmd": "docs/source_B1-12_취득세연장_20261231.md 7절",
-   "owner": "claude",
-   "state": "todo",
-   "by": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "id": "verify-buttonstop2-1231",
-   "added": "2026-12-31",
-   "what": "정비 16:00 보완 검수 결과를 16:45 까지 통보",
-   "due": "2026-12-31",
-   "cmd": "보드 maint1231load 확인",
-   "owner": "claude",
-   "state": "done",
-   "by": "이부장",
-   "sid": "a7dca46f",
-   "done_at": "2026-12-31",
-   "result": "조건부 → 병합·푸시. 남은 3문장·도우미는 maint1231load"
-  },
-  {
-   "id": "verify-buttonstop3-1231",
-   "added": "2026-12-31",
-   "what": "정비 16:26 남은 3건 검수 결과를 16:50 까지 통보",
-   "due": "2026-12-31",
-   "cmd": "보드 maint1231load 확인",
-   "owner": "claude",
-   "state": "done",
-   "by": "이부장",
-   "sid": "a7dca46f",
-   "done_at": "2026-12-31",
-   "result": "조건부 → 병합·푸시. 옛 일회용 스크립트 누름은 maint1231load"
-  },
-  {
-   "id": "verify-buttonstop4-1231",
-   "added": "2026-12-31",
-   "what": "정비 16:37 옛 스크립트 검수 결과를 16:55 까지 통보",
-   "due": "2026-12-31",
-   "cmd": "보드 maint1231load 확인",
-   "owner": "claude",
-   "state": "todo",
-   "by": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "id": "deploy-thumb-757",
-   "added": "2026-12-31",
-   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(757_seoltrain2027.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
-   "due": "2026-12-31",
-   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
-   "owner": "claude",
-   "state": "done",
-   "by": "미상",
-   "sid": "",
-   "done_at": "2026-12-31",
-   "result": "17:27 deploy.bat, 썸네일 200·미리보기 200 확인"
-  },
-  {
-   "id": "fix-f223-seoltrain-1231",
-   "added": "2026-12-31",
-   "what": "F2-23 원고 지정 5건 수정 반영(공지 안내·부가운임·접속대기·예약 대기·근거 발췌). 제목 계층 OK, validate FAIL 0. 남은 것: 원고 변경분 V0 재확인 여부 판단(이부장)",
-   "due": "2027-01-01",
-   "cmd": "cd C:/lifeinfo && python -m studio.heading 설기차표예매2027_글_HTML.txt && grep -c 27267 설기차표예매2027_글_HTML.txt",
-   "owner": "claude",
-   "state": "todo",
-   "by": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "id": "local-dfdaa841",
-   "added": "2026-12-31",
-   "what": "PC 점검 보고 — 상세는 로컬",
-   "due": "2027-01-01",
-   "cmd": "PC 점검 보고 — 상세는 로컬",
-   "owner": "claude",
-   "state": "wait",
-   "by": "lifeinfo-ee",
-   "sid": "cf890880"
-  },
-  {
-   "id": "tower-daily-1231",
-   "added": "2026-12-31",
-   "what": "이부장 일일 종합보고 12-31 18:00 — 블로그 새 발행 3편, 글 재고 1편(하한 3). 남음: 인스타 캡션 정정 반영, 새 글 2편의 인스타·쓰레드. 상세는 채팅 보고(보고용 카드 — 결정할 것은 없음)",
-   "due": "2027-01-01",
-   "cmd": "python -m studio.now",
-   "owner": "user",
-   "state": "todo",
-   "by": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "id": "guide-align-review-0101",
-   "added": "2026-12-31",
-   "what": "지침 3가지 문구 정리(PC 점검 작업) 변경 전후 문서 검토 — 최신 결재와 뜻이 같은지",
-   "due": "2027-01-01",
-   "cmd": "git log --since=2026-12-31 --oneline -- CLAUDE.md osmu/CLAUDE.md docs",
-   "owner": "claude",
-   "state": "todo",
-   "by": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "id": "aroma-daily-1231",
-   "added": "2026-12-31",
-   "what": "【권고】 aroma 일일보고(12-31) 확인·결재 — 발행 현황·내일 글감 추천·주요 알림. 【근거】 사장님 12-14 지시 「매일 18시 일일보고를 CP 로 올려 결재」. 【위험】 이 결재는 보고 접수·후보 방향 확인이며 글 발행 승인이 아님(발행은 글마다 따로 결재).",
-   "due": "2026-12-31",
-   "cmd": "승인: aroma-daily-1231",
-   "owner": "user",
-   "kind": "approve",
-   "state": "todo",
-   "by": "세션:4ad90792",
-   "sid": "4ad90792",
-   "preview": "aromapv_daily_1231.html"
   }
  ]
 }
