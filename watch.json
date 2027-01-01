@@ -78478,10 +78478,13 @@
    "cmd": "승인: aroma-am-bo-048-update-0101",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이대리",
    "sid": "de614107",
-   "preview": "aromapv_AM-BO-048u.html"
+   "preview": "aromapv_AM-BO-048u.html",
+   "done_at": "2027-01-01",
+   "result": "사장님 채팅 「승인: aroma-am-bo-048-update-0101 (권고】공개 중인 굿파트너2 재방송 글(https) (폰 탭 22:11)」 22:11 — 이부장 회수 · 폰 승인 회수(이부장 CLI)",
+   "decision": "approve"
   },
   {
    "id": "stamp-fail-fix-a318-2ae071",
@@ -78536,6 +78539,28 @@
    "owner": "claude",
    "state": "todo",
    "by": "에이전트",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "gatesync-push-fail-01012208",
+   "added": "2027-01-01",
+   "what": "게이트 도장 원격 반영 실패 — 러너가 옛 판정을 본다(발행이 V0 미검사로 막힐 수 있음): syncorigin 원본 충돌(exit 3) — 사람이 봐야 함: e the remote changes,\nhint: use 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.\n",
+   "due": "2027-01-01",
+   "cmd": "git status -sb && python -m studio.gatesync",
+   "owner": "claude",
+   "state": "todo",
+   "by": "에이전트",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "crosslink-A3-18",
+   "added": "2027-01-01",
+   "what": "A3-18 글 고침 반영(22:08) 뒤 교차링크 복구 — 이과장 대화형 창(followup 지시)",
+   "due": "2027-01-02",
+   "cmd": "python studio/blogger.py crosslink --code A3-18 --dry-run",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
    "sid": "a7dca46f"
   }
  ]
