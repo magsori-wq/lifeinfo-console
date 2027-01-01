@@ -795,7 +795,7 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
       var ic=(bb.items||[]).map(function(i){return String(i.code||'').replace(/-seodesc$/,'');});
       if(codes.some(function(c){return ic.indexOf(c)>=0;})) hits.push([bid,bb]);});
     hits.sort(function(p,q){return String(q[1].order_at||'').localeCompare(String(p[1].order_at||''));});
-    return hits.slice(0,2).map(function(h){var st=CPX.status(h[1],_SSS[h[0]]),c=CPX.CHIP[st]||['',''];
+    return hits.slice(0,2).map(function(h){var st=CPX.seen(h[1],_SSS[h[0]],null,!!SSJ.sessions),c=CPX.CHIP[st]||['',''];
       return '<a href="#" class="ordlink" onclick="CPX.go(\'orders\',\''+esc(h[0])+'\');return false" style="display:inline-block;margin:2px 6px 4px 0;font-size:12px;text-decoration:none">'
         +'<span class="chip '+c[0]+'" style="padding:1px 8px;border-radius:999px">📋 지시 '+esc(h[0])+' · '+c[1]+'</span></a>';}).join('');
   }
@@ -875,10 +875,11 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
   //    order 가 걸린 배치만 센다. 동결·끝남·완료는 「안 읽음」이 아니다.
   function cst(id){
     var b=((B.batches)||{})[id]; if(!b||!b.order||!window.CPX) return '';
-    return CPX.status(b,((SSJ.sessions)||{})[id],AO);
+    return CPX.seen(b,((SSJ.sessions)||{})[id],AO,!!SSJ.sessions);
   }
   function rstx(id){
     var r=rst(id), st=cst(id);
+    if(!SSJ.sessions && (!st || st==='unknown')) return {k:'rd',lab:'읽음 확인 못 함',tip:'',st:st};
     if(!st) return r.k==='un'?{k:'rd',lab:r.lab.replace('🔴 ',''),tip:r.tip}:r;
     var c=(CPX.CHIP[st]||['',st])[1];
     return {k:st==='unread'?'un':'rd', lab:(st==='unread'?'🔴 ':'')+c.replace('⏳ ',''), tip:r.tip, st:st};
@@ -1666,9 +1667,10 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
   //    ②지시 등록 30분 안의 「안 읽음」은 아직 받는 중이다(이과장은 메시지로 받아 먼저 일한다). 둘 다 막힘 칸에서 뺀다.
   // 🔴 12-23 — 판정은 CPX.stuck 한 곳(모니터·studio/cpstate.py stuck 과 같은 답). 여기서 새로 세지 않는다.
   var _why=null;
-  if(window.CPX&&CPX.stuck){ _why={}; CPX.stuck(B.batches,SSJ.sessions,AO).forEach(function(x){ _why[x.id]=x.why; }); }
+  var _stk=(window.CPX&&CPX.stuck)?CPX.stuck(B.batches,SSJ.sessions,AO):null;
+  if(_stk){ _why={}; _stk.forEach(function(x){ _why[x.id]=x.why; }); }
   var stuck=_why?SS.filter(function(x){ return _why[x.id]; }):[];
-  var stuckBody=!_why?'<div class="card">⚠️ 막힘·멈춤 세션을 못 셌습니다(cp_xlink.js 를 못 읽음)</div>':stuck.length?('<div class="card" style="border-left:4px solid #b91c1c">'
+  var stuckBody=!_why?'<div class="card">⚠️ 막힘·멈춤 세션을 못 셌습니다('+((window.CPX&&CPX.stuck)?'세션 기록을':'cp_xlink.js 를')+' 못 읽음)</div>':stuck.length?('<div class="card" style="border-left:4px solid #b91c1c">'
      +'<div class="hd"><span class="ttl">⛔ 막힘·멈춤 세션 '+stuck.length+'</span></div>'
      +stuck.map(function(x){
         var lab={block:'⛔ 막힘',unread:'🔴 지시 안 읽음',waiting:'⏸ 지시 기다림'}[_why[x.id]];
@@ -1707,9 +1709,9 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
   var ssHot = SS.filter(function(x){return x.r.k==='un'||x.s==='waiting';});
   var ssRest= SS.filter(function(x){return !(x.r.k==='un'||x.s==='waiting');});
   var ssRow = (ssHot.length? ssHot.map(ssLine).join('')
-               : '<p class="none">안 읽음·대기 없음 — 전부 진행 중입니다.</p>')
+               : '<p class="none">'+(SSJ.sessions?'안 읽음·대기 없음 — 전부 진행 중입니다.':'세션 기록을 못 읽어 안 읽음·대기를 못 셌습니다.')+'</p>')
     + (ssRest.length? '<details data-k="ssrest" style="margin-top:5px"><summary class="why" style="cursor:pointer">'
-        +'읽은 세션 '+ssRest.length+'건 펼치기</summary>'+ssRest.map(ssLine).join('')+'</details>' : '');
+        +(SSJ.sessions?'읽은 세션 ':'세션 ')+ssRest.length+(SSJ.sessions?'건':'건(읽음 확인 못 함)')+' 펼치기</summary>'+ssRest.map(ssLine).join('')+'</details>' : '');
 
   // 왼쪽 = 지시서
   var colOrd = (bs.length? bs.slice(0,8).map(function(x){
@@ -1798,11 +1800,11 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
   //    한 칸 안에 좌우로 우겨넣었더니 카드가 좁아 보고문이 서너 줄에서 잘렸다.
   //    미결사항이 쓰던 우측 세로 칸을 반으로 나눠 자리를 만들었다(CSS .side/.rep).
   //    세션 상태는 보조라 지시서 칸 아래에 접어 둔다 — 읽음 여부는 카드마다 배지로 붙는다.
-  H+=pane('📄','지시서',bs.length+'건'+(unread?' · 🔴'+unread:''),
+  H+=pane('📄','지시서',bs.length+'건'+(!SSJ.sessions?' · 🔴못 셈':unread?' · 🔴'+unread:''),
       colOrd
       + '<details data-k="unread" style="margin-top:9px"'+(unread?' open':'')+'>'
       + '<summary class="sub2" style="cursor:pointer">🤖 세션·루틴 상태'
-      + (unread? ' <span style="color:#ff6b6b">· 안 읽음 '+unread+'</span>' : '')
+      + (!SSJ.sessions? ' <span style="color:#ff6b6b">· 못 셈</span>' : unread? ' <span style="color:#ff6b6b">· 안 읽음 '+unread+'</span>' : '')
       + '</summary>' + ssRow + '</details>');
   H+=pane('📢','보고 · 지금 진행 중',repRows.length+'건',colRep,'rep');
 
@@ -1865,9 +1867,9 @@ findServer().then(function(url){ SRV=!!url; if(url) API=url;
     tdBody='<div class="sub2">'+esc(String(TD.b.title||TD.id))+' — '+tpct+'% ('
       +tdn+'/'+tit.length+')</div>'+rows
       +'<div style="margin-top:9px">'+cmd('python -m studio.batchboard order --id '+TD.id)+'</div>';
-    H+=pane('🗒️','미결사항',tdn+'/'+tit.length+(stuck.length?' · ⛔'+stuck.length:''),stuckBody+tdBody,'side');
+    H+=pane('🗒️','미결사항',tdn+'/'+tit.length+(!_why?' · ⛔못 셈':stuck.length?' · ⛔'+stuck.length:''),stuckBody+tdBody,'side');
   } else {
-    H+=pane('🗒️','미결사항',(stuck.length?'⛔'+stuck.length:'0건'),stuckBody+'<p class="none">오늘('+_td.slice(5,7)+'-'+_td.slice(7)+') 관제탑 보드가 없습니다.'+(_tk.length?' 최근 보드 = '+esc(_tk[0]):'')+'</p>','side');
+    H+=pane('🗒️','미결사항',(!_why?'⛔못 셈':stuck.length?'⛔'+stuck.length:'0건'),stuckBody+'<p class="none">오늘('+_td.slice(5,7)+'-'+_td.slice(7)+') 관제탑 보드가 없습니다.'+(_tk.length?' 최근 보드 = '+esc(_tk[0]):'')+'</p>','side');
   }
 
   // 🔴 **펼쳐 놓으신 것을 다시 접지 않는다** (2026-08-31 실측 사고).

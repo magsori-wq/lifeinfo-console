@@ -64,8 +64,10 @@
   // 🔴 「막힘·멈춤」 판정은 여기 한 곳(12-23) — 결재함·모니터가 같이 쓴다. 파이썬 짝 = studio/cpstate.py stuck()
   //    막힘 · 등록 30분 지난 안 읽음(예약 루틴 제외) · 48시간 안의 대기. 끝남·중단한 배치와 보관한 배치는 세지 않는다.
   //    배치 목록이 비었으면(못 받음) 거르지 않는다. 돌려주는 값 = [{id, why}] (why: block|unread|waiting)
+  //    🔴 01-02 세션 기록을 못 읽으면(null·undefined) 목록이 아니라 null — 빈 기록으로 계산하면 전부 「안 읽음」이 된다. {} 는 진짜 빔.
   function stuck(batches, sessions, ao, now) {
-    batches = batches || {}; sessions = sessions || {}; now = now || Date.now();
+    if (!sessions) return null;
+    batches = batches || {}; now = now || Date.now();
     var known = Object.keys(batches).length, ids = {};
     var age = function (t) {
       var d = Date.parse(String(t || '').trim().slice(0, 19).replace(' ', 'T')); return isNaN(d) ? 1e12 : now - d; };
@@ -95,10 +97,13 @@
     queue.forEach(function (x) { if (!v0[x.code]) out.push({ act: 'v0', code: x.code }); });
     return out;
   }
-  var CHIP = { unread: ['c-unread', '⏳ 안 읽음'], doing: ['c-doing', '👀 진행 중'], block: ['c-block', '⛔ 막힘'],
+  // 01-02 세션 기록을 못 읽었으면(known=false) 「안 읽음」은 판정이 아니라 모름이다 — 화면 칩은 이 함수로 만든다
+  function seen(b, s, ao, known) { var st = status(b, s, ao); return (!known && st === 'unread') ? 'unknown' : st; }
+
+  var CHIP = { unknown: ['c-closed', '❔ 읽음 확인 못 함'], unread: ['c-unread', '⏳ 안 읽음'], doing: ['c-doing', '👀 진행 중'], block: ['c-block', '⛔ 막힘'],
                done: ['c-done', '✅ 완료(확인 전)'], closed: ['c-closed', '🏁 끝남'], frozen: ['c-closed', '🧊 중단·통합'] };
   var CPX = {
-    status: status, stuck: stuck, leeTopic: leeTopic, leeList: leeList, CHIP: CHIP,
+    status: status, seen: seen, stuck: stuck, leeTopic: leeTopic, leeList: leeList, CHIP: CHIP,
     go: function (tab, bid) {
       var hash = bid ? '#b-' + encodeURIComponent(bid) : '';
       try {
