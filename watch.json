@@ -79111,6 +79111,18 @@
    "state": "todo",
    "by": "이부장",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "approve-fix-b112-naver",
+   "added": "2027-01-02",
+   "what": "✏️ 네이버 글 고침 승인 — B1-12 미분양 아파트 취득세 감면 · 새 제목 「미분양 아파트 취득세 감면 2027년 12월까지, 6억 이하」, 대표 그림·본문 교체, 태그 2026년12월31일→2027년12월31일 · 미리보기 https://magsori-wq.github.io/lifeinfo-console/fixpv_B1-12n_0102.html · 권고: 완료(승인)",
+   "due": "2027-01-02",
+   "cmd": "python -m studio.naverwrite --code B1-12 --edit --logno 224477465037 --title \"미분양 아파트 취득세 감면 2027년 12월까지, 6억 이하\" --image thumbs_naver/520n_unsold_apt_2027.png --expect \"2027년 12월 31일까지 경감\" --expect \"3년 안에 매각·증여\" --absent \"계류\" --absent \"75만\" --absent \"현행법상 2026년 12월 31일\" --absent \"blogspot.com\"\npython -m studio.naverwrite --code B1-12 --fix-tags --logno 224477465037\nfp=B1-12:5676d64eae8d\n【권고】완료(승인) — 네이버 글에는 아직 옛 기한(12월 31일까지)이 남아 있습니다\n【근거】지방세특례제한법 개정으로 2027년 12월 31일까지 연장. 블로그 정정본과 같은 내용이고 검수를 마쳤습니다\n【위험】이미 게시된 글의 제목·대표 그림·본문·태그를 바꿉니다",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
