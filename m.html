@@ -138,6 +138,7 @@ a.plain{color:var(--go);text-decoration:none}
 
 <main>
   <div id="list"></div>
+  <div id="sent"></div>
   <div id="actions"></div>
   <div class="hint" id="hint"></div>
 </main>
@@ -183,8 +184,61 @@ function byWc(w){w=String(w||'');
   if(w.indexOf('사장님')>=0) return 'bt-boss';
   return 'bt-work';}
 
-var PICK={};   // 선택한 번호 — 🔴 하나씩 복사하면 클립보드가 덮어써진다
+var PICK={};   // 선택한 카드(열쇠 = id) — 🔴 하나씩 복사하면 클립보드가 덮어써진다
                //    (2026-09-08 사장님이 7건을 누르셨는데 마지막 하나만 남았다)
+
+// [send-lock:start] 2027-01-01 — 보낸 카드는 바로 목록에서 없앤다(맨 아래 「방금 보낸 N건」).
+//    10분 뒤에도 데이터에 남아 있으면 접수 안 됨 — 목록으로 되돌린다.
+//    열쇠는 번호가 아니라 id (카드가 빠지면 번호가 밀려 다른 카드가 선택된다).
+var SENT_KEY='lifeinfo_m_sent', RESEND_MS=10*60*1000, SENT_MEM={};
+function cardKey(it){ return String(it.id || ('#'+it.no)); }
+function loadSent(){
+  try{ var v=JSON.parse(localStorage.getItem(SENT_KEY)||'null'); if(v) SENT_MEM=v; }catch(e){}
+  return SENT_MEM;
+}
+function saveSent(m){ SENT_MEM=m; try{ localStorage.setItem(SENT_KEY,JSON.stringify(m)); }catch(e){} }
+// 보낸 기록 = {t, kind:'ok'|'no'|'hold', sig}. 카드 내용·위험도가 바뀌면 다시 보인다
+function sigOf(lb,hard){ return lb+'|'+(hard?1:0); }
+function itemSig(it){ return sigOf(label(it), it.risk==='hard'); }
+function markSent(marks,kind,now){
+  var m=loadSent(); marks.forEach(function(x){ m[x.k]={t:now,kind:kind,sig:x.sig}; }); saveSent(m);
+}
+function unmarkSent(k){ var m=loadSent(); delete m[k]; saveSent(m); }
+// 데이터에서 빠졌거나 이미 승인돼 진행 중(act===false)인 카드의 기록은 지운다
+function pruneSent(items){
+  var m=loadSent(), keep={};
+  items.forEach(function(it){ var k=cardKey(it); if(it.act!==false && m[k]) keep[k]=m[k]; });
+  saveSent(keep);
+}
+function sentOf(it){ var e=loadSent()[cardKey(it)]; return (e && e.sig===itemSig(it)) ? e : null; }
+function sentAt(it){ var e=sentOf(it); return e?e.t:0; }
+// 승인만 10분 뒤 되돌린다 — 반려·보류는 기록 뒤에도 카드가 데이터에 남을 수 있다
+function locked(it,now){ var e=sentOf(it); return !!e && (e.kind!=='ok' || now-e.t<RESEND_MS); }
+// 새 데이터에 맞춰 선택을 이어 간다 — 없어졌거나 내용·위험도가 바뀐 것은 푼다
+function keepPicks(picks,items,now){
+  var out={};
+  items.forEach(function(it){
+    var k=cardKey(it), p=picks[k], hard=it.risk==='hard';
+    if(p && it.act!==false && !locked(it,now) && p.label===label(it) && p.hard===hard)
+      out[k]={no:it.no,hard:hard,label:p.label};
+  });
+  return out;
+}
+function hhmm(t){ var d=new Date(t); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
+// 목록에 둘 것과 방금 보낸 것을 가른다
+function splitSent(items,now){
+  var show=[], sent=[];
+  items.forEach(function(it){ (it.act!==false && locked(it,now) ? sent : show).push(it); });
+  return {show:show, sent:sent};
+}
+// 2026-11-03 F21 - 폰 문구에 탭 시각을 넣는다(이부장이 목록이 바뀐 뒤 붙여넣어도 언제 누른 결정인지 안다)
+function sendText(labels,now){ return '승인: '+labels.join(' / ')+' (폰 탭 '+hhmm(now)+')'; }
+function msgFor(kind,it,now){
+  if(kind==='no') return '반려: '+label(it)+' — ';
+  if(kind==='hold') return (it.id||('#'+it.no))+' 보류';
+  return sendText([label(it)],now);
+}
+// [send-lock:end]
 
 function card(it){
   var hard = it.risk==='hard';
@@ -247,18 +301,23 @@ function card(it){
     return d;
   }
   var hb=d.querySelector('.b-hold');
-  if(hb) hb.onclick=function(){
-    copy((it.id||('#'+it.no))+' 보류', '📋 복사됨 — 이부장 창에 붙여넣으면 이 건을 닫습니다(승인 아님)');
-  };
+  if(hb) hb.onclick=function(){ sendNo(it,'hold','📋 복사됨 — 이부장 창에 붙여넣으면 이 건을 닫습니다(승인 아님)'); };
   var sel=d.querySelector('.b-sel');
   sel.onclick=function(){
-    if(PICK[it.no]){ delete PICK[it.no]; sel.className='b-sel'; d.classList.remove('sel'); }
-    else { PICK[it.no]={no:it.no,hard:hard,label:label(it)}; sel.className='b-sel on'; d.classList.add('sel'); }
+    var k=cardKey(it);
+    if(PICK[k]){ delete PICK[k]; sel.className='b-sel'; d.classList.remove('sel'); }
+    else { PICK[k]={no:it.no,hard:hard,label:label(it)}; sel.className='b-sel on'; d.classList.add('sel'); }
     bar();
   };
-  d.querySelector('.b-no').onclick=function(){
-    copy('반려: '+label(it)+' — ', '📋 복사됨 — 사유를 이어 쓰고 보내세요');
-  };
+  if(PICK[cardKey(it)]){ sel.className='b-sel on'; d.classList.add('sel'); }
+  var t=sentAt(it);
+  if(t){      // 여기까지 온 보낸 카드는 10분이 지난 것(splitSent)
+    var miss=document.createElement('div');
+    miss.className='hardtag';
+    miss.textContent='접수 안 됨 — 다시 보내 주십시오 (전달 '+hhmm(t)+')';
+    d.insertBefore(miss,d.firstChild);
+  }
+  d.querySelector('.b-no').onclick=function(){ sendNo(it,'no','📋 복사됨 — 사유를 이어 쓰고 보내세요'); };
   // 🔴 2026-09-14 사장님 "원고 보기도 결재함에 올려주면 안 되나?"
   //    미발행 원고는 공개 사이트에 못 두므로 비공개 검토 페이지로 연다.
   if(it.review && /^(https?:\/\/|[\w.-]+\.html$)/.test(it.review)){
@@ -275,8 +334,15 @@ function card(it){
   return d;
 }
 
+// 반려·보류 — 복사가 된 때만 목록에서 없앤다
+function sendNo(it,kind,msg){
+  cpCopy(msgFor(kind,it,Date.now()), function(){
+    markSent([{k:cardKey(it),sig:itemSig(it)}],kind,Date.now()); render(); toast(msg);
+  }, function(){ toast('복사 실패 — 길게 눌러 복사해 주세요'); });
+}
+
 function bar(){
-  var ns=Object.keys(PICK).map(Number).sort(function(a,b){return a-b;});
+  var ns=Object.keys(PICK).sort(function(a,b){return PICK[a].no-PICK[b].no;});
   var b=document.getElementById('bar');
   if(!ns.length){b.className='';return;}
   var hard=ns.filter(function(n){return PICK[n].hard;});
@@ -286,11 +352,14 @@ function bar(){
     +'<button class="b-no" id="clr" style="flex:0 0 88px">해제</button>';
   document.getElementById('clr').onclick=function(){PICK={};render();};
   document.getElementById('send').onclick=function(){
-    // 2026-11-03 F21 - 폰 문구에 탭 시각을 넣는다(이부장이 목록이 바뀐 뒤 붙여넣어도 언제 누른 결정인지 안다)
-    var d0=new Date(), hh=('0'+d0.getHours()).slice(-2)+':'+('0'+d0.getMinutes()).slice(-2);
-    var txt='승인: '+ns.map(function(n){return PICK[n].label;}).join(' / ')+' (폰 탭 '+hh+')';
-    copy(txt, '📋 복사됨 — 이부장 창에 붙여넣으세요'
-      +(hard.length?' (되돌릴 수 없는 건은 이부장이 다시 여쭙습니다)':''));
+    var marks=ns.map(function(n){return {k:n,sig:sigOf(PICK[n].label,PICK[n].hard)};});
+    var txt=sendText(ns.map(function(n){return PICK[n].label;}), Date.now());
+    // 복사가 된 때만 목록에서 없앤다
+    cpCopy(txt, function(){
+      markSent(marks,'ok',Date.now()); render();
+      toast('📋 복사됨 — 이부장 창에 붙여넣으면 전달됩니다. 결재함에 기록돼야 결재입니다'
+        +(hard.length?' (되돌릴 수 없는 건은 다시 여쭙습니다)':''));
+    }, function(){ toast('복사 실패 — 길게 눌러 복사해 주세요'); });
   };
 }
 
@@ -368,21 +437,55 @@ function renderActions(){
   });
 }
 
+// 방금 보낸 것 — 접어 두고, 펼치면 다시 보내기
+function renderSent(sent){
+  var box=document.getElementById('sent');
+  var old=box.querySelector('details'), open=!!(old&&old.open);
+  box.innerHTML='';
+  if(!sent.length) return;
+  var det=document.createElement('details');
+  det.open=open; det.style.margin='14px 4px';
+  det.innerHTML='<summary class="sec" style="cursor:pointer">📤 방금 보낸 '+sent.length+'건</summary>';
+  sent.forEach(function(it){
+    var c=document.createElement('div'), kind=sentOf(it).kind;
+    c.className='card'; c.style.opacity='.85';
+    c.innerHTML='<div class="cidline">'+esc(it.id||'')+' · '+({no:'반려',hold:'보류·거절'}[kind]||'승인')
+      +' 전달 '+hhmm(sentAt(it))+'</div>'
+      +'<p class="what">'+esc(it.sub!=null?it.sub:(it.what||''))+'</p>'
+      +'<div class="btns"><button class="b-copy">다시 보내기</button>'
+      +'<button class="b-no" style="white-space:nowrap">목록에 되돌리기</button></div>';
+    c.querySelector('.b-copy').onclick=function(){
+      cpCopy(msgFor(kind,it,Date.now()), function(){
+        markSent([{k:cardKey(it),sig:itemSig(it)}],kind,Date.now()); render();
+        toast('📋 다시 복사됨 — 이부장 창에 붙여넣어 주세요');
+      }, function(){ toast('복사 실패 — 길게 눌러 복사해 주세요'); });
+    };
+    c.querySelector('.b-no').onclick=function(){ unmarkSent(cardKey(it)); render(); };
+    det.appendChild(c);
+  });
+  box.appendChild(det);
+}
+
 function render(){
   var L=document.getElementById('list');L.innerHTML='';
-  PICK={};bar();
   var items=(DATA&&DATA.items)||[];
-  var todo=items.filter(function(x){return x.act!==false;}).length;
+  PICK=keepPicks(PICK,items,Date.now());bar();
+  var sp=splitSent(items,Date.now());
+  var todo=sp.show.filter(function(x){return x.act!==false;}).length;
+  renderSent(sp.sent);
   document.getElementById('cnt').textContent=todo?todo+'건':'';
   document.getElementById('gen').textContent=DATA?('기준 '+DATA.generated):'';
   renderActions();
   if(!items.length){L.innerHTML='<div class="empty">✅ 결재할 것이 없습니다</div>';return;}
-  if(!todo){L.innerHTML='<div class="empty">✅ 누를 것이 없습니다<br><span style="font-size:14px">아래는 진행 중입니다</span></div>';}
-  items.forEach(function(it){L.appendChild(card(it));});
+  if(!todo){L.innerHTML='<div class="empty">✅ 누를 것이 없습니다'
+    +(sp.show.length?'<br><span style="font-size:14px">아래는 진행 중입니다</span>':'')+'</div>';}
+  sp.show.forEach(function(it){L.appendChild(card(it));});
   document.getElementById('hint').innerHTML=
     '<b>왜 복사인가</b> — 이 화면은 파일만 올려둔 곳이라 서버가 없습니다. '
-    +'버튼이 보낼 데가 없어서, 대신 <b>문구를 복사</b>해 이부장 창에 붙여넣으시면 '
-    +'제가 처리합니다.<br><br>'
+    +'버튼이 보낼 데가 없어서, 대신 <b>문구를 복사</b>해 이부장 창에 붙여넣어 전달합니다. '
+    +'붙여넣은 것만으로는 결재가 아니며, <b>결재함에 기록돼야</b> 반영됩니다. '
+    +'보낸 카드는 바로 목록에서 빠집니다. 붙여넣기를 빠뜨리셨으면 「방금 보낸 N건」에서 다시 보내세요. '
+    +'승인은 10분이 지나도 남아 있으면 「접수 안 됨」으로 돌아옵니다. 반려·보류는 「목록에 되돌리기」로 꺼내세요.<br><br>'
     +'🔴 <b>되돌릴 수 없는 건</b>(라이브 발행)은 제가 <b>무엇이 나가는지 다시 보여드리고</b> '
     +'확인받은 뒤에 진행합니다. 탭 한 번으로 나가지 않습니다.<br><br>'
     +'<a class="plain" href="progress.html">📊 진행현황</a> &nbsp;·&nbsp; '
@@ -391,7 +494,7 @@ function render(){
 
 function load(){
   fetch('approval_m.json?t='+Date.now()).then(function(r){return r.json();})
-   .then(function(d){DATA=d;render();})
+   .then(function(d){DATA=d;pruneSent((d&&d.items)||[]);render();})
    .catch(function(){document.getElementById('gen').textContent='🔴 데이터를 못 읽었습니다';});
 }
 load();
