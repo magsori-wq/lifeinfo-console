@@ -78515,6 +78515,28 @@
    "state": "todo",
    "by": "결재서버",
    "sid": "a7dca46f"
+  },
+  {
+   "id": "stamp-fail-dl-f109-photo-0101",
+   "added": "2027-01-01",
+   "what": "결재 도장 실패 dl-f109-photo-0101(결재함 approve-dl-f109-photo-0101) — 승인됨 · 지시서 배치 없음: dl-f109-photo-0101 · 승인은 유효한데 어느 지시서로 보낼지 모른다. 카드에 --batch 를 적고 재도장하거나, 지시서가 필요 없는 결재면 닫는다",
+   "due": "2027-01-01",
+   "cmd": "python -m studio.approve_server restamp dl-f109-photo-0101",
+   "owner": "claude",
+   "state": "todo",
+   "by": "결재서버",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "gostamp-push-fail-g1-51-01012206",
+   "added": "2027-01-01",
+   "what": "G1-51 go 도장 origin 미반영 — push 실패(발행 run 진행 중이면 pre-push 가 막는다): l' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.",
+   "due": "2027-01-01",
+   "cmd": "git push origin main && python -m studio.pubready --code G1-51",
+   "owner": "claude",
+   "state": "todo",
+   "by": "에이전트",
+   "sid": "a7dca46f"
   }
  ]
 }
