@@ -79323,6 +79323,31 @@
    "state": "todo",
    "by": "naver-link",
    "sid": "7a0489fd"
+  },
+  {
+   "id": "verify-cpcount-rules-0102",
+   "added": "2027-01-02",
+   "what": "코드 검수 기록 — CP 막힘 수 표시·세션 기록 읽기·점검 규칙(c3291c1c8 662f6445d 687117a3e d886fad15 7bfb1aab5 e6707d808 b162dc4b2 8883dd734)",
+   "due": "2027-01-02",
+   "cmd": "git log --oneline -20 main",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2027-01-02",
+   "result": "검수 에이전트(verify) 4회 합격(07:2x~08:07): c3291c1c8 · 662f6445d 687117a3e · d886fad15 · 7bfb1aab5 e6707d808 · b162dc4b2 8883dd734, 모두 병합·push. 페이블 검증이 아니라 verify 에이전트 검수임"
+  },
+  {
+   "id": "approve-fix-c305-8fc24f",
+   "added": "2027-01-02",
+   "what": "✏️ 블로그 글 고침 — C3-05 복지용구 연 160만 원 글: 갱신 기준일 안내에 「최초」를 넣고 현행 고시 확인 문장을 더합니다(4곳). 전후 확인(PC) http://127.0.0.1:8000/fixpv_C3-05_0102.html 【권고】승인 【근거】현행 고시 제2026-13호 원문과 대조(검수 통과), 지금 글은 갱신 기준일이 다르게 읽힐 수 있음 【위험】승인 뒤 라이브 본문이 바뀝니다. 표·링크·관련글 상자는 그대로임을 확인했습니다. 급하지 않습니다 fp=C3-05:8fc24fdc1290",
+   "due": "2027-01-02",
+   "cmd": "python -m studio.blogger update-post --code C3-05 --file docs/fix_C3-05/본문_정정.html  # fp=C3-05:8fc24fdc1290",
+   "owner": "user",
+   "kind": "approve",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
