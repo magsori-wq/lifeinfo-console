@@ -1,24 +1,7 @@
 {
- "at": "2027-01-02 02:18:27",
+ "at": "2027-01-02 02:28:51",
  "errors": [],
- "rows": [
-  {
-   "code": "AM-PE-054",
-   "approvals": [
-    {
-     "id": "aroma-am-pe-054-approve-0102",
-     "state": "done",
-     "kind": "approve",
-     "at": "2027-01-02"
-    }
-   ],
-   "title": "서울1월전시마감순",
-   "last_file_at": "2027-01-02 00:29",
-   "stage": "approved_unverified",
-   "label": "승인 확인 중",
-   "detail": "watch done 이나 [사장님]/회수 커밋 못 찾음(미확인)"
-  }
- ],
+ "rows": [],
  "old_inflight": [],
  "discarded": [
   {
@@ -38,6 +21,22 @@
   }
  ],
  "recent_published": [
+  {
+   "code": "AM-PE-054",
+   "approvals": [
+    {
+     "id": "aroma-am-pe-054-approve-0102",
+     "state": "done",
+     "kind": "approve",
+     "at": "2027-01-02"
+    }
+   ],
+   "title": "서울 1월 전시 추천, 뭐부터 볼까? 국립 3곳 마감 빠른 5개",
+   "last_file_at": "2027-01-02 02:20",
+   "stage": "published",
+   "label": "게시됨",
+   "detail": "2027-01-02 17:00 (예약)"
+  },
   {
    "code": "AM-SP-061",
    "approvals": [
@@ -116,25 +115,9 @@
    "stage": "published",
    "label": "게시됨",
    "detail": "2026-12-31 17:00"
-  },
-  {
-   "code": "AM-PE-053",
-   "approvals": [
-    {
-     "id": "aroma-am-pe-053-approve-1231",
-     "state": "done",
-     "kind": "approve",
-     "at": "2026-12-31"
-    }
-   ],
-   "title": "가능한 사랑 아카데미 후보 발표 1월 21일, 그 전에 볼 시상식 2곳은?",
-   "last_file_at": "2026-12-31 05:30",
-   "stage": "published",
-   "label": "게시됨",
-   "detail": "2026-12-31 12:00"
   }
  ],
- "published_total": 214,
+ "published_total": 215,
  "rev_wait": [],
  "cats": {
   "window": 14,
@@ -145,7 +128,7 @@
    ],
    [
     "공연·연예",
-    12
+    13
    ],
    [
     "스포츠",
@@ -156,7 +139,7 @@
     13
    ]
   ],
-  "total": 52
+  "total": 53
  },
  "share": {
   "state": "active",
@@ -461,7 +444,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2027-01-02 02:18:15",
+   "last_at": "2027-01-02 02:28:15",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -471,7 +454,7 @@
    "name": "AROMA_PUBLISH_STALL",
    "node": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖)",
    "last_at": "",
-   "src": "시각 저장 없음(진행 중 3건)",
+   "src": "시각 저장 없음(진행 중 2건)",
    "today_n": 0,
    "note": "",
    "at_node": "pub"
@@ -533,10 +516,10 @@
  ],
  "unit": {
   "who": "이대리",
-  "state": "대기",
+  "state": "현장(진행)",
   "jobs": 0,
-  "last_min": 105,
-  "cur": "이부장 ack r4b2325 — 회수 커밋 757bcd193·",
+  "last_min": 3,
+  "cur": "AM-PE-054 1/2 17:00 예약 등록(logNo 22",
   "lvl": "ok"
  },
  "open_requests": [],
@@ -545,14 +528,7 @@
   "v0": [],
   "boss": [],
   "deploy": [],
-  "publish": [
-   {
-    "code": "AM-PE-054",
-    "title": "서울1월전시마감순",
-    "min": 0,
-    "lvl": "ok"
-   }
-  ],
+  "publish": [],
   "osmu": []
  },
  "channels": {
@@ -639,6 +615,11 @@
   },
   "naver": {
    "done": [
+    {
+     "code": "AM-PE-054",
+     "title": "서울 1월 전시 추천, 뭐부터 볼까? 국립 3곳 마감 빠른 5개",
+     "url": "https://blog.naver.com/aroma-mag/224539988637"
+    },
     {
      "code": "AM-SP-061",
      "title": "2027 충청 유니버시아드 금메달, 병역 혜택 될까? 8월 1일 개막",
@@ -1710,11 +1691,7 @@
      "url": "https://blog.naver.com/aroma-mag/224454765191"
     }
    ],
-   "wait": [
-    {
-     "code": "AM-PE-054"
-    }
-   ]
+   "wait": []
   }
  },
  "topics": [],
@@ -1726,8 +1703,8 @@
  },
  "kpi": {
   "today": "2027-01-02",
-  "done_today": 2,
-  "published_today": 2,
+  "done_today": 3,
+  "published_today": 3,
   "boss_wait": 0,
   "incidents_by_code": {
    "0": 0,
@@ -1750,10 +1727,10 @@
  "units": [
   {
    "who": "이대리",
-   "state": "대기",
+   "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 105,
-   "cur": "이부장 ack r4b2325 — 회수 커밋 757bcd193·",
+   "last_min": 3,
+   "cur": "AM-PE-054 1/2 17:00 예약 등록(logNo 22",
    "lvl": "ok"
   },
   {
@@ -1765,10 +1742,10 @@
  "drivers": [
   {
    "who": "이대리",
-   "state": "대기",
+   "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 105,
-   "cur": "이부장 ack r4b2325 — 회수 커밋 757bcd193·",
+   "last_min": 3,
+   "cur": "AM-PE-054 1/2 17:00 예약 등록(logNo 22",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
   },
@@ -1796,7 +1773,7 @@
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
    "ran": true,
-   "at": "00:29",
+   "at": "02:20",
    "today": 3,
    "lvl": "ok",
    "order": null,
@@ -1814,7 +1791,7 @@
  "producers": [
   {
    "who": "이대리",
-   "made": "오늘 새 글 게시 2편 · 파일이 움직인 글 3편",
+   "made": "오늘 새 글 게시 3편 · 파일이 움직인 글 3편",
    "codes": [
     "AM-DG-054",
     "AM-PE-054",
@@ -1826,9 +1803,15 @@
  "edits": [],
  "today_events": [
   {
+   "code": "AM-DG-054",
+   "stage": "proc",
+   "at": "2027-01-02 00:01:16",
+   "src": "파일 수정 시각"
+  },
+  {
    "code": "AM-PE-054",
    "stage": "proc",
-   "at": "2027-01-02 00:27:11",
+   "at": "2027-01-02 00:29:02",
    "src": "파일 수정 시각"
   },
   {
@@ -1839,27 +1822,27 @@
   },
   {
    "code": "AM-DG-054",
-   "stage": "proc",
-   "at": "2027-01-02 00:01:16",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-DG-054",
    "stage": "boss",
-   "at": "2027-01-02 00:15:28",
+   "at": "2027-01-02 00:15:53",
    "src": "결재 커밋 시각"
   },
   {
    "code": "AM-SP-061",
    "stage": "boss",
-   "at": "2027-01-02 00:17:01",
+   "at": "2027-01-02 00:17:23",
    "src": "결재 커밋 시각"
   },
   {
    "code": "AM-PE-054",
    "stage": "boss",
+   "at": "2027-01-02 02:18:56",
+   "src": "결재 커밋 시각"
+  },
+  {
+   "code": "AM-PE-054",
+   "stage": "naver",
    "at": "",
-   "src": "watch done_at(날짜뿐)"
+   "src": "db.json published(날짜만)"
   },
   {
    "code": "AM-SP-061",
@@ -1880,7 +1863,7 @@
  "room_extra": [
   {
    "title": "📊 카테고리 4개 · 최근 14일 게시",
-   "sub": "합계 52편 · 일률분배 몫 13.0편",
+   "sub": "합계 53편 · 일률분배 몫 13.2편",
    "rows": [
     {
      "head": "방송·OTT",
@@ -1888,7 +1871,7 @@
     },
     {
      "head": "공연·연예",
-     "chip": "12편"
+     "chip": "13편"
     },
     {
      "head": "스포츠",
@@ -1907,14 +1890,14 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2027-01-02 02:18:15",
+     "chip": "2027-01-02 02:28:15",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
      "head": "AROMA_PUBLISH_STALL",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖) · 출처 시각 저장 없음(진행 중 3건) · 오늘 0회"
+     "sub": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖) · 출처 시각 저장 없음(진행 중 2건) · 오늘 0회"
     },
     {
      "head": "AROMA_PUBLISH_RESOLVED",
@@ -2151,9 +2134,14 @@
    ]
   },
   {
-   "title": "✅ 최근 게시 · 전체 214편",
+   "title": "✅ 최근 게시 · 전체 215편",
    "empty": "게시 기록 없음",
    "rows": [
+    {
+     "head": "AM-PE-054",
+     "chip": "2027-01-02",
+     "sub": "서울 1월 전시 추천, 뭐부터 볼까? 국립 3곳 마감 빠른 5개"
+    },
     {
      "head": "AM-SP-061",
      "chip": "2027-01-02",
@@ -2178,11 +2166,6 @@
      "head": "AM-DG-053",
      "chip": "2026-12-31",
      "sub": "마이크로소프트 365 패밀리 2TB 공유, 2027년 갱신 때 내 구독도 바뀔까?"
-    },
-    {
-     "head": "AM-PE-053",
-     "chip": "2026-12-31",
-     "sub": "가능한 사랑 아카데미 후보 발표 1월 21일, 그 전에 볼 시상식 2곳은?"
     }
    ]
   }
