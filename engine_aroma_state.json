@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01 23:59:26",
+ "at": "2027-01-02 00:01:07",
  "errors": [],
  "rows": [
   {
@@ -160,22 +160,22 @@
   "rows": [
    [
     "방송·OTT",
-    15
+    14
    ],
    [
     "공연·연예",
-    13
+    12
    ],
    [
     "스포츠",
-    13
+    12
    ],
    [
     "디지털 콘텐츠·여가",
-    13
+    12
    ]
   ],
-  "total": 54
+  "total": 50
  },
  "share": {
   "state": "active",
@@ -480,7 +480,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2027-01-01 23:59:13",
+   "last_at": "2027-01-02 00:00:43",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -509,7 +509,7 @@
    "node": "요청 → 이행(30분)·활동 공백(09~23시 중 3시간 · 열린 요청 STALL 이 없을 때만 1회)",
    "last_at": "2027-01-01 21:47",
    "src": "idaeri_idle_at(공백 알림만)",
-   "today_n": 2,
+   "today_n": 0,
    "note": "열린 요청 0건",
    "at_node": ""
   },
@@ -519,7 +519,7 @@
    "last_at": "",
    "src": "tick owed(aroma 건)",
    "today_n": null,
-   "note": "aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 4회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)",
+   "note": "aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음",
    "at_node": ""
   },
   {
@@ -527,7 +527,7 @@
    "node": "이대리 🙋·⏸·👤 → 이부장 즉시",
    "last_at": "2027-01-01 23:14:57",
    "src": "now_log(bid=aroma)",
-   "today_n": 52,
+   "today_n": 0,
    "note": "횟수는 전체 세션",
    "at_node": ""
   },
@@ -554,7 +554,7 @@
   "who": "이대리",
   "state": "대기",
   "jobs": 0,
-  "last_min": 35,
+  "last_min": 37,
   "cur": "[이부장 확인 23:23] 루틴10 점검기 수정 검수 합격 —",
   "lvl": "ok"
  },
@@ -564,13 +564,13 @@
    {
     "code": "AM-PE-054",
     "title": "서울1월전시마감순",
-    "min": 9,
+    "min": 11,
     "lvl": "ok"
    },
    {
     "code": "AM-SP-061",
     "title": "충청유니버시아드병역",
-    "min": 9,
+    "min": 11,
     "lvl": "ok"
    }
   ],
@@ -579,7 +579,7 @@
    {
     "code": "AM-DG-054",
     "title": "애플원가격",
-    "min": 9,
+    "min": 11,
     "lvl": "ok"
    }
   ],
@@ -1743,9 +1743,9 @@
   ]
  },
  "kpi": {
-  "today": "2027-01-01",
-  "done_today": 2,
-  "published_today": 2,
+  "today": "2027-01-02",
+  "done_today": 0,
+  "published_today": 0,
   "boss_wait": 1,
   "incidents_by_code": {
    "0": 0,
@@ -1762,7 +1762,7 @@
   "state": "미확인(aroma 발행챗 상태는 이 방이 읽는 길이 없다)"
  },
  "tower": {
-  "age_min": 0,
+  "age_min": 1,
   "lvl": "ok"
  },
  "units": [
@@ -1770,7 +1770,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 35,
+   "last_min": 37,
    "cur": "[이부장 확인 23:23] 루틴10 점검기 수정 검수 합격 —",
    "lvl": "ok"
   },
@@ -1785,7 +1785,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 35,
+   "last_min": 37,
    "cur": "[이부장 확인 23:23] 루틴10 점검기 수정 검수 합격 —",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1813,12 +1813,12 @@
   {
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
-   "ran": true,
-   "at": "23:50",
-   "today": 5,
-   "lvl": "ok",
+   "ran": false,
+   "at": "",
+   "today": 0,
+   "lvl": "idle",
    "order": null,
-   "note": "오늘 파일(drafts·previews)이 움직인 글 5편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
+   "note": "오늘 파일(drafts·previews)이 움직인 글 0편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
   },
   {
    "who": "루틴10(aroma 야간 글감)",
@@ -1832,14 +1832,8 @@
  "producers": [
   {
    "who": "이대리",
-   "made": "오늘 새 글 게시 2편 · 파일이 움직인 글 5편",
-   "codes": [
-    "AM-BO-048",
-    "AM-BO-049",
-    "AM-DG-054",
-    "AM-PE-054",
-    "AM-SP-061"
-   ]
+   "made": "오늘 새 글 게시 0편 · 파일이 움직인 글 0편",
+   "codes": []
   }
  ],
  "approvals": [
@@ -1852,97 +1846,30 @@
   }
  ],
  "edits": [],
- "today_events": [
-  {
-   "code": "AM-SP-061",
-   "stage": "proc",
-   "at": "2027-01-01 23:38:10",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-BO-048",
-   "stage": "proc",
-   "at": "2027-01-01 14:14:43",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-PE-054",
-   "stage": "proc",
-   "at": "2027-01-01 23:50:25",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-BO-049",
-   "stage": "proc",
-   "at": "2027-01-01 14:33:21",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-DG-054",
-   "stage": "proc",
-   "at": "2027-01-01 23:42:06",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-PE-048",
-   "stage": "boss",
-   "at": "2027-01-01 05:38:14",
-   "src": "결재 커밋 시각"
-  },
-  {
-   "code": "AM-BO-048",
-   "stage": "boss",
-   "at": "2027-01-01 14:30:52",
-   "src": "결재 커밋 시각"
-  },
-  {
-   "code": "aroma-daily-0101",
-   "stage": "boss",
-   "at": "2027-01-01 18:47:07",
-   "src": "결재 커밋 시각"
-  },
-  {
-   "code": "AM-BO-048",
-   "stage": "boss",
-   "at": "2027-01-01 22:15:29",
-   "src": "결재 커밋 시각"
-  },
-  {
-   "code": "AM-BO-048",
-   "stage": "naver",
-   "at": "",
-   "src": "db.json published(날짜만)"
-  },
-  {
-   "code": "AM-BO-049",
-   "stage": "naver",
-   "at": "",
-   "src": "db.json published(날짜만)"
-  }
- ],
+ "today_events": [],
  "incidents": [],
  "stage_of": {},
  "design_signals": [],
  "room_extra": [
   {
    "title": "📊 카테고리 4개 · 최근 14일 게시",
-   "sub": "합계 54편 · 일률분배 몫 13.5편",
+   "sub": "합계 50편 · 일률분배 몫 12.5편",
    "rows": [
     {
      "head": "방송·OTT",
-     "chip": "15편"
+     "chip": "14편"
     },
     {
      "head": "공연·연예",
-     "chip": "13편"
+     "chip": "12편"
     },
     {
      "head": "스포츠",
-     "chip": "13편"
+     "chip": "12편"
     },
     {
      "head": "디지털 콘텐츠·여가",
-     "chip": "13편"
+     "chip": "12편"
     }
    ]
   },
@@ -1953,7 +1880,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2027-01-01 23:59:13",
+     "chip": "2027-01-02 00:00:43",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1972,19 +1899,19 @@
      "head": "IDAERI_STALL",
      "lvl": "ok",
      "chip": "2027-01-01 21:47",
-     "sub": "요청 → 이행(30분)·활동 공백(09~23시 중 3시간 · 열린 요청 STALL 이 없을 때만 1회) · 출처 idaeri_idle_at(공백 알림만) · 오늘 2회 · 열린 요청 0건"
+     "sub": "요청 → 이행(30분)·활동 공백(09~23시 중 3시간 · 열린 요청 STALL 이 없을 때만 1회) · 출처 idaeri_idle_at(공백 알림만) · 오늘 0회 · 열린 요청 0건"
     },
     {
      "head": "TOWER_OWED",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음 · 오늘 4회는 전체 세션 합계(aroma 몫은 따로 저장되지 않음)"
+     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 장부에 미처리 aroma 건 없음"
     },
     {
      "head": "ASIDE_ALERT",
      "lvl": "ok",
      "chip": "2027-01-01 23:14:57",
-     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 52회 · 횟수는 전체 세션"
+     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 0회 · 횟수는 전체 세션"
     },
     {
      "head": "ROUTINE_DONE",
