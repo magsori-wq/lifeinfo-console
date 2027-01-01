@@ -77766,10 +77766,13 @@
    "cmd": "승인: aroma-am-bo-048-approve-0101",
    "owner": "user",
    "kind": "approve",
-   "state": "todo",
+   "state": "done",
    "by": "이대리",
    "sid": "de614107",
-   "preview": "aromapv_AM-BO-048.html"
+   "preview": "aromapv_AM-BO-048.html",
+   "done_at": "2027-01-01",
+   "result": "운영콘솔 전자결재함에서 사장님 승인",
+   "decision": "approve"
   },
   {
    "id": "a3-26-nps18-preapply-check",
@@ -77788,6 +77791,28 @@
    "what": "글감 선별 5건 처리: E4-28·A3-26 선별, G1-45 초안 지시서 재발급, G1-46 글감 카드 등록. 남은 것: H1-70 초안 배치(draft0101h170)에 지시서·담당이 비어 있음, 새 지시서 3건 전달 확인, E4-28 중분류 코드 확인",
    "due": "2027-01-02",
    "cmd": "python -m studio.batchboard order --id draft0101h170",
+   "owner": "claude",
+   "state": "todo",
+   "by": "docflow",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "g146-busan-bus-recheck",
+   "added": "2027-01-01",
+   "what": "G1-46 부산 관광특화 버스노선: 개통일·요금 공개 여부 재확인 후 글감 재검토",
+   "due": "2027-03-01",
+   "cmd": "부산시 2027 달라지는 제도 페이지 버스노선 항목 재확인",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "autodraft-fail-0101",
+   "added": "2027-01-01",
+   "what": "글감 자동 초안 지시 발급 실패 2건(01-01 새벽: 시간 초과·보드 잠금) 원인 확인을 정비 지시에 넣기",
+   "due": "2027-01-02",
+   "cmd": "webapp/_autodraft_fail.log 확인",
    "owner": "claude",
    "state": "todo",
    "by": "이부장",
