@@ -158,6 +158,7 @@ function toast(m){var t=document.getElementById('toast');t.textContent=m;t.class
 
 // 2026-09-11 - copy is unified via webapp/cp_clip.js cpCopy() (was a local copy of this same logic).
 function copy(txt,msg){
+  if(waiting(Date.now())) return;
   cpCopy(txt, function(){ toast(msg); }, function(){ toast('복사 실패 — 길게 눌러 복사해 주세요'); });
 }
 
@@ -197,21 +198,85 @@ function loadSent(){
   return SENT_MEM;
 }
 function saveSent(m){ SENT_MEM=m; try{ localStorage.setItem(SENT_KEY,JSON.stringify(m)); }catch(e){} }
-// 보낸 기록 = {t, kind:'ok'|'no'|'hold', sig}. 카드 내용·위험도가 바뀌면 다시 보인다
-function sigOf(lb,hard){ return lb+'|'+(hard?1:0); }
-function itemSig(it){ return sigOf(label(it), it.risk==='hard'); }
-function markSent(marks,kind,now){
-  var m=loadSent(); marks.forEach(function(x){ m[x.k]={t:now,kind:kind,sig:x.sig}; }); saveSent(m);
+// 보낸 기록 = {t, kind:'ok'|'no'|'hold', sig, id, label, b(묶음)}. 카드 내용·위험도·회차가 바뀌면 다시 보인다
+//    round = 굽는 쪽이 주는 회차 값(같은 id·제목으로 다시 올라온 요청을 가른다)
+function itemSig(it){ return label(it)+'|'+(it.risk==='hard'?1:0)+'|'+(it.round||''); }
+// 🔴 한 번 복사해 내보낸 승인은 사장님이 다시 누르지 않는 한 어떤 복사문에도 다시 싣지 않는다.
+//    화면을 떠나기 전에 누른 반려·보류만 이어 싣는다(덮어쓰기로 잃지 않게). 승인은 지금 누른 것만.
+var BATCH=null, SEQ=0, EPOCH=0, PEEK=false, COPYING=0, WARN=null, WARN_GAP=700;
+function endBatch(){ BATCH=null; WARN=null; EPOCH++; }
+// 이 화면이 직접 여는 새 탭(원고 보기·이미지)은 「떠남」이 아니다 — 다음 가려짐 한 번은 이어 간다
+function openPeek(url){ PEEK=!!window.open(url,'_blank'); }
+function onHidden(){ if(PEEK){ PEEK=false; return; } endBatch(); }
+function curItem(k){
+  var its=(DATA&&DATA.items)||[];
+  for(var i=0;i<its.length;i++) if(cardKey(its[i])===k) return its[i];
+  return null;
 }
+// 이번 묶음에서 복사돼 아직 숨어 있고, 이번에 누르지 않은 기록의 열쇠
+function batchKeys(m,marks,now){
+  return !BATCH ? [] : Object.keys(m).filter(function(k){
+    var it=curItem(k);
+    return m[k] && m[k].b===BATCH && it && locked(it,now) && !marks.some(function(x){return x.k===k;});
+  });
+}
+function planCopy(marks,kind,now){
+  var m=loadSent(), recs={}, b=BATCH||(now+':'+(++SEQ));
+  var others=batchKeys(m,marks,now);
+  marks.forEach(function(x){ recs[x.k]={t:now,kind:kind,sig:x.sig,id:x.k,label:x.label,b:b}; });
+  var list=others.filter(function(k){return m[k].kind!=='ok';}).map(function(k){return m[k];})
+    .concat(Object.keys(recs).map(function(k){return recs[k];}));
+  return {batch:b, recs:recs, drop:others.filter(function(k){return m[k].kind==='ok';}),
+          epoch:EPOCH, n:list.length, text:composeText(list,now)};
+}
+// 복사가 된 뒤에만 부른다 — 그 사이 카드가 바뀌었으면 적지 않고, 화면을 떠났으면 묶음을 되살리지 않는다
+function commitCopy(p){
+  var m=loadSent();
+  for(var k in p.recs){ var it=curItem(k); if(it && itemSig(it)===p.recs[k].sig) m[k]=p.recs[k]; }
+  p.drop.forEach(function(k){ if(m[k]) m[k].b=''; });
+  saveSent(m); WARN=null; if(p.epoch===EPOCH) BATCH=p.batch;
+}
+function markSent(marks,kind,now){ var p=planCopy(marks,kind,now); commitCopy(p); return p; }
+// 앞에 복사한 승인이 아직 숨어 있으면 같은 누름을 한 번 더 받는다(연속 두 번 탭은 치지 않는다). 남은 건수
+function confirmHeld(marks,kind,now){
+  var m=loadSent();
+  var n=batchKeys(m,marks,now).filter(function(k){return m[k].kind==='ok';}).length;
+  if(!n) return 0;
+  var key=kind+':'+marks.map(function(x){return x.k;}).sort().join(',');
+  if(WARN && WARN.key===key) return now-WARN.t>=WARN_GAP ? 0 : n;
+  WARN={key:key,t:now}; return n;
+}
+// 앞 복사가 끝나기 전에는 아무 복사·되돌리기도 받지 않는다(늦게 끝난 쪽이 클립보드를 덮는다)
+function waiting(now){
+  if(!COPYING) return false;
+  toast(now-COPYING>5000 ? '복사가 끝나지 않습니다 — 화면을 새로 고쳐 주세요' : '앞 복사가 끝난 뒤 다시 눌러 주세요');
+  return true;
+}
+// 결정 복사 — 승인·반려·보류·다시 복사가 모두 여기를 지난다. 복사가 된 때만 목록에서 없앤다
+function copyDecisions(marks,kind,msg){
+  var now=Date.now();
+  if(waiting(now)) return;
+  var held=confirmHeld(marks,kind,now);
+  if(held){ toast('앞에 복사한 승인 '+held+'건을 먼저 붙여넣어 주세요. 붙여넣으셨으면 한 번 더 누르세요'); return; }
+  COPYING=now;
+  var p=planCopy(marks,kind,now);
+  cpCopy(p.text, function(){
+    COPYING=0; commitCopy(p); render(); toast(msg+(p.n>1?' ('+p.n+'건 함께 복사됨)':''));
+  }, function(){ COPYING=0; toast('복사 실패 — 길게 눌러 복사해 주세요'); });
+}
+function markOf(it){ return {k:cardKey(it),sig:itemSig(it),label:label(it)}; }
+function sendNo(it,kind,msg){ copyDecisions([markOf(it)],kind,msg); }
 function unmarkSent(k){ var m=loadSent(); delete m[k]; saveSent(m); }
-// 데이터에서 빠졌거나 이미 승인돼 진행 중(act===false)인 카드의 기록은 지운다
+// 데이터에서 빠졌거나 다시 올라왔거나(sig 다름) 이미 승인돼 진행 중(act===false)인 카드의 기록은 지운다
 function pruneSent(items,now){
   var m=loadSent(), keep={};
   if(!items.length){      // 데이터가 통째로 빈 것은 일시적일 수 있다 — 하루는 둔다
     for(var k in m) if(now-m[k].t<KEEP_MS) keep[k]=m[k];
     saveSent(keep); return;
   }
-  items.forEach(function(it){ var k=cardKey(it); if(it.act!==false && m[k]) keep[k]=m[k]; });
+  items.forEach(function(it){
+    var k=cardKey(it); if(it.act!==false && m[k] && m[k].sig===itemSig(it)) keep[k]=m[k];
+  });
   saveSent(keep);
 }
 function sentOf(it){ var e=loadSent()[cardKey(it)]; return (e && e.sig===itemSig(it)) ? e : null; }
@@ -228,13 +293,13 @@ function keepPicks(picks,items,now){
   var out={};
   items.forEach(function(it){
     var k=cardKey(it), p=picks[k], hard=it.risk==='hard';
-    if(p && it.act!==false && !locked(it,now) && p.label===label(it) && p.hard===hard)
-      out[k]={no:it.no,hard:hard,label:p.label};
+    if(p && it.act!==false && !locked(it,now) && p.sig===itemSig(it))
+      out[k]={no:it.no,hard:hard,label:p.label,sig:p.sig};
   });
   return out;
 }
 function hhmm(t){ var d=new Date(t); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
-// 목록에 둘 것과 방금 보낸 것을 가른다
+// 목록에 둘 것과 복사한 것을 가른다
 function splitSent(items,now){
   var show=[], sent=[];
   items.forEach(function(it){ (it.act!==false && locked(it,now) ? sent : show).push(it); });
@@ -242,10 +307,14 @@ function splitSent(items,now){
 }
 // 2026-11-03 F21 - 폰 문구에 탭 시각을 넣는다(이부장이 목록이 바뀐 뒤 붙여넣어도 언제 누른 결정인지 안다)
 function sendText(labels,now){ return '승인: '+labels.join(' / ')+' (폰 탭 '+hhmm(now)+')'; }
-function msgFor(kind,it,now){
-  if(kind==='no') return '반려: '+label(it)+' — ';
-  if(kind==='hold') return (it.id||('#'+it.no))+' 보류';
-  return sendText([label(it)],now);
+// 여러 결정을 한 문구로 — 승인 한 줄이 맨 앞(입력 훅이 '승인:' 머리를 본다), 보류, 반려 순
+function composeText(recs,now){
+  var of=function(kind){ return recs.filter(function(r){return r.kind===kind;}); };
+  var ok=of('ok'), lines=[];
+  if(ok.length) lines.push(sendText(ok.map(function(r){return r.label;}), now));
+  of('hold').forEach(function(r){ lines.push(r.id+' 보류'); });
+  of('no').forEach(function(r){ lines.push('반려: '+r.label+' — '); });
+  return lines.join('\n');
 }
 // [send-lock:end]
 
@@ -315,7 +384,7 @@ function card(it){
   sel.onclick=function(){
     var k=cardKey(it);
     if(PICK[k]){ delete PICK[k]; sel.className='b-sel'; d.classList.remove('sel'); }
-    else { PICK[k]={no:it.no,hard:hard,label:label(it)}; sel.className='b-sel on'; d.classList.add('sel'); }
+    else { PICK[k]={no:it.no,hard:hard,label:label(it),sig:itemSig(it)}; sel.className='b-sel on'; d.classList.add('sel'); }
     bar();
   };
   if(PICK[cardKey(it)]){ sel.className='b-sel on'; d.classList.add('sel'); }
@@ -332,7 +401,7 @@ function card(it){
     var rv=document.createElement('div');
     rv.className='btns'; rv.style.marginTop='8px';
     rv.innerHTML='<button class="b-copy">📄 원고 보기</button>';
-    rv.querySelector('button').onclick=function(){ window.open(it.review,'_blank'); };
+    rv.querySelector('button').onclick=function(){ openPeek(it.review); };
     d.appendChild(rv);
   } else if(hard){
     var nv=document.createElement('div');
@@ -342,12 +411,6 @@ function card(it){
   return d;
 }
 
-// 반려·보류 — 복사가 된 때만 목록에서 없앤다
-function sendNo(it,kind,msg){
-  cpCopy(msgFor(kind,it,Date.now()), function(){
-    markSent([{k:cardKey(it),sig:itemSig(it)}],kind,Date.now()); render(); toast(msg);
-  }, function(){ toast('복사 실패 — 길게 눌러 복사해 주세요'); });
-}
 
 function bar(){
   var ns=Object.keys(PICK).sort(function(a,b){return PICK[a].no-PICK[b].no;});
@@ -360,14 +423,9 @@ function bar(){
     +'<button class="b-no" id="clr" style="flex:0 0 88px">해제</button>';
   document.getElementById('clr').onclick=function(){PICK={};render();};
   document.getElementById('send').onclick=function(){
-    var marks=ns.map(function(n){return {k:n,sig:sigOf(PICK[n].label,PICK[n].hard)};});
-    var txt=sendText(ns.map(function(n){return PICK[n].label;}), Date.now());
-    // 복사가 된 때만 목록에서 없앤다
-    cpCopy(txt, function(){
-      markSent(marks,'ok',Date.now()); render();
-      toast('📋 복사됨 — 이부장 창에 붙여넣으면 전달됩니다. 결재함에 기록돼야 결재입니다'
-        +(hard.length?' (되돌릴 수 없는 건은 다시 여쭙습니다)':''));
-    }, function(){ toast('복사 실패 — 길게 눌러 복사해 주세요'); });
+    var marks=ns.map(function(n){return {k:n,sig:PICK[n].sig,label:PICK[n].label};});
+    copyDecisions(marks,'ok','📋 복사됨 — 이부장 창에 붙여넣으면 전달됩니다. 결재함에 기록돼야 결재입니다'
+      +(hard.length?' (되돌릴 수 없는 건은 다시 여쭙습니다)':''));
   };
 }
 
@@ -405,7 +463,7 @@ function openSheet(it){
   document.body.style.overflow='hidden';
   document.getElementById('shx').onclick=closeSheet;
   var e;
-  if((e=document.getElementById('fi'))) e.onclick=function(){window.open(pt.image,'_blank');};
+  if((e=document.getElementById('fi'))) e.onclick=function(){openPeek(pt.image);};
   if((e=document.getElementById('ft'))) e.onclick=function(){copy(pt.title,'📝 제목 복사됨 — 네이버 제목칸에 붙여넣으세요');};
   if((e=document.getElementById('fb'))) e.onclick=function(){copy(pt.body,'📄 본문 복사됨 — 네이버 본문칸에 붙여넣으세요');};
   if((e=document.getElementById('fa'))) e.onclick=function(){copy(pt.afflink,'🔗 링크만 복사됨 — 빈 줄에 이것만 붙여넣으세요');};
@@ -463,12 +521,9 @@ function renderSent(sent){
       +'<div class="btns"><button class="b-copy">다시 복사</button>'
       +'<button class="b-no" style="white-space:nowrap">목록에 되돌리기</button></div>';
     c.querySelector('.b-copy').onclick=function(){
-      cpCopy(msgFor(kind,it,Date.now()), function(){
-        markSent([{k:cardKey(it),sig:itemSig(it)}],kind,Date.now()); render();
-        toast('📋 다시 복사됨 — 이부장 창에 붙여넣어 주세요');
-      }, function(){ toast('복사 실패 — 길게 눌러 복사해 주세요'); });
+      copyDecisions([markOf(it)],kind,'📋 다시 복사됨 — 이부장 창에 붙여넣어 주세요');
     };
-    c.querySelector('.b-no').onclick=function(){ unmarkSent(cardKey(it)); render(); };
+    c.querySelector('.b-no').onclick=function(){ if(waiting(Date.now())) return; unmarkSent(cardKey(it)); render(); };
     det.appendChild(c);
   });
   box.appendChild(det);
@@ -492,7 +547,7 @@ function render(){
     '<b>왜 복사인가</b> — 이 화면은 파일만 올려둔 곳이라 서버가 없습니다. '
     +'버튼이 보낼 데가 없어서, 대신 <b>문구를 복사</b>해 이부장 창에 붙여넣어 전달합니다. '
     +'붙여넣은 것만으로는 결재가 아니며, <b>결재함에 기록돼야</b> 반영됩니다. '
-    +'복사한 카드는 바로 목록에서 빠집니다. 붙여넣기를 빠뜨리셨으면 「복사한 N건」에서 다시 복사하세요. '
+    +'복사한 카드는 바로 목록에서 빠집니다. 승인은 누른 그때 한 번만 복사되니 붙여넣고 다음을 누르세요(반려·보류는 이어서 누르면 합쳐 복사됩니다). 붙여넣기를 빠뜨리셨으면 「복사한 N건」에서 다시 복사하세요. '
     +'승인은 10분이 지나도 남아 있으면 「접수 안 됨」으로 돌아옵니다. 되돌릴 수 없는 승인·반려·보류는 하루 뒤에 돌아오며, 그 전에는 「목록에 되돌리기」로 꺼내세요.<br><br>'
     +'🔴 <b>되돌릴 수 없는 건</b>(라이브 발행)은 제가 <b>무엇이 나가는지 다시 보여드리고</b> '
     +'확인받은 뒤에 진행합니다. 탭 한 번으로 나가지 않습니다.<br><br>'
@@ -507,7 +562,7 @@ function load(){
 }
 load();
 setInterval(load, 60000);
-document.addEventListener('visibilitychange',function(){if(!document.hidden)load();});
+document.addEventListener('visibilitychange',function(){if(document.hidden)onHidden();else{PEEK=false;load();}});
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>

@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02 00:16:28",
+ "at": "2027-01-02 00:23:28",
  "errors": [],
  "rows": [
   {
@@ -12,11 +12,11 @@
      "at": "2027-01-02"
     }
    ],
-   "title": "애플원가격",
-   "last_file_at": "2027-01-02 00:01",
+   "title": "seg1",
+   "last_file_at": "2027-01-02 00:19",
    "stage": "approved",
    "label": "승인됨(게시 전)",
-   "detail": "watch done + 커밋 757bcd193"
+   "detail": "watch done + 커밋 2243518f2"
   },
   {
    "code": "AM-SP-061",
@@ -28,17 +28,17 @@
      "at": "2027-01-02"
     }
    ],
-   "title": "충청유니버시아드병역",
-   "last_file_at": "2027-01-02 00:01",
-   "stage": "approved_unverified",
-   "label": "승인 확인 중",
-   "detail": "watch done 이나 [사장님]/회수 커밋 못 찾음(미확인)"
+   "title": "seg1",
+   "last_file_at": "2027-01-02 00:23",
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 2243518f2"
   },
   {
    "code": "AM-PE-054",
    "approvals": [],
    "title": "서울1월전시마감순",
-   "last_file_at": "2027-01-01 23:50",
+   "last_file_at": "2027-01-02 00:17",
    "stage": "draft",
    "label": "초안",
    "detail": "1개 파일"
@@ -486,7 +486,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2027-01-02 00:15:43",
+   "last_at": "2027-01-02 00:23:13",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -496,7 +496,7 @@
    "name": "AROMA_PUBLISH_STALL",
    "node": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖)",
    "last_at": "",
-   "src": "시각 저장 없음(진행 중 0건)",
+   "src": "시각 저장 없음(진행 중 2건)",
    "today_n": 0,
    "note": "",
    "at_node": "pub"
@@ -525,15 +525,15 @@
    "last_at": "",
    "src": "tick owed(aroma 건)",
    "today_n": null,
-   "note": "aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 1분째 (15분 넘으면 경보)",
+   "note": "aroma 건은 울린 적 없음 — 미처리 2건 · 가장 오래된 8분째 (15분 넘으면 경보)",
    "at_node": ""
   },
   {
    "name": "ASIDE_ALERT",
    "node": "이대리 🙋·⏸·👤 → 이부장 즉시",
-   "last_at": "2027-01-02 00:15:19",
+   "last_at": "2027-01-02 00:16:55",
    "src": "now_log(bid=aroma)",
-   "today_n": 2,
+   "today_n": 3,
    "note": "횟수는 전체 세션",
    "at_node": ""
   },
@@ -560,8 +560,8 @@
   "who": "이대리",
   "state": "⏸ 대기(남의 차례)",
   "jobs": 0,
-  "last_min": 0,
-  "cur": "⏸ DG-054 승인(done 00:14) 회수 커밋 대기 —",
+  "last_min": 6,
+  "cur": "⏸ DG-054·SP-061 승인(done) 확인, 회수 커밋",
   "lvl": "ok"
  },
  "open_requests": [],
@@ -570,7 +570,7 @@
    {
     "code": "AM-PE-054",
     "title": "서울1월전시마감순",
-    "min": 26,
+    "min": 6,
     "lvl": "ok"
    }
   ],
@@ -580,15 +580,15 @@
   "publish": [
    {
     "code": "AM-DG-054",
-    "title": "애플원가격",
-    "min": 1,
+    "title": "seg1",
+    "min": 8,
     "lvl": "ok"
    },
    {
     "code": "AM-SP-061",
-    "title": "충청유니버시아드병역 · ⚠️ 승인 시각 미상(커밋·처음 본 시각 없음 — 지연 판정 불가)",
-    "min": null,
-    "lvl": "amber"
+    "title": "seg1",
+    "min": 6,
+    "lvl": "ok"
    }
   ],
   "osmu": []
@@ -1783,8 +1783,8 @@
    "who": "이대리",
    "state": "⏸ 대기(남의 차례)",
    "jobs": 0,
-   "last_min": 0,
-   "cur": "⏸ DG-054 승인(done 00:14) 회수 커밋 대기 —",
+   "last_min": 6,
+   "cur": "⏸ DG-054·SP-061 승인(done) 확인, 회수 커밋",
    "lvl": "ok"
   },
   {
@@ -1798,8 +1798,8 @@
    "who": "이대리",
    "state": "⏸ 대기(남의 차례)",
    "jobs": 0,
-   "last_min": 0,
-   "cur": "⏸ DG-054 승인(done 00:14) 회수 커밋 대기 —",
+   "last_min": 6,
+   "cur": "⏸ DG-054·SP-061 승인(done) 확인, 회수 커밋",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
   },
@@ -1827,11 +1827,11 @@
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
    "ran": true,
-   "at": "00:01",
-   "today": 2,
+   "at": "00:23",
+   "today": 3,
    "lvl": "ok",
    "order": null,
-   "note": "오늘 파일(drafts·previews)이 움직인 글 2편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
+   "note": "오늘 파일(drafts·previews)이 움직인 글 3편 — 글감 제안 기록은 따로 읽는 길이 없다(미확인)"
   },
   {
    "who": "루틴10(aroma 야간 글감)",
@@ -1845,9 +1845,10 @@
  "producers": [
   {
    "who": "이대리",
-   "made": "오늘 새 글 게시 0편 · 파일이 움직인 글 2편",
+   "made": "오늘 새 글 게시 0편 · 파일이 움직인 글 3편",
    "codes": [
     "AM-DG-054",
+    "AM-PE-054",
     "AM-SP-061"
    ]
   }
@@ -1856,15 +1857,21 @@
  "edits": [],
  "today_events": [
   {
-   "code": "AM-SP-061",
-   "stage": "proc",
-   "at": "2027-01-02 00:01:15",
-   "src": "파일 수정 시각"
-  },
-  {
    "code": "AM-DG-054",
    "stage": "proc",
    "at": "2027-01-02 00:01:16",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-PE-054",
+   "stage": "proc",
+   "at": "2027-01-02 00:17:35",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-SP-061",
+   "stage": "proc",
+   "at": "2027-01-02 00:01:15",
    "src": "파일 수정 시각"
   },
   {
@@ -1876,8 +1883,8 @@
   {
    "code": "AM-SP-061",
    "stage": "boss",
-   "at": "",
-   "src": "watch done_at(날짜뿐)"
+   "at": "2027-01-02 00:17:01",
+   "src": "결재 커밋 시각"
   }
  ],
  "incidents": [],
@@ -1913,14 +1920,14 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2027-01-02 00:15:43",
+     "chip": "2027-01-02 00:23:13",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
      "head": "AROMA_PUBLISH_STALL",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖) · 출처 시각 저장 없음(진행 중 0건) · 오늘 0회"
+     "sub": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖) · 출처 시각 저장 없음(진행 중 2건) · 오늘 0회"
     },
     {
      "head": "AROMA_PUBLISH_RESOLVED",
@@ -1938,13 +1945,13 @@
      "head": "TOWER_OWED",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 미처리 1건 · 가장 오래된 1분째 (15분 넘으면 경보)"
+     "sub": "이대리 🙋·⏸ → 이부장(15분 안에 처리 기록이 없으면 · 같은 건 30분 간격 재알림) · 출처 tick owed(aroma 건) · aroma 건은 울린 적 없음 — 미처리 2건 · 가장 오래된 8분째 (15분 넘으면 경보)"
     },
     {
      "head": "ASIDE_ALERT",
      "lvl": "ok",
-     "chip": "2027-01-02 00:15:19",
-     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 2회 · 횟수는 전체 세션"
+     "chip": "2027-01-02 00:16:55",
+     "sub": "이대리 🙋·⏸·👤 → 이부장 즉시 · 출처 now_log(bid=aroma) · 오늘 3회 · 횟수는 전체 세션"
     },
     {
      "head": "ROUTINE_DONE",
