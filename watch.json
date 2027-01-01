@@ -79184,9 +79184,11 @@
    "due": "2027-01-02",
    "cmd": "python -m studio.approve_server restamp dl-g151-photos-0102",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "결재서버",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2027-01-02",
+   "result": "승인 기록 유효 · 담당 지시서(pub0101g151·fix0102b112)에 덧붙임으로 전달 04:57"
   },
   {
    "id": "stamp-fail-fix-b112",
@@ -79195,8 +79197,34 @@
    "due": "2027-01-02",
    "cmd": "python -m studio.approve_server restamp fix-b112",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "결재서버",
+   "sid": "a7dca46f",
+   "done_at": "2027-01-02",
+   "result": "승인 기록 유효 · 담당 지시서(pub0101g151·fix0102b112)에 덧붙임으로 전달 04:57"
+  },
+  {
+   "id": "stamp-fail-fix-b112-naver",
+   "added": "2027-01-02",
+   "what": "결재 도장 실패 fix-b112-naver(결재함 approve-fix-b112-naver) — 승인됨 · 지시서 배치 없음: fix-b112-naver · 승인은 유효한데 어느 지시서로 보낼지 모른다. 카드에 --batch 를 적고 재도장하거나, 지시서가 필요 없는 결재면 닫는다",
+   "due": "2027-01-02",
+   "cmd": "python -m studio.approve_server restamp fix-b112-naver",
+   "owner": "claude",
+   "state": "done",
+   "by": "결재서버",
+   "sid": "a7dca46f",
+   "done_at": "2027-01-02",
+   "result": "승인 기록 유효 · 담당 지시서(pub0101g151·fix0102b112)에 덧붙임으로 전달 04:57"
+  },
+  {
+   "id": "b112-sns-old-wording",
+   "added": "2027-01-02",
+   "what": "B1-12 쓰레드·인스타 첫 줄에 옛 기한 남음 — 11:30 이후 인스타 캡션 고침 결재 카드 올릴지 처리(쓰레드는 수정 불가라 그대로 두는 것 권고)",
+   "due": "2027-01-02",
+   "cmd": "webapp/lifeinfo_db.txt 의 B1-12 osmu 인스타 주소를 열어 첫 줄 확인 후 결재 카드 문구 작성",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
    "sid": "a7dca46f"
   }
  ]
