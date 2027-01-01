@@ -1,15 +1,23 @@
 {
- "at": "2027-01-01 14:13:50",
+ "at": "2027-01-01 14:18:34",
  "errors": [],
  "rows": [
   {
    "code": "AM-BO-048",
-   "approvals": [],
+   "approvals": [
+    {
+     "id": "aroma-am-bo-048-approve-0101",
+     "state": "todo",
+     "kind": "approve",
+     "at": "2027-01-01"
+    }
+   ],
    "title": "굿파트너2재방송",
-   "last_file_at": "2027-01-01 05:42",
-   "stage": "draft",
-   "label": "초안",
-   "detail": "1개 파일"
+   "last_file_at": "2027-01-01 14:14",
+   "stage": "boss_wait",
+   "label": "결재 대기",
+   "detail": "aroma-am-bo-048-approve-0101",
+   "no_preview": false
   },
   {
    "code": "AM-DG-054",
@@ -482,7 +490,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2027-01-01 14:13:21",
+   "last_at": "2027-01-01 14:18:21",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -545,7 +553,7 @@
   {
    "name": "aromapv 자동 동기",
    "node": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사)",
-   "last_at": "2027-01-01 05:45",
+   "last_at": "2027-01-01 14:14",
    "src": "webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다)",
    "today_n": null,
    "note": "복사된 미리보기 287개",
@@ -556,7 +564,7 @@
   "who": "이대리",
   "state": "현장(진행)",
   "jobs": 0,
-  "last_min": 5,
+  "last_min": 10,
   "cur": "[이부장 접수 14:07] 13:35·05:46 보고 접수: ",
   "lvl": "ok"
  },
@@ -564,32 +572,33 @@
  "nodes": {
   "draft": [
    {
-    "code": "AM-BO-048",
-    "title": "굿파트너2재방송",
-    "min": 511,
-    "lvl": "ok"
-   },
-   {
     "code": "AM-DG-054",
     "title": "애플원가격",
-    "min": 511,
+    "min": 516,
     "lvl": "ok"
    },
    {
     "code": "AM-PE-054",
     "title": "서울1월전시마감순",
-    "min": 512,
+    "min": 517,
     "lvl": "ok"
    },
    {
     "code": "AM-SP-061",
     "title": "충청유니버시아드병역",
-    "min": 508,
+    "min": 513,
     "lvl": "ok"
    }
   ],
   "v0": [],
-  "boss": [],
+  "boss": [
+   {
+    "code": "AM-BO-048",
+    "title": "굿파트너2재방송",
+    "min": 4,
+    "lvl": "ok"
+   }
+  ],
   "deploy": [],
   "publish": [],
   "osmu": []
@@ -1743,7 +1752,7 @@
   "today": "2027-01-01",
   "done_today": 0,
   "published_today": 0,
-  "boss_wait": 0,
+  "boss_wait": 1,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1767,7 +1776,7 @@
    "who": "이대리",
    "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 5,
+   "last_min": 10,
    "cur": "[이부장 접수 14:07] 13:35·05:46 보고 접수: ",
    "lvl": "ok"
   },
@@ -1782,7 +1791,7 @@
    "who": "이대리",
    "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 5,
+   "last_min": 10,
    "cur": "[이부장 접수 14:07] 13:35·05:46 보고 접수: ",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1803,7 +1812,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "대기"
+   "state": "결재 대기 1건"
   }
  ],
  "suppliers": [
@@ -1811,7 +1820,7 @@
    "who": "이대리(자기점검·CA 검색어·일정 박스)",
    "kind": "글감",
    "ran": true,
-   "at": "05:45",
+   "at": "14:14",
    "today": 4,
    "lvl": "ok",
    "order": null,
@@ -1838,19 +1847,21 @@
    ]
   }
  ],
- "approvals": [],
+ "approvals": [
+  {
+   "kind": "aroma",
+   "id": "aroma-am-bo-048-approve-0101",
+   "what": "【권고】BO-048 「굿파트너2 재방송 시간 1월 2~3일, 13회 놓치면 언제 다시 볼까?」 승인 → 1/1 17시 또는 21시 게시(검색형)",
+   "by": "이대리",
+   "waited": ""
+  }
+ ],
  "edits": [],
  "today_events": [
   {
-   "code": "AM-DG-054",
-   "stage": "proc",
-   "at": "2027-01-01 05:42:44",
-   "src": "파일 수정 시각"
-  },
-  {
    "code": "AM-BO-048",
    "stage": "proc",
-   "at": "2027-01-01 05:42:45",
+   "at": "2027-01-01 14:14:42",
    "src": "파일 수정 시각"
   },
   {
@@ -1863,6 +1874,12 @@
    "code": "AM-SP-061",
    "stage": "proc",
    "at": "2027-01-01 05:45:46",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-DG-054",
+   "stage": "proc",
+   "at": "2027-01-01 05:42:44",
    "src": "파일 수정 시각"
   },
   {
@@ -1905,7 +1922,7 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2027-01-01 14:13:21",
+     "chip": "2027-01-01 14:18:21",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
@@ -1947,7 +1964,7 @@
     {
      "head": "aromapv 자동 동기",
      "lvl": "ok",
-     "chip": "2027-01-01 05:45",
+     "chip": "2027-01-01 14:14",
      "sub": "미리보기 → CP 자동 복사(이대리는 C:/lifeinfo 쓰기 권한이 없다 — towertick 이 틱마다 이대리 previews 의 aromapv_*.html 을 webapp/ 으로 복사) · 출처 webapp/aromapv_*.html 수정 시각(복사 이벤트는 기록되지 않는다) · 복사된 미리보기 287개"
     }
    ]
