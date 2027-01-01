@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02 02:16:46",
+ "at": "2027-01-02 02:18:27",
  "errors": [],
  "rows": [
   {
@@ -7,17 +7,16 @@
    "approvals": [
     {
      "id": "aroma-am-pe-054-approve-0102",
-     "state": "todo",
+     "state": "done",
      "kind": "approve",
      "at": "2027-01-02"
     }
    ],
    "title": "서울1월전시마감순",
    "last_file_at": "2027-01-02 00:29",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-pe-054-approve-0102",
-   "no_preview": false
+   "stage": "approved_unverified",
+   "label": "승인 확인 중",
+   "detail": "watch done 이나 [사장님]/회수 커밋 못 찾음(미확인)"
   }
  ],
  "old_inflight": [],
@@ -462,7 +461,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2027-01-02 02:16:45",
+   "last_at": "2027-01-02 02:18:15",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -472,7 +471,7 @@
    "name": "AROMA_PUBLISH_STALL",
    "node": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖)",
    "last_at": "",
-   "src": "시각 저장 없음(진행 중 2건)",
+   "src": "시각 저장 없음(진행 중 3건)",
    "today_n": 0,
    "note": "",
    "at_node": "pub"
@@ -536,7 +535,7 @@
   "who": "이대리",
   "state": "대기",
   "jobs": 0,
-  "last_min": 103,
+  "last_min": 105,
   "cur": "이부장 ack r4b2325 — 회수 커밋 757bcd193·",
   "lvl": "ok"
  },
@@ -544,16 +543,16 @@
  "nodes": {
   "draft": [],
   "v0": [],
-  "boss": [
+  "boss": [],
+  "deploy": [],
+  "publish": [
    {
     "code": "AM-PE-054",
     "title": "서울1월전시마감순",
-    "min": 107,
+    "min": 0,
     "lvl": "ok"
    }
   ],
-  "deploy": [],
-  "publish": [],
   "osmu": []
  },
  "channels": {
@@ -1711,7 +1710,11 @@
      "url": "https://blog.naver.com/aroma-mag/224454765191"
     }
    ],
-   "wait": []
+   "wait": [
+    {
+     "code": "AM-PE-054"
+    }
+   ]
   }
  },
  "topics": [],
@@ -1725,7 +1728,7 @@
   "today": "2027-01-02",
   "done_today": 2,
   "published_today": 2,
-  "boss_wait": 1,
+  "boss_wait": 0,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1749,7 +1752,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 103,
+   "last_min": 105,
    "cur": "이부장 ack r4b2325 — 회수 커밋 757bcd193·",
    "lvl": "ok"
   },
@@ -1764,7 +1767,7 @@
    "who": "이대리",
    "state": "대기",
    "jobs": 0,
-   "last_min": 103,
+   "last_min": 105,
    "cur": "이부장 ack r4b2325 — 회수 커밋 757bcd193·",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
@@ -1785,7 +1788,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 1건"
+   "state": "대기"
   }
  ],
  "suppliers": [
@@ -1819,23 +1822,9 @@
    ]
   }
  ],
- "approvals": [
-  {
-   "kind": "aroma",
-   "id": "aroma-am-pe-054-approve-0102",
-   "what": "【권고】 AM-PE-054 새 글(공연·검색형) 「서울 1월 전시 추천, 뭐부터 볼까? 국립 3곳 마감 빠른 5개」 승인. 승인 뒤 1/2 남은",
-   "by": "이대리",
-   "waited": ""
-  }
- ],
+ "approvals": [],
  "edits": [],
  "today_events": [
-  {
-   "code": "AM-DG-054",
-   "stage": "proc",
-   "at": "2027-01-02 00:01:16",
-   "src": "파일 수정 시각"
-  },
   {
    "code": "AM-PE-054",
    "stage": "proc",
@@ -1850,6 +1839,12 @@
   },
   {
    "code": "AM-DG-054",
+   "stage": "proc",
+   "at": "2027-01-02 00:01:16",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-DG-054",
    "stage": "boss",
    "at": "2027-01-02 00:15:28",
    "src": "결재 커밋 시각"
@@ -1859,6 +1854,12 @@
    "stage": "boss",
    "at": "2027-01-02 00:17:01",
    "src": "결재 커밋 시각"
+  },
+  {
+   "code": "AM-PE-054",
+   "stage": "boss",
+   "at": "",
+   "src": "watch done_at(날짜뿐)"
   },
   {
    "code": "AM-SP-061",
@@ -1906,14 +1907,14 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2027-01-02 02:16:45",
+     "chip": "2027-01-02 02:18:15",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
      "head": "AROMA_PUBLISH_STALL",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖) · 출처 시각 저장 없음(진행 중 2건) · 오늘 0회"
+     "sub": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖) · 출처 시각 저장 없음(진행 중 3건) · 오늘 0회"
     },
     {
      "head": "AROMA_PUBLISH_RESOLVED",
