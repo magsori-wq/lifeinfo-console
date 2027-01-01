@@ -187,10 +187,10 @@ function byWc(w){w=String(w||'');
 var PICK={};   // 선택한 카드(열쇠 = id) — 🔴 하나씩 복사하면 클립보드가 덮어써진다
                //    (2026-09-08 사장님이 7건을 누르셨는데 마지막 하나만 남았다)
 
-// [send-lock:start] 2027-01-01 — 보낸 카드는 바로 목록에서 없앤다(맨 아래 「방금 보낸 N건」).
+// [send-lock:start] 2027-01-01 — 복사한 카드는 바로 목록에서 없앤다(맨 아래 「복사한 N건」).
 //    10분 뒤에도 데이터에 남아 있으면 접수 안 됨 — 목록으로 되돌린다.
 //    열쇠는 번호가 아니라 id (카드가 빠지면 번호가 밀려 다른 카드가 선택된다).
-var SENT_KEY='lifeinfo_m_sent', RESEND_MS=10*60*1000, SENT_MEM={};
+var SENT_KEY='lifeinfo_m_sent', RESEND_MS=10*60*1000, KEEP_MS=24*60*60*1000, SENT_MEM={};
 function cardKey(it){ return String(it.id || ('#'+it.no)); }
 function loadSent(){
   try{ var v=JSON.parse(localStorage.getItem(SENT_KEY)||'null'); if(v) SENT_MEM=v; }catch(e){}
@@ -205,15 +205,24 @@ function markSent(marks,kind,now){
 }
 function unmarkSent(k){ var m=loadSent(); delete m[k]; saveSent(m); }
 // 데이터에서 빠졌거나 이미 승인돼 진행 중(act===false)인 카드의 기록은 지운다
-function pruneSent(items){
+function pruneSent(items,now){
   var m=loadSent(), keep={};
+  if(!items.length){      // 데이터가 통째로 빈 것은 일시적일 수 있다 — 하루는 둔다
+    for(var k in m) if(now-m[k].t<KEEP_MS) keep[k]=m[k];
+    saveSent(keep); return;
+  }
   items.forEach(function(it){ var k=cardKey(it); if(it.act!==false && m[k]) keep[k]=m[k]; });
   saveSent(keep);
 }
 function sentOf(it){ var e=loadSent()[cardKey(it)]; return (e && e.sig===itemSig(it)) ? e : null; }
 function sentAt(it){ var e=sentOf(it); return e?e.t:0; }
-// 승인만 10분 뒤 되돌린다 — 반려·보류는 기록 뒤에도 카드가 데이터에 남을 수 있다
-function locked(it,now){ var e=sentOf(it); return !!e && (e.kind!=='ok' || now-e.t<RESEND_MS); }
+// 되돌릴 수 있는 승인은 10분, 되돌릴 수 없는 승인(재확인 대기)·반려·보류는 하루 뒤 되돌린다 — 끝없이 숨기지 않는다
+function soft(it,e){ return e.kind==='ok' && it.risk!=='hard'; }
+function locked(it,now){ var e=sentOf(it); return !!e && now-e.t<(soft(it,e)?RESEND_MS:KEEP_MS); }
+function backNote(it){
+  var e=sentOf(it);
+  return (soft(it,e)?'접수 안 됨 — 다시 보내 주십시오':'복사 기록 있음 — 이부장 창에서 확인해 주십시오')+' (복사 '+hhmm(e.t)+')';
+}
 // 새 데이터에 맞춰 선택을 이어 간다 — 없어졌거나 내용·위험도가 바뀐 것은 푼다
 function keepPicks(picks,items,now){
   var out={};
@@ -310,11 +319,10 @@ function card(it){
     bar();
   };
   if(PICK[cardKey(it)]){ sel.className='b-sel on'; d.classList.add('sel'); }
-  var t=sentAt(it);
-  if(t){      // 여기까지 온 보낸 카드는 10분이 지난 것(splitSent)
+  if(sentOf(it)){      // 여기까지 온 복사한 카드는 숨김 시간이 지난 것(splitSent)
     var miss=document.createElement('div');
     miss.className='hardtag';
-    miss.textContent='접수 안 됨 — 다시 보내 주십시오 (전달 '+hhmm(t)+')';
+    miss.textContent=backNote(it);
     d.insertBefore(miss,d.firstChild);
   }
   d.querySelector('.b-no').onclick=function(){ sendNo(it,'no','📋 복사됨 — 사유를 이어 쓰고 보내세요'); };
@@ -437,7 +445,7 @@ function renderActions(){
   });
 }
 
-// 방금 보낸 것 — 접어 두고, 펼치면 다시 보내기
+// 복사한 것 — 접어 두고, 펼치면 다시 복사
 function renderSent(sent){
   var box=document.getElementById('sent');
   var old=box.querySelector('details'), open=!!(old&&old.open);
@@ -445,14 +453,14 @@ function renderSent(sent){
   if(!sent.length) return;
   var det=document.createElement('details');
   det.open=open; det.style.margin='14px 4px';
-  det.innerHTML='<summary class="sec" style="cursor:pointer">📤 방금 보낸 '+sent.length+'건</summary>';
+  det.innerHTML='<summary class="sec" style="cursor:pointer">📋 복사한 '+sent.length+'건 (붙여넣어야 전달됩니다)</summary>';
   sent.forEach(function(it){
     var c=document.createElement('div'), kind=sentOf(it).kind;
     c.className='card'; c.style.opacity='.85';
     c.innerHTML='<div class="cidline">'+esc(it.id||'')+' · '+({no:'반려',hold:'보류·거절'}[kind]||'승인')
-      +' 전달 '+hhmm(sentAt(it))+'</div>'
+      +' 복사 '+hhmm(sentAt(it))+'</div>'
       +'<p class="what">'+esc(it.sub!=null?it.sub:(it.what||''))+'</p>'
-      +'<div class="btns"><button class="b-copy">다시 보내기</button>'
+      +'<div class="btns"><button class="b-copy">다시 복사</button>'
       +'<button class="b-no" style="white-space:nowrap">목록에 되돌리기</button></div>';
     c.querySelector('.b-copy').onclick=function(){
       cpCopy(msgFor(kind,it,Date.now()), function(){
@@ -484,8 +492,8 @@ function render(){
     '<b>왜 복사인가</b> — 이 화면은 파일만 올려둔 곳이라 서버가 없습니다. '
     +'버튼이 보낼 데가 없어서, 대신 <b>문구를 복사</b>해 이부장 창에 붙여넣어 전달합니다. '
     +'붙여넣은 것만으로는 결재가 아니며, <b>결재함에 기록돼야</b> 반영됩니다. '
-    +'보낸 카드는 바로 목록에서 빠집니다. 붙여넣기를 빠뜨리셨으면 「방금 보낸 N건」에서 다시 보내세요. '
-    +'승인은 10분이 지나도 남아 있으면 「접수 안 됨」으로 돌아옵니다. 반려·보류는 「목록에 되돌리기」로 꺼내세요.<br><br>'
+    +'복사한 카드는 바로 목록에서 빠집니다. 붙여넣기를 빠뜨리셨으면 「복사한 N건」에서 다시 복사하세요. '
+    +'승인은 10분이 지나도 남아 있으면 「접수 안 됨」으로 돌아옵니다. 되돌릴 수 없는 승인·반려·보류는 하루 뒤에 돌아오며, 그 전에는 「목록에 되돌리기」로 꺼내세요.<br><br>'
     +'🔴 <b>되돌릴 수 없는 건</b>(라이브 발행)은 제가 <b>무엇이 나가는지 다시 보여드리고</b> '
     +'확인받은 뒤에 진행합니다. 탭 한 번으로 나가지 않습니다.<br><br>'
     +'<a class="plain" href="progress.html">📊 진행현황</a> &nbsp;·&nbsp; '
@@ -494,7 +502,7 @@ function render(){
 
 function load(){
   fetch('approval_m.json?t='+Date.now()).then(function(r){return r.json();})
-   .then(function(d){DATA=d;pruneSent((d&&d.items)||[]);render();})
+   .then(function(d){DATA=d;pruneSent((d&&d.items)||[],Date.now());render();})
    .catch(function(){document.getElementById('gen').textContent='🔴 데이터를 못 읽었습니다';});
 }
 load();
