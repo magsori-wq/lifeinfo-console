@@ -77943,13 +77943,13 @@
   {
    "id": "xlink-c137",
    "added": "2027-01-01",
-   "what": "🔗 C1-37 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C1-37",
+   "what": "🔗 C1-37 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C1-37",
    "due": "2027-01-01",
    "cmd": "python studio/blogger.py crosslink --code C1-37",
    "owner": "claude",
    "state": "todo",
    "by": "naver-link",
-   "sid": "7a0489fd"
+   "sid": ""
   },
   {
    "id": "deploy-thumb-765",
@@ -78054,13 +78054,13 @@
   {
    "id": "xlink-c138",
    "added": "2027-01-01",
-   "what": "🔗 C1-38 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C1-38",
+   "what": "🔗 C1-38 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C1-38",
    "due": "2027-01-01",
    "cmd": "python studio/blogger.py crosslink --code C1-38",
    "owner": "claude",
    "state": "todo",
    "by": "naver-link",
-   "sid": "7a0489fd"
+   "sid": ""
   },
   {
    "id": "topic-card-g151-0102",
@@ -78184,13 +78184,15 @@
   {
    "id": "xlink-c244",
    "added": "2027-01-01",
-   "what": "🔗 C2-44 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C2-44",
+   "what": "🔗 C2-44 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code C2-44",
    "due": "2027-01-01",
    "cmd": "python studio/blogger.py crosslink --code C2-44",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "naver-link",
-   "sid": "7a0489fd"
+   "sid": "",
+   "done_at": "2027-01-01",
+   "result": "C2-44 교차링크 라이브 확인 ✅ 01-01 19:4x"
   },
   {
    "id": "gostamp-push-fail-g1-49-01011846",
@@ -78231,6 +78233,84 @@
    "what": "✏️ 블로그 글 고침 — A3-18 국민연금 첫 보험료 지원: 2027-01-01 시행에 맞춰 「아직 시행 전」 문장을 고칩니다(22곳). 전후 대조(PC) http://127.0.0.1:8000/fixpv_A3-18_0101.html 【권고】승인 【근거】저장해 둔 1차 출처와 대조(검수 통과), 오늘부터 시행이라 지금 글은 틀린 상태 【위험】승인 뒤 라이브 본문이 바뀝니다. 교체 뒤 교차링크 상자를 다시 넣습니다 fp=A3-18:2ae0713f2bc9",
    "due": "2027-01-02",
    "cmd": "python -m studio.blogger update-post --code A3-18 --file docs/fixdraft/A3-18_시행반영_20270101.txt  # fp=A3-18:2ae0713f2bc9",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "xnaver-c137",
+   "added": "2027-01-01",
+   "what": "🔗 C1-37 네이버 글에 「다른 채널에서도 보기」(쓰레드·인스타) 넣기 — 결재 카드(naverxlink) 뒤 그 글을 수정(naverwrite --fix 는 새 글이 올라가므로 쓰지 않는다)",
+   "due": "2027-01-01",
+   "cmd": "python -m studio.osmu_manifest table --code C1-37",
+   "owner": "claude",
+   "state": "todo",
+   "by": "threads-link",
+   "sid": ""
+  },
+  {
+   "id": "xnaver-c138",
+   "added": "2027-01-01",
+   "what": "🔗 C1-38 네이버 글에 「다른 채널에서도 보기」(쓰레드·인스타) 넣기 — 결재 카드(naverxlink) 뒤 그 글을 수정(naverwrite --fix 는 새 글이 올라가므로 쓰지 않는다)",
+   "due": "2027-01-01",
+   "cmd": "python -m studio.osmu_manifest table --code C1-38",
+   "owner": "claude",
+   "state": "todo",
+   "by": "threads-link",
+   "sid": ""
+  },
+  {
+   "id": "aside-lee-chat-rotate-0101",
+   "added": "2027-01-01",
+   "what": "Aside 이과장 전담 채팅 21MB(한도 20MB) 교체 — 대기열이 빈 때 새 채팅·ID 교체(docs/Aside_지시서_양식.md 8행). 새 채팅 권한 설정은 사장님 확인 필요할 수 있음",
+   "due": "2027-01-02",
+   "cmd": "python -m studio.asidequeue list",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "xlink-g145",
+   "added": "2027-01-01",
+   "what": "🔗 G1-45 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code G1-45",
+   "due": "2027-01-01",
+   "cmd": "python studio/blogger.py crosslink --code G1-45",
+   "owner": "claude",
+   "state": "todo",
+   "by": "naver-link",
+   "sid": "7a0489fd"
+  },
+  {
+   "id": "xnaver-c244",
+   "added": "2027-01-01",
+   "what": "🔗 C2-44 네이버 글에 「다른 채널에서도 보기」(쓰레드·인스타) 넣기 — 결재 카드(naverxlink) 뒤 그 글을 수정(naverwrite --fix 는 새 글이 올라가므로 쓰지 않는다)",
+   "due": "2027-01-01",
+   "cmd": "python -m studio.osmu_manifest table --code C2-44",
+   "owner": "claude",
+   "state": "todo",
+   "by": "threads-link",
+   "sid": ""
+  },
+  {
+   "id": "check-server-first-approval-0101",
+   "added": "2027-01-01",
+   "what": "결재 서버 안전 보완 병합(19:46) 뒤 첫 실제 결재의 기록이 원격에 올라갔는지 확인(올라가지 않았으면 정비에 전달)",
+   "due": "2027-01-02",
+   "cmd": "git log origin/main -3 --oneline -- webapp/watch.json",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "approve-dl-g145-150-photos-0101",
+   "added": "2027-01-01",
+   "what": "📄 사진 12장 내려받기 승인 — G1-45 「부산 전세사기 지원」·G1-46 「부산 777번 관광버스」·G1-47 「부산 청년 첫 경력 보장제」·G1-48 「부산 50+ 복합지원센터」·G1-49 「부산 에이지테크 건강돌봄」·G1-50 「부산 청년 월세 지원」의 인스타 표지·쓰레드 첨부용 참고 사진(Wikimedia Commons, 합계 약 33MB) · 권고: 완료(승인)",
+   "due": "2027-01-02",
+   "cmd": "【권고】완료(승인) — 여섯 글의 인스타·쓰레드가 사진이 없어 못 나갑니다. 다른 사진을 원하시면 반려에 글 번호를 적어 주십시오 【근거】앞이 인스타, 뒤가 쓰레드. G1-45 Apartment_blocks_in_Eomgung-dong_of_Busan,_Korea-01.jpg(3.6MB) · Flats_-_panoramio_(1).jpg(1.8MB) / G1-46 A_scene_from_lighthouse_of_Taejongdae.jpg(0.9MB) · Busan_Taejongdae_143.jpg(2.0MB) / G1-47 Busan_City_Hall.jpg(1.2MB) · Busan_city_office_Korea_20090222.jpg(3.0MB) / G1-48 Busan_Citizens_Park_mirror_pond.jpg(4.4MB) · Busan_Citizens_Park_a_sky-colored_waterfall.jpg(3.4MB) / G1-49 Grip_strength_measurement.jpg(4.4MB) · Blood_pressure_monitoring.jpg(0.7MB) / G1-50 Busan_Gamcheon_Village_2022-10-09.jpg(3.4MB) · Busan,_KR,_October_2019_04.jpg(4.8MB). 주소·작가·라이선스는 docs/photo_candidates_G145-150_20270101.md 【위험】사업 현장 사진이 아니라 캡션에 참고 사진과 출처를 적습니다. G1-48은 센터가 아닌 부산시민공원입니다. 사진은 이과장이 작은 미리보기로 확인했고 이부장은 보지 않았습니다",
    "owner": "user",
    "state": "todo",
    "kind": "approve",
