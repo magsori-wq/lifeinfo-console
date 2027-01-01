@@ -78390,7 +78390,7 @@
   {
    "id": "fix-f109-visa-0101",
    "added": "2027-01-01",
-   "what": "F1-09 수정안 파일 완성(라이브 미반영). 남은 것: 결재(fp=F1-09:ef678af5edb3) · 썸네일 미교체(사진 없는 옛 그림, F칸 실사진 게이트로 결정 필요) · 검색설명 별도 입력",
+   "what": "F1-09 수정안 검수 반영 완료(라이브 미반영). 남은 것: 결재(fp=F1-09:4d6c1d2123dd) · 썸네일 같은 파일명 교체 · 검색설명 별도 입력",
    "due": "2027-01-02",
    "cmd": "python studio/blogger.py update-post --code F1-09 --file docs/fixdraft/F1-09_무비자연장_20270101.txt --title \"중국 무비자 입국 조건 체류기간 30일 계산법 총정리 (2028년 12월 31일까지 · 관광·상용·친지방문)\" --dry-run",
    "owner": "claude",
@@ -78415,6 +78415,18 @@
    "what": "📄 사진 1장 내려받기 승인 — F1-09 중국 무비자 글 썸네일용 상하이 와이탄 사진(Wikimedia Commons, 2.9MB) · 권고: 완료(승인)",
    "due": "2027-01-02",
    "cmd": "【권고】완료(승인) — 지금 썸네일 그림에 옛 날짜(2026년 12월 31일까지)가 남아 있어 새로 만들어야 합니다 【근거】파일 Shanghai-Bund-20-Skyline-2012-gje.jpg · 출처 https://commons.wikimedia.org/wiki/File:Shanghai-Bund-20-Skyline-2012-gje.jpg · 5184x3456 · 2.9MB · CC BY-SA 4.0 · 저작자 Gerd Eichmann 【위험】낮음 — 저작자·라이선스를 적어야 하고, 사진 내용은 내려받은 뒤 눈으로 확인합니다. 본문 고침은 이 승인과 별개로 진행합니다",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "approve-fix-f109-4d6c1d",
+   "added": "2027-01-01",
+   "what": "✏️ 블로그 글 고침 — F1-09 중국 무비자: 기한이 2028년 12월 31일까지로 연장, 1월 4일 온라인 사전신고 시작을 반영합니다(제목도 바뀜). 새 글 미리보기(PC) http://127.0.0.1:8000/fixpv_F1-09_0101.html 【권고】승인 【근거】중국 외교부·주한중국대사관 원문과 대조(검수 통과), 지금 글은 옛 기한이라 틀린 상태 【위험】승인 뒤 라이브 본문·제목이 바뀝니다. 첫 그림에는 옛 날짜가 남아 있어 사진 승인 뒤 교체합니다 fp=F1-09:4d6c1d2123dd",
+   "due": "2027-01-02",
+   "cmd": "python -m studio.blogger update-post --code F1-09 --file docs/fixdraft/F1-09_무비자연장_20270101.txt --title \"중국 무비자 입국 조건 체류기간 30일 계산법 총정리 (2028년 12월 31일까지 · 관광·상용·친지방문)\"  # fp=F1-09:4d6c1d2123dd",
    "owner": "user",
    "state": "todo",
    "kind": "approve",
