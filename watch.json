@@ -78093,9 +78093,11 @@
    "due": "2027-01-01",
    "cmd": "PC 점검 보고 — 상세는 로컬",
    "owner": "claude",
-   "state": "wait",
+   "state": "done",
    "by": "lifeinfo-ee",
-   "sid": "cf890880"
+   "sid": "cf890880",
+   "done_at": "2027-01-01",
+   "result": "PC 점검 보고 — 상세는 로컬"
   },
   {
    "id": "deploy-thumb-768",
@@ -78594,9 +78596,11 @@
    "due": "2027-01-02",
    "cmd": "python -m studio.seodesc scan --only F1-09",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2027-01-01",
+   "result": "교차링크 블록은 라이브에 남아 있어 복구 불필요 — 검색설명은 seodesc-F1-09 로"
   },
   {
    "id": "pubstall-20270101-2216",
@@ -78609,6 +78613,28 @@
    "kind": "action",
    "by": "발행 멈춤 감시(자동)",
    "sid": ""
+  },
+  {
+   "id": "seodesc-F1-09",
+   "added": "2027-01-01",
+   "what": "F1-09 검색설명 교체(라이브 meta 가 옛 2026년 기한) — 이과장",
+   "due": "2027-01-02",
+   "cmd": "python -m studio.seodesc scan --only F1-09",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "f109-thumb-attr-0102",
+   "added": "2027-01-01",
+   "what": "F1-09 새 썸네일 배포 대기: 원격 병합 뒤 ① 사진 저작자 표기(Gerd Eichmann, CC BY-SA 4.0) 한 줄 결재·반영 ② deploy.bat ③ 썸네일 200",
+   "due": "2027-01-02",
+   "cmd": "python -m studio.seodesc scan --only F1-09",
+   "owner": "claude",
+   "state": "wait",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
