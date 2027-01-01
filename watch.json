@@ -78202,6 +78202,40 @@
    "state": "todo",
    "by": "에이전트",
    "sid": ""
+  },
+  {
+   "id": "stamp-fail-dl-c137-c138-c244-photos-0101",
+   "added": "2027-01-01",
+   "what": "결재 도장 실패 dl-c137-c138-c244-photos-0101(결재함 approve-dl-c137-c138-c244-photos-0101) — 승인됨 · 지시서 배치 없음: dl-c137-c138-c244-photos-0101 · 승인은 유효한데 어느 지시서로 보낼지 모른다. 카드에 --batch 를 적고 재도장하거나, 지시서가 필요 없는 결재면 닫는다",
+   "due": "2027-01-01",
+   "cmd": "python -m studio.approve_server restamp dl-c137-c138-c244-photos-0101",
+   "owner": "claude",
+   "state": "todo",
+   "by": "결재서버",
+   "sid": ""
+  },
+  {
+   "id": "syncorigin-sessionstate-merge-0101",
+   "added": "2027-01-01",
+   "what": "동기 도구에 읽음 기록 파일 병합 규칙 추가 검토 — 이번 충돌이 정리된 뒤 정비에 넘긴다",
+   "due": "2027-01-02",
+   "cmd": "python tools/syncorigin.py",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
+  },
+  {
+   "id": "approve-fix-a318-2ae071",
+   "added": "2027-01-01",
+   "what": "✏️ 블로그 글 고침 — A3-18 국민연금 첫 보험료 지원: 2027-01-01 시행에 맞춰 「아직 시행 전」 문장을 고칩니다(22곳). 전후 대조(PC) http://127.0.0.1:8000/fixpv_A3-18_0101.html 【권고】승인 【근거】저장해 둔 1차 출처와 대조(검수 통과), 오늘부터 시행이라 지금 글은 틀린 상태 【위험】승인 뒤 라이브 본문이 바뀝니다. 교체 뒤 교차링크 상자를 다시 넣습니다 fp=A3-18:2ae0713f2bc9",
+   "due": "2027-01-02",
+   "cmd": "python -m studio.blogger update-post --code A3-18 --file docs/fixdraft/A3-18_시행반영_20270101.txt  # fp=A3-18:2ae0713f2bc9",
+   "owner": "user",
+   "state": "todo",
+   "kind": "approve",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
