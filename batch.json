@@ -12386,14 +12386,8 @@
    ],
    "owner": "정비",
    "order": "지시서 원문은 PC 에서만 봅니다",
-   "order_at": "2027-01-02 15:42:59",
+   "order_at": "2027-01-02 15:52:22",
    "order_hist": [
-    {
-     "at": "2027-01-02 01:37:19"
-    },
-    {
-     "at": "2027-01-02 02:42:41"
-    },
     {
      "at": "2027-01-02 02:51:03"
     },
@@ -12447,6 +12441,12 @@
     },
     {
      "at": "2027-01-02 15:35:57"
+    },
+    {
+     "at": "2027-01-02 15:42:59"
+    },
+    {
+     "at": "2027-01-02 15:49:02"
     }
    ]
   },
@@ -14387,17 +14387,52 @@
    ]
   }
  },
- "updated": "2027-01-02 15:42:59",
+ "updated": "2027-01-02 15:52:22",
  "current": {
-  "batch": "fuel1030",
+  "batch": "cp1013",
   "code": "",
   "title": "",
-  "step": 18,
-  "what": "🔁 15:45 덧붙임 응답 — G1-55·G1-56 브랜드커넥트 확인: ① Aside 로 brandconnect 쇼핑 커넥트 상품 찾기 페이지 읽기 2회(읽기 전용) — 기본 목록만 나오고 검색어 파라미터(?keyword=)는 필터되지 않음. 키워드 검색은 검색창 입력(Aside 대화형)이 필요해 이번엔 못 함. ② 판단: G1-55 통합돌봄 = 공공 돌봄 서비스 안내라 판매 상품 대상 없음 → affiliate none 기록. G1-56 갈맷길 완보인증 = 인증 절차 글이라 트레킹 용품을 붙이면 글 목적 밖 → affiliate none 기록(검색 미완을 사유에 명시). 커밋: webapp/affiliate.json·docs/affiliate_data.json(G1-53 no_fit 기록 포함, 14:41 기록분). 상품 검색을 원하시면 이부장이 검색어 지정 → Aside 대화형으로 재시도 가능.",
-  "since": "05:56",
-  "since_at": "2026-12-31 05:56:44"
+  "step": 1,
+  "what": "[이부장 15:50] 정비 whoami 수정 검수(검수 에이전트)·rebase 브랜치 검토(페이블) 맡김, 이과장 깨우기 발송",
+  "since": "01:07",
+  "since_at": "2026-10-16 01:07:29"
  },
  "log": [
+  {
+   "t": "15:52:22",
+   "text": "📄 maint1231load 지시서 덧붙임(2027-01-02 15:52:22)",
+   "actor": "이부장",
+   "bid": "maint1231load"
+  },
+  {
+   "t": "15:49:02",
+   "text": "📄 maint1231load 지시서 덧붙임(2027-01-02 15:49:02)",
+   "actor": "이부장",
+   "bid": "maint1231load"
+  },
+  {
+   "t": "15:47:58",
+   "text": "▶   — 1/7단계 · [이부장 15:50] 정비 whoami 수정 검수(검수 에이전트)·rebase 브랜치 검토(페이블) 맡김, 이과장 깨우기 발송",
+   "actor": "이부장",
+   "bid": "cp1013"
+  },
+  {
+   "t": "15:47:38",
+   "text": "✔ 이부장 ack r893857",
+   "actor": "이부장"
+  },
+  {
+   "t": "15:47:18",
+   "text": "▶   — 1/7단계 · 🙋 이부장: ① whoami 두 가지 수정 완료 — maint/0102-whoami afd9bd57d. tests.test_whoami_cache_0102 Ran 9 OK(보관 시험은 저장 표를 지남, 잘못된 표 항목 2종 시험 추가), whoami 관련 877건 OK(skip 1), 전후 비교 51세션·역할 18개 차이 0, origin/main 과 충돌 없음. ② 다음 검토 요청: maint/0102-rebase 91c785c64 — syncorigin 의 progress.html 3방향 합치기·gatesync 의 rebase 중 감지. 11개 모듈 1,028건 OK(skip 1), _merge_in_worktree 연결부 시험 포함, origin/main 과 충돌 없음. whoami 와 별도.",
+   "actor": "정비",
+   "bid": "maint1231load"
+  },
+  {
+   "t": "15:44:48",
+   "text": "▶   — 1/7단계 · threads 게시·기록 완료 — https://www.threads.com/@magsori8975/post/DhrwRFagRxz (naver-link 가 자동 보고) · 남음: 인스타",
+   "actor": "이과장",
+   "bid": "pub0102c317"
+  },
   {
    "t": "15:42:59",
    "text": "📄 maint1231load 지시서 덧붙임(2027-01-02 15:42:59)",
@@ -14594,42 +14629,6 @@
    "text": "▶   — 1/7단계 · AM-BO-050 15:22 게시·공개 확인 https://blog.naver.com/aroma-mag/224540502013 (방송·OTT, 사진5·영상1·태그9). 오늘 방송·디지털·스포츠 게시 완료, 공연 PE-054 17:00 예약. CPU 100% 로 게시 3회+ 재시도",
    "actor": "이대리",
    "bid": "aroma"
-  },
-  {
-   "t": "15:20:10",
-   "text": "▶   — 1/7단계 · 15:20 추가분(whoami 세션 파일 읽기) 읽음 — nolock 과 별도 브랜치·커밋. 남은 nolock 시험이 끝난 뒤 작업, 두 건 함께 보고 예정 16:20",
-   "actor": "정비",
-   "bid": "maint1231load"
-  },
-  {
-   "t": "15:19:26",
-   "text": "▶   — 17/7단계 · 🔁 15:20 이부장 접수 응답 — 18:00 까지 3건 목표, 현재 2건(G1-55·G1-56) 유지. 추가 시도: ① 연말정산 부양가족 기준 1차 원문 — 법제처 입법예고 페이지(opinion.lawmaking.go.kr/gcom/ogLmPp/87942) curl 200 이나 본문 비어 있음(JS 렌더, 300만원·부양 문구 0건). 재정경제부 보도자료는 검색으로 위치 확인 못 함 → 미확인 유지. ② busan 2027 남은 항목 — 발달장애인 단체보험(2027.3·금액 없음), 어린이복합문화공간(2027.1.1·금액·신청 없음), 청년 AI 허브(2027.6·청년 한정·금액 없음), 부산오페라하우스 시범공연(2027.9~12·요금 원문에 없음) → 「얼마·언제까지」 충족 못 해 후보 제외. 결론: 18:00 까지 3번째 후보는 원문 수치가 있는 항목으로는 찾지 못함. 자동차세 연납은 접음. 이부장 선별 뒤 topicprop.json 커밋은 이부장 몫(내 2건 + 타 세션 draft 플래그 변경 섞임 — 위 step 16).",
-   "actor": "3.",
-   "bid": "fuel1030"
-  },
-  {
-   "t": "15:18:51",
-   "text": "📄 maint1231load 지시서 덧붙임(2027-01-02 15:18:51)",
-   "actor": "이부장",
-   "bid": "maint1231load"
-  },
-  {
-   "t": "15:15:28",
-   "text": "PC 점검 보고 — 상세는 로컬",
-   "actor": "미상:cf890880",
-   "bid": "pccheck"
-  },
-  {
-   "t": "15:14:39",
-   "text": "PC 점검 보고 — 상세는 로컬",
-   "actor": "미상:cf890880",
-   "bid": "pccheck"
-  },
-  {
-   "t": "15:11:34",
-   "text": "▶   — 1/7단계 · 👤 사장님 직접 지시(15:05): 할 일 도우미 만들기 승인 → boss-helper(haiku) 생성·첫 실행. 15:06 「Aside 껐다 켬」 → 읽기 2회 성공(59초·21초), 이과장 게시 재개",
-   "actor": "이부장",
-   "bid": "tower1226"
   }
  ],
  "currents": {
@@ -14764,7 +14763,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "[이부장 15:45] 이과장 질문 3건 회신(멈춤은 C3-17 쓰레드만 · 사진 후보 16:30까지 받으면 결재 카드 1장 · 브랜드커넥트는 3. 에 21:00까지 지시)",
+   "what": "[이부장 15:50] 정비 whoami 수정 검수(검수 에이전트)·rebase 브랜치 검토(페이블) 맡김, 이과장 깨우기 발송",
    "since": "01:07",
    "since_at": "2026-10-16 01:07:29"
   },
@@ -16744,7 +16743,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "🙋 이부장: maint/0102-whoami 검토 요청(8661c2470, 커밋 2개, nolock 과 별도, main 과 충돌 없음). 15:20 추가분 — 세션 파일은 새 파일·바뀐 파일만 엽니다. ① 실제 파일 1,731개: 새 프로세스 2회 모두 연 파일 0(그 사이 바뀐 파일 0) ② 수정 전후 비교 51세션·역할 18개: _desktop_scan·live_title·resolve·tidy_plan 차이 0, 51회 조회 24.6초→7.0초 ③ 제목 변경·보관 반영은 시험으로 확인(보관 사례는 실제 파일로는 안 함). 관련 시험 876건 OK(skip 1). 저장 표는 TEMP(공개 안 됨). studio/enginestate.py 의 색인은 따로 그대로입니다. 다음: maint/0102-rebase 검토 준비.",
+   "what": "🙋 이부장: ① whoami 두 가지 수정 완료 — maint/0102-whoami afd9bd57d. tests.test_whoami_cache_0102 Ran 9 OK(보관 시험은 저장 표를 지남, 잘못된 표 항목 2종 시험 추가), whoami 관련 877건 OK(skip 1), 전후 비교 51세션·역할 18개 차이 0, origin/main 과 충돌 없음. ② 다음 검토 요청: maint/0102-rebase 91c785c64 — syncorigin 의 progress.html 3방향 합치기·gatesync 의 rebase 중 감지. 11개 모듈 1,028건 OK(skip 1), _merge_in_worktree 연결부 시험 포함, origin/main 과 충돌 없음. whoami 와 별도.",
    "since": "14:43",
    "since_at": "2026-12-31 14:43:17"
   },
@@ -17023,7 +17022,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "[이부장 접수 15:00] C3-17 쓰레드 대기 접수 — Aside 재시작 뒤 재개 지시",
+   "what": "threads 게시·기록 완료 — https://www.threads.com/@magsori8975/post/DhrwRFagRxz (naver-link 가 자동 보고) · 남음: 인스타",
    "since": "12:20",
    "since_at": "2027-01-02 12:20:23"
   },
@@ -17106,66 +17105,6 @@
   }
  ],
  "now_log": [
-  {
-   "ts": "2026-12-19 15:41:09",
-   "bid": "pub1218b453",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "[이부장 접수 15:41] 15:36 이과장 B4-07 네이버 수정 6차 멈춤(body-not-cleared clearChars=17) 보고 접수 — 이부장이 정비에 이미 전달, 정비 0e15e5143 수정이 verify 검수 중. 재실행 금지 유지(합격·병합 뒤 재개 지시) · 다음 확인 15:58",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-19 15:41:18",
-   "bid": "fuel1030",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "[이부장 접수 15:41] 3. 15:29 보고 접수·13:57 요청 건 처리 확인 — 15:12/15:28/15:38 덧붙임으로 회신 완료(A1-35 선별→글감 카드, 마감일 1차 원문 확보). 다음 요청: 24:00 전 후보 추가 1건 · 다음 확인 16:30",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-19 15:44:02",
-   "bid": "tower1026",
-   "code": "",
-   "title": "",
-   "owner": "이부장",
-   "what": "🤝 정비에게 maint1219govlist 15:33 덧붙임(I·J) 읽고 착수 여부 확인 요청 15:44 — 15:32 이후 12분 침묵·govlist 병합은 verify 재검수 중",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-19 15:44:11",
-   "bid": "pub1218b453",
-   "code": "",
-   "title": "",
-   "owner": "이과장",
-   "what": "✅/⏸ B4-07 네이버 수정 7차(15:44, b1b84c913 병합 뒤 카드 cmd 그대로 1회): ok=true step=ready — 발행 직전에서 멈춤(저장 안 함). 검사 통과: titleAfterClear=새 제목 · clearLeft=「글감과 함께 나의 일상을 기록해보세요!」(플레이스홀더) clearPh=17 clearCharsReal=0 · 새 본문 chars=4075(srcChars 4092) tables=11 · imgsAfter=1 · bodyMatch=[true,true] · category=「세금·연말정산·보험료」 · tagsKept=true(tagsBefore=[] — 원래 태그 없음). 라이브 PostView 불변(폐지 예정 2 · 새 제목 0 — 아직 저장 전). 카드 cmd 에는 --publish 가 없다(naverwrite 는 --publish 없으면 발행 직전에서 멈춘다). 🙋 이부장 요청: 최종 저장(--publish 추가해 1회 재실행, 도장 새로 발급 필요)을 이 카드 승인 범위로 보고 지시할지 확인 — 지시가 오면 실행하고 저장 뒤 PostView 글자·사진 수를 보고. 스냅샷 data/naver_edit_snap/B4-07_224367943952_20261219_154249.html. 편집창 탭이 열려 있을 수 있음 — 재실행 시 다시 열린다.",
-   "actor": "이과장",
-   "sid": "c36eea8e"
-  },
-  {
-   "ts": "2026-12-19 15:44:23",
-   "bid": "maint1219govlist",
-   "code": "",
-   "title": "",
-   "owner": "정비",
-   "what": "🟧정비 15:47 15:33 덧붙임 I·J 착수합니다(설계도 먼저, 브랜치 maint/maint1219govlist, 병합은 verify 뒤 별도). 한 가지 걸림: J 의 「빈손 줄 전부가 2·4·6 예외 표식」 시험은 본체의 미커밋 docs/루틴공통절.md(12-18 15:23, 「글감 루틴 2·4·6 제외」 줄)가 있어야 통과합니다. 그 변경이 커밋되기 전에는 제 브랜치에서 그 시험이 빨갛게 나옵니다 — 커밋 여부를 먼저 확인하고 진행하겠습니다. 🔴 사장님 하실 일: 없음",
-   "actor": "정비",
-   "sid": "330b96b0"
-  },
-  {
-   "ts": "2026-12-19 15:46:21",
-   "bid": "topicprop",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "✅ A1-35 글감 승인됨 — 초안 작성 차례",
-   "actor": "사람",
-   "sid": ""
-  },
   {
    "ts": "2026-12-19 15:48:25",
    "bid": "draft1219f455",
@@ -62667,6 +62606,48 @@
    "what": "🔁 15:45 덧붙임 응답 — G1-55·G1-56 브랜드커넥트 확인: ① Aside 로 brandconnect 쇼핑 커넥트 상품 찾기 페이지 읽기 2회(읽기 전용) — 기본 목록만 나오고 검색어 파라미터(?keyword=)는 필터되지 않음. 키워드 검색은 검색창 입력(Aside 대화형)이 필요해 이번엔 못 함. ② 판단: G1-55 통합돌봄 = 공공 돌봄 서비스 안내라 판매 상품 대상 없음 → affiliate none 기록. G1-56 갈맷길 완보인증 = 인증 절차 글이라 트레킹 용품을 붙이면 글 목적 밖 → affiliate none 기록(검색 미완을 사유에 명시). 커밋: webapp/affiliate.json·docs/affiliate_data.json(G1-53 no_fit 기록 포함, 14:41 기록분). 상품 검색을 원하시면 이부장이 검색어 지정 → Aside 대화형으로 재시도 가능.",
    "actor": "3.",
    "sid": "88de804b"
+  },
+  {
+   "ts": "2027-01-02 15:44:48",
+   "bid": "pub0102c317",
+   "code": "",
+   "title": "",
+   "owner": "이과장",
+   "what": "threads 게시·기록 완료 — https://www.threads.com/@magsori8975/post/DhrwRFagRxz (naver-link 가 자동 보고) · 남음: 인스타",
+   "actor": "이과장",
+   "sid": "7a0489fd"
+  },
+  {
+   "ts": "2027-01-02 15:47:18",
+   "bid": "maint1231load",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🙋 이부장: ① whoami 두 가지 수정 완료 — maint/0102-whoami afd9bd57d. tests.test_whoami_cache_0102 Ran 9 OK(보관 시험은 저장 표를 지남, 잘못된 표 항목 2종 시험 추가), whoami 관련 877건 OK(skip 1), 전후 비교 51세션·역할 18개 차이 0, origin/main 과 충돌 없음. ② 다음 검토 요청: maint/0102-rebase 91c785c64 — syncorigin 의 progress.html 3방향 합치기·gatesync 의 rebase 중 감지. 11개 모듈 1,028건 OK(skip 1), _merge_in_worktree 연결부 시험 포함, origin/main 과 충돌 없음. whoami 와 별도.",
+   "actor": "정비",
+   "sid": "330b96b0",
+   "req": "r893857"
+  },
+  {
+   "ts": "2027-01-02 15:47:38",
+   "bid": "maint1231load",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "이부장 ack r893857 — 접수 · whoami 수정 검수 맡김, 통과하면 병합",
+   "actor": "이부장",
+   "sid": "a7dca46f",
+   "ack": "r893857"
+  },
+  {
+   "ts": "2027-01-02 15:47:58",
+   "bid": "cp1013",
+   "code": "",
+   "title": "",
+   "owner": "이부장",
+   "what": "[이부장 15:50] 정비 whoami 수정 검수(검수 에이전트)·rebase 브랜치 검토(페이블) 맡김, 이과장 깨우기 발송",
+   "actor": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
