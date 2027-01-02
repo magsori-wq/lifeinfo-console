@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated": "2027-01-02 05:48:12",
- "src_updated": "2027-01-02 14:40:02",
+ "generated": "2027-01-02 14:46:01",
+ "src_updated": "2027-01-02 14:46:00",
  "src_batches": 302,
  "batches": {
   "v0inject": {
@@ -9538,7 +9538,7 @@
    "since": "13:39"
   },
   "maint1231load": {
-   "what": "[이부장 13:54] maint/0102-cpload(③-1) 검수 통과·병합(830f9493d). 배포 뒤 라이브 반영은 다음 deploy 때. 검수 참고: 원격 동기의 progress.html 충돌 처리(THEIRS_OK)가 옛 스크립트를 되살릴 수 있음 — 다음 보완 때 확인",
+   "what": "🙋 이부장: 병합 검토 요청 maint/0102-nolock(3a6b21ce4, 커밋 2개, C:/lifeinfo/.claude/worktrees/maint-syncrevert-1228/.claude/worktrees/maint-load-1231) — git 조회 잠금 방지. 조회 호출 옵션 적용 32건(목록 docs/git_nolock_calls_0102.md), --cached·커밋끼리 비교는 대상 아님. 예외 1건: 게시 자물쇠 안의 작업 파일 diff 1곳은 보호 대상이라 옵션 없음(판단 필요). 지시와 다른 점: 작업 파일 --name-only 는 옵션만 붙이면 안 바뀐 파일도 적혀 --numstat 으로, 바이너리는 --quiet 재확인. 시험: 관련 45모듈 1525건 중 4건 실패(가짜 git 인자 위치) → 가짜 3곳 수정(판정 유지) 후 동기 도구 관련 9모듈 1012건 OK(건너뜀 1, test_studio_pure 전체 포함), 새 시험 test_nolock_0102 7건. 목록을 만들던 중 보호 파일 1개를 읽기만 했고(수정 없음), 훅이 명령 글자 때문에 2번 거부해 대상 파일만 지정해 다시 실행. 전역·저장소 git config 변경 없음",
    "since": "14:43"
   },
   "draft1231f223": {
@@ -9670,11 +9670,11 @@
    "since": "13:49"
   },
   "pub0102g152": {
-   "what": "[이부장 접수 14:31] G1-52 대기 접수 — 네이버 게시 14:40 진행. 쓰레드는 Aside 크레딧 충전 전까지 보류(원고·사진 준비는 계속). 다음 보고: 네이버 게시 확인 뒤(15:00쯤). 답장 불필요",
+   "what": "⚠️ 14:43 naverwrite 실패(repl 120초 시간초과, editor 단계 전 who0, 게시 안 됨 — 네이버 목록 최신은 C3-17 224540400992). 반복 게시하지 않고 멈춤. 🙋 이부장: Aside repl 시간초과가 풀리는지 확인 필요(풀리면 게시 1회 재시도)",
    "since": "14:29"
   }
  },
- "src_sha1": "d10b8f2b9416ff9c2b0dfb419da918edef2b249a",
+ "src_sha1": "beea0b6fbb1e2d6820df376368b9387d0f93598d",
  "st": {
   "v0inject": "frozen",
   "routinelog": "block",
@@ -9684,7 +9684,7 @@
   "draft0926c217": "frozen",
   "thread0927h116": "frozen",
   "draft0928b216": "frozen",
-  "aside": "unread",
+  "aside": "block",
   "cadaily": "closed",
   "cp1013": "doing",
   "followup": "done",
@@ -9902,12 +9902,12 @@
   "pub0102g152": "done",
   "pub0102b463": "done",
   "draft0102g153": "done",
-  "pub0102g153": "unread"
+  "pub0102g153": "doing"
  },
  "st_counts": {
-  "unread": 3,
-  "block": 3,
-  "doing": 17,
+  "unread": 1,
+  "block": 4,
+  "doing": 18,
   "done": 6,
   "closed": 174,
   "frozen": 24
