@@ -14463,17 +14463,29 @@
    ]
   }
  },
- "updated": "2027-01-02 16:44:16",
+ "updated": "2027-01-02 16:48:17",
  "current": {
-  "batch": "maint1226rules",
+  "batch": "maint1231load",
   "code": "",
   "title": "",
   "step": 1,
-  "what": "🙋 이부장 요청: 검수 — maint/0102-placeholder b464261f6 + cba3acce9. 원고에 __대문자__ 자리표시가 남으면 큐 적재 거부(승인 카드 안 생김)·pubready 트리거 불가, 설계도 G5e. 시험: 관련 모듈 1401건 OK(skip 3)는 파일 닫기 보완 전 결과, 그 뒤에는 새 시험 5건만 재실행 OK. 못 막는 것: 적재 뒤 원고에 생긴 자리표시의 카드·--force 적재·이미 큐에 있는 카드와 pubqueue go(트리거는 pubready 가 막음). G1-55·56 은 초안 첫 커밋(16:04·16:07)부터 자리표시가 있었고 큐 기록은 16:16 — --force 였는지는 기록이 없어 확인 못 함.",
-  "since": "06:00",
-  "since_at": "2026-12-26 06:00:51"
+  "what": "🙋 이부장 요청: 검수 — maint/0102-whoamifresh ccc5d093c. 세션 파일 저장 표: 수정시각이 3초 안인 파일은 항목을 저장하지 않음(시각은 파일마다 새로 잼). 시험 1건 추가, whoami 관련 모듈 873건 OK(skip 1), origin/main 과 충돌 없음.",
+  "since": "14:43",
+  "since_at": "2026-12-31 14:43:17"
  },
  "log": [
+  {
+   "t": "16:48:17",
+   "text": "▶   — 1/7단계 · 🙋 이부장 요청: 검수 — maint/0102-whoamifresh ccc5d093c. 세션 파일 저장 표: 수정시각이 3초 안인 파일은 항목을 저장하지 않음(시각은 파일마다 새로 잼). 시험 1건 추가, whoami 관련 모듈 873건 OK(skip 1), origin/main 과 충돌 없음.",
+   "actor": "정비",
+   "bid": "maint1231load"
+  },
+  {
+   "t": "16:46:12",
+   "text": "PC 점검 보고 — 상세는 로컬",
+   "actor": "미상:cf890880",
+   "bid": "pccheck"
+  },
   {
    "t": "16:44:16",
    "text": "📄 maint1231load 지시서 덧붙임(2027-01-02 16:44:16)",
@@ -14692,18 +14704,6 @@
    "t": "16:10:01",
    "text": "✔ 이부장 ack r2f1cf8",
    "actor": "이부장"
-  },
-  {
-   "t": "16:08:54",
-   "text": "▶   — 1/7단계 · ⏸ 대기 — 승인: approve-dl-g155-photo-0102(썸네일 사진 1장). 원고는 커밋됨. 🤝 3.에게 요청: G1-55(통합돌봄)·G1-56(갈맷길) 브랜드커넥트 검색 — 결과(키워드·건수)를 받아 affiliate none/propose 기록(16:30 후속 사이, 오늘 24:00 전)",
-   "actor": "이과장",
-   "bid": "draft0102g155"
-  },
-  {
-   "t": "16:08:32",
-   "text": "▶   — 1/7단계 · G1-56 원고 완료·커밋(heading·layout·dupcheck·bodydup --live 통과). ⏸ 남음: 썸네일 777 실사진(사진 결재 대기) → 제휴 결정 → pubqueue add. G1-46 §4 와 12-18 마감 사실 어긋남은 이부장에게 확인 요청함",
-   "actor": "이과장",
-   "bid": "draft0102g156"
   }
  ],
  "currents": {
@@ -16818,7 +16818,7 @@
    "code": "",
    "title": "",
    "step": 1,
-   "what": "🙋 이부장: maint/0102-rebase 조건 3건 수정 — 해시 e72092dca. ① 화면 합치기 예외(시간 초과·쓰기 실패)는 False → 병합 취소 경로 ② 원자적 쓰기 ③ 설계도 원격 동기 마디 한 줄. test_progressmerge_0102 Ran 10 OK · test_gatesync_0102 Ran 8 OK · 관련 4모듈(sync_failed_merge·safemerge·derivedguard·nolock) Ran 84 OK · enginemap 빨강 없음 · origin/main 과 충돌 없음.",
+   "what": "🙋 이부장 요청: 검수 — maint/0102-whoamifresh ccc5d093c. 세션 파일 저장 표: 수정시각이 3초 안인 파일은 항목을 저장하지 않음(시각은 파일마다 새로 잼). 시험 1건 추가, whoami 관련 모듈 873건 OK(skip 1), origin/main 과 충돌 없음.",
    "since": "14:43",
    "since_at": "2026-12-31 14:43:17"
   },
@@ -17198,48 +17198,6 @@
   }
  ],
  "now_log": [
-  {
-   "ts": "2026-12-19 16:44:27",
-   "bid": "pub1218b453",
-   "code": "",
-   "title": "",
-   "owner": "이과장",
-   "what": "✅ 16:50 B4-07 네이버 정정 --dry-run 재실행(8차 병합 f1dee67fe 코드, 저장·Aside 호출 없음): RESULT ok:true step:dry-run rc=0. ① 새 지문 fp=B4-07:e0ca9f95c09a (이전 카드 지문 2445b711a0ef 와 다름 — 새 카드 cmd 에 이 문자열 넣어야 함, 직전 카드 approve-b407-naver-edit2-1219 는 1회용 소진이라 새 결재 필요: cardProblems 2건 = 지문 불일치·이미 쓴 카드). ② 사진 집계: 스냅샷 data/naver_edit_snap/B4-07_224367943952_20261219_164415.json imgs=1(이전 2 → 확장 아이콘 제외 반영), 거부 없음. ③ 가드 로그: body-photos-unsupported 통과, precheck·snapshot·tags 단계 통과. ④ 라이브 현재 PostView chrome-extension 문자열 2건(curl grep -c, 아직 저장 전). 카드 cmd 초안(이부장 등록용): python -m studio.naverwrite --code B4-07 --edit --logno 224367943952 --title \"혼인세액공제 연말까지? 2026 결혼 세제 혜택 정리\" --image thumbs_naver/151_marriage_tax2026.png --expect \"현행\" --absent \"폐지 예정\" --absent \"chrome-extension\" --approval <새 카드 id> --publish  # fp=B4-07:e0ca9f95c09a . 저장은 새 카드 승인 뒤, 저장 직후 PostView chrome-extension 0건 curl 로 확인해 보고. 17:00 전 승인되면 즉시 진행, 아니면 내일.",
-   "actor": "이과장",
-   "sid": "c36eea8e"
-  },
-  {
-   "ts": "2026-12-19 16:45:41",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "🙋 이부장 요청: [점검모니터] 🔴9 🔵11 🟡25 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1215 · lifeinfo-travel-prep (D) — 사유: ir·mofa·korea.kr·visitko; 막힌 항목 routinelog/lifeinfo-daily-topics-1216 · lifeinfo-daily-topics (B) — 사유: 로: korea.kr 목록(curl 20; 막힌 항목 routinelog/lifeinfo-travel-prep-1216 · lifeinfo-travel…",
-   "actor": "사람",
-   "sid": "",
-   "req": "r2187b3"
-  },
-  {
-   "ts": "2026-12-19 16:45:50",
-   "bid": "pub1218b453",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "[이부장 접수 16:45] 16:46 이과장 16:44 B4-07 dry-run 재실행 보고 접수(ok:true·fp e0ca9f95c09a·사진 1장) — 이부장이 같은 dry-run 으로 지문 재현, 새 결재 카드 approve-b407-naver-edit3-1219 등록. 승인 뒤 --publish 저장·저장 직후 PostView chrome-extension 0건 curl 보고 · 다음 확인 17:00",
-   "actor": "이부장",
-   "sid": "a7dca46f"
-  },
-  {
-   "ts": "2026-12-19 16:45:57",
-   "bid": "chkmon",
-   "code": "",
-   "title": "",
-   "owner": "",
-   "what": "🙋 이부장 요청: [점검모니터] 🔴9 🔵11 🟡25 — 즉시: 막힌 항목 routinelog/lifeinfo-travel-prep-1215 · lifeinfo-travel-prep (D) — 사유: ir·mofa·korea.kr·visitko; 막힌 항목 routinelog/lifeinfo-daily-topics-1216 · lifeinfo-daily-topics (B) — 사유: 로: korea.kr 목록(curl 20; 막힌 항목 routinelog/lifeinfo-travel-prep-1216 · lifeinfo-travel…",
-   "actor": "사람",
-   "sid": "",
-   "req": "r4320f4"
-  },
   {
    "ts": "2026-12-19 16:52:11",
    "bid": "fuel1030",
@@ -62597,6 +62555,27 @@
    "actor": "이부장",
    "sid": "a7dca46f",
    "ack": "r67bdb7"
+  },
+  {
+   "ts": "2027-01-02 16:46:12",
+   "bid": "pccheck",
+   "code": "",
+   "title": "",
+   "owner": "",
+   "what": "PC 점검 보고 — 상세는 로컬",
+   "actor": "미상:cf890880",
+   "sid": "cf890880"
+  },
+  {
+   "ts": "2027-01-02 16:48:17",
+   "bid": "maint1231load",
+   "code": "",
+   "title": "",
+   "owner": "정비",
+   "what": "🙋 이부장 요청: 검수 — maint/0102-whoamifresh ccc5d093c. 세션 파일 저장 표: 수정시각이 3초 안인 파일은 항목을 저장하지 않음(시각은 파일마다 새로 잼). 시험 1건 추가, whoami 관련 모듈 873건 OK(skip 1), origin/main 과 충돌 없음.",
+   "actor": "정비",
+   "sid": "330b96b0",
+   "req": "r38c611"
   }
  ]
 }
