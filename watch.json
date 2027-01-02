@@ -77839,9 +77839,11 @@
    "due": "2027-01-01",
    "cmd": "Aside 에서 https://sharelink.toss.im/home 열고 앱으로 로그인",
    "owner": "user",
-   "state": "todo",
+   "state": "done",
    "by": "이부장",
-   "sid": "a7dca46f"
+   "sid": "a7dca46f",
+   "done_at": "2027-01-02",
+   "result": "15:21 Aside 읽기 확인: sharelink.toss.im/home 에 로그인 상태 화면(링크 관리·실적 대시보드·정산 내역) 표시 — 사장님 지시 「토스 비즈니스 로그인 확인해」"
   },
   {
    "id": "approve-postbtn-0101",
@@ -79647,6 +79649,93 @@
    "result": "운영콘솔 전자결재함에서 사장님 승인",
    "decision": "approve",
    "preview": "aromapv_AM-BO-050.html"
+  },
+  {
+   "id": "aside-slow-cause-0102",
+   "added": "2027-01-02",
+   "what": "Aside 화면 조작 시간초과(01-02 14:33부터) 원인 확인 — 재시작 뒤 속도 재측정, 다시 느려지면 PC 점검·정비에 지시",
+   "due": "2027-01-03",
+   "cmd": "python tools/aside_read.py https://example.com/ --wait 1 --max 60",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2027-01-02",
+   "result": "사장님 15:06 Aside 재시작 뒤 example.com 읽기 2회 성공 59초·21초(재시작 전 14:50 은 126초 뒤 실패). 느려지면 새로 등록"
+  },
+  {
+   "id": "local-0625a207",
+   "added": "2027-01-02",
+   "what": "PC 점검 보고 — 상세는 로컬",
+   "due": "2027-01-03",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
+   "owner": "claude",
+   "state": "wait",
+   "by": "lifeinfo-ee",
+   "sid": "cf890880"
+  },
+  {
+   "id": "verify-94bd41c18",
+   "added": "2027-01-02",
+   "what": "정비 진행현황 코드(94bd41c18) 검수 — verify 에이전트 4항목 통과(5초 전체 다시 받기만 제거·문법·다시 굽기·관련 시험 Ran 19×3 OK)",
+   "due": "2027-01-02",
+   "cmd": "git show --stat 94bd41c18",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2027-01-02",
+   "result": "통과 — verify 에이전트 15:03"
+  },
+  {
+   "id": "verify-g153-0102",
+   "added": "2027-01-02",
+   "what": "G1-53 네이버 제목·전용 썸네일 2건 고친 뒤 재검수",
+   "due": "2027-01-02",
+   "cmd": "sha256sum thumbs_naver/775*ilhaneun_gippeum_card2027.png thumbs/775_ilhaneun_gippeum_card2027.png",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2027-01-02",
+   "result": "G1-53 재검수 ①~④ 전부 ✅: 제목 3년 이상 근속 일반화 없음, 전용 썸네일 775n 새 파일(해시 다름, 글자 확인), 사진 작가·CC BY 2.0 표기, keep_check True 1197자 동일"
+  },
+  {
+   "id": "fix-agentowners-0102",
+   "added": "2027-01-02",
+   "what": "studio/roles.py AGENT_OWNERS 에 boss-helper(이부장) 1줄 추가 · test_studio_pure 863건 OK · agentcheck 통과 · 남은 것: 이부장 커밋",
+   "due": "2027-01-03",
+   "cmd": "python -m unittest tests.test_studio_pure.TestAgentOwners",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2027-01-02",
+   "result": "커밋됨 — 담당표 1줄, 검수 ①②③ 통과"
+  },
+  {
+   "id": "local-b60231e6",
+   "added": "2027-01-02",
+   "what": "PC 점검 보고 — 상세는 로컬",
+   "due": "2027-01-04",
+   "cmd": "PC 점검 보고 — 상세는 로컬",
+   "owner": "claude",
+   "state": "done",
+   "by": "lifeinfo-ee",
+   "sid": "cf890880",
+   "done_at": "2027-01-02",
+   "result": "PC 점검 보고 — 상세는 로컬"
+  },
+  {
+   "id": "verify-A5-13-0102",
+   "added": "2027-01-02",
+   "what": "A5-13 라이브 logNo 224430372041: 「⭐ 인상 이후의 계정별 요율」 빈 소제목이 「공식 확인」 바로 위(블록24 끝)에 남음",
+   "due": "2027-01-02",
+   "cmd": "curl -s -A 'Mozilla/5.0' 'https://blog.naver.com/PostView.naver?blogId=magsori8975&logNo=224430372041' 후 se-module-text 블록 24 끝 확인",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이부장",
+   "sid": "a7dca46f"
   }
  ]
 }
