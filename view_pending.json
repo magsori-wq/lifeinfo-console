@@ -1,6 +1,6 @@
 {
- "computed_at": "2027-01-02 14:14:29",
- "source_head": "c7f992e6a2ce",
+ "computed_at": "2027-01-02 14:22:05",
+ "source_head": "37c397e5c6e9",
  "ids": [
   "B1-14",
   "B4-63",
@@ -14,6 +14,7 @@
   "G1-52",
   "G1-53",
   "H1-68",
+  "aside-credit-t4003",
   "aside-lee-chat-rotate-0101",
   "merge-gatelock-hand-1224",
   "merge-postlock2-1222",
@@ -680,6 +681,14 @@
    "what": "토스 비즈니스 로그인 풀림 — Aside(magsori)에서 sharelink.toss.im 에 다시 로그인해 주십시오. 이슈 상품 루틴만 막힘(글 작업 영향 없음)",
    "due": "2027-01-01",
    "cmd": "Aside 에서 https://sharelink.toss.im/home 열고 앱으로 로그인",
+   "state": "todo",
+   "kind": "action"
+  },
+  {
+   "id": "aside-credit-t4003",
+   "what": "Aside 크레딧 소진(402 Insufficient credits) — Aside 설정 화면에서 크레딧 충전 후 이 항목을 완료로 눌러 주십시오. 완료하면 멈춘 Aside 대기열이 저절로 다시 흐릅니다(그동안 Aside 지시는 대기열에서 기다림)",
+   "due": "2027-01-02",
+   "cmd": "python -m studio.asidequeue list",
    "state": "todo",
    "kind": "action"
   },
