@@ -80208,13 +80208,61 @@
   {
    "id": "xlink-g155",
    "added": "2027-01-02",
-   "what": "🔗 G1-55 교차링크 보완 — naver 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code G1-55",
+   "what": "🔗 G1-55 교차링크 보완 — threads 가 나중에 붙어 앞서 나간 채널에 그 링크가 없다. 블로그스팟 교차링크: python studio/blogger.py crosslink --code G1-55",
    "due": "2027-01-02",
    "cmd": "python studio/blogger.py crosslink --code G1-55",
    "owner": "claude",
-   "state": "todo",
+   "state": "done",
    "by": "naver-link",
+   "sid": "7a0489fd",
+   "done_at": "2027-01-02",
+   "result": "G1-55 교차링크 삽입(네이버·쓰레드)"
+  },
+  {
+   "id": "xnaver-g155",
+   "added": "2027-01-02",
+   "what": "🔗 G1-55 네이버 글에 「다른 채널에서도 보기」(쓰레드·인스타) 넣기 — 결재 카드(naverxlink) 뒤 그 글을 수정(naverwrite --fix 는 새 글이 올라가므로 쓰지 않는다)",
+   "due": "2027-01-02",
+   "cmd": "python -m studio.osmu_manifest table --code G1-55",
+   "owner": "claude",
+   "state": "todo",
+   "by": "threads-link",
    "sid": "7a0489fd"
+  },
+  {
+   "id": "verify-nvthumb-4cfcf32db",
+   "added": "2027-01-02",
+   "what": "4cfcf32db 네이버 첨부 썸네일 표시 검증",
+   "due": "2027-01-02",
+   "cmd": "python -m unittest tests.test_nvthumb_0102",
+   "owner": "claude",
+   "state": "done",
+   "by": "이부장",
+   "sid": "a7dca46f",
+   "done_at": "2027-01-02",
+   "result": "4cfcf32db: 18:14 verify 에이전트 합격(시험 69건). 페이블 검증은 하지 않음(표시 변경, 설계 변경 아님)"
+  },
+  {
+   "id": "f126-ceta-open-0104",
+   "added": "2027-01-02",
+   "what": "F1-26: 1/4 중국 사전신고 사이트(consular.mfa.gov.cn/CETA) 열렸는지 확인, 열렸으면 본문 '미공개' 문구 갱신",
+   "due": "2027-01-04",
+   "cmd": "curl -s https://consular.mfa.gov.cn/CETA/",
+   "owner": "claude",
+   "state": "todo",
+   "by": "이과장",
+   "sid": "7a0489fd"
+  },
+  {
+   "id": "deploy-thumb-779",
+   "added": "2027-01-02",
+   "what": "이부장: deploy.bat 실행 — 발행 대기 글 썸네일(779_china_predeclare.png)이 github.io 404(V0 통과 뒤 미리보기와 묶어 1회)",
+   "due": "2027-01-02",
+   "cmd": "cmd /c \"C:\\lifeinfo\\deploy.bat <nul\"",
+   "owner": "claude",
+   "state": "todo",
+   "by": "미상",
+   "sid": ""
   }
  ]
 }
