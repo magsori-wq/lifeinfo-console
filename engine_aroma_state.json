@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02 14:51:50",
+ "at": "2027-01-02 14:53:02",
  "errors": [],
  "rows": [
   {
@@ -7,17 +7,16 @@
    "approvals": [
     {
      "id": "aroma-am-bo-050-approve-0102",
-     "state": "todo",
+     "state": "done",
      "kind": "approve",
      "at": "2027-01-02"
     }
    ],
    "title": "흑백요리사3식당팀전",
    "last_file_at": "2027-01-02 14:51",
-   "stage": "boss_wait",
-   "label": "결재 대기",
-   "detail": "aroma-am-bo-050-approve-0102",
-   "no_preview": false
+   "stage": "approved",
+   "label": "승인됨(게시 전)",
+   "detail": "watch done + 커밋 9223cbabf"
   }
  ],
  "old_inflight": [],
@@ -462,7 +461,7 @@
   {
    "name": "IDAERI_WAKE",
    "node": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외)",
-   "last_at": "2027-01-02 14:51:33",
+   "last_at": "2027-01-02 14:53:01",
    "src": ".idaeri_wake.json last_run",
    "today_n": null,
    "note": "",
@@ -472,7 +471,7 @@
    "name": "AROMA_PUBLISH_STALL",
    "node": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖)",
    "last_at": "",
-   "src": "시각 저장 없음(진행 중 0건)",
+   "src": "시각 저장 없음(진행 중 1건)",
    "today_n": 0,
    "note": "",
    "at_node": "pub"
@@ -536,15 +535,17 @@
   "who": "이대리",
   "state": "현장(진행)",
   "jobs": 0,
-  "last_min": 12,
-  "cur": "사장님 지시 반영: 글감후보 현황 매일 13시(예약 aroma",
+  "last_min": -1,
+  "cur": "15:0x AM-BO-050(흑백요리사3 팀전) 결재 카드 a",
   "lvl": "ok"
  },
  "open_requests": [],
  "nodes": {
   "draft": [],
   "v0": [],
-  "boss": [
+  "boss": [],
+  "deploy": [],
+  "publish": [
    {
     "code": "AM-BO-050",
     "title": "흑백요리사3식당팀전",
@@ -552,8 +553,6 @@
     "lvl": "ok"
    }
   ],
-  "deploy": [],
-  "publish": [],
   "osmu": []
  },
  "channels": {
@@ -1716,7 +1715,11 @@
      "url": "https://blog.naver.com/aroma-mag/224454765191"
     }
    ],
-   "wait": []
+   "wait": [
+    {
+     "code": "AM-BO-050"
+    }
+   ]
   }
  },
  "topics": [],
@@ -1730,7 +1733,7 @@
   "today": "2027-01-02",
   "done_today": 3,
   "published_today": 3,
-  "boss_wait": 1,
+  "boss_wait": 0,
   "incidents_by_code": {
    "0": 0,
    "1": 0,
@@ -1746,7 +1749,7 @@
   "state": "미확인(aroma 발행챗 상태는 이 방이 읽는 길이 없다)"
  },
  "tower": {
-  "age_min": 0,
+  "age_min": 1,
   "lvl": "ok"
  },
  "units": [
@@ -1754,8 +1757,8 @@
    "who": "이대리",
    "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 12,
-   "cur": "사장님 지시 반영: 글감후보 현황 매일 13시(예약 aroma",
+   "last_min": -1,
+   "cur": "15:0x AM-BO-050(흑백요리사3 팀전) 결재 카드 a",
    "lvl": "ok"
   },
   {
@@ -1769,8 +1772,8 @@
    "who": "이대리",
    "state": "현장(진행)",
    "jobs": 0,
-   "last_min": 12,
-   "cur": "사장님 지시 반영: 글감후보 현황 매일 13시(예약 aroma",
+   "last_min": -1,
+   "cur": "15:0x AM-BO-050(흑백요리사3 팀전) 결재 카드 a",
    "lvl": "ok",
    "role": "글감·초안·V0·게시 기록"
   },
@@ -1790,7 +1793,7 @@
    "who": "사장님",
    "role": "③ CP 결재",
    "lvl": "ok",
-   "state": "결재 대기 1건"
+   "state": "대기"
   }
  ],
  "suppliers": [
@@ -1825,29 +1828,9 @@
    ]
   }
  ],
- "approvals": [
-  {
-   "kind": "aroma",
-   "id": "aroma-am-bo-050-approve-0102",
-   "what": "【권고】 AM-BO-050 새 글(방송·홈판형) 「흑백요리사3 식당 4명이 한 팀, 시즌1 팀전과 뭐가 다를까?」 16:40까지 승인하면 17시",
-   "by": "이대리",
-   "waited": ""
-  }
- ],
+ "approvals": [],
  "edits": [],
  "today_events": [
-  {
-   "code": "AM-PE-054",
-   "stage": "proc",
-   "at": "2027-01-02 00:29:02",
-   "src": "파일 수정 시각"
-  },
-  {
-   "code": "AM-SP-061",
-   "stage": "proc",
-   "at": "2027-01-02 00:01:15",
-   "src": "파일 수정 시각"
-  },
   {
    "code": "AM-BO-050",
    "stage": "proc",
@@ -1858,6 +1841,18 @@
    "code": "AM-DG-054",
    "stage": "proc",
    "at": "2027-01-02 00:01:16",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-PE-054",
+   "stage": "proc",
+   "at": "2027-01-02 00:29:02",
+   "src": "파일 수정 시각"
+  },
+  {
+   "code": "AM-SP-061",
+   "stage": "proc",
+   "at": "2027-01-02 00:01:15",
    "src": "파일 수정 시각"
   },
   {
@@ -1876,6 +1871,12 @@
    "code": "AM-PE-054",
    "stage": "boss",
    "at": "2027-01-02 02:18:56",
+   "src": "결재 커밋 시각"
+  },
+  {
+   "code": "AM-BO-050",
+   "stage": "boss",
+   "at": "2027-01-02 14:52:26",
    "src": "결재 커밋 시각"
   },
   {
@@ -1930,14 +1931,14 @@
     {
      "head": "IDAERI_WAKE",
      "lvl": "ok",
-     "chip": "2027-01-02 14:51:33",
+     "chip": "2027-01-02 14:53:01",
      "sub": "승인 → 이대리 깨움(모드가 30초마다 확인 · 사장님 승인·aroma2 챗 보고·이부장 전달·직접 지시·새 요청 · 보류·승인 아님은 제외) · 출처 .idaeri_wake.json last_run"
     },
     {
      "head": "AROMA_PUBLISH_STALL",
      "lvl": "ok",
      "chip": "시각 기록 없음",
-     "sub": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖) · 출처 시각 저장 없음(진행 중 0건) · 오늘 0회"
+     "sub": "승인 → 게시(승인 뒤 240분 넘게 게시 없으면 · 재알림 60분 · 72시간 뒤 포기 · 취침 중 보류 · update/rev 결재는 감시 밖) · 출처 시각 저장 없음(진행 중 1건) · 오늘 0회"
     },
     {
      "head": "AROMA_PUBLISH_RESOLVED",
