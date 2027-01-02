@@ -1,16 +1,16 @@
 {
  "rev": "b0163a118",
  "counts": {
-  "total": 785,
-  "osmu_done": 784,
-  "osmu_pending": 1,
+  "total": 786,
+  "osmu_done": 783,
+  "osmu_pending": 3,
   "indexed": 0,
-  "index_pending": 785,
-  "index_requested": 315,
-  "index_todo": 92,
-  "index_benign": 378,
-  "requested_posts": 610,
-  "requested_not_indexed_posts": 610
+  "index_pending": 786,
+  "index_requested": 311,
+  "index_todo": 96,
+  "index_benign": 379,
+  "requested_posts": 606,
+  "requested_not_indexed_posts": 606
  },
  "actionable": [
   {
@@ -52,11 +52,11 @@
    "title": "미청구 보험금 찾기 2027년 1분기 출시 예정, 3년",
    "need": [
     "인스타",
-    "색인대기"
+    "색인요청"
    ],
-   "action": "색인 반영 대기",
+   "action": "색인 요청",
    "osmu": true,
-   "idxst": "req",
+   "idxst": "todo",
    "ch": {
     "g": true,
     "n": true,
@@ -171,15 +171,16 @@
    "title": "동백전 캐시백 2027년 최대 11%, 월 50만원이면",
    "need": [
     "인스타",
-    "색인대기"
+    "쓰레드",
+    "색인요청"
    ],
-   "action": "색인 반영 대기",
+   "action": "색인 요청",
    "osmu": true,
-   "idxst": "req",
+   "idxst": "todo",
    "ch": {
     "g": true,
     "n": true,
-    "t": true,
+    "t": false,
     "i": false
    }
   },
@@ -187,16 +188,33 @@
    "code": "G1-53",
    "title": "부산 일하는 기쁨카드 2027 확대, 근속장려금 최대 ",
    "need": [
-    "인스타",
-    "색인대기"
+    "OSMU",
+    "색인요청"
    ],
-   "action": "색인 반영 대기",
-   "osmu": true,
-   "idxst": "req",
+   "action": "OSMU 확산",
+   "osmu": false,
+   "idxst": "todo",
    "ch": {
     "g": true,
-    "n": true,
-    "t": true,
+    "n": false,
+    "t": false,
+    "i": false
+   }
+  },
+  {
+   "code": "G1-55",
+   "title": "부산 통합돌봄 2027, 재가돌봄 6개월 270시간으로",
+   "need": [
+    "OSMU",
+    "색인요청"
+   ],
+   "action": "OSMU 확산",
+   "osmu": false,
+   "idxst": "todo",
+   "ch": {
+    "g": true,
+    "n": false,
+    "t": false,
     "i": false
    }
   },
@@ -220,22 +238,6 @@
   {
    "code": "A1-23",
    "title": "어린이집·유치원 신청 11월 2일 시작 — 10월 28",
-   "need": [
-    "색인요청"
-   ],
-   "action": "색인 요청",
-   "osmu": true,
-   "idxst": "todo",
-   "ch": {
-    "g": true,
-    "n": true,
-    "t": true,
-    "i": true
-   }
-  },
-  {
-   "code": "A2-24",
-   "title": "2026 하반기 사회보장급여 정기 확인조사 — 대상·소",
    "need": [
     "색인요청"
    ],
